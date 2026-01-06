@@ -1,0 +1,26 @@
+<section class="pages-section">
+  <!-- <app-page-head [title]="'Dashboard' | translate"></app-page-head> -->
+
+  <!-- Show dashboard content when data exists -->
+  <div *ngIf="!hasData()">
+    <app-dashboard-feature></app-dashboard-feature>
+  </div>
+
+  <!-- Show no-data component when no data -->
+  <div *ngIf="hasData()" class="noData">
+    <app-no-data
+      [title]="'No Booking Data Available' | translate"
+      [desc]="
+        'Dashboard insights will appear here as data is generated from your team\'s travel activity.'
+          | translate
+      "
+      [isBtn]="true"
+      [btnText]="'BOOK A TRIP' | translate"
+      btnPadding="13px 16px"
+      icon=""
+      [svgComponent]="BookingNotfoundComponent"
+    >
+    </app-no-data>
+  </div>
+
+</section>

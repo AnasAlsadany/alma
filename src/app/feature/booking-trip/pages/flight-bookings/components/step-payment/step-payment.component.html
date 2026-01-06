@@ -1,0 +1,101 @@
+<section>
+  <div class="review-booking-container">
+    <div class="container-header">
+      <app-booking-page-head
+        [title]="'REVIEW_YOUR_BOOKING' | translate"
+        [bookingDetails]="bookingDetails"
+        [tripName]="bookingData.trip_name"
+        [action]="action"></app-booking-page-head>
+    </div>
+    <div class="review-booking-details-body">
+
+      <app-trip-details-card
+        [flight]="flight()"
+        [title]="'FLIGHT_BOOKING.FLIGHTS_SUMMARY' | translate"
+        [dropdown]="false"></app-trip-details-card>
+
+      <!--   -->
+      <section class="mb-1">
+        <app-line-details-card
+          [titleKey]="'FLIGHT_BOOKING.TRAVELER_DETAILS' | translate"
+          lineDetails="Ahmed Raisi"></app-line-details-card>
+
+      </section>
+
+      <!-- seat & meals -->
+      <section class="mb-1">
+        <app-line-details-card
+          [titleKey]="'FLIGHT_BOOKING.SEAT_MEALS' | translate"
+          [lineDetails]="'FLIGHT_BOOKING.DEPARTURE_SEAT_MEAL_DESC' | translate"></app-line-details-card>
+
+      </section>
+
+      <!-- Other Services -->
+      @for(service of bookingData.otherServices; track service.service ||
+      service.id) {
+      <app-service-booking-card
+        [booking]="service.attributes || service"
+        [serviceType]="
+          service.attributes?.details?.type ||
+          service.attributes?.service ||
+          service.service
+        "
+        [showCorporateTag]="false"></app-service-booking-card>
+      }
+
+      <!-- Return Flight -->
+      @if(bookingData.return_trip || (bookingData.details?.return_date &&
+      bookingData.itineraries && bookingData.itineraries.length > 1)) {
+      <app-service-booking-card
+        [booking]="getReturnTripBooking()"
+        serviceType="flight"
+        [showCorporateTag]="false"
+        [titleKey]="'RETURN_INFORMATION' | translate"></app-service-booking-card>
+      }
+      <app-company-billing-details-form
+        (submitEvent)="onBook()"></app-company-billing-details-form>
+      <app-additional-booking-information-form
+        (submitEvent)="onBook()"></app-additional-booking-information-form>
+      <app-approval-required-form
+        (submitEvent)="onBook()"></app-approval-required-form>
+      <app-payment-options-card></app-payment-options-card>
+    </div>
+  </div>
+
+</section>
+
+<!-- Booking Dialog -->
+<app-booking-success-modal
+  [open]="BookingService.isOpen()"
+  [title]="BookingService.modalTitle()"
+  [icon]="BookingService.modalIcon()"
+  [subtitle]="BookingService.modalSubtitle()"
+  [description]="BookingService.modalDescription()"
+  (close)="BookingService.closeModal()">
+</app-booking-success-modal>
+
+<!-- Approval Dialog -->
+<app-booking-success-modal
+  [open]="BookingService.isApprovalDialogOpen()"
+  [title]="BookingService.approvalModalTitle()"
+  [icon]="BookingService.approvalModalIcon()"
+  [subtitle]="BookingService.approvalModalSubtitle()"
+  [description]="BookingService.approvalModalDescription()"
+  (close)="BookingService.closeApprovalModal()">
+</app-booking-success-modal>
+
+
+<div class="booking-note">
+  <p class="note-label mb-2">{{ 'NOTE' | translate }}:</p>
+  <p class="note-text">
+    {{ 'COMPLETE_BOOKINGS_NOTE' | translate }}
+    <span class="note-bold">"{{ 'CONFIRM_PAY' | translate }}"</span>
+    {{ 'AND' | translate }}
+    <a href="#" class="note-link">{{ 'FARE_RULES' | translate }}</a>,
+    <a href="#" class="note-link">{{ 'PRIVACY_POLICY' | translate }}</a>,
+    <a href="#" class="note-link">{{ 'USER_AGREEMENT' | translate }}</a>,
+    {{ 'AND' | translate }}
+    <a href="#" class="note-link">{{ 'TERMS_OF_SERVICE' | translate }}</a>
+    {{ 'OF_ALMA_TRAVELS' | translate }}
+  </p>
+</div>

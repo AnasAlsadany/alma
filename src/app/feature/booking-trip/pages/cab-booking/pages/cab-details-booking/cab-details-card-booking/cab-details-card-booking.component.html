@@ -1,0 +1,83 @@
+<section class="mb-5">
+  <h3 class="section-header mb-3">{{ 'CAB_BOOKING.DEPARTURE_INFO' | translate }}</h3>
+  <div class="card rounded-4 bg-theme-card border-0">
+    <div class="card-body p-0">
+      <div class="cab-card-container">
+        <!-- Top Section: Image and Cab Info in Flex -->
+        <div class="d-flex">
+          <!-- Cab Image -->
+          <img [src]="cabData.image" [alt]="cabData.model" class="cab-image">
+          <div class="flex-grow-1 d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center gap-2 ">
+                <span class="cab-type fw-bold">{{ cabData.type }}</span>
+                <div class="rating-row d-flex align-items-center gap-1">
+                  <span class="rating-value">{{ cabData.rating }}</span>
+                  <i class="fa-solid fa-star star-icon"></i>
+                </div>
+              </div>
+              <h4 class="fw-bold mb-0 head-theme model-text">{{ cabData.model }}</h4>
+            </div>
+            <!-- Policy Badges - Far Right -->
+            <div class="d-flex flex-column gap-2 align-items-end">
+              @if (cabData.refundable) {
+                <div class="d-flex align-items-center gap-1">
+                  <span class="policy-bullet">•</span>
+                  <span class="refundable-text">{{ 'CAB_BOOKING.REFUNDABLE' | translate }}</span>
+                </div>
+              } @else {
+                <div class="d-flex align-items-center gap-1">
+                  <span class="policy-bullet">•</span>
+                  <span class="non-refundable-text">{{ 'CAB_BOOKING.NON_REFUNDABLE' | translate }}</span>
+                </div>
+              }
+              @if (cabData.inPolicy) {
+                <div class="d-flex align-items-center gap-1">
+                  <i class="fa-solid fa-check policy-check"></i>
+                  <span class="policy-text">{{ 'FLIGHT_BOOKING.IN_POLICY' | translate }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Pick Up and Drop Off Information -->
+        <div class="d-flex gap-4 mt-3 border-top-card">
+          <!-- Pick Up -->
+          <div class="flex-grow-1">
+            <h6 class="head-theme mb-2 fw-bold">{{ 'CAB_BOOKING.PICK_UP' | translate }}</h6>
+            <div class="d-flex align-items-center gap-1 mb-2">
+
+              <p class=" location-text mb-0">{{ cabData.pickUpLocation }}</p>
+            </div>
+            <div class="d-flex align-items-center gap-1 mb-1">
+              <i class="fa-regular fa-calendar text-muted-theme"></i>
+              <p class="small theme-text-main mb-0">{{ cabData.pickUpDate }}</p>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <i class="fa-regular fa-clock text-muted-theme"></i>
+              <p class="small theme-text-main mb-0">{{ cabData.pickUpTime }}</p>
+            </div>
+          </div>
+
+          <!-- Drop Off -->
+          <div class="flex-grow-1">
+            <h6 class="head-theme mb-2 fw-bold">{{ 'CAB_BOOKING.DROP_OFF' | translate }}</h6>
+            <div class="d-flex align-items-center gap-1 mb-2">
+
+              <p class=" location-text mb-0">{{ cabData.dropOffLocation }}</p>
+            </div>
+            <div class="d-flex align-items-center gap-1 mb-1">
+              <i class="fa-regular fa-calendar text-muted-theme"></i>
+              <p class="small theme-text-main mb-0">{{ cabData.dropOffDate }}</p>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <i class="fa-regular fa-clock text-muted-theme"></i>
+              <p class="small theme-text-main mb-0">{{ cabData.dropOffTime }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

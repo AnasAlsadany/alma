@@ -1,0 +1,168 @@
+<div class="form-upload-section">
+
+  <div class="logo-upload-container">
+    <label class="form-label">Branding Logo</label>
+
+    <div
+      class="logo-upload-area"
+      (click)="triggerLogoUpload()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+      [class.drag-over]="isDragOver"
+    >
+      <!-- Upload Icon -->
+      <div class="upload-icon">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M16 8V24M8 16H24"
+            stroke="#6B7280"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Hidden File Input -->
+      <input
+        #logoFileInput
+        type="file"
+        class="hidden-file-input"
+        (change)="onLogoFileSelected($event)"
+        accept=".pdf,.jpeg,.jpg,.png"
+        multiple="false"
+      />
+    </div>
+
+    <!-- File Info -->
+    <div class="file-info">
+      <div class="info-icon">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10.625 9.16602C10.625 8.82085 10.3452 8.54102 10 8.54102C9.65483 8.54102 9.375 8.82085 9.375 9.16602V14.166C9.375 14.5112 9.65483 14.791 10 14.791C10.3452 14.791 10.625 14.5112 10.625 14.166V9.16602Z"
+            fill="#818181"
+          />
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M10 1.04102C5.05247 1.04102 1.04169 5.0518 1.04169 9.99935C1.04169 14.9469 5.05247 18.9577 10 18.9577C14.9476 18.9577 18.9584 14.9469 18.9584 9.99935C18.9584 5.0518 14.9476 1.04102 10 1.04102ZM2.29169 9.99935C2.29169 5.74216 5.74283 2.29102 10 2.29102C14.2572 2.29102 17.7084 5.74216 17.7084 9.99935C17.7084 14.2565 14.2572 17.7077 10 17.7077C5.74283 17.7077 2.29169 14.2565 2.29169 9.99935Z"
+            fill="#818181"
+          />
+          <path
+            d="M10.8334 6.66536C10.8334 7.1256 10.4603 7.4987 10 7.4987C9.53977 7.4987 9.16669 7.1256 9.16669 6.66536C9.16669 6.20513 9.53977 5.83203 10 5.83203C10.4603 5.83203 10.8334 6.20513 10.8334 6.66536Z"
+            fill="#818181"
+          />
+        </svg>
+      </div>
+      <span class="info-text">
+        Accepted file types are PDF, JPEG, and PNG. Maximum file size allowed is
+        2MB.
+      </span>
+    </div>
+
+    <!-- Selected Logo Display -->
+    <div *ngIf="selectedLogo" class="selected-logo">
+      <div class="logo-preview">
+        <img
+          *ngIf="isImageFile(selectedLogo)"
+          [src]="logoPreviewUrl"
+          alt="Logo Preview"
+          class="logo-image"
+        />
+        <div *ngIf="!isImageFile(selectedLogo)" class="file-icon">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"
+              stroke="#6B7280"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M14 2V8H20"
+              stroke="#6B7280"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="logo-details">
+        <span class="logo-name">{{ selectedLogo.name }}</span>
+        <span class="logo-size">{{ formatFileSize(selectedLogo.size) }}</span>
+      </div>
+      <button class="remove-logo" (click)="removeLogo()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 4L4 12M4 4L12 12"
+            stroke="#EF4444"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Company Title Section -->
+  <div class="company-title-section">
+    <div class="checkbox-container">
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          class="company-title-checkbox"
+          [(ngModel)]="companyTitleEnabled"
+        />
+        <span class="checkmark"></span>
+        <span class="checkbox-text">Company Title</span>
+      </label>
+    </div>
+
+    <p class="description-text">
+      Enable this option to display your company name on the authentication
+      screen.
+    </p>
+
+
+
+    <div class="form-group">
+      <label class="form-label"
+        >Company title <span class="required">*</span></label
+      >
+      <input
+        type="text"
+        class="form-input"
+        placeholder="Enter company title"
+        [(ngModel)]="companyTitle"
+        [disabled]="!companyTitleEnabled"
+      />
+    </div>
+  </div>
+</div>

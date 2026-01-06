@@ -1,0 +1,23 @@
+<div class="form-section">
+  <h3 class="section-title">{{ 'SERVICES' | translate }}</h3>
+
+  <app-services-table
+    [services]="services"
+    (servicesChange)="onServicesChange($event)"
+  >
+  </app-services-table>
+
+  <div class="form-section-note">
+    <div class="restriction-header">
+      <span class="restriction-text"
+        >{{ 'RESTRICT_EMPLOYEES_PERSONAL_BOOKINGS' | translate }}</span
+      >
+      <app-toggle-input
+        [(ngModel)]="restrictEmployees"
+      ></app-toggle-input>
+    </div>
+    <div class="restriction-note">
+      <strong>{{ 'NOTE' | translate }}:</strong> {{ 'EMPLOYEES_PERSONAL_BOOKING_NOTE' | translate }}
+    </div>
+  </div>
+</div>

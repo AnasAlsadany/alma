@@ -1,0 +1,161 @@
+<div class="basic-details-section">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.BASIC_DETAILS' | translate }}</h3>
+
+  <form [formGroup]="basicDetailsForm" class="form-grid">
+    <!-- Title -->
+    <div class="form-field">
+      <app-select-input
+        #titleSelect
+        [options]="titleOptions"
+        [label]="'TITLE' | translate"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="false"
+        [customStyle]="true"
+        [clearable]="false"
+        formControlName="title"
+      ></app-select-input>
+      <div *ngIf="basicDetailsForm.get('title')?.invalid && basicDetailsForm.get('title')?.touched" class="field-error">
+        {{ 'MENU.CORPORATE.TITLE' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <!-- First Name -->
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_FIRST_NAME' | translate"
+        formControlName="firstName"
+        [required]="true"
+        [label]="'STAFF.FIRST_NAME' | translate"
+      ></app-input-text>
+      <div *ngIf="basicDetailsForm.get('firstName')?.invalid && basicDetailsForm.get('firstName')?.touched" class="field-error">
+        <span *ngIf="basicDetailsForm.get('firstName')?.errors?.['required']">{{ 'MENU.CORPORATE.FIRST_NAME' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+        <span *ngIf="basicDetailsForm.get('firstName')?.errors?.['minlength']">{{ 'MENU.CORPORATE.FIRST_NAME' | translate }} {{ 'MUST_BE_AT_LEAST_2_CHARACTERS' | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Middle Name -->
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_MIDDLE_NAME' | translate"
+        formControlName="middleName"
+        [label]="'STAFF.MIDDLE_NAME' | translate"
+      ></app-input-text>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_LAST_NAME' | translate"
+        formControlName="lastName"
+        [required]="true"
+        [label]="'STAFF.LAST_NAME' | translate"
+      ></app-input-text>
+      <div *ngIf="basicDetailsForm.get('lastName')?.invalid && basicDetailsForm.get('lastName')?.touched" class="field-error">
+        <span *ngIf="basicDetailsForm.get('lastName')?.errors?.['required']">{{ 'MENU.CORPORATE.LAST_NAME' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+        <span *ngIf="basicDetailsForm.get('lastName')?.errors?.['minlength']">{{ 'MENU.CORPORATE.LAST_NAME' | translate }} {{ 'MUST_BE_AT_LEAST_2_CHARACTERS' | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="form-field">
+      <app-custom-date-picker
+        [label]="'MENU.CORPORATE.DATE_OF_BIRTH' | translate"
+        [placeholder]="'SELECT_DATE' | translate"
+        [required]="true"
+        formControlName="dateOfBirth"
+        [label]="'STAFF.DATE_OF_BIRTH' | translate"
+      ></app-custom-date-picker>
+      <div *ngIf="basicDetailsForm.get('dateOfBirth')?.invalid && basicDetailsForm.get('dateOfBirth')?.touched" class="field-error">
+        {{ 'MENU.CORPORATE.DATE_OF_BIRTH' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <!-- Mobile Number -->
+    <div class="form-field">
+      <app-phone-input
+        [placeholder]="'000-000-0000'"
+        formControlName="mobileNumber"
+        [required]="true"
+        [label]="'STAFF.MOBILE_NUMBER' | translate"
+      ></app-phone-input>
+      <div *ngIf="basicDetailsForm.get('mobileNumber')?.invalid && basicDetailsForm.get('mobileNumber')?.touched" class="field-error">
+        <span *ngIf="basicDetailsForm.get('mobileNumber')?.errors?.['required']">{{ 'MENU.CORPORATE.MOBILE_NUMBER' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+        <span *ngIf="basicDetailsForm.get('mobileNumber')?.errors?.['saudiPhoneInvalid']">{{ 'MENU.CORPORATE.MOBILE_NUMBER' | translate }} {{ 'MUST_BE_9_DIGITS_STARTING_WITH_5' | translate }}</span>
+        <span *ngIf="basicDetailsForm.get('mobileNumber')?.errors?.['phoneInvalid']">{{ 'MENU.CORPORATE.MOBILE_NUMBER' | translate }} {{ 'INVALID_PHONE_NUMBER_FORMAT' | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Work Email -->
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_EMAIL_ADDRESS' | translate"
+        formControlName="workEmail"
+        [type]="'email'"
+        [required]="true"
+        [label]="'STAFF.WORK_EMAIL' | translate"
+        ></app-input-text>
+      <div *ngIf="basicDetailsForm.get('workEmail')?.invalid && basicDetailsForm.get('workEmail')?.touched" class="field-error">
+        <span *ngIf="basicDetailsForm.get('workEmail')?.errors?.['required']">{{ 'MENU.CORPORATE.WORK_EMAIL_ADDRESS' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+        <span *ngIf="basicDetailsForm.get('workEmail')?.errors?.['email']">{{ 'MENU.CORPORATE.WORK_EMAIL_ADDRESS' | translate }} {{ 'INVALID_EMAIL_ADDRESS' | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Employee Code -->
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_EMPLOYEE_CODE' | translate"
+        formControlName="employeeCode"
+        [required]="true"
+        [label]="'STAFF.EMPLOYEE_CODE' | translate"
+      ></app-input-text>
+      <div *ngIf="basicDetailsForm.get('employeeCode')?.invalid && basicDetailsForm.get('employeeCode')?.touched" class="field-error">
+        {{ 'MENU.CORPORATE.EMPLOYEE_CODE' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <!-- Branch Code -->
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'ENTER_BRANCH_CODE' | translate"
+        formControlName="branchCode"
+        [required]="true"
+        [label]="'STAFF.BRANCH_CODE' | translate"
+      ></app-input-text>
+      <div *ngIf="basicDetailsForm.get('branchCode')?.invalid && basicDetailsForm.get('branchCode')?.touched" class="field-error">
+        {{ 'BRANCH_CODE' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div class="form-field">
+      <app-select-input
+        #genderSelect
+        [options]="genderOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="false"
+        [label]="'GENDER' | translate"
+        formControlName="gender"
+      ></app-select-input>
+      <div *ngIf="basicDetailsForm.get('gender')?.invalid && basicDetailsForm.get('gender')?.touched" class="field-error">
+        {{ 'GENDER' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <!-- Nationality -->
+    <div class="form-field">
+      <app-select-input
+        #nationalitySelect
+        [options]="nationalityOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="false"
+        [label]="'NATIONALITY' | translate"
+        formControlName="nationality"
+      ></app-select-input>
+      <div *ngIf="basicDetailsForm.get('nationality')?.invalid && basicDetailsForm.get('nationality')?.touched" class="field-error">
+        {{ 'MENU.CORPORATE.NATIONALITY' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+  </form>
+</div>

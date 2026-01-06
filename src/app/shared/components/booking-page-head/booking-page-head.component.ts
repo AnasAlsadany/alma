@@ -1,0 +1,32 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { PageHeadComponent } from "../page-head/page-head.component";
+import { TranslateModule } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
+
+export interface BookingDetail {
+  key: string;
+  value: string;
+}
+
+@Component({
+  selector: 'app-booking-page-head',
+  imports: [PageHeadComponent, TranslateModule, CommonModule],
+  templateUrl: './booking-page-head.component.html',
+  styleUrl: './booking-page-head.component.css'
+})
+export class BookingPageHeadComponent {
+
+  @Input() bookingDetails: BookingDetail[] = [];
+  @Input() tripName: string = '';
+  @Input() status: string = '';
+  @Input() action: string = '';
+  @Input() title: string = 'Booking Details';
+  @Output() actionClick: EventEmitter<void> = new EventEmitter<void>();
+
+
+  getStatusClass(status: string): string {
+    if (!status) return '';
+    return status.toLowerCase().replace(/\s+/g, '-');
+  }
+
+}

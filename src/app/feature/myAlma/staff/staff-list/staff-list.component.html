@@ -1,0 +1,193 @@
+<div class="staff-list-container">
+  <!-- Filters -->
+  <div class="filters">
+    <div class="filter-group">
+      <app-select-input
+        [placeholder]="'STAFF.ALL_ROLES' | translate"
+        [options]="roleOptions()"
+        [(ngModel)]="selectedRoleValue"
+        (valueChange)="onRoleChange($event)"
+        [clearable]="false"
+        [customStyle]="true"
+      ></app-select-input>
+    </div>
+
+    <div class="filter-group">
+      <app-select-input
+        [placeholder]="'STAFF.ALL_STATUS' | translate"
+        [options]="statuses"
+        [(ngModel)]="selectedStatusValue"
+        (valueChange)="onStatusChange($event)"
+        [clearable]="false"
+        [customStyle]="true"
+      ></app-select-input>
+    </div>
+    <div class="filter-group">
+      <app-input-text
+        [placeholder]="'STAFF.SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="searchTermValue"
+        (ngModelChange)="onSearchChange($event)"
+
+      ></app-input-text>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error()" class="error-message">
+    {{ error() }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="loading">{{ "STAFF.LOADING" | translate }}</div>
+
+  <!-- Staff List -->
+  <div *ngIf="!loading() && staff().length > 0" class="staff-grid">
+    <div *ngFor="let member of staff(); trackBy: trackByStaffId" class="staff-card">
+
+      <div class="left">
+        <img
+          [src]="getStaffProfileImageUrl(member)"
+          [alt]="member.staff_profile?.first_name || member.name"
+          class="profile-photo"
+          (error)="onImageError($event)"
+          width="80"
+          height="80"
+          loading="lazy"
+        />
+      </div>
+      <div class="right">
+        <div class="staff-header">
+          <div class="staff-info">
+            <h3>
+              {{ getTitleName()(member.staff_profile?.title_id) }}
+              {{ member.staff_profile?.first_name || member.name }}
+              {{ member.staff_profile?.last_name }}
+            </h3>
+            <p
+              class="status-badge"
+              [ngClass]="'status-' + (member.is_active ? 'active' : 'inactive')"
+            >
+              {{ (member.is_active ? "active" : "inactive") | titlecase }}
+            </p>
+          </div>
+
+          <div
+            class="action-dropdown"
+            [class.open]="
+              member.staff_profile?.id?.toString() === openActionDropdown()
+            "
+          >
+            <button
+              class="action-trigger"
+              (click)="toggleActionDropdown(member.staff_profile?.id)"
+              type="button"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="2" r="1.5" fill="currentColor" />
+                <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+                <circle cx="8" cy="14" r="1.5" fill="currentColor" />
+              </svg>
+            </button>
+
+            <div
+              class="action-menu"
+              *ngIf="
+                member.staff_profile?.id?.toString() === openActionDropdown()
+              "
+            >
+              <button
+                class="action-item"
+                (click)="viewStaff(member.id)"
+              >
+                {{ "STAFF.VIEW" | translate }}
+              </button>
+              <button
+                class="action-item"
+                (click)="modifyStaff(member.id)"
+              >
+                {{ "STAFF.MODIFY" | translate }}
+              </button>
+              <button
+                class="action-item delete"
+                (click)="
+                  deleteStaff(member.id)
+                "
+              >
+                {{ "STAFF.DELETE" | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="staff-details">
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.ROLE_LABEL" | translate }}</span>
+            <span class="value">{{
+              getRoleName()(member.staff_profile?.role_id)
+            }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.EMAIL_LABEL" | translate }}</span>
+            <span class="value">{{
+              member.staff_profile?.email || member.email
+            }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.MOBILE_LABEL" | translate }}</span>
+            <span class="value">{{
+              member.staff_profile?.phone_number || member.phone_number
+            }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div *ngIf="!loading() && staff().length === 0 && hasFilters()" class="empty-state">
+    <span class="empty-state-text">{{ "STAFF.NO_STAFF_FOUND" | translate }}</span>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading() && staff().length === 0 && !hasFilters()" class="empty-state">
+    <app-no-data
+      [title]="'NO_STAFF_YET' | translate"
+      [desc]="'NO_STAFF_YET_DESCRIPTION' | translate"
+      [btnText]="'ADD_STAFF' | translate"
+      (buttonClick)="addStaffMember()"
+      [svgComponent]="NoStaffComponent"
+    ></app-no-data>
+  </div>
+
+  <!-- Pagination Component -->
+  <app-pagination
+    *ngIf="!loading() && staff().length > 0 && lastPage() > 1"
+    [paginationData]="paginationData()"
+    [showInfo]="true"
+    [showControls]="true"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
+
+  <!-- Summary -->
+  <div *ngIf="!loading() && staff().length > 0 && lastPage() <= 1" class="summary">
+    <p>
+      {{ "SHOWING" | translate }} {{ staff().length }} {{ "OF" | translate }}
+      {{ totalItems() }} {{ "STAFF_MEMBER.MEMBERS" | translate }}
+    </p>
+  </div>
+</div>
+
+<!-- Delete Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="showDeleteConfirmation()"
+  [icon]="'fas fa-exclamation-triangle'"
+  [title]="'DELETE_CONFIRMATION_TITLE' | translate"
+  [description]="'DELETE_CONFIRMATION' | translate"
+  [confirmText]="'DELETE' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-danger'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="confirmDelete()"
+  (cancelClick)="closeDeleteConfirmation()"
+  (backdropClick)="closeDeleteConfirmation()"
+>
+</app-confirm-card>

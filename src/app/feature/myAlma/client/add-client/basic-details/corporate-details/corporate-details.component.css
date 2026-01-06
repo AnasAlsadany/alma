@@ -1,0 +1,47 @@
+
+
+.form-border-bottom
+{
+  border-bottom: 1px solid var(--border-color);
+}
+
+.form-section{
+  border: none !important;
+}
+
+.remove-branch-btn{
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--therdy-text);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+}
+
+.branch-header{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+
+}
+
+/* Remove up/down arrows from number inputs */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+/* For newer Firefox versions */
+input[type="number"]::-moz-number-spin-box {
+  display: none;
+}
+

@@ -1,0 +1,155 @@
+ <header class="mb-5">
+  <app-booking-page-head
+    [title]="'FLIGHT_BOOKING.SEAT_MEAL' | translate"
+    [bookingDetails]="bookingDetails"
+    [action]="'Change Fare'"
+    [tripName]="bookingData.trip_name"></app-booking-page-head>
+</header>
+
+@for(flight of flights; track flight.id){
+
+<app-trip-details-card
+  [flight]="flight"
+  title="Flights Summary"
+  [dropdown]="false"></app-trip-details-card>
+
+}
+
+<!--   -->
+<section class="mb-3">
+  <app-line-details-card
+    titleKey="TRAVELER_DETAILS"
+    lineDetails="Ahmed Raisi"></app-line-details-card>
+</section>
+
+<section class="seat-meal-card shadow-soft rounded-4 overflow-hidden mb-5 ">
+
+  <!-- HEADER -->
+  <div class="pe-4 ps-2  pb-0 d-flex align-items-center justify-content-between ">
+    <h2 class="fs-5 fw-medium theme-text-primary mb-0">{{
+      'FLIGHT_BOOKING.SEAT_MEALS' | translate }}</h2>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-link theme-main text-decoration-underline">
+        {{ 'FLIGHT_BOOKING.SKIP_FOR_NOW' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="px-4 px-md-3 border-bottom mb-3">
+    <nav class="d-flex gap-4">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'seat'"
+        (click)="setTab('seat')">
+        {{ 'FLIGHT_BOOKING.SEAT' | translate }}
+      </button>
+
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'meal'"
+        (click)="setTab('meal')">
+        {{ 'FLIGHT_BOOKING.MEAL' | translate }}
+      </button>
+    </nav>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="p-4 p-md-5 seat-content border-0 rounded-4 "
+    *ngIf="activeTab() === 'seat'">
+
+    <!-- ROUTE -->
+
+    <app-seat-map
+      [rows]="9"
+      [cols]="6"
+      [aisleIndex]="3"
+      [seatData]="mockSeatData"
+      (seatChanged)="onSeatChange($event)">
+    </app-seat-map>
+
+  </div>
+
+  <div *ngIf="activeTab() === 'meal'">
+
+    <div class="card rounded-4 shadow-sm p-0 overflow-hidden">
+
+      <!-- Header row (static as in mock) -->
+      <div class="d-flex align-items-start justify-content-between p-4">
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <h5 class="mb-0 fw-medium route-title h6">JED</h5>
+          <i class="fa-solid fa-arrow-right theme-main"></i>
+
+            <h5 class="mb-0 fw-medium route-title h6">DXB</h5>
+          </div>
+          <div class="small text-secondary mt-2">0 of 1 Seat(s) Selected</div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="page-pill">1/2</div>
+          <button class="btn btn-link p-0 arrow-next">➜</button>
+        </div>
+      </div>
+
+      <!-- Filters (Veg / Non-Veg) and meal list -->
+      <div class="px-4 ">
+        <div class="d-flex gap-4 align-items-center mb-3 pt-3  border-top">
+          <label class="d-flex align-items-center gap-2 mb-0">
+            <input type="checkbox" class="me-2 custom-checkbox">
+            <span class="meal-filter">Veg</span>
+          </label>
+          <label class="d-flex align-items-center gap-2 mb-0">
+            <input type="checkbox" class="me-2 custom-checkbox">
+            <span class="meal-filter">Non-Veg</span>
+          </label>
+        </div>
+
+        <div class=" list-group-flush list-group-bg">
+          <ng-container *ngFor="let meal of mealItems()">
+            <div
+              class="list-group-item border-0 p-0 py-3 meal-row d-flex align-items-center">
+              <div
+                class="d-flex border-end  align-items-center col-8 col-md-3 p-0">
+                <div
+                  class="meal-thumb me-4 d-flex align-items-center justify-content-center">
+                  <img src="/assets/FakeImage/ic_meal_seat.svg" alt="meal"
+                    class="img-fluid">
+                  <div class="veg-dot"
+                    [ngClass]="meal.veg ? 'veg' : 'nonveg'"></div>
+                </div>
+                <div>
+                  <div class=" item-title ">{{ meal.name }}</div>
+                </div>
+
+              </div>
+              <div class="price col-md-2 ps-5">SAR {{ meal.price }}</div>
+
+              <div
+                class="d-flex align-items-center justify-content-end col-md-7 p-0">
+
+                <!-- If added show qty control, otherwise show ADD button -->
+                <div *ngIf="meal.added; else addBtn">
+                  <div class="qty-control">
+                    <button class="qty-btn"
+                      (click)="decreaseMeal(meal.id)">−</button>
+                    <div class="qty-num">{{ meal.qty }}</div>
+                    <button class="qty-btn"
+                      (click)="increaseMeal(meal.id)">+</button>
+                  </div>
+                </div>
+                <ng-template #addBtn>
+                  <button class="btn add-btn"
+                    (click)="onAddMeal(meal.id)">ADD</button>
+                </ng-template>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

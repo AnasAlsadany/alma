@@ -1,0 +1,15 @@
+<div class="booking-details-container">
+  <div class="booking-details-header">
+    <h2 class="booking-details-title">{{ "BOOKING_DETAILS" | translate }}</h2>
+  </div>
+
+  <div class="trigger-section">
+      <a routerLink="/corporate/budget/dashboard/booking-details/department" routerLinkActive="active"
+      >{{ "DEPARTMENT" | translate }}</a
+    >
+    <a routerLink="/corporate/budget/dashboard/booking-details/employee" routerLinkActive="active"
+      >{{ "EMPLOYEE" | translate }}</a
+    >
+  </div>
+  <router-outlet></router-outlet>
+</div>

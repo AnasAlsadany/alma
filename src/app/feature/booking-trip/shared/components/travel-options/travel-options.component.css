@@ -1,0 +1,72 @@
+.content-section {
+  margin: 40px auto;
+  padding: 0 20px;
+  color: var(--secoundary-text);
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: var(--main-text);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* Footer options (inferred styles as they were not explicitly in the main block but are needed) */
+.video-footer {
+  /* inherited from content-section */
+}
+.options-tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--main-border);
+  font-size: 14px;
+  color: #666;
+}
+.options-tabs span {
+  cursor: pointer;
+  padding-bottom: 5px;
+}
+.options-tabs span.active {
+  color: var(--user-theme-color);
+  border-bottom: 2px solid var(--user-theme-color);
+  font-weight: 600;
+}
+
+.options-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  text-align: center;
+}
+.option-title {
+  display: block;
+  font-size: 13px;
+  color: var(--main-text);
+}
+
+/* Responsive: reduce columns on smaller screens */
+@media (max-width: 1199px) {
+  .options-list { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 991px) {
+  .options-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 575px) {
+  .options-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 359px) {
+  .options-list { grid-template-columns: repeat(1, 1fr); }
+}

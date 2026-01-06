@@ -1,0 +1,154 @@
+.cashback-corporate-details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+::ng-deep app-page-head p {
+  display: none;
+}
+
+.cashback-corporate-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  padding: 24px;
+  background-color: var(--main-bg, #ffffff);
+}
+
+.details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--secondary-border-color);
+  margin: 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* .detail-item.full-width {
+  grid-column: span 4;
+} */
+
+.detail-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.detail-value {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.amount-value {
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.status-value {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-value.issued {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-value.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-item.full-width {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .cashback-corporate-details-container {
+    padding: 16px;
+  }
+
+  .cashback-corporate-details-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions app-custom-btn {
+    width: 100%;
+  }
+
+  .details-content {
+    padding: 16px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .detail-item.full-width {
+    grid-column: span 1;
+  }
+}
+

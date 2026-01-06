@@ -1,0 +1,46 @@
+<div class="share-itinerar-dialog">
+  <h3 class="mb-3 theme-text-main">{{ 'SHARE_DIALOG.TITLE' | translate
+    }}</h3>
+
+  <form [formGroup]="preferencesForm" (ngSubmit)="onSend()">
+    <div class="mb-3">
+      <app-input-text
+        formControlName="fromEmail"
+        [label]="'SHARE_DIALOG.FROM_EMAIL' | translate"
+        [placeholder]="'SHARE_DIALOG.FROM_EMAIL_PLACEHOLDER' | translate"
+        [required]="true"
+        type="email"></app-input-text>
+    </div>
+
+    <div class="mb-3">
+      <app-input-text
+        formControlName="toEmails"
+        [label]="'SHARE_DIALOG.TO_EMAIL' | translate"
+        [placeholder]="'SHARE_DIALOG.TO_EMAIL_PLACEHOLDER' | translate"
+        [required]="true"
+        type="text"></app-input-text>
+    </div>
+
+    <div class="mb-4">
+      <app-textarea-input
+        formControlName="message"
+        [label]="'SHARE_DIALOG.MESSAGE' | translate"
+        [placeholder]="'SHARE_DIALOG.MESSAGE_PLACEHOLDER' | translate"
+        [required]="false"
+        [rows]="4"></app-textarea-input>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 buttons-container justify-content-start">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        (buttonClick)="onCancel()"
+        type="button"></app-custom-btn>
+      <app-custom-btn
+        [text]="'SHARE_DIALOG.SEND' | translate"
+        [variant]="'primary'"
+        (buttonClick)="onSend()"
+        [disabled]="preferencesForm.invalid"></app-custom-btn>
+    </div>
+  </form>
+</div>

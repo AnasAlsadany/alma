@@ -1,0 +1,23 @@
+<section class="staff-page">
+  <div class="header">
+    <app-page-head
+      [title]="'Staff' | translate"
+      [description]="
+          'Staff description' | translate
+      "
+    ></app-page-head>
+
+    <app-custom-btn
+      [text]="'Add Staff' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      [icon]="'fas fa-plus'"
+      [routerLink]="['/alma/staff/add-staff']"
+    ></app-custom-btn>
+  </div>
+
+  <div>
+    <app-staff></app-staff>
+  </div>
+
+</section>

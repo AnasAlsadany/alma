@@ -1,0 +1,156 @@
+<div class="staff-container">
+  <form [formGroup]="identityForm">
+    <!-- Identity Proof Section -->
+    <div class="form-section">
+      <div class="section-header">
+        <h3>{{ 'STAFF.IDENTITY_PROOF' | translate }}</h3>
+      </div>
+
+
+
+
+      <!-- Identity Details -->
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.IDENTITY_NAME' | translate"
+            [placeholder]="'STAFF.ENTER_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('identityName')"
+            [showError]="!!getFieldError('identityName')"
+            formControlName="identityName"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group" >
+          <app-input-text
+            [label]="'STAFF.PASSPORT_NUMBER' | translate"
+            [placeholder]="'STAFF.ENTER_PASSPORT_NUMBER' | translate"
+            [required]="true"
+            [maxlength]="10"
+            [errorMessage]="getFieldError('passportNumber')"
+            [showError]="!!getFieldError('passportNumber')"
+            formControlName="passportNumber"
+          ></app-input-text>
+        </div>
+
+
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.PASSPORT_EXPIRY_DATE' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('passportExpiryDate')"
+            [showError]="!!getFieldError('passportExpiryDate')"
+            formControlName="passportExpiryDate"
+          ></app-custom-date-picker>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.PASSPORT_ISSUE_DATE' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('passportIssueDate')"
+            [showError]="!!getFieldError('passportIssueDate')"
+            formControlName="passportIssueDate"
+          ></app-custom-date-picker>
+        </div>
+      </div>
+      <!-- National ID Section (Saudi Nationals) -->
+      <div class="form-row" *ngIf="nationality === 'Saudi Arabia'">
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.NATIONAL_ID_NAME' | translate"
+            [placeholder]="'STAFF.ENTER_NATIONAL_ID_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('nationalIdName')"
+            [showError]="!!getFieldError('nationalIdName')"
+            formControlName="nationalIdName"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.NATIONAL_ID_NUMBER' | translate"
+            [placeholder]="'STAFF.ENTER_NATIONAL_ID_NUMBER' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('nationalIdNumber')"
+            [showError]="!!getFieldError('nationalIdNumber')"
+            formControlName="nationalIdNumber"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.NATIONAL_ID_EXPIRY_DATE' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('nationalIdExpiryDate')"
+            [showError]="!!getFieldError('nationalIdExpiryDate')"
+            formControlName="nationalIdExpiryDate"
+          ></app-custom-date-picker>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.NATIONAL_ID_ISSUE_DATE' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('nationalIdIssueDate')"
+            [showError]="!!getFieldError('nationalIdIssueDate')"
+            formControlName="nationalIdIssueDate"
+          ></app-custom-date-picker>
+        </div>
+      </div>
+
+      <!-- Iqama Section (Non-Saudi Nationals) -->
+      <div class="form-row" *ngIf="nationality !== 'Saudi Arabia' ">
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.IQAMA_NAME' | translate"
+            [placeholder]="'STAFF.ENTER_IQAMA_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('iqamaName')"
+            [showError]="!!getFieldError('iqamaName')"
+            formControlName="iqamaName"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.IQAMA_NUMBER' | translate"
+            [placeholder]="'STAFF.ENTER_IQAMA_NUMBER' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('iqamaNumber')"
+            [showError]="!!getFieldError('iqamaNumber')"
+            formControlName="iqamaNumber"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.IQAMA_EXPIRY_DATE' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('iqamaExpiryDate')"
+            [showError]="!!getFieldError('iqamaExpiryDate')"
+            formControlName="iqamaExpiryDate"
+          ></app-custom-date-picker>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.IQAMA_ISSUE_DATE' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('iqamaIssueDate')"
+            [showError]="!!getFieldError('iqamaIssueDate')"
+            formControlName="iqamaIssueDate"
+          ></app-custom-date-picker>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

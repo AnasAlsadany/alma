@@ -1,0 +1,23 @@
+<div 
+  class="drawer-mask" 
+  [class.visible]="visible()" 
+  (click)="close()">
+
+  <div 
+    class="drawer-panel" 
+    [class.open]="visible()"
+    [ngClass]="styleClass()"
+    (click)="onPanelClick($event)">
+    
+    <div class="drawer-header">
+      <span class="drawer-title">{{ header() }}</span>
+      <button class="close-btn" (click)="close()" type="button" aria-label="Close">
+        ✕
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <ng-content />
+    </div>
+  </div>
+</div>

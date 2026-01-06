@@ -1,0 +1,31 @@
+<div class="custom-card" [class]="customClass">
+  <div class="card-header" *ngIf="title || subtitle">
+    <div class="card-title-section">
+      <h3 class="card-title" *ngIf="title">{{ title }}</h3>
+      <p class="card-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="card-icon" *ngIf="icon" [style.color]="iconColor">
+      <i [class]="icon"></i>
+    </div>
+  </div>
+
+  <div class="card-content">
+    <div class="card-value" [style.color]="valueColor">
+      {{ value }}
+    </div>
+
+    <div class="card-trend" *ngIf="showTrend && trend" [class]="'trend-' + trendType" [style.color]="trendColor">
+      <i class="fas"
+         [class.fa-arrow-up]="trendType === 'positive'"
+         [class.fa-arrow-down]="trendType === 'negative'"
+         [class.fa-minus]="trendType === 'neutral'">
+      </i>
+      <span>{{ trend }}%</span> {{ timePeriod ? timePeriod : '' }}
+    </div>
+    <div ></div>
+
+    <div class="card-description" *ngIf="description">
+      {{ description }}
+    </div>
+  </div>
+</div>

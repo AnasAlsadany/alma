@@ -1,0 +1,93 @@
+.allbooking-dashboard-component {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.allbooking-dashboard-body-no-data {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.allbooking-dashboard-body-data{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+:host ::ng-deep .custom-table-container{
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.filter-container{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.filter-group{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-group span{
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+/* Status Badge Styling */
+:host ::ng-deep .status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  min-width: fit-content;
+}
+:host ::ng-deep  .pagination-container {
+  margin-top: 17px !important;
+}
+:host ::ng-deep .status-badge.status-draft {
+  background-color: #E3F2FD;
+  color: #1976D2;
+}
+
+:host ::ng-deep .status-badge.status-in-progress {
+  background-color: #FFF9C4;
+  color: #F57F17;
+}
+
+:host ::ng-deep .status-badge.status-cancelled {
+  background-color: #FFEBEE;
+  color: #C62828;
+}
+
+:host ::ng-deep .status-badge.status-booked {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+:host ::ng-deep .status-badge.status-declined {
+  background-color: #F5F5F5;
+  color: #616161;
+}
+
+:host ::ng-deep .status-badge.status-default {
+  background-color: #F5F5F5;
+  color: #616161;
+}

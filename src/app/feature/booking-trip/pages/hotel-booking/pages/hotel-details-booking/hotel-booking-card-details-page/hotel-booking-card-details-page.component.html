@@ -1,0 +1,90 @@
+<section class="mb-5">
+  <h3 class="section-header mb-3">{{ 'HOTEL_BOOKING.HOTEL_SUMMARY' | translate }}</h3>
+  <div class="card rounded-4 bg-theme-card border-0">
+    <div class="card-body p-0">
+      <div class="hotel-card-container d-flex">
+        <!-- Hotel Image -->
+        <img [src]="hotelData.image" [alt]="hotelData.name" class="hotel-image">
+
+        <!-- Hotel Details -->
+        <div class="flex-grow-1">
+          <div class="px-2 py-1">
+            <!-- Top Section: Hotel Info with Change Hotel Link -->
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <div class="flex-grow-1">
+          <div class="d-flex justify-content-between align-items-center">
+            <h4 class="fw-bold mb-2 head-theme">{{ hotelData.name }}</h4>
+            <!-- Change Hotel Link - Top Right -->
+            <div class="ms-3">
+              <a class="text-theme text-decoration-underline small ">{{ 'HOTEL_BOOKING.CHANGE_HOTEL' | translate }}</a>
+            </div>
+          </div>
+                <!-- Location with Icon -->
+                <div class="d-flex align-items-center gap-1 ">
+                  <div class="text-theme">
+                    <svg  xmlns="http://www.w3.org/2000/svg" width="11.5" height="15" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                    <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+                    <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                  </svg>
+                  </div>
+
+                  <p class="text-muted-theme location-text mb-0">{{ hotelData.location }}</p>
+                </div>
+
+                <!-- Tags -->
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="d-flex gap-2  flex-wrap">
+                    @for (tag of hotelData.tags; track tag) {
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-1">{{ tag }}</span>
+                    }
+                  </div>
+
+                  <!-- Rating Badges -->
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="rating-badge rating-badge-green">
+                      <i class="fa-solid fa-star"></i>
+                      <span>{{ hotelData.rating }}</span>
+                    </span>
+                    <span class="rating-badge rating-badge-gray">
+                      <i class="fa-solid fa-user"></i>
+                      <span>{{ hotelData.score }}/10</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+
+            <!-- Separator Line -->
+
+            <!-- Bottom Section: Room Details with Change Room Link -->
+            <div class="d-flex justify-content-between align-items-start border-color">
+              <div class="flex-grow-1">
+                <!-- Room Type -->
+                <p class="mb-1 room-type  head-theme">
+               {{ 'HOTEL_BOOKING.ROOM_TYPE' | translate }} {{ hotelData.roomType }}
+                </p>
+
+                <!-- Features as Bullet Points -->
+                <ul class="room-features-list mb-2">
+                  @for (feature of hotelData.features; track feature) {
+                    <li class="small theme-text-main">• {{ feature }}</li>
+                  }
+                </ul>
+
+                <!-- View Details Link -->
+                <a href="#" class="text-theme text-decoration-underline  small">{{ 'HOTEL_BOOKING.VIEW_DETAILS' | translate }}</a>
+              </div>
+
+              <!-- Change Room Link - Bottom Right -->
+              <div class="ms-3 align-self-end">
+                <a href="#" class="text-theme text-decoration-underline small ">{{ 'HOTEL_BOOKING.CHANGE_ROOM' | translate }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

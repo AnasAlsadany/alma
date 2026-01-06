@@ -1,0 +1,32 @@
+{
+  "service": "hotel",
+  "metrics": {
+    "totalBookings": 324,
+    "totalRevenue": 32000,
+    "totalUsers": 198,
+    "growthRate": 15.3
+  },
+  "recentBookings": [
+    {
+      "id": "HT1001",
+      "customer": "Jane Smith",
+      "amount": 850,
+      "date": "2024-01-14",
+      "status": "Pending"
+    },
+    {
+      "id": "HT1002",
+      "customer": "Mike Johnson",
+      "amount": 650,
+      "date": "2024-01-13",
+      "status": "Confirmed"
+    },
+    {
+      "id": "HT1003",
+      "customer": "Sarah Wilson",
+      "amount": 1200,
+      "date": "2024-01-12",
+      "status": "Completed"
+    }
+  ]
+}

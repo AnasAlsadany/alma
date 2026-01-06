@@ -1,0 +1,56 @@
+<div class="hotel-images-page">
+  <!-- Header -->
+  <div class="page-header">
+    <a (click)="goBack()" class="back-link">
+      <i class="fa-solid fa-chevron-left me-1"></i> Back to {{ hotel().name }}
+    </a>
+    <div class="header-actions">
+      <button class="btn-select-room" (click)="onSelectRoom()">{{'HOTEL_LIST.SELECT_ROOM' | translate}}</button>
+    </div>
+  </div>
+
+  <!-- Photos & Videos Section -->
+  <div class="photos-section">
+    <h2 class="section-title">{{'HOTEL_LIST.PHOTOS_VIDEOS' | translate}}</h2>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+      @for (tab of tabs; track tab) {
+        <button
+          class="tab-button"
+          [class.active]="activeTab() === tab"
+          (click)="setActiveTab(tab)">
+          {{ imageCategories()[tab].name | translate }}
+        </button>
+      }
+    </div>
+
+    <!-- Images Grid -->
+<section class="images-section">
+  <h5>{{ imageCategories()[activeTab()].name | translate }}</h5>
+
+   <div class="images-grid" [class.grid-2x3]="currentImages.length === 6" [class.grid-1x3]="currentImages.length === 3">
+      @for (image of currentImages; track $index) {
+        <div class="image-item" (click)="openSlider($index)">
+          <img [src]="image" [alt]="(imageCategories()[activeTab()].name | translate) + ' image ' + ($index + 1)" class="img-cover">
+          @if ($index === currentImages.length - 1 && (currentImages.length === 6 || currentImages.length === 3)) {
+            <div class="more-overlay">
+              <span>+30 More</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+  <!-- Image Slider Popup -->
+  <app-hotels-slider-images
+    [images]="currentImages"
+    [initialIndex]="selectedImageIndex()"
+    [isOpen]="isSliderOpen()"
+    (closeSlider)="closeSlider()">
+  </app-hotels-slider-images>
+</section>
+
+
+  </div>
+</div>

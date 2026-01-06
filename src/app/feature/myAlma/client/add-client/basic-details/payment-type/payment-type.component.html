@@ -1,0 +1,79 @@
+<!-- PAYMENT TYPE SECTION -->
+<div class="form-section" [formGroup]="form">
+  <h3 class="section-title">{{ "PAYMENT_TYPE" | translate }}</h3>
+  <div class="form-row">
+    <div class="form-group">
+
+      <app-select-input
+        [label]="'BOOKING_TYPE' | translate"
+        [required]="true"
+        [options]="bookingTypeOptions"
+        [placeholder]="'SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        [errorMessage]="getFieldError('bookingType') | translate"
+        [showError]="isFieldInvalid('bookingType')"
+        formControlName="bookingType"
+      ></app-select-input>
+    </div>
+    <div class="form-group">
+      <app-select-input
+        [required]="true"
+        [label]="'SERVICE_TYPE' | translate"
+        [options]="serviceTypeOptions"
+        [placeholder]="'SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        [errorMessage]="getFieldError('serviceType') | translate"
+        [showError]="isFieldInvalid('serviceType')"
+        formControlName="serviceType"
+      ></app-select-input>
+    </div>
+
+    <div class="form-group">
+      <app-select-input
+        [required]="true"
+        [label]="'FORM_OF_PAYMENT' | translate"
+        [options]="paymentFormOptions"
+        [placeholder]="'SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        [errorMessage]="getFieldError('paymentForm') | translate"
+        [showError]="isFieldInvalid('paymentForm')"
+        formControlName="paymentForm"
+      ></app-select-input>
+    </div>
+    <div class="form-group">
+      <div class="limit-input-group">
+        <app-input-text
+          [required]="true"
+          [label]="'LIMIT' | translate"
+          type="number"
+          formControlName="limit"
+          [placeholder]="'ENTER_AMOUNT' | translate"
+          [errorMessage]="getFieldError('limit') | translate"
+          [showError]="isFieldInvalid('limit')"
+        ></app-input-text>
+        <div class="currency-display">SAR</div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row  " >
+    <div class="form-group two-columns">
+      <app-textarea-input
+        [required]="true"
+        [label]="'REMARK' | translate"
+        formControlName="paymentRemark"
+        [placeholder]="'WRITE_HERE' | translate"
+        [rows]="1"
+        [errorMessage]="getFieldError('paymentRemark') | translate"
+        [showError]="isFieldInvalid('paymentRemark')"
+      ></app-textarea-input>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <a  class="add-link">{{ "ADD_EXCEPTION" | translate }}</a>
+    </div>
+  </div>
+</div>

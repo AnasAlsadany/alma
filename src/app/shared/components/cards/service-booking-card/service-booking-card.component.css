@@ -1,0 +1,334 @@
+/* Section Cards */
+.section-card {
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0px 1px 1px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--secondary-border-color);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E0E0E0;
+}
+.label-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+.visa-item-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.corporate-tag {
+  background: var(--card-bg);
+  color: var(--main-text);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+/* Flight Details */
+.flight-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.airline-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.airline-logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border-radius: 8px;
+}
+
+.airline-logo i {
+  font-size: 20px;
+  color: var(--main-text);
+}
+
+.airline-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.flight-number {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.sec-section {
+  display: flex;
+  flex-direction: row;
+  gap: 200px;
+  align-items: center;
+}
+
+.flight-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.departure-info,
+.arrival-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.airport-code {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.date-time {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.flight-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stops {
+  background-color: var(--card-bg);
+  padding: 1px 8px 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--main-text);
+  border-radius: 12px;
+}
+
+.duration {
+  font-size: 12px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.flight-info-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  align-items: center;
+  justify-content: space-around;
+  padding: 15px 0 ;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 12px;
+  border-left: 1px solid var(--secondary-border-color);
+}
+
+.label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.value {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.policy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* padding: 6px 12px; */
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.policy-badge i {
+  font-size: 8px;
+}
+
+.policy-badge.refundable {
+  color: #388E3C;
+}
+
+.policy-badge.non-refundable {
+  color: #D32F2F;
+}
+
+.policy-badge.in-policy {
+  color: #388E3C;
+}
+
+.policy-badge.not-in-policy {
+  color: #D32F2F;
+}
+
+/* Rental Car Details */
+.rental-car-details {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.car-info {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.car-image-placeholder {
+  width: 120px;
+  height: 80px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.car-image-placeholder i {
+  font-size: 32px;
+  color: var(--main-text);
+}
+
+.car-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.car-date-icon,
+.car-time-icon {
+  background: var(--card-bg);
+}
+
+.car-type {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.car-route {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.car-date {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+/* Hotel Details */
+.hotel-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hotel-info {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.hotel-image-placeholder {
+  width: 120px;
+  height: 120px;
+  background: #F5F5F5;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hotel-image-placeholder i {
+  font-size: 32px;
+  color: #999;
+}
+
+.hotel-details-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hotel-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.hotel-location {
+  font-size: 18px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sec-section {
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  .flight-route {
+    /* grid-template-columns: 1fr; */
+    /* gap: 12px; */
+  }
+
+  .flight-arrow {
+    /* transform: rotate(90deg); */
+  }
+
+  .flight-info-grid {
+    /* flex-direction: column; */
+  }
+}
+
+.info-item:first-child{
+  border-left: none;
+}

@@ -1,0 +1,30 @@
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass">
+    <h3>{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="billing-info-grid">
+    <div class="info-item" *ngIf="billingEntity">
+      <span class="label">{{ "BILLING_ENTITY" | translate }}:</span>
+      <span class="value">{{ billingEntity }}</span>
+    </div>
+    <div class="info-item" *ngIf="costCenter">
+      <span class="label">{{ "COST_CENTER" | translate }}:</span>
+      <span class="value">{{ costCenter }}</span>
+    </div>
+    <div class="info-item" *ngIf="reasonForTravel">
+      <span class="label">{{ "REASON_FOR_TRAVEL" | translate }}:</span>
+      <span class="value">{{ reasonForTravel }}</span>
+    </div>
+    <div class="info-item" *ngIf="billToClient !== undefined">
+      <span class="label">{{ "BILL_TO_CLIENT" | translate }}:</span>
+      <span class="value">
+        {{ billToClient ? ("YES" | translate) : ("NO" | translate) }}
+      </span>
+    </div>
+    <div class="info-item" *ngIf="travelRemark">
+      <span class="label">{{ "TRAVEL_REMARK" | translate }}:</span>
+      <span class="value">{{ travelRemark }}</span>
+    </div>
+  </div>
+</div>

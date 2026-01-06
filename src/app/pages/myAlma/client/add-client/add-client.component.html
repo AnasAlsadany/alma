@@ -1,0 +1,39 @@
+<div class="page-container">
+  <div class="header">
+    <app-page-head
+      [title]="'ADD_CLIENT' | translate"
+      [description]="'ADD_CLIENT_DESCRIPTION' | translate"
+    ></app-page-head>
+    <!-- FORM ACTIONS -->
+    <div class="actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        [disabled]="loading"
+        (click)="onFormCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="loading ? ('SAVING' | translate) : ('SAVE' | translate)"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="triggerFormSubmit()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <app-client-form
+    [mode]="'add'"
+    [submitted]="submitted"
+    [loading]="loading"
+    (formSubmit)="onFormSubmit($event)"
+    (formCancel)="onFormCancel()"
+  ></app-client-form>
+
+  <!-- Password Popup -->
+  <app-password-popup
+    *ngIf="showPasswordPopup"
+    (passwordSubmitted)="onPasswordSubmitted($event)"
+    (cancelled)="onPasswordCancelled()"
+  ></app-password-popup>
+</div>

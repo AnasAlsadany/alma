@@ -1,0 +1,194 @@
+<div class="totp-management-container">
+
+    <div class="card-header">
+      <app-page-head [title]="'TOTP_MANAGEMENT_TITLE' | translate" [description]="'TOTP_MANAGEMENT_SUBTITLE' | translate"></app-page-head>
+    </div>
+
+    <div class="card-content">
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="loading-container">
+        <div class="spinner"></div>
+        <p>{{ 'LOADING' | translate }}</p>
+      </div>
+
+      <!-- TOTP Status -->
+      <div *ngIf="!isLoading" class="status-container">
+        <div class="status-card" [class.enabled]="isTOTPEnabled" [class.disabled]="!isTOTPEnabled">
+          <div class="status-icon">
+            <i class="icon" [class.icon-enabled]="isTOTPEnabled" [class.icon-disabled]="!isTOTPEnabled">
+              {{ isTOTPEnabled ? '🔐' : '🔓' }}
+            </i>
+          </div>
+          <div class="status-info">
+            <h3>{{ isTOTPEnabled ? ('TOTP_ENABLED' | translate) : ('TOTP_DISABLED' | translate) }}</h3>
+            <p>{{ isTOTPEnabled ? ('TOTP_ENABLED_DESCRIPTION' | translate) : ('TOTP_DISABLED_DESCRIPTION' | translate) }}</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-container">
+          <!-- Setup TOTP (when disabled) -->
+          <div *ngIf="!isTOTPEnabled" class="action-section">
+            <h4>{{ 'TOTP_SETUP_ACTION' | translate }}</h4>
+            <p>{{ 'TOTP_SETUP_ACTION_DESCRIPTION' | translate }}</p>
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="setupTOTP()">
+              {{ 'SETUP_TOTP' | translate }}
+            </button>
+          </div>
+
+          <!-- TOTP Management (when enabled) -->
+          <div *ngIf="isTOTPEnabled" class="action-section">
+            <h4>{{ 'TOTP_MANAGEMENT_ACTIONS' | translate }}</h4>
+
+            <!-- Regenerate Recovery Codes -->
+            <div class="action-item">
+              <div class="action-info">
+                <h5>{{ 'REGENERATE_RECOVERY_CODES' | translate }}</h5>
+                <p>{{ 'REGENERATE_RECOVERY_CODES_DESCRIPTION' | translate }}</p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="toggleDisableForm()"
+                [disabled]="showDisableForm">
+                {{ 'REGENERATE_CODES' | translate }}
+              </button>
+            </div>
+
+            <!-- Disable TOTP -->
+            <div class="action-item">
+              <div class="action-info">
+                <h5>{{ 'DISABLE_TOTP' | translate }}</h5>
+                <p>{{ 'DISABLE_TOTP_DESCRIPTION' | translate }}</p>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-danger"
+                (click)="toggleDisableForm()"
+                [disabled]="showDisableForm">
+                {{ 'DISABLE_TOTP' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+</div>
+
+<!-- Backup Codes Modal - Outside main container for proper overlay -->
+<div *ngIf="showBackupCodes" class="backup-codes-modal" (click)="onModalBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>{{ 'TOTP_BACKUP_CODES' | translate }}</h4>
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeBackupCodes()">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="warning-box">
+        <p class="warning-text">{{ 'TOTP_BACKUP_CODES_WARNING' | translate }}</p>
+      </div>
+
+      <div class="backup-codes">
+        <div class="code-item" *ngFor="let code of backupCodes; let i = index">
+          {{ i + 1 }}. {{ code }}
+        </div>
+        <div *ngIf="backupCodes.length === 0" class="no-codes">
+          No backup codes available
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="downloadBackupCodes()">
+        {{ 'DOWNLOAD_BACKUP_CODES' | translate }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="closeBackupCodes()">
+        {{ 'CLOSE' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOTP Verification Modal -->
+<div *ngIf="showDisableForm" class="verification-modal" (click)="onVerificationModalBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>{{ 'TOTP_VERIFICATION_REQUIRED' | translate }}</h4>
+      <button
+        type="button"
+        class="close-btn"
+        (click)="toggleDisableForm()">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="verification-description">{{ 'TOTP_VERIFICATION_DESCRIPTION' | translate }}</p>
+
+      <form [formGroup]="totpForm" (ngSubmit)="disableTOTP()">
+        <div class="form-group">
+          <label for="totpCode">{{ 'TOTP_CODE' | translate }}</label>
+          <input
+            type="text"
+            id="totpCode"
+            formControlName="totpCode"
+            placeholder="000 - 000"
+            maxlength="6"
+            class="form-control"
+            [class.error]="totpForm.get('totpCode')?.invalid && totpForm.get('totpCode')?.touched">
+          <div class="error-message" *ngIf="totpForm.get('totpCode')?.invalid && totpForm.get('totpCode')?.touched">
+            <span *ngIf="totpForm.get('totpCode')?.errors?.['required']">
+              {{ 'TOTP_CODE_REQUIRED' | translate }}
+            </span>
+            <span *ngIf="totpForm.get('totpCode')?.errors?.['pattern']">
+              {{ 'TOTP_CODE_INVALID' | translate }}
+            </span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-danger"
+        (click)="disableTOTP()"
+        [disabled]="totpForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-small"></span>
+        {{ 'DISABLE_TOTP' | translate }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="regenerateRecoveryCodes()"
+        [disabled]="totpForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-small"></span>
+        {{ 'REGENERATE_CODES' | translate }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline"
+        (click)="toggleDisableForm()">
+        {{ 'CANCEL' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

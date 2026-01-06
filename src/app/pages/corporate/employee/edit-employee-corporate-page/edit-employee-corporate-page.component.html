@@ -1,0 +1,34 @@
+<div class="header">
+  <app-page-head
+    [title]="'MENU.EMPLOYEE.EDIT_EMPLOYEE' | translate"
+    [description]="'MENU.EMPLOYEE.EDIT_EMPLOYEE_DESCRIPTION' | translate"
+  ></app-page-head>
+  <div class="action-btn">
+    <app-custom-btn
+      [text]="'Cancel' | translate"
+      [variant]="'secondary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="onCancel()"
+    ></app-custom-btn>
+    <app-custom-btn
+      [text]="'Update' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      [disabled]="isLoading"
+      (buttonClick)="onUpdate()"
+    ></app-custom-btn>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loading-container">
+  <p>{{ 'MENU.EMPLOYEE.LOADING_EMPLOYEE_DATA' | translate }}</p>
+</div>
+
+
+<app-add-employee-corporate
+  *ngIf="!isLoading && employeeData"
+  #addEmployeeCorporate
+  [isEditMode]="true"
+  [employeeId]="employeeId || undefined"
+  [initialEmployeeData]="employeeData"
+></app-add-employee-corporate>

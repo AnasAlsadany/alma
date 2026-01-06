@@ -1,0 +1,80 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>{{ 'VIEW_CLASSIFICATION' | translate }}</h2>
+        <p class="modal-description">{{ 'VIEW_CLASSIFICATION_DESCRIPTION' | translate }}</p>
+      </div>
+      <button class="close-btn" (click)="onClose()">
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <div class="view-content">
+        <!-- Name Display -->
+        <div class="field-group">
+          <label class="field-label">{{ 'NAME' | translate }}</label>
+          <div class="field-value">{{ classificationData?.name || ('N_A' | translate) }}</div>
+        </div>
+
+        <!-- Description Display -->
+        <div class="field-group">
+          <label class="field-label">{{ 'Description' | translate }}</label>
+          <div class="field-value">{{ classificationData?.description || ('N_A' | translate) }}</div>
+        </div>
+
+        <!-- Status Display -->
+        <div class="field-group">
+          <label class="field-label">{{ 'STATUS' | translate }}</label>
+          <div class="field-value">
+            <span [class]="classificationData?.is_active ? 'status-active' : 'status-inactive'">
+              {{ classificationData?.is_active ? ('ACTIVE' | translate) : ('INACTIVE' | translate) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Employees Display -->
+        <div class="field-group">
+          <label class="field-label">{{ 'ASSIGNED_USERS' | translate }}</label>
+          <div class="field-value">
+            <div *ngIf="getEmployeeNames().length > 0; else noEmployees" class="employee-list">
+              <span *ngFor="let employeeName of getEmployeeNames(); let last = last" class="employee-tag">
+                {{ employeeName }}<span *ngIf="!last">, </span>
+              </span>
+            </div>
+            <ng-template #noEmployees>
+              <span class="no-data">{{ 'NO_USERS_ASSIGNED' | translate }}</span>
+            </ng-template>
+          </div>
+        </div>
+
+        <!-- User Count -->
+        <div class="field-group">
+          <label class="field-label">{{ 'TOTAL_USERS' | translate }}</label>
+          <div class="field-value">{{ getEmployeeNames().length }}</div>
+        </div>
+
+        <!-- Created/Updated Dates -->
+        <!-- <div class="field-group" *ngIf="classificationData?.created_at">
+          <label class="field-label">{{ 'CREATED' | translate }}</label>
+          <div class="field-value">{{ classificationData?.created_at | date:'medium' }}</div>
+        </div>
+
+        <div class="field-group" *ngIf="classificationData?.updated_at">
+          <label class="field-label">{{ 'LAST_UPDATED' | translate }}</label>
+          <div class="field-value">{{ classificationData?.updated_at | date:'medium' }}</div>
+        </div> -->
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions">
+        <button type="button" class="btn btn-close-action" (click)="onClose()">
+          {{ 'CLOSE' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

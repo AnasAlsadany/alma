@@ -1,0 +1,77 @@
+<app-drawer
+  [(visible)]="isVisible"
+  [header]="'EDIT_EXPENSE_CATEGORY' | translate"
+  [width]="'500px'"
+  styleClass="expense-category-drawer"
+>
+  <form [formGroup]="editForm" (ngSubmit)="onSubmit()" class="edit-form">
+    <div class="form-group">
+      <app-input-text
+        [label]="'EXPENSE_CATEGORY_NAME' | translate"
+        [placeholder]="'ENTER_EXPENSE_CATEGORY_NAME' | translate"
+        [required]="true"
+        [errorMessage]="getFieldError('expense_category_name')"
+        [showError]="shouldShowError('expense_category_name')"
+        formControlName="expense_category_name"
+      ></app-input-text>
+    </div>
+
+    <div class="form-group">
+      <app-textarea-input
+        [label]="'NOTES' | translate"
+        [placeholder]="'ENTER_NOTES' | translate"
+        [rows]="4"
+        formControlName="notes"
+      ></app-textarea-input>
+    </div>
+
+    <div class="form-group">
+      <app-input-text
+        [label]="'MAX_LIMIT_PER_DAY' | translate"
+        [placeholder]="'ENTER_MAX_LIMIT' | translate"
+        [type]="'text'"
+        [required]="true"
+        [errorMessage]="getFieldError('max_limit_per_day')"
+        [showError]="shouldShowError('max_limit_per_day')"
+        formControlName="max_limit_per_day"
+      ></app-input-text>
+    </div>
+
+    <div class="form-group">
+      <app-select-input
+        [label]="'STATUS' | translate"
+        [placeholder]="'SELECT_STATUS' | translate"
+        [options]="statusOptions"
+        [required]="true"
+        [errorMessage]="getFieldError('status')"
+        [showError]="shouldShowError('status')"
+        formControlName="status"
+        [customStyle]="true"
+      ></app-select-input>
+    </div>
+
+    <div class="form-group">
+      <app-toggle-input
+        [label]="'RECEIPT_REQUIRED' | translate"
+        formControlName="receipt_required"
+      ></app-toggle-input>
+    </div>
+
+    <div class="form-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        [padding]="'10px 24px'"
+        (buttonClick)="onClose()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'UPDATE' | translate"
+        [variant]="'primary'"
+        [type]="'submit'"
+        [padding]="'10px 24px'"
+        [disabled]="isSubmitting || editForm.invalid"
+      ></app-custom-btn>
+    </div>
+  </form>
+</app-drawer>

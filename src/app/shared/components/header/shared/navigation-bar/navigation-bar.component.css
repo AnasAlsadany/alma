@@ -1,0 +1,21 @@
+.navigator {
+  padding: 4px 80px;
+  background: var(--main-bg);
+  border-bottom: 1px solid var(--secondary-border);
+}
+
+.active {
+  color: var(--user-theme-color);
+}
+
+[dir="rtl"] .has-menu .mega-menu,
+[dir="rtl"] .mega-menu-part {
+  left: unset !important;
+  right: 0 !important;
+}
+
+[dir="ltr"] .has-menu .mega-menu,
+[dir="ltr"] .mega-menu-part {
+  left: 0 !important;
+  right: unset !important;
+}

@@ -1,0 +1,27 @@
+<div class="employee-container">
+  <div class="header">
+    <h3>Employee</h3>
+  </div>
+
+  <div class="tabs">
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'savers'"
+      (click)="setActiveTab('savers')"
+    >
+      Top Savers
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'breakers'"
+      (click)="setActiveTab('breakers')"
+    >
+      Top Policy Breakers
+    </button>
+  </div>
+  @if (activeTab === 'savers') {
+    <app-savers [activeTab]="activeTab"></app-savers>
+  } @else if (activeTab === 'breakers') {
+    <app-policy-breackers [activeTab]="activeTab"></app-policy-breackers>
+  }
+</div>

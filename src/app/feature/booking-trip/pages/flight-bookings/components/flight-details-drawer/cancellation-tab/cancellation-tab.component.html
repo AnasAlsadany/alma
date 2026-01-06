@@ -1,0 +1,77 @@
+<div class="container head  text-small">
+
+  <div class="card-body ">
+    <div class="d-flex align-items-center flex-grow-1 col-md-2">
+      <img [src]="flight().airline.logo" [alt]="flight().airline.name"
+        class="img-fluid me-3" style="width: 40px; object-fit: contain;">
+      <div>
+        <h5 class="fw-medium mb-0 theme-text-secondary">{{ flight().airline.name
+          }}</h5>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center flex-grow-1  ms-5 mb-2 ">
+      <div
+        class="d-flex align-items-center fw-medium fs-6 theme-text-secondary">
+        <span>{{ flight()?.departure?.city }} ({{ flight()?.departure?.code
+          }})</span>
+        <i
+          class="fa-solid fa-arrow-right-long theme-text-primary mx-3 flip-rtl"></i>
+        <span>{{ flight()?.arrival?.city }} ({{ flight()?.arrival?.code
+          }})</span>
+      </div>
+    </div>
+
+  </div>
+  <hr class="m-0 " />
+  <div class="card-body ">
+    <div class="mb-4 mt-3">
+      <h6 class=" mb-2 theme-text-secondary fw-medium">{{
+        'FLIGHT_BOOKING.CANCELLATION_FEE_PER_PASSENGER' | translate }}</h6>
+      <p class="theme-text-main mb-3 small ">
+        {{ 'FLIGHT_BOOKING.CANCELLATION_FEE_NOTE' | translate }} </p>
+
+      <div class="table-responsive border theme-bg-main rounded-3">
+        <table class="table table-color mb-0 theme-bg-main text-sm">
+
+          <colgroup>
+            <col style="width: 40%">
+            <col style="width: 60%">
+          </colgroup>
+
+          <thead class="theme-bg-main">
+            <tr class="theme-bg-main">
+              <th scope="col" class="fw-medium p-3">
+                {{ 'FLIGHT_BOOKING.REQUEST_TIME' | translate }}
+              </th>
+              <th scope="col" class="fw-medium p-3">
+                {{ 'FLIGHT_BOOKING.ADULT_TICKETS' | translate }}
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td class="p-4 border-0">
+                {{ 'FLIGHT_BOOKING.ANYTIME' | translate }}
+              </td>
+              <td class="text-danger p-4 border-0">
+                refundable. Tax refundable. </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 border-0">
+                {{ 'FLIGHT_BOOKING.ANYTIME' | translate }}
+              </td>
+              <td class="text-danger p-4 border-0">
+                refundable. Tax refundable.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>

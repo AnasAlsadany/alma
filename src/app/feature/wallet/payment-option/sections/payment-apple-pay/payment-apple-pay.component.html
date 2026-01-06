@@ -1,0 +1,38 @@
+<div class="apple-pay-container">
+  <h2 class="section-title">{{ "CONTINUE_WITH_APPLE_PAY" | translate }}</h2>
+
+  <!-- Benefits List -->
+  <ul class="benefits-list">
+    <li>{{ "SECURE_ENCRYPTED_TRANSACTIONS" | translate }}</li>
+    <li>{{ "WORKS_INSTANTLY_APPLE_DEVICES" | translate }}</li>
+  </ul>
+
+  <!-- Apple Pay Button -->
+  <div class="apple-pay-button-wrapper">
+    <button class="apple-pay-button" (click)="onApplePayClick()">
+      <svg class="apple-logo" width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.901 3.754c-1.488 1.352-3.582 1.752-5.477 1.598-.247-2.091.656-4.088 2.077-5.337C11.887-.294 13.8-.008 13.9 3.754zM14.429 5.17c-1.9-.156-3.528.729-4.678.729-1.18 0-3.028-.893-4.995-.867-2.04.026-3.927 1.186-4.98 3.017-2.127 3.687-.543 9.132 1.528 12.122 1.014 1.479 2.219 3.14 3.807 3.078 1.528-.062 2.1-.984 3.943-.984 1.823 0 2.344.984 3.942.953 1.629-.031 2.695-1.479 3.678-2.976 1.16-1.693 1.637-3.333 1.663-3.417-.036-.01-3.21-1.234-3.245-4.897-.031-3.103 2.535-4.591 2.655-4.678-1.45-2.114-3.703-2.35-4.493-2.391z" fill="white"/>
+      </svg>
+      <span>{{ "PAY" | translate }}</span>
+    </button>
+  </div>
+
+  <!-- Warning Message -->
+  <div class="warning-message">
+    <div class="warning-icon">
+      <i class="fas fa-info-circle"></i>
+    </div>
+    <p class="warning-text">{{ "APPLE_PAY_WARNING" | translate }}</p>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="form-actions">
+    <button type="button" class="btn-cancel" (click)="onCancel()">
+      {{ 'CANCEL' | translate }}
+    </button>
+    <button type="button" class="btn-primary" (click)="onTopUp()">
+      {{ 'TOP_UP_WALLET' | translate }}
+    </button>
+  </div>
+</div>
+

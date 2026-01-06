@@ -1,0 +1,66 @@
+<section>
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="logo">
+        <img ngSrc="./assets/login/Logo.png" alt="Alma" priority width="159" height="63" />
+      </div>
+    </div>
+
+    <div class="auth-form">
+      <form
+        class="form-container"
+        (ngSubmit)="onSubmit()"
+        [formGroup]="resetForm"
+      >
+        <div class="form-header">
+          <h1 class="header-title">{{ 'OTP_VERIFY.TITLE' | translate }}</h1>
+          <p class="header-subtitle">
+            {{ 'OTP_VERIFY.SUBTITLE' | translate }} <br />
+            <strong>{{ currentUser?.email || email }}</strong>
+          </p>
+        </div>
+
+        <div class="form-group-container">
+          <div class="form-group">
+            <app-otp
+              [length]="6"
+              [mask]="false"
+              [disabled]="isSending()"
+              [isResending]="isResending()"
+              (valueChange)="onOtpChange($event)"
+              (completed)="verify($event)"
+              (resend)="onResend()"
+            >
+            </app-otp>
+            <div
+              class="error"
+              *ngIf="otpInvalid()"
+            >
+              <span *ngIf="otpErrors()?.['required']"
+                >{{ 'CODE_REQUIRED' | translate }}</span
+              >
+              <span *ngIf="otpErrors()?.['pattern']"
+                >{{ 'CODE_PATTERN' | translate }}</span
+              >
+            </div>
+
+            <!-- API Error Message -->
+            <div class="error" *ngIf="errorMessage()">
+              <span>{{ errorMessage() }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="btn submit-btn"
+          [disabled]="resetForm.invalid || isSending()"
+          type="submit"
+        >
+        <span *ngIf="!isSending()">{{ 'VERIFY_BUTTON' | translate }}</span>
+
+          <span *ngIf="isSending()">{{ 'VERIFYING' | translate }} <i class="fas fa-spinner fa-spin" > </i></span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

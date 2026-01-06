@@ -1,0 +1,609 @@
+.invoice-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.logos {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.alma-logo,
+.badael-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alma-logo img,
+.badael-logo img {
+  height: 40px;
+  width: auto;
+}
+
+.alma-logo span,
+.badael-logo span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.invoice-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Invoice Info Section */
+.invoice-info-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.invoice-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 8px;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #333333;
+  min-width: 140px;
+}
+
+.detail-value {
+  color: #000000;
+}
+
+.billed-to {
+  border-left: 2px solid #e0e0e0;
+  padding-left: 24px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 16px 0;
+  text-transform: uppercase;
+}
+
+.billed-info p {
+  margin: 8px 0;
+  color: #333333;
+}
+
+.billed-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #000000;
+}
+
+/* Invoice Issued Section */
+.invoice-issued-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.booked-info {
+  margin-top: 16px;
+}
+
+.booked-date {
+  margin: 8px 0;
+  color: #333333;
+}
+
+.confirmation-message {
+  margin: 12px 0;
+  color: #333333;
+  line-height: 1.8;
+}
+
+.booking-id {
+  margin: 12px 0;
+  color: #333333;
+}
+
+.highlight {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* Tables */
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+.invoice-table thead {
+  background: #f5f5f5;
+}
+
+.invoice-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #000000;
+  border-bottom: 2px solid #e0e0e0;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.invoice-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #333333;
+}
+
+.invoice-table .text-right {
+  text-align: right;
+}
+
+.invoice-table .total-row {
+  background: #f5f5f5;
+  font-size: 16px;
+}
+
+.invoice-table .total-row td {
+  padding: 16px 12px;
+  border-top: 2px solid #e0e0e0;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+/* Traveler Details */
+.traveler-details-section {
+  margin-bottom: 32px;
+}
+
+.barcode-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barcode {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+/* Service Information */
+.service-information-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.service-details {
+  margin-top: 16px;
+}
+
+/* Train Details */
+.train-details .operator-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.train-details .operator-info img {
+  height: 40px;
+  width: auto;
+}
+
+.train-number {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #000000;
+}
+
+.itinerary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.departure,
+.arrival {
+  flex: 1;
+}
+
+.date-time {
+  font-weight: 600;
+  color: #000000;
+  margin: 4px 0;
+}
+
+.location {
+  color: #333333;
+  margin: 4px 0;
+}
+
+.line {
+  font-size: 12px;
+  color: #666666;
+  margin: 4px 0;
+}
+
+.duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #666666;
+  font-size: 14px;
+}
+
+.duration i {
+  font-size: 20px;
+  color: #000000;
+}
+
+/* Cab Details */
+.cab-details {
+  display: flex;
+  gap: 24px;
+}
+
+.cab-image {
+  flex-shrink: 0;
+}
+
+.cab-image img {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.cab-info {
+  flex: 1;
+}
+
+.cab-type {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 8px 0;
+}
+
+.cab-location {
+  color: #333333;
+  margin: 0 0 16px 0;
+}
+
+.cab-itinerary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.pickup,
+.dropoff {
+  flex: 1;
+}
+
+.pickup .label,
+.dropoff .label {
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 4px 0;
+}
+
+/* Hotel Details */
+.hotel-details .hotel-header {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.hotel-image {
+  flex-shrink: 0;
+}
+
+.hotel-image img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hotel-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 8px 0;
+}
+
+.hotel-location {
+  color: #333333;
+  margin: 0;
+}
+
+.hotel-dates {
+  display: flex;
+  gap: 32px;
+  margin: 16px 0;
+}
+
+.check-in,
+.check-out {
+  flex: 1;
+}
+
+.room-type {
+  margin-top: 12px;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 4px;
+  color: #333333;
+}
+
+/* Visa/Insurance Details */
+.visa-details .provider-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.visa-details .provider-info img {
+  height: 40px;
+  width: auto;
+}
+
+.plan-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 12px 0;
+}
+
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Price Details */
+.price-details-section {
+  margin-bottom: 32px;
+}
+
+/* Cancellation Section */
+.cancellation-section {
+  margin-bottom: 32px;
+  padding: 16px;
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  border-radius: 4px;
+}
+
+.cancellation-section p {
+  margin: 0;
+  color: #333333;
+}
+
+/* Customer Support */
+.customer-support-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.support-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.support-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #333333;
+}
+
+.support-table td:first-child {
+  width: 200px;
+  font-weight: 600;
+}
+
+.support-address {
+  margin-top: 16px;
+  color: #333333;
+  font-style: italic;
+}
+
+/* Footer */
+.invoice-footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 2px solid #e0e0e0;
+  text-align: center;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #666666;
+  margin: 0 0 16px 0;
+  font-style: italic;
+}
+
+.powered-by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.powered-by img {
+  height: 24px;
+  width: auto;
+}
+
+.app-downloads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.app-link img {
+  height: 40px;
+  width: auto;
+}
+
+/* Action Buttons */
+.invoice-actions {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.action-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.print-btn {
+  background: var(--user-theme-color);
+  color: #ffffff;
+}
+
+.print-btn:hover {
+  background: var(--user-theme-color);
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.download-btn {
+  background: #28a745;
+  color: #ffffff;
+}
+
+.download-btn:hover {
+  background: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Print Styles */
+@media print {
+  .invoice-container {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .invoice-actions {
+    display: none;
+  }
+
+  .invoice-container {
+    page-break-after: auto;
+  }
+
+  .invoice-table {
+    page-break-inside: avoid;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .invoice-container {
+    padding: 20px;
+  }
+
+  .invoice-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .header-right {
+    text-align: left;
+  }
+
+  .invoice-info-section {
+    grid-template-columns: 1fr;
+  }
+
+  .billed-to {
+    border-left: none;
+    border-top: 2px solid #e0e0e0;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .itinerary,
+  .cab-itinerary {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cab-details {
+    flex-direction: column;
+  }
+
+  .hotel-dates {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

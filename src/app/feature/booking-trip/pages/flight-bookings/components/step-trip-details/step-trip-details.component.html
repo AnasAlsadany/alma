@@ -1,0 +1,532 @@
+
+<div class="mb-6">
+
+  <button class="back-btn mb-3" (click)="goBack()">
+    <i class="fa-solid fa-chevron-left"></i>
+    <span>{{ 'BACK' | translate }}</span>
+  </button>
+
+  <app-booking-page-head
+    [title]="'FLIGHT_BOOKING.TRIP_DETAILS' | translate"
+    [bookingDetails]="bookingDetails"
+    [tripName]="bookingData.trip_name + 'icon'"
+    [action]="action">
+    <button icon class="btn p-0 border-0 bg-transparent"
+      (click)="openUpdateName()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+          fill="#EF4137" />
+        <path
+          d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+          fill="#EF4137" />
+      </svg>
+    </button>
+  </app-booking-page-head>
+
+  <app-dialog
+    [open]="openUpdateNameDialog()"
+    (close)="openUpdateNameDialog.set(false)">
+
+    <div class>
+      <h5 class="mb-3 text-mid head-theme">{{ 'FLIGHT_BOOKING.TRIP_NAME' |
+        translate }}</h5>
+
+      <p class="theme-text-main mb-4 dialog-description small-text">
+        {{ 'FLIGHT_BOOKING.ASSIGN_TRIP_NAME_DESC' | translate }}
+      </p>
+
+      <form [formGroup]="tripForm" (ngSubmit)="onSaveName()">
+        <div class="mb-4">
+
+          <app-input-text
+            [label]="'FLIGHT_BOOKING.TRIP_NAME' | translate"
+            [placeholder]="'FLIGHT_BOOKING.ENTER_TRIP_NAME' | translate"
+            [required]="true"
+            [errorMessage]="'FLIGHT_BOOKING.TRIP_NAME_REQUIRED' | translate"
+            [showError]="tripForm.get('tripName')?.invalid && tripForm.get('tripName')?.touched || false"
+            [formControlName]="'tripName'"></app-input-text>
+
+        </div>
+
+        <div class="d-flex gap-2 justify-content-center">
+
+          <div class="flex-fill">
+            <app-custom-btn
+              [text]="'FLIGHT_BOOKING.CANCEL' | translate"
+              [variant]="'secondary'"
+              [customClass]="'w-100'"
+              (buttonClick)="openUpdateNameDialog.set(false)"></app-custom-btn>
+          </div>
+
+          <div class="flex-fill">
+            <app-custom-btn
+              [text]="'FLIGHT_BOOKING.SAVE' | translate"
+              [variant]="'primary'"
+              [customClass]="'w-100'"
+              (buttonClick)="onSaveName()"
+              [disabled]="tripForm.invalid"></app-custom-btn>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+  </app-dialog>
+
+  <div class="mt-3">
+
+    <app-tabs
+      [tabs]="tabs"
+      [(activeTab)]="currentTab">
+    </app-tabs>
+
+  </div>
+
+
+  <!-- for personal corp,staf only -->
+  @if (bookingFor() === 'Personal' && isCorporateOrStaff() && flightType() === 'One Way') {
+    <section>
+      <app-personal-tip-details-card [flightData]="personalFlightData"></app-personal-tip-details-card>
+
+    </section>
+
+  }@else {
+    @for(flight of flights; track flight.id) {
+      <h5 class="section-header mb-3">{{ 'FLIGHT_BOOKING.DESTINATION' | translate
+        }}: {{ flight.destination }}</h5>
+
+      <app-trip-details-card
+        [flight]="flight"
+        [dropdown]="true" />
+      }
+  }
+</div>
+
+
+<div class=" my-3">
+<!-- ========== BAGS ========== -->
+
+  <section class="mb-3 ">
+    <h5 class="section-header mb-3">{{ 'FLIGHT_BOOKING.BAGS' | translate }}</h5>
+
+    <div class="card  border-0 rounded-4">
+      <div class="card-body bg-theme-card">
+
+        <div class="d-flex gap-3 mb-4">
+          <i class="fa-solid fa-suitcase-rolling fs-2 text-theme"></i>
+          <div>
+            <h6 class="fw-bold mb-1 head-theme">{{
+              'FLIGHT_BOOKING.EXTRA_LUGGAGE' | translate }}</h6>
+            <p class="theme-text-main mb-0 small">
+              {{ 'FLIGHT_BOOKING.EXTRA_LUGGAGE_DESC' | translate }}
+              <a (click)="showBaggagePolicyDetails.set(true)"
+                class="fw-semibold ms-1 text-theme cursor-pointer">{{
+                'FLIGHT_BOOKING.BAGGAGE_POLICIES' | translate }}</a>
+            </p>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- show Baggage Police drawer -->
+        <app-drawer
+          [(visible)]="showBaggagePolicyDetails"
+          width="1100px"
+          styleClass="flight-details-drawer">
+          <app-baggage-policies></app-baggage-policies>
+        </app-drawer>
+
+        <!-- Route -->
+        <div class="mb-4">
+          <p class="fw-semibold small mb-2 head-theme">{{
+            'FLIGHT_BOOKING.ADD_BAGS' | translate }}</p>
+
+          <div class="d-flex gap-4">
+            <label class="form-check d-flex  align-items-center">
+
+              <input checked type="checkbox"
+                class="form-check-input m-0 rounded-4 border-muted d-none"
+                (change)="selectRoute('OUTBOUND')">
+
+              <span class="head-theme">
+                Jeddah <i class="fa-solid fa-arrow-right mx-1 text-theme"></i>
+                Dubai
+              </span>
+            </label>
+
+            <label
+              class="form-check d-flex gap-2 align-items-center text-muted">
+              <input type="checkbox"
+                class="form-check-input m-0 rounded-4 border-muted d-none"
+                (change)="selectRoute('RETURN')" />
+              <span class="head-theme">
+                Dubai <i class="fa-solid fa-arrow-right mx-1 text-theme"></i>
+                Jeddah
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Traveler Bag -->
+        <div
+          class="rounded p-4 d-flex align-items-center justify-content-between theme-card"
+          [formGroup]="baggageForm">
+          <span class="fw-semibold head-theme">{{ 'FLIGHT_BOOKING.TRAVELER' |
+            translate }} 1</span>
+
+          <div class="d-flex align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3 ">
+              <p class="mb-0 theme-text-main">{{
+                'FLIGHT_BOOKING.CARRY_ON_ALLOWANCE' | translate }}</p>
+              <div class="d-flex align-items-center ">
+                <i class="fa-solid fa-suitcase-rolling  text-theme"></i>
+                <span class="theme-text-main">{{ 'FLIGHT_BOOKING.CHECKED_BAG' |
+                  translate }}</span>
+              </div>
+            </div>
+            <app-select-input
+              [placeholder]="'FLIGHT_BOOKING.SELECT_BAGGAGE_OPTION' | translate"
+              [required]="true"
+              [options]="baggageOptions"
+              [searchable]="true"
+              [multiple]="false"
+              formControlName="baggageOption"></app-select-input>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRAVELER DETAILS ========== -->
+  @if (bookingFor() === 'Business' && flightType() === 'One Way') {
+    <h5 class="section-header mb-3">{{ 'FLIGHT_BOOKING.TRAVELER_DETAILS' | translate }}</h5>
+
+  <section class="mb-3">
+    <h3 class="section-header mb-3 ms-2">{{ 'FLIGHT_BOOKING.TRAVELER_DETAILS' |
+      translate }}</h3>
+
+    <div class="card border-0 rounded-4">
+      <div class="card-body bg-theme-card">
+
+        <div class="d-flex gap-4 mb-4 align-items-center">
+          <label class="form-check d-flex gap-2 align-items-center">
+            <input type="radio"
+              class="form-check-input m-0 rounded-4 border-muted d-none"
+              (change)="selectDocType('PASSPORT')" name="travel"
+              value="PASSPORT"
+              [checked]="selectedDocType() === 'PASSPORT'" />
+            <span class="fw-semibold head-theme">{{ 'FLIGHT_BOOKING.PASSPORT' |
+              translate }}</span>
+          </label>
+
+          <label class="form-check d-flex gap-2 text-muted align-items-center">
+            <input type="radio"
+              class="form-check-input m-0 rounded-4 border-muted d-none"
+              (change)="selectDocType('IQAMA')" name="travel" value="IQAMA"
+              [checked]="selectedDocType() === 'IQAMA'" />
+
+            <span class="head-theme">{{ 'FLIGHT_BOOKING.IQAMA' | translate
+              }}</span>
+          </label>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 ">
+          <div class="border rounded p-3 "
+            [class.border-theme]="doc1.checked">
+            <div class="d-flex justify-content-between gap-2  align">
+              <input #doc1 class="form-check-input m-0" type="radio"
+                (change)="selectDocType('PASSPORT')" name="docType" />
+              <h6 class=" mb-1 head-theme">P12345678</h6>
+              <div class="text-muted">
+                <i class="fa-regular fa-trash-can me-2 text-theme"></i>
+                <i class="fa-regular fa-pen-to-square text-theme"></i>
+              </div>
+            </div>
+
+            <p class="small mb-1 theme-text-main">Saudi Arabia</p>
+            <p class="small fw-semibold text-theme">{{
+              'FLIGHT_BOOKING.EXPIRES_ON' | translate }}: 12-08-2025</p>
+          </div>
+          <div class="border rounded p-3" [class.border-theme]="doc2.checked">
+            <div class="d-flex justify-content-between gap-2">
+              <input #doc2 class="form-check-input m-0" type="radio"
+                (change)="selectDocType('PASSPORT')" name="docType" />
+              <h6 class=" head-theme m-0">P12345678</h6>
+              <div class="text-muted">
+                <i class="fa-regular fa-trash-can me-2 text-theme"></i>
+                <i class="fa-regular fa-pen-to-square text-theme "></i>
+              </div>
+            </div>
+
+            <p class="small  mb-1 theme-text-main">Saudi Arabia</p>
+            <p class="small fw-semibold text-theme">{{
+              'FLIGHT_BOOKING.EXPIRES_ON' | translate }}: 12-08-2025</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+}@else if ((bookingFor() !== 'Business' || flightType() !== 'One Way') && multiService() === false) {
+  <h5 class="section-header mb-3">{{ 'FLIGHT_BOOKING.TRAVELER_DETAILS' | translate }}</h5>
+  <app-travelar-details></app-travelar-details>
+}
+@if (multiService()) {
+  <h3 class="section-header mb-3 ms-2">{{ 'FLIGHT_BOOKING.TRAVELER_DETAILS' |
+      translate }}</h3>
+  <app-traveler-details-form></app-traveler-details-form>
+
+}
+
+
+
+  <!-- ========== Seat-meal ========== -->
+  <section class="mb-5 ">
+    <h3 class="section-header head-theme mb-3 ms-2">{{
+      'FLIGHT_BOOKING.SEAT_MEAL' | translate }}</h3>
+
+    <div class="card bg-theme-card  shadow-sm  rounded-3  p-3 hover-shadow">
+      <div class="d-flex justify-content-between align-items-center">
+
+        <!-- Icon + text -->
+        <div class="d-flex align-items-center gap-3  mb-1">
+          <div class>
+            <img src="assets/FakeImage/ic_meal_seat.svg"
+              [alt]="'FLIGHT_BOOKING.SEAT_MEAL' | translate" class="w-100">
+          </div>
+          <h6 class="fw-bold mb-1 head-theme">{{ 'FLIGHT_BOOKING.SEAT_MEAL' |
+            translate }}</h6>
+        </div>
+
+        <!-- Edit icon -->
+        <button class="border-0 bg-transparent"><svg width="24" height="24"
+            viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+              fill="#EF4137"></path><path
+              d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+              fill="#EF4137"></path></svg></button>
+
+      </div>
+      <p class="small theme-text-main mb-0 ms-2">
+        {{ 'FLIGHT_BOOKING.SEAT_MEAL_DESC' | translate }}
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== INSURANCE ========== -->
+  <section class="mb-5">
+    <h3 class="section-header head-theme mb-3 ms-2">{{
+      'FLIGHT_BOOKING.TRIP_PROTECTION' | translate }}</h3>
+
+    <div class="card rounded-4 bg-theme-card">
+      <div class="card-body  rounded-4">
+
+        <!-- Header -->
+        <div class="d-flex align-items-start gap-3 mb-4 ">
+          <div class="text-success fs-4">
+            <img src="/assets/icons/surface1.svg" alt="Insurance" class="insurance-icon">
+          </div>
+          <div>
+            <h3 class="section-header fs-6 ">{{ 'FLIGHT_BOOKING.INSURANCE_TITLE'
+              | translate }}</h3>
+            <p class="small theme-text-main mt-1">
+              {{ 'FLIGHT_BOOKING.INSURANCE_DESC' | translate }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Insurance Box -->
+        <div class="insurance-gradient-bg rounded-3 p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h4 class="h6 fw-bold mb-0 head-theme">{{
+              'FLIGHT_BOOKING.MEDICAL_INSURANCE' | translate }}</h4>
+            <div class="d-flex align-items-center gap-2">
+              <span class="fw-bold theme-text-main">SAR 92</span>
+              <input type="checkbox"
+                class="form-check-input mt-0 rounded-4 border-muted">
+            </div>
+          </div>
+
+          <ul class="list-unstyled mb-0">
+            <li
+              class="d-flex align-items-start gap-2 mb-2 small theme-text-main ">
+              <i class="fa-solid fa-check green-color mt-1 "></i>
+              <span><strong>{{ 'FLIGHT_BOOKING.TOTAL_COVERAGE' | translate
+                  }}:</strong> {{ 'FLIGHT_BOOKING.TOTAL_COVERAGE_DESC' |
+                translate }}</span>
+            </li>
+            <li
+              class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span><strong>{{ 'FLIGHT_BOOKING.SUPPORT_24_7' | translate
+                  }}:</strong> {{ 'FLIGHT_BOOKING.SUPPORT_24_7_DESC' | translate
+                }}</span>
+            </li>
+            <li
+              class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span>{{ 'FLIGHT_BOOKING.MEDICAL_COSTS_COVER' | translate
+                }}</span>
+            </li>
+            <li class="d-flex align-items-start gap-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span>{{ 'FLIGHT_BOOKING.REFUND_POLICY_DESC' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        @if (flightType() === 'Round Trip' || flightType() === 'Multi City' || multiService()) {
+        <div class=" understand d-flex align-items-center justify-content-between gap-2">
+          <p class="mb-0">No, I understand that without insurance I may be liable for all out-of-pocket medical and travel-related costs</p>
+          <input #doc1 class="form-check-input m-0" type="radio"
+                (change)="selectDocType('PASSPORT')" name="docType" />
+        </div>
+        }
+
+        <p class="small theme-text-main mt-3 mb-0  ps-1 padd">
+          {{ 'FLIGHT_BOOKING.INSURANCE_PROVIDER_NOTE' | translate }}
+          <a class=" link text-decoration-underline" href="#">{{
+            'FLIGHT_BOOKING.POLICY_HERE' | translate }}</a>
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="section-header mb-3 ms-2">{{ 'FLIGHT_BOOKING.PREFERENCES' |
+      translate }}</h3>
+
+    <div class="p-4  rounded-4 card bg-theme-card">
+      <p class="text-muted-theme small mb-4">
+        {{ 'FLIGHT_BOOKING.PREFERENCE_NOTE' | translate }}
+      </p>
+
+      <div
+        class="pref-wrapper d-flex flex-wrap  align-items-center justify-content-around rounded-4  bg-theme-card">
+
+        <!-- Traveler -->
+        <div
+          class="traveler-col d-flex align-items-center px-4 py-2 col-md-2 me-auto ">
+          <span class="fw-medium small">{{ 'FLIGHT_BOOKING.TRAVELER' | translate
+            }} 1</span>
+        </div>
+
+        <!-- Options -->
+
+        <div
+          class="d-flex align-items-center flex-wrap justify-content-md-around justify-content-center  col-md-7 ">
+          <!-- Frequent Flyer -->
+          <div
+            class=" d-flex  align-items-center justify-content-between px-3 py-3 ">
+            <div class="d-flex align-items-center justify-content-between ">
+
+              <img src="/assets/icons/ic_plane_olor.svg" alt=" plain"
+                class="me-2">
+
+              <div>
+                <p class="mb-0  fw-medium  small">Saudi Arabian Airlines</p>
+                <p class="mb-0 text-muted-theme small">
+                  {{ 'FLIGHT_BOOKING.ADD_FREQUENT_FLYER' | translate }}
+                </p>
+              </div>
+            </div>
+
+            <i (click)="openFrequentFlyer()"
+              class="pref-item  fa-solid fa-plus text-muted-theme small ms-5"></i>
+          </div>
+
+          <app-dialog
+            [open]="openFrequentFlyerDialog()"
+            (close)="openFrequentFlyerDialog.set(false)">
+
+            <app-add-frequent-dialog-form
+              (closeDialog)="openFrequentFlyerDialog.set(false)"></app-add-frequent-dialog-form>
+
+          </app-dialog>
+
+          <!-- Preferences -->
+          <div
+            class=" d-flex align-items-center justify-content-between px-3 py-3 ">
+            <div
+              class="d-flex align-items-center gap-3 border-start  border-2 ps-3">
+              <img src="/assets/icons/ic_window.svg" alt=" plain">
+
+              <div>
+                <p class="mb-0 fw-medium small">{{ 'FLIGHT_BOOKING.PREFERENCES'
+                  | translate }}</p>
+                <p class="mb-0 text-muted-theme small">
+                  {{ 'FLIGHT_BOOKING.ADD_PREFERENCE_DETAILS' | translate }}
+                </p>
+              </div>
+            </div>
+
+            <i (click)="openPreferences()"
+              class="pref-item  fa-solid fa-plus text-muted-theme small ms-5"></i>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Preferences -->
+  <app-dialog
+    [open]="openPreferencesDialog()"
+    (close)="openPreferencesDialog.set(false)">
+
+    <app-add-preferences-dialog
+      (closeDialog)="openPreferencesDialog.set(false)"></app-add-preferences-dialog>
+
+  </app-dialog>
+
+  <!-- ========== Cancellatin & Change Policies ========== -->
+  <section>
+    <h3 class="section-header  mb-3 ms-2">{{ 'FLIGHT_BOOKING.POLICIES_TITLE' |
+      translate }}</h3>
+
+    <div class="rounded-4 bg-theme-card">
+
+      <div
+        class="policy-item d-flex justify-content-between align-items-center p-3">
+        <div>
+          <h6 class="mb-1 theme-color">{{ 'FLIGHT_BOOKING.CANCELLATION_FEE' |
+            translate }}</h6>
+          <p class="mb-0 text-muted-theme small">{{ 'FLIGHT_BOOKING.FROM' |
+            translate }} SAR 220</p>
+        </div>
+        <i class="fa-solid fa-chevron-right text-muted-theme flip-rtl"></i>
+      </div>
+
+      <div
+        class="policy-item d-flex justify-content-between align-items-center p-3 border-top">
+        <div>
+          <h6 class="mb-1 theme-color">{{ 'FLIGHT_BOOKING.CHANGE_FEE' |
+            translate }}</h6>
+          <p class="mb-0 text-muted-theme small">{{ 'FLIGHT_BOOKING.FROM' |
+            translate }} SAR 150</p>
+        </div>
+        <i class="fa-solid fa-chevron-right text-muted-theme flip-rtl"></i>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<app-dialog
+  [open]="this.service.isOpenReviewDetails()"
+  (close)="this.service.isOpenReviewDetails.set(false)"
+  [width]="'590px'">
+
+  <app-review-details-dialog
+    (closeDialog)="this.service.isOpenReviewDetails.set(false)"
+    (continue)="onclickNavigate()"></app-review-details-dialog>
+</app-dialog>

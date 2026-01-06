@@ -1,0 +1,191 @@
+<div class="staff-container">
+  <form [formGroup]="basicDetailsForm">
+    <!-- Profile Photo Section -->
+    <div class="form-section">
+      <h3>{{ "STAFF.PROFILE_PHOTO" | translate }} <span class="required-asterisk">*</span></h3>
+      <div class="profile-photo-upload">
+        <div class="photo-upload-btn" (click)="fileInput.click()">
+          <img
+            *ngIf="basicDetailsForm.get('profilePhoto')?.value && !basicDetailsForm.get('profilePhotoFile')?.value"
+            [src]="getProfileImageUrl()"
+            alt="Profile Photo"
+            class="default-profile-image"
+            (error)="onImageError($event)"
+          />
+          <span *ngIf="!basicDetailsForm.get('profilePhoto')?.value || basicDetailsForm.get('profilePhotoFile')?.value" class="upload-icon">+</span>
+        </div>
+        <div class="upload-text">{{ "STAFF.UPLOAD_FORMAT" | translate }} ({{ "REQUIRED" | translate }})</div>
+        <h3
+          *ngIf="basicDetailsForm.get('profilePhotoFile')?.value"
+          class="profile-photo-name"
+        >
+          {{ basicDetailsForm.get("profilePhotoFile")?.value?.name }}
+        </h3>
+        <div *ngIf="getFieldError('profilePhoto')" class="error-message">
+          {{ getFieldError("profilePhoto") }}
+        </div>
+        <input
+          #fileInput
+          type="file"
+          accept="image/png,image/jpeg"
+          style="display: none"
+          (change)="onProfilePhotoChange($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Basic Details Section -->
+    <div class="form-section">
+      <h3>{{ "STAFF.BASIC_DETAILS" | translate }}</h3>
+
+      <!-- First Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input
+            [label]="'TITLE' | translate"
+            [placeholder]="'STAFF.SELECT_TITLE' | translate"
+            [required]="true"
+            [options]="titles"
+            [errorMessage]="getFieldError('title')"
+            [showError]="!!getFieldError('title')"
+            [customStyle]="true"
+            formControlName="title"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.FIRST_NAME' | translate"
+            [placeholder]="'STAFF.ENTER_FIRST_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('firstName')"
+            [showError]="!!getFieldError('firstName')"
+            formControlName="firstName"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.MIDDLE_NAME' | translate"
+            [placeholder]="'STAFF.ENTER_MIDDLE_NAME' | translate"
+            [errorMessage]="getFieldError('middleName')"
+            [showError]="!!getFieldError('middleName')"
+            formControlName="middleName"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.LAST_NAME' | translate"
+            [placeholder]="'STAFF.ENTER_LAST_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('lastName')"
+            [showError]="!!getFieldError('lastName')"
+            formControlName="lastName"
+          ></app-input-text>
+        </div>
+      </div>
+
+      <!-- Second Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input
+            [label]="'STAFF.GENDER' | translate"
+            [placeholder]="'STAFF.SELECT_GENDER' | translate"
+            [required]="true"
+            [options]="genders"
+            [errorMessage]="getFieldError('gender')"
+            [showError]="!!getFieldError('gender')"
+            [customStyle]="true"
+            formControlName="gender"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker
+            [label]="'STAFF.DATE_OF_BIRTH' | translate"
+            [placeholder]="'STAFF.SELECT_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('dateOfBirth')"
+            [showError]="!!getFieldError('dateOfBirth')"
+            formControlName="dateOfBirth"
+          ></app-custom-date-picker>
+        </div>
+
+        <div class="form-group">
+          <app-phone-input
+            [label]="'STAFF.MOBILE_NUMBER' | translate"
+            placeholder="000-000-0000"
+            [required]="true"
+            [defaultCountry]="'+966'"
+            [searchable]="false"
+            [errorMessage]="getFieldError('mobileNumber')"
+            [showError]="!!getFieldError('mobileNumber')"
+            formControlName="mobileNumber"
+          ></app-phone-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.WORK_EMAIL' | translate"
+            type="email"
+            [placeholder]="'STAFF.ENTER_EMAIL_ADDRESS' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('workEmail')"
+            [showError]="!!getFieldError('workEmail')"
+            formControlName="workEmail"
+          ></app-input-text>
+        </div>
+      </div>
+
+      <!-- Third Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.EMPLOYEE_CODE' | translate"
+            [placeholder]="'STAFF.ENTER_EMPLOYEE_CODE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('employeeCode')"
+            [showError]="!!getFieldError('employeeCode')"
+            formControlName="employeeCode"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'STAFF.BRANCH_CODE' | translate"
+            [placeholder]="'STAFF.ENTER_BRANCH_CODE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('branchCode')"
+            [showError]="!!getFieldError('branchCode')"
+            formControlName="branchCode"
+          ></app-input-text>
+        </div>
+        <div class="form-group">
+          <app-select-input
+            [label]="'NATIONALITY' | translate"
+            [placeholder]="'SELECT_NATIONALITY' | translate"
+            [required]="true"
+            [options]="nationalityOptions"
+            [errorMessage]="getFieldError('nationality')"
+            [showError]="!!getFieldError('nationality')"
+            [customStyle]="true"
+            formControlName="nationality"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-textarea-input
+            [label]="'STAFF.REMARK' | translate"
+            [placeholder]="'STAFF.WRITE_HERE' | translate"
+            [required]="true"
+            [rows]="1"
+            [errorMessage]="getFieldError('remark')"
+            [showError]="!!getFieldError('remark')"
+            formControlName="remark"
+          ></app-textarea-input>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

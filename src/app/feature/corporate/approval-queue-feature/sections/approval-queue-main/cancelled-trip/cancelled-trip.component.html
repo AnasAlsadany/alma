@@ -1,0 +1,121 @@
+<div class="cancelled-trip-container">
+  <!-- Cancelled Trips List -->
+  <div *ngIf="!loading() && trips()?.length" class="trips-list">
+    <div *ngFor="let trip of trips()" class="trip-card">
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="trip-badge cancelled-badge">
+          <span class="badge-text">{{ 'CANCELLED' | translate }}</span>
+        </div>
+        <div class="trip-detail-icon" (click)="onViewDetails(trip)">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body">
+        <!-- Trip Title -->
+        <div class="trip-title">
+          <div class="right-side">
+            <div class="trip-image">
+              <i [class]="getTripIcon(trip.type)"></i>
+            </div>
+            <div class="trip-info">
+              <div class="top">
+                <div class="trip-type">
+                  <p *ngIf="trip.type">{{ trip.type }}: {{ trip.provider }}</p>
+                </div>
+                <div class="trip-name">
+                  <p *ngIf="getTripName(trip)">{{ getTripName(trip) }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="left-side">
+            <div class="trip-info">
+              <span class="requester">{{ getRequesterName() }}</span>
+              <span class="requester-role">{{ 'EMPLOYEE' | translate }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trip Details -->
+        <div class="trip-details">
+          <div class="detail-row">
+            <span class="label">{{ 'TRIP_ID' | translate }}</span>
+            <span class="value">{{ trip.trip_id }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ 'TRIP_NAME' | translate }}</span>
+            <span class="value">{{ trip.location || getTripName(trip) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ 'COST_CENTER' | translate }}</span>
+            <span class="value">{{ getCostCenter(trip) }}</span>
+          </div>
+
+          <!-- Flight specific details -->
+          <div *ngIf="trip.type === 'Flight'" class="detail-row">
+            <span class="label">{{ 'REQUESTED_ON' | translate }}:</span>
+            <span class="value">{{ formatDate(trip.requested_on) }}</span>
+          </div>
+          <div *ngIf="trip.type === 'Flight' && trip.departure_date" class="detail-row">
+            <span class="label">{{ 'DEPARTURE' | translate }}:</span>
+            <span class="value">{{ formatDate(trip.departure_date) }}</span>
+          </div>
+          <div *ngIf="trip.type === 'Flight' && trip.fare_class" class="detail-row">
+            <span class="label">{{ 'FARE_CLASS' | translate }}:</span>
+            <span class="value">{{ trip.fare_class }}</span>
+          </div>
+
+          <!-- Cruise specific details -->
+          <div *ngIf="trip.type === 'Cruise'" class="detail-row">
+            <span class="label">{{ 'REQUESTED_ON' | translate }}:</span>
+            <span class="value">{{ formatDate(trip.requested_on) }}</span>
+          </div>
+          <div *ngIf="trip.type === 'Cruise' && trip.start_date && trip.end_date" class="detail-row">
+            <span class="label">{{ 'DEPART_ARRIVAL_DATE' | translate }}:</span>
+            <span class="value">{{ formatDate(trip.start_date) }} - {{ formatDate(trip.end_date) }}</span>
+          </div>
+
+          <!-- Cancellation Info -->
+          <div *ngIf="trip.cancelled_on" class="detail-row">
+            <span class="label">{{ 'CANCELLED_ON' | translate }}:</span>
+            <span class="value">{{ formatDate(trip.cancelled_on) }}</span>
+          </div>
+          <div *ngIf="trip.cancellation_reason" class="detail-row">
+            <span class="label">{{ 'CANCELLATION_REASON' | translate }}:</span>
+            <span class="value">{{ trip.cancellation_reason }}</span>
+          </div>
+
+          <div *ngIf="trip.refund_amount" class="detail-row refund-amount">
+            <span class="label">{{ 'REFUND_AMOUNT' | translate }}:</span>
+            <span class="value">{{ formatCurrency(trip.refund_amount, trip?.price?.currency) }}</span>
+          </div>
+
+          <div *ngIf="trip.price" class="detail-row">
+            <span class="label">{{ 'PRICE' | translate }}:</span>
+            <span class="value">{{ trip.price.currency }} {{ trip.price.amount.toLocaleString() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading() && !trips()?.length" class="empty-state">
+    <app-no-data
+      [title]="'NO_CANCELLED_TRIP_REQUESTS' | translate"
+      [desc]="'NO_CANCELLED_TRIP_DESCRIPTION' | translate"
+      [isBtn]="false">
+    </app-no-data>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="loading-state">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>{{ 'LOADING' | translate }}</p>
+    </div>
+  </div>
+</div>

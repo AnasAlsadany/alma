@@ -1,0 +1,252 @@
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #F6F8FA;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 20px;
+}
+
+.login-header {
+  padding-top: 116px;
+}
+
+.logo {
+  display: flex;
+  justify-content: flex-start;
+  width: 159px;
+  height: 63px;
+}
+
+.logo img {
+  width: 100%;
+}
+
+.form-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.form-header .login-title {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 28px;
+  color: #030514;
+  margin: 0;
+}
+
+.form-header .login-subtitle {
+  font-size: 16px;
+  color: #575757;
+  padding: 0;
+  margin: 0;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.form-group-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: #030514;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid #D6D6D6;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #D6D6D6;
+}
+
+.form-input.error,
+.form-input.inputError {
+  border-color: #e74c3c;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.error-msg {
+  display: block;
+}
+
+.btn-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn-container .btn {
+  border-radius: 4px;
+  width: 100%;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+
+.login-btn {
+  background-color: var(--user-theme-color);
+  color: #FFFFFF;
+  outline: none;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.login-btn:hover:not(:disabled) {
+  background-color: var(--user-theme-color-hover, #5a6fd8);
+}
+
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.social-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.social-login span {
+  color: #575757;
+  font-size: 14px;
+}
+
+.social-icon {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.social-icon button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #667eea;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.social-icon button:hover {
+  color: #5a6fd8;
+}
+
+.forgot-password {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.forgot-password-link {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.forgot-password-link:hover {
+  color: #5a6fd8;
+  text-decoration: underline;
+}
+
+/* TOTP specific styles */
+.totp-input {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* Help section styles */
+.help-section {
+  margin-top: 32px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.help-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #030514;
+  font-weight: 600;
+}
+
+.help-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #575757;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.help-section li {
+  margin-bottom: 8px;
+}
+
+.help-section li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 16px;
+  }
+
+  .login-header {
+    padding-top: 60px;
+  }
+
+  .form-header .login-title {
+    font-size: 20px;
+  }
+
+  .form-header .login-subtitle {
+    font-size: 14px;
+  }
+
+  .help-section {
+    margin-top: 24px;
+    padding: 16px;
+  }
+}

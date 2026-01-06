@@ -1,0 +1,177 @@
+.sos-feature-component {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.no-data {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sos-feature-content-data {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--secondary-border-color, #ddd);
+}
+
+/* Filter Container */
+.filter-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.entries-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entries-label {
+  font-size: 14px;
+  color: var(--secoundary-text, #666);
+  font-weight: 400;
+}
+
+.entries-dropdown {
+  min-width: 80px;
+}
+
+.right-filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dropdown {
+  min-width: 150px;
+}
+
+.date-range-filter {
+  display: flex;
+  flex-direction: row;
+
+}
+
+
+
+.search-filter {
+  min-width: 220px;
+}
+
+/* Table Container */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+
+/* Status Badge Styles - Target status column cells (8th column) */
+::ng-deep .table-container .custom-table tbody tr td:nth-child(8) .cell-content {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  background-color: #f5f5f5;
+  color: #616161;
+  border: 1px solid #e0e0e0;
+}
+
+/* Status Badge Classes - These can be applied via JavaScript if needed */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #bbdefb;
+}
+
+.status-in-progress {
+  background-color: #fff3e0;
+  color: #f57c00;
+  border: 1px solid #ffe0b2;
+}
+
+.status-resolved {
+  background-color: #f5f5f5;
+  color: #616161;
+  border: 1px solid #e0e0e0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .entries-control {
+    justify-content: center;
+  }
+
+  .right-filters {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .date-range-filter {
+    width: 100%;
+  }
+
+  .date-inputs {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .date-separator {
+    display: none;
+  }
+
+  .search-filter {
+    width: 100%;
+  }
+
+}
+
+/* Table overrides */
+::ng-deep .custom-table-container {
+  border: none !important;
+  gap: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+app-select-input , app-custom-date-picker , app-input-text {
+  width: -webkit-fill-available;
+}
+

@@ -1,0 +1,7 @@
+<div class="policy-breakers-container" *ngIf="activeTab === 'breakers'">
+  <app-custom-table
+    [data]="topPolicyBreakers"
+    [columns]="breakersColumns"
+    [config]="config"
+  ></app-custom-table>
+</div>

@@ -1,0 +1,96 @@
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-backdrops {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content-container {
+  position: relative;
+  background-color: var(--main-bg);
+  width: 90%;
+  max-width: 492px;
+  border-radius: 0.9rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  border: 1px solid var(--secondary-border-color);
+  padding: 0.5rem;
+}
+
+.modal-header {
+  padding: 1rem;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid var(--card-bg);
+}
+.modal-header h {
+  color: var(--secoundary-text);
+}
+
+.modal-title {
+  color: var(--secoundary-text);
+  font-size: 1.2rem;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  color: var(--forth-text);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: var(--secoundary-text);
+}
+
+.modal-body {
+  text-align: center;
+  padding-inline: 4rem;
+}
+
+.success-icon-wrapper {
+  margin-bottom: 10px;
+}
+
+.success-icon-wrapper i {
+  color: var(--third-bg);
+}
+
+.modal-subtitle {
+  color: var(--secoundary-text);
+  font-size: 1.1rem;
+}
+
+.modal-description {
+  color: var(--therdy-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* RTL Support */
+[dir="rtl"] .close-btn {
+  right: auto;
+  left: 1rem;
+}

@@ -1,0 +1,40 @@
+
+<div class="search-section home-search " [formGroup]="homeSearchForm">
+  <div class="booking-type">
+    <h5>{{ "HOME_SEARCH.BOOKING_FOR" | translate }}</h5>
+
+    <!-- Corporate/Staff: show Business, Personal, Direct, LTA (hide Guest) -->
+    <app-radio-input
+      *appShowIf="{ roles: ['corporate', 'staff'] }"
+      formControlName="bookingType"
+      [options]="bookingOptionsCorporateStaff"
+      name="bookingType"
+      direction="horizontal"
+    >
+    </app-radio-input>
+
+    <!-- Alma: show Business, Direct (hide Guest, Personal, LTA) -->
+    <app-radio-input
+      *appShowIf="{ roles: ['alma'] }"
+      formControlName="bookingType"
+      [options]="bookingOptionsAlma"
+      name="bookingType"
+      direction="horizontal"
+    >
+    </app-radio-input>
+  </div>
+
+  <div class="service-tabs">
+    @for (tab of tabs; track tab.name) {
+    <button
+      type="button"
+      class="tab"
+      [class.active]="isActiveTab(tab.name)"
+      (click)="navigateToTab(tab.name)">
+      <img class="tab-icon" [src]="tab.icon" [alt]="tab.name" />
+      <span class="tab-label">{{ tab.name | translate }}</span>
+    </button>
+
+    }
+  </div>
+</div>

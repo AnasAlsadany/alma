@@ -1,0 +1,70 @@
+<div
+  class="option-card border  p-3 rounded-4 position-relative"
+  [class.selected]="option.isSelected"
+  (click)="select()">
+
+  <!-- selection indicator -->
+  <div class="position-absolute top-0 end-0 m-2">
+    @if(option.isSelected) {
+    <ng-container>
+      <div
+        class="circle-selected d-flex justify-content-center align-items-center">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+          <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3"
+            fill="none" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+    </ng-container>
+    }
+    @else {
+    <div class="circle-empty"></div>
+    }
+  </div>
+
+  <!-- Time row -->
+  <div class="d-flex align-items-center justify-content-between mb-2 pe-4">
+    <span class="time ">{{option.departureTime}}</span>
+
+    <div
+      class="d-flex align-items-center flex-grow-1 mx-2 position-relative progress-wrapper">
+      <span class="dot"></span>
+      <span class="progress-line"></span>
+      <span class="dot"></span>
+    </div>
+
+    <span class="time ">{{option.arrivalTime}}</span>
+  </div>
+
+  <!-- Codes -->
+  <div class="theme-color-main small mb-2">
+    {{mainDepartureCode}} - {{mainArrivalCode}} │ {{option.flightNumber}}
+  </div>
+
+  <!-- labels -->
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    @for (label of option.labels; track $index) {
+    <ng-container>
+      <span class="label-pill">{{label}}</span>
+    </ng-container>
+    }
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <div class=" duration">{{option.duration}}</div>
+      <div class="stops text-center mt-1">Non Stop</div>
+    </div>
+
+    <div
+      class="d-flex align-items-center gap-1 theme-bg-secondary px-2 py-1 rounded-3">
+      <img src="/assets/icons/ic_bag.svg" alt="Bag" width="18" height="18" />
+
+      <img src="/assets/icons/ic_trolly_bag.svg" alt="Trolly Bag" width="18" height="18" />
+
+      <span class="small ">{{option.seatsLeft}} Seats Left</span>
+    </div>
+
+  </div>
+
+</div>

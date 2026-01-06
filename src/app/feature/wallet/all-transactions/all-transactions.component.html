@@ -1,0 +1,81 @@
+<div class="all-transactions-container">
+  <div class="filter-container">
+    <div class="show-items">
+      <span>{{ "SHOW" | translate }}</span>
+      <app-select-input
+        [(ngModel)]="pageSize"
+        [options]="pageSizeOptions"
+        [customStyle]="true"
+        (valueChange)="onPageSizeChange($event)"
+      ></app-select-input>
+      <span>{{ "ENTRIES" | translate }}</span>
+    </div>
+    <div class="filter-group">
+      <app-select-input
+      [(ngModel)]="selectedCorporate"
+      [options]="corporateOptions"
+      [placeholder]="'ALL_CORPORATES' | translate"
+      [customStyle]="true"
+      (valueChange)="filterByCorporate($event)"
+    ></app-select-input>
+      <app-select-input
+        [(ngModel)]="selectedTransactionPurpose"
+        [options]="transactionPurposeOptions"
+        [placeholder]="'ALL_PURPOSE' | translate"
+        [customStyle]="true"
+        (valueChange)="filterByTransactionPurpose($event)"
+      ></app-select-input>
+      <app-select-input
+        [(ngModel)]="selectedStatus"
+        [options]="statusOptions"
+        [placeholder]="'STATUS' | translate"
+        [customStyle]="true"
+        (valueChange)="filterByStatus($event)"
+      ></app-select-input>
+      <div class="date-filter">
+        <app-select-input
+          [(ngModel)]="selectedDateRange"
+          [options]="dateRangeOptions"
+          [placeholder]="dateRangePlaceholder"
+          [customStyle]="true"
+          (valueChange)="onDateRangeChange($event)"
+        ></app-select-input>
+        <ng-container *ngIf="showCustomRange">
+          <app-custom-date-picker
+            [(ngModel)]="dateFrom"
+            [placeholder]="fromPlaceholder"
+            (dateChange)="onDateFromChange($event?.toISOString?.() || '')"
+          ></app-custom-date-picker>
+          <app-custom-date-picker
+            [(ngModel)]="dateTo"
+            [placeholder]="toPlaceholder"
+            (dateChange)="onDateToChange($event?.toISOString?.() || '')"
+          ></app-custom-date-picker>
+        </ng-container>
+      </div>
+      <div class="search-filter" style="min-width: 220px">
+        <app-input-text
+          [(ngModel)]="searchTerm"
+          [placeholder]="searchPlaceholder"
+          (ngModelChange)="onSearchChange($event)"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+        ></app-input-text>
+      </div>
+
+    </div>
+  </div>
+  <app-custom-table
+    [columns]="columnData"
+    [data]="transactionsData"
+    [config]="config"
+  ></app-custom-table>
+
+  <!-- Shared Pagination Component -->
+  <app-pagination
+    [paginationData]="paginationData"
+    [showInfo]="true"
+    [showControls]="true"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
+</div>

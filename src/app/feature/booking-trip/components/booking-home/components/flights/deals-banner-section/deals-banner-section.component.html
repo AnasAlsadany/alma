@@ -1,0 +1,46 @@
+<section class="mb-5">
+
+  <div class="mb-4">
+    <h2 class="fw-bold theme-secondary-text fs-4">
+      {{ 'PROMO_BANNERS.TITLE' | translate }}
+    </h2>
+    <p class="small theme-main-text mt-1">
+      {{ 'PROMO_BANNERS.SUBTITLE' | translate }}
+    </p>
+  </div>
+
+  <div class="row g-4">
+
+    @for (banner of banners(); track $index) {
+      <div class="col-12 col-md-6 col-lg-4">
+        
+        <div class="promo-card rounded-4 overflow-hidden position-relative border shadow-sm">
+          
+          <img [src]="banner.image"
+               class="position-absolute w-100 h-100 object-fit-cover opacity-75" />
+
+          <div class="position-absolute w-100 h-100 gradient-overlay"
+               [style.background]="banner.gradient"></div>
+
+          <div class="content position-relative h-100 p-4 d-flex flex-column justify-content-end">
+
+            <div class="badge-tag  d-flex align-items-center justify-content-center py-2  fw-medium small text-uppercase ">
+              {{ banner.tag | translate }}
+            </div>
+
+            <h3 class="fw-bold text-dark fs-5 mb-2">
+              {{ banner.title | translate }}
+            </h3>
+
+            <p class="small theme-text-secondary mb-0">
+              {{ banner.description | translate }}
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+    }
+
+  </div>
+</section>

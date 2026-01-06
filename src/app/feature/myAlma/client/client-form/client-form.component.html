@@ -1,0 +1,37 @@
+<div class="form-container">
+  <form *ngIf="clientForm" [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+    <app-basic-details
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-basic-details>
+
+    <app-services
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-services>
+
+    <app-auto-ticketing
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-auto-ticketing>
+
+    <app-notepad
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-notepad>
+
+    <app-invitiation-email
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-invitiation-email>
+
+    <!-- <app-auth-setting
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-auth-setting> -->
+    <app-branding-logo
+      [form]="clientForm"
+      [submitted]="submitted"
+    ></app-branding-logo>
+  </form>
+</div>

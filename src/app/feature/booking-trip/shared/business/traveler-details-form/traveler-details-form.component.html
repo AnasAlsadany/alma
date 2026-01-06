@@ -1,0 +1,154 @@
+<div class="traveler-form-container">
+
+  <form [formGroup]="travelerForm" class="traveler-form">
+
+    <!-- Passport/Iqama Radio -->
+    <div class="mb-4">
+      <app-radio-input
+        formControlName="documentType"
+        [options]="translatedDocumentTypeOptions"
+        name="documentType"
+        direction="horizontal">
+      </app-radio-input>
+    </div>
+
+    <!-- Row 1: Title, First name, Middle name -->
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-md-2">
+        <app-select-input
+          formControlName="title"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.TITLE' | translate"
+          [options]="translatedTitleOptions"
+          [required]="true"
+          [searchable]="true">
+          >
+        </app-select-input>
+      </div>
+      <div class="col-12 col-md-5">
+        <app-input-text
+          formControlName="firstName"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.FIRST_NAME' | translate"
+          [placeholder]="'Ahmed'"
+          [required]="true">
+        </app-input-text>
+      </div>
+      <div class="col-12 col-md-5">
+        <app-input-text
+          formControlName="middleName"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.MIDDLE_NAME' | translate"
+          [placeholder]="'Abdullah'"
+          [required]="true">
+        </app-input-text>
+      </div>
+    </div>
+
+    <!-- Row 2: Last name, Passport number, Passport issuing country -->
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-md-4">
+        <app-input-text
+          formControlName="lastName"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.LAST_NAME' | translate"
+          [placeholder]="'Raisi'"
+          [required]="true">
+        </app-input-text>
+      </div>
+      <div class="col-12 col-md-4">
+        <app-input-text
+          formControlName="passportNumber"
+          [label]="documentNumberLabel()"
+          [placeholder]="documentNumberPlaceholder()"
+          [required]="true">
+        </app-input-text>
+      </div>
+      <div class="col-12 col-md-4">
+        <app-select-input
+          formControlName="passportIssuingCountry"
+          [label]="issuingCountryLabel()"
+          [placeholder]="'HOTEL_BOOKING.TRAVELER_FORM.SELECT' | translate"
+          [options]="translatedCountryOptions"
+          [required]="true"
+          [searchable]="true">
+        </app-select-input>
+      </div>
+    </div>
+
+    <!-- Row 3: Date of expiration, Date of issue, Date of birth -->
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-md-4">
+        <app-custom-date-picker
+          formControlName="expirationDate"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.EXPIRATION_DATE' | translate"
+          [placeholder]="'DD/MM/YYYY'"
+          [required]="true">
+        </app-custom-date-picker>
+      </div>
+      <div class="col-12 col-md-4">
+        <app-custom-date-picker
+          formControlName="issueDate"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.ISSUE_DATE' | translate"
+          [placeholder]="'DD/MM/YYYY'"
+          [required]="true">
+        </app-custom-date-picker>
+      </div>
+      <div class="col-12 col-md-4">
+        <app-custom-date-picker
+          formControlName="dateOfBirth"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.BIRTH_DATE' | translate"
+          [placeholder]="'02/10/1997'"
+          [required]="true">
+        </app-custom-date-picker>
+      </div>
+    </div>
+
+    <!-- Row 4: Nationality, Country of residence, Mobile Number -->
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-md-4">
+        <app-select-input
+          formControlName="nationality"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.NATIONALITY' | translate"
+          [options]="translatedNationalityOptions"
+          [required]="true"
+          [searchable]="true">
+        </app-select-input>
+      </div>
+      <div class="col-12 col-md-4">
+        <app-select-input
+          formControlName="countryOfResidence"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.RESIDENCE' | translate"
+          [options]="translatedCountryOptions"
+          [required]="true"
+          [searchable]="true">
+        </app-select-input>
+      </div>
+      <div class="col-12 col-md-4">
+        <app-phone-input
+          formControlName="mobileNumber"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.MOBILE' | translate"
+          [required]="true">
+        </app-phone-input>
+      </div>
+    </div>
+
+    <!-- Row 5: Email address -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <app-input-text
+          formControlName="email"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.EMAIL' | translate"
+          [placeholder]="'m.ahmedraisi@almatravel.co'"
+          [type]="'email'"
+          [required]="true">
+        </app-input-text>
+      </div>
+    </div>
+
+    <!-- Confirmation Checkbox -->
+    <div class="mb-3">
+      <app-checkbox-input
+        formControlName="confirmDetails"
+        [label]="'HOTEL_BOOKING.TRAVELER_FORM.CONFIRM_DETAILS' | translate">
+      </app-checkbox-input>
+    </div>
+
+  </form>
+</div>

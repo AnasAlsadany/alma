@@ -1,0 +1,43 @@
+.cashback-caontainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cashback-route {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.routes {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  background-color: var(--forth-bg);
+  padding: 6px;
+  width: fit-content;
+}
+.routes li {
+  list-style: none;
+  padding: 8px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.active {
+  background-color: var(--user-theme-color);
+  color: #FFFFFF !important;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+}

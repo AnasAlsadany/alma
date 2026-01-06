@@ -1,0 +1,118 @@
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  padding: 20px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+
+.chart-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.chart-wrapper {
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 40px;
+}
+
+.chart-wrapper canvas {
+  flex: 1;
+  max-width: 300px;
+  max-height: 300px;
+}
+
+.chart-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 20px;
+}
+
+.chart-legend-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+}
+
+.chart-legend-item-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chart-legend-item:nth-child(1) .chart-legend-item-color {
+  background-color: #FF6384; /* Flight - Pink */
+}
+
+.chart-legend-item:nth-child(2) .chart-legend-item-color {
+  background-color: #4BC0C0; /* Insurance - Teal */
+}
+
+.chart-legend-item:nth-child(3) .chart-legend-item-color {
+  background-color: #36A2EB; /* Hotels - Blue */
+}
+
+.chart-legend-item:nth-child(4) .chart-legend-item-color {
+  background-color: #9966FF; /* Visa - Purple */
+}
+
+.chart-legend-item:nth-child(5) .chart-legend-item-color {
+  background-color: #FFCE56; /* Cab - Yellow */
+}
+
+.chart-legend-item:nth-child(6) .chart-legend-item-color {
+  background-color: #6B7280; /* Train - Dark Grey */
+}
+
+.chart-legend-item-name {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main-text);
+  flex: 1;
+}
+
+.chart-legend-item-value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main-text);
+  margin-left: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chart-wrapper {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .chart-wrapper canvas {
+    max-width: 250px;
+    max-height: 250px;
+  }
+
+  .chart-legend {
+    padding-left: 0;
+    width: 100%;
+  }
+
+  .chart-legend-item {
+   width: fit-content;
+  }
+}

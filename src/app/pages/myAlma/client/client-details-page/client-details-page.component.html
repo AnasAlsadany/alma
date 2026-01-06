@@ -1,0 +1,19 @@
+<section class="pages-section">
+  <div class="header">
+  <app-page-head
+    [subTitle]="'Client'| translate"
+    [title]="corporateDetailsName"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'Edit Client' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="onEdit()"
+      [icon]="'fas fa-edit'"
+    ></app-custom-btn>
+  </div>
+
+  <div>
+    <app-client-details (CorporateDetailsName)="getCorporateDetailsName($event)" (ClientId)="getClientId($event)"></app-client-details>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+<div class="pagination-container" *ngIf="shouldShowPagination">
+  <div class="pagination-info" *ngIf="showInfo">
+    <span>
+      {{ "SHOWING" | translate }}
+      {{ from || 0 }}
+      {{ "TO" | translate }}
+      {{ to || 0 }}
+      {{ "OF" | translate }}
+      {{ totalItems || 0 }}
+      {{ "ENTRIES" | translate }}
+    </span>
+  </div>
+
+  <div class="pagination-controls" *ngIf="showControls && totalPages > 1">
+    <!-- Previous Button -->
+    <button
+      class="pagination-btn"
+      [disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)"
+      [attr.aria-label]="'Previous page'"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <polyline
+          points="15,18 9,12 15,6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <!-- Page Numbers -->
+    <button
+      *ngFor="let page of getPageNumbers()"
+      class="pagination-btn page-number"
+      [class.active]="page === currentPage"
+      [disabled]="page === -1"
+      (click)="page !== -1 && onPageChange(page)"
+      [attr.aria-label]="page === -1 ? 'More pages' : 'Go to page ' + page"
+    >
+      {{ page === -1 ? "..." : page }}
+    </button>
+
+    <!-- Next Button -->
+    <button
+      class="pagination-btn"
+      [disabled]="currentPage === totalPages"
+      (click)="onPageChange(currentPage + 1)"
+      [attr.aria-label]="'Next page'"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <polyline
+          points="9,18 15,12 9,6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+

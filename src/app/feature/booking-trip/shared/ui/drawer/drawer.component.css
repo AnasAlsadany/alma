@@ -1,0 +1,67 @@
+:host {
+  --drawer-width: 400px;
+  --drawer-wide-width: 900px;
+  --overlay-bg: rgba(0, 0, 0, 0.4);
+  --transition-speed: 0.4s;
+}
+
+.drawer-mask {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--overlay-bg); z-index: 1000;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--transition-speed) ease-in-out, visibility 0s linear var(--transition-speed);
+  scrollbar-width: none; /* Firefox */
+}
+
+.drawer-mask.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--transition-speed) ease-in-out, visibility 0s;
+}
+
+.drawer-panel {
+  position: fixed; top: 0; right: 0; height: 100%;
+  background: var(--main-bg); display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--transition-speed) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: -4px 0 16px rgba(0,0,0,0.1);
+  width: var(--drawer-width);
+  max-width: 95vw;
+}
+
+.drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* Custom class support */
+.drawer-panel.wide-drawer { width: var(--drawer-wide-width); }
+
+.drawer-header {
+  padding: 1.25rem 1.25rem 0  ;
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 1.125rem;
+  position: relative;
+}
+
+.close-btn {
+  background: var(--secondary-bg); border: none; font-size: 1.25rem;
+  cursor: pointer;
+border-top-left-radius: 5px;
+border-bottom-left-radius: 5px;
+  padding: 0.2rem;
+  padding-inline: 10px;
+  transition: color 0.2s;
+  position: absolute;
+  right: var(--drawer-width);
+  top: 0;
+
+}
+.close-btn:hover { color: rgb(116, 116, 116); }
+
+.drawer-content { padding: 1.25rem 1.25rem 0  ; overflow-y: auto; flex: 1; scrollbar-width: none; }
+
+
+
+.drawer-title{
+  color: var(--secoundary-text);
+}

@@ -1,0 +1,142 @@
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.chart-content-container {
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.time-period-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-dropdown {
+  position: relative;
+  min-width: 140px;
+}
+
+.dropdown-trigger {
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.2s ease;
+  border: 1px solid var(--border-color);
+}
+
+
+
+.selected-text {
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.dropdown-arrow {
+  transition: transform 0.2s ease;
+  color: var(--svg-color);
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--main-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  margin-top: 4px;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--secondary-border-color);
+}
+
+.dropdown-item.selected {
+  background-color: var(--secondary-border-color);
+  color: var(--user-theme-color);
+}
+
+.filter-icon {
+  color: var(--svg-color);
+  font-size: 14px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 400px;
+  width: 100%;
+}
+
+/* Chart.js responsive adjustments */
+canvas {
+  max-height: 400px !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .chart-title {
+    font-size: 20px;
+  }
+
+  .chart-wrapper {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-content-container {
+    padding: 16px;
+  }
+
+  .chart-wrapper {
+    height: 250px;
+  }
+}

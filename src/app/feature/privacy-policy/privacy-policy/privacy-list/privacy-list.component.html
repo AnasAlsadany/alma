@@ -1,0 +1,209 @@
+<div class="help-section">
+  <div class="help-section-header">
+    <div class="head">
+      <app-page-head
+        [title]="'PRIVACY_POLICY' | translate"
+        [description]="'PRIVACY_POLICY_DESCRIPTION' | translate"
+      ></app-page-head>
+    </div>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'ADD_PRIVACY_POLICY' | translate"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        (click)="createPrivacy()"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="help-section-content">
+    <!-- Filters (styled like staff list) -->
+    <div class="filters">
+      <!-- Page size selector -->
+      <div class="left-filters">
+        <div class="filter-group">
+          <span class="filter-label">Show</span>
+          <div class="custom-dropdown" [class.open]="isPageSizeOpen">
+            <div class="dropdown-trigger" (click)="onPageSizeTrigger($event)">
+              <span class="selected-text">
+                {{ getSelectedPageSizeText() }}</span
+              >
+              <div class="dropdown-arrow" [class.rotated]="isPageSizeOpen">
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                  <path
+                    d="M1 1L6 6L11 1"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              class="dropdown-menu"
+              [style.display]="isPageSizeOpen ? 'block' : 'none'"
+              (click)="$event.stopPropagation()"
+            >
+              <div
+                class="dropdown-item"
+                *ngFor="let s of pageSizeOptions"
+                [class.selected]="config.pageSize === s"
+                (click)="changePageSize(s)"
+              >
+                {{ s }}
+              </div>
+            </div>
+          </div>
+          <span class="filter-label">entries</span>
+        </div>
+      </div>
+      <div class="right-filters">
+        <div class="filter-group">
+          <div class="custom-dropdown" [class.open]="isStatusDropdownOpen">
+            <div class="dropdown-trigger" (click)="onStatusTrigger($event)">
+              <span class="selected-text">{{ getSelectedStatusText() }}</span>
+              <div
+                class="dropdown-arrow"
+                [class.rotated]="isStatusDropdownOpen"
+              >
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                  <path
+                    d="M1 1L6 6L11 1"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              class="dropdown-menu"
+              [style.display]="isStatusDropdownOpen ? 'block' : 'none'"
+              (click)="$event.stopPropagation()"
+            >
+              <div
+                class="dropdown-item"
+                [class.selected]="filter.is_active === ''"
+                (click)="selectStatus('')"
+              >
+                All status
+              </div>
+              <div
+                class="dropdown-item"
+                *ngFor="let s of statuses"
+                [class.selected]="filter.is_active === s.id"
+                (click)="selectStatus(s.id)"
+              >
+                {{ s.name }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <input
+            type="text"
+            placeholder="Search"
+            [(ngModel)]="filter.search"
+            (input)="onSearchChange(filter.search)"
+            class="search-input"
+          />
+        </div>
+      </div>
+      <div class="table">
+        <app-custom-table
+          [data]="privacyPolicies"
+          [columns]="columns"
+          [actions]="actions"
+          [config]="config"
+          [loading]="loading"
+          (tableAction)="onTableAction($event)"
+        ></app-custom-table>
+
+        <div
+          *ngIf="!loading && privacyPolicies.length > 0 && lastPage > 1"
+          class="pagination-container"
+        >
+          <div class="pagination-nav">
+            <button
+              class="pagination-btn"
+              [disabled]="!hasPrevPage || loading"
+              (click)="firstPage()"
+              title="First page"
+            >
+              <i class="fas fa-angle-double-left"></i>
+            </button>
+            <div class="page-numbers">
+              <button
+                *ngFor="let link of paginationLinks"
+                class="pagination-btn page-number"
+                [class.active]="link.active"
+                [disabled]="!link.url || loading"
+                (click)="link.page ? goToPage(link.page) : null"
+              >
+                <span [innerHTML]="link.label"></span>
+              </button>
+            </div>
+            <button
+              class="pagination-btn"
+              [disabled]="!hasNextPage || loading"
+              (click)="goToLastPage()"
+              title="Last page"
+            >
+              <i class="fas fa-angle-double-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Privacy Policy Side Modal -->
+    <div
+      class="side-modal-overlay"
+      *ngIf="showCreateModal"
+      (click)="closeCreateModal()"
+    >
+      <div class="side-modal" (click)="$event.stopPropagation()">
+        <div class="side-modal-header">
+          <h3>{{ "Add Privacy Policy" | translate }}</h3>
+          <button class="close-btn" (click)="closeCreateModal()">
+            <i class="fas fa-close"></i>
+          </button>
+        </div>
+        <div class="side-modal-content">
+          <app-create-privacy
+            (privacyCreated)="onPrivacyCreated()"
+            (cancel)="closeCreateModal()"
+          >
+          </app-create-privacy>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Privacy Policy Side Modal -->
+    <div
+      class="side-modal-overlay"
+      *ngIf="showEditModal"
+      (click)="closeEditModal()"
+    >
+      <div class="side-modal" (click)="$event.stopPropagation()">
+        <div class="side-modal-header">
+          <h3>{{ "Edit Privacy Policy" | translate }}</h3>
+          <button class="close-btn" (click)="closeEditModal()">
+            <i class="fas fa-close"></i>
+          </button>
+        </div>
+        <div class="side-modal-content">
+          <app-privacy-edit
+            *ngIf="selectedPrivacy"
+            [privacy]="selectedPrivacy"
+            (privacyUpdated)="onPrivacyUpdated()"
+            (cancel)="closeEditModal()"
+          >
+          </app-privacy-edit>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

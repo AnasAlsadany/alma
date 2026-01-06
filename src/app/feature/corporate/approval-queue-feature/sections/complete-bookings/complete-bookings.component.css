@@ -1,0 +1,566 @@
+.complete-bookings-container {
+  padding: 0;
+}
+
+.page-description {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.page-trip-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.page-description-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.complete-bookings-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* Main Content */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Trip Overview */
+.trip-overview {
+  background:   var(--main-bg);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--secondary-border-color);
+}
+
+.trip-info-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item.trip-name {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.value {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.status-in-progress {
+  background: #E8F5E9;
+  color: #388E3C;
+}
+
+/* Section Cards */
+.section-card {
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--secondary-border-color);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+/* Flight Summary */
+.flight-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.airline-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.airline-logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  border-radius: 8px;
+}
+
+.airline-logo i {
+  font-size: 20px;
+  color: #1976D2;
+}
+
+.airline-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #030514;
+}
+
+.flight-route {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.flight-date-time {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.flight-date-time i {
+  color: var(--main-text);
+}
+
+.policy-status {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.policy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.policy-badge i {
+  font-size: 8px;
+}
+
+.policy-badge.non-refundable {
+  background: #FFEBEE;
+  color: #D32F2F;
+}
+
+.policy-badge.in-policy {
+  background: #E8F5E9;
+  color: #388E3C;
+}
+
+/* Traveler Details */
+.travelers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.traveler-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--card-bg);
+  border-radius: 8px;
+}
+
+.traveler-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--card-secondary-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.traveler-avatar i {
+  color: #1976D2;
+}
+
+.traveler-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.traveler-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.traveler-role {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.primary-badge {
+  background: #E8F5E9;
+  color: #388E3C;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Form Styles */
+.billing-form,
+.additional-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.required {
+  color: #E33939;
+}
+
+/* Textarea styles are now handled by TextareaInputComponent */
+
+.checkbox-field {
+  margin-top: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Approvers List */
+.approvers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.approver-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.approver-item:hover {
+  background: #F0F0F0;
+}
+
+.approver-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.approver-item span {
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+/* Payment Options */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.corporate-wallet-option {
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 8px;
+}
+
+.wallet-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.wallet-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wallet-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.wallet-balance {
+  font-size: 14px;
+  color: #666;
+}
+
+.wallet-icon {
+  font-size: 20px;
+  color: #F57C00;
+}
+
+.payment-methods {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.payment-tab {
+  padding: 10px 20px;
+  border: 1px solid var(--secondary-border-color);
+  background: var(--main-bg);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-tab:hover {
+  border-color: var(--user-theme-color);
+  color: var(--user-theme-color);
+}
+
+.payment-tab.active {
+  background: var(--user-theme-color);
+  color: #fff;
+  border-color: var(--user-theme-color);
+}
+
+/* Card Details Form */
+.card-details-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.card-type-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-type-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card-type-option:hover {
+  border-color: var(--user-theme-color);
+}
+
+.card-type-option.selected {
+  border-color: var(--user-theme-color);
+  background: var(--card-bg);
+}
+
+.card-type-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.card-type-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-type-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.card-type-hint {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Note Section */
+.note-section {
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--main-text);
+  line-height: 1.6;
+}
+
+.note-section a {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Fare Summary and Action Buttons are now handled by FarsCardDetailsComponent */
+
+/* Loading */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-spinner i {
+  font-size: 48px;
+  color: var(--user-theme-color);
+}
+
+.loading-spinner p {
+  font-size: 16px;
+  color: var(--main-text);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .complete-bookings-content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: -1;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .complete-bookings-container {
+    padding: 16px;
+  }
+
+  .trip-info-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-methods {
+    flex-direction: column;
+  }
+
+  .payment-tab {
+    width: 100%;
+  }
+}
+

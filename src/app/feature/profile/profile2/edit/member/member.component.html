@@ -1,0 +1,22 @@
+<section class="edit-member-container">
+@if (data) {
+  <!-- Single comprehensive form that includes all fields -->
+  <app-edit-passport
+    [passportDetails]="combinedPassportDetails()"
+    [title]="isIqama() ? 'Iqama' : 'Passport'"
+    [isMember]="true"
+    [basicDetails]="data.basic"
+    [relationIn]="data.relationship"
+    (dataToParent)="fromPassport($event)"
+    (sendRelation)="resvRelation($event)">
+  </app-edit-passport>
+
+<div class="action-buttons">
+  <button class="cancel-btn" type="button" (click)="cancelAction()">{{'CANCEL' | translate}}</button>
+  <button class="update-btn" type="button" (click)="updateDetails()">
+   {{isUpdateMode() ? ('UPDATE' | translate) : ('ADD' | translate)}}
+  </button>
+</div>
+}
+</section>
+

@@ -1,0 +1,45 @@
+<div class="textarea-container">
+  <!-- Label -->
+  <label *ngIf="label" class="textarea-label" [for]="'textarea-' + label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Textarea Field -->
+  <div class="textarea-wrapper">
+    <textarea
+      [id]="'textarea-' + label"
+      [rows]="rows"
+      [placeholder]="placeholder"
+      [attr.maxlength]="maxLength"
+      [attr.minlength]="minLength"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [class]="inputClasses"
+      [style.resize]="resize"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      [attr.aria-describedby]="helpText ? 'help-' + label : null"
+      [attr.aria-invalid]="hasError"
+    ></textarea>
+  </div>
+
+  <!-- Character Count and Help Text Row -->
+  <div class="textarea-footer">
+    <!-- Character Count -->
+    <div *ngIf="showCharacterCount && maxLength" class="character-count" [class.over-limit]="isOverLimit">
+      {{ characterCount }}/{{ maxLength }}
+    </div>
+
+    <!-- Help Text -->
+    <div *ngIf="helpText" class="help-text" [id]="'help-' + label">
+      {{ helpText }}
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="hasError" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+</div>

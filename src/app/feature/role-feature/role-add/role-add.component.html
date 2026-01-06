@@ -1,0 +1,31 @@
+<form [formGroup]="roleForm" (ngSubmit)="onSubmit()" class="role-form">
+  <div class="form-section">
+    <div class="form-group">
+      <app-input-text
+        [label]="'ROLE_NAME' | translate"
+        [placeholder]="'ENTER_ROLE_NAME' | translate"
+        formControlName="roleName"
+        [required]="true"
+      ></app-input-text>
+      <div
+        *ngIf="
+          roleForm.get('roleName')?.invalid && roleForm.get('roleName')?.touched
+        "
+        class="error-message"
+      >
+        {{ 'ROLE_NAME_REQUIRED' | translate }}
+      </div>
+    </div>
+  </div>
+
+  <div class="permissions-container">
+    <app-permission-table
+      [apiCategories]="apiCategories"
+      [sections]="sections"
+      [disabled]="disabled"
+      (permissionsChange)="onPermissionsChange($event)">
+    </app-permission-table>
+  </div>
+
+
+</form>

@@ -1,0 +1,134 @@
+<div class="custom-date-picker-container">
+  <!-- Label -->
+  <label *ngIf="label" class="date-picker-label" [for]="'date-picker-' + label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Input Field -->
+  <div class="date-picker-wrapper">
+    <div class="date-picker-input" [class]="inputClasses" (click)="toggleCalendar()">
+      <span class="date-display" [class.placeholder]="!displayValue">
+        {{ displayValue || placeholder }}
+      </span>
+      <div class="date-picker-icon" [class.rotated]="isOpen">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.6756 5.42875C17.5769 3.78656 16.2056 2.5 14.5541 2.5H13.75V1.875C13.75 1.53 13.47 1.25 13.125 1.25C12.78 1.25 12.5 1.53 12.5 1.875V2.5H7.50001V1.875C7.50001 1.53 7.22001 1.25 6.87501 1.25C6.53001 1.25 6.25001 1.53 6.25001 1.875V2.5H5.44594C3.79407 2.5 2.42282 3.78656 2.32438 5.42875C2.13907 8.5175 2.14251 11.6506 2.33469 14.7409C2.43219 16.3103 3.68938 17.5675 5.25875 17.665C6.83157 17.7628 8.41563 17.8116 9.99969 17.8116C11.5834 17.8116 13.1678 17.7628 14.7406 17.665C16.31 17.5675 17.5672 16.3103 17.6647 14.7409C17.8572 11.6522 17.8606 8.51938 17.6756 5.42875ZM16.4175 14.6634C16.3588 15.605 15.6047 16.3591 14.6634 16.4175C11.5691 16.6097 8.43094 16.6097 5.33657 16.4175C4.39501 16.3587 3.64094 15.6047 3.58251 14.6634C3.43469 12.2875 3.40438 9.88656 3.48344 7.5H16.5169C16.5956 9.8875 16.5653 12.2884 16.4175 14.6634ZM6.87501 5C7.22001 5 7.50001 4.72 7.50001 4.375V3.75H12.5V4.375C12.5 4.72 12.78 5 13.125 5C13.47 5 13.75 4.72 13.75 4.375V3.75H14.5541C15.5456 3.75 16.3688 4.52031 16.4278 5.50344C16.4425 5.75156 16.4488 6.00125 16.4609 6.25H3.53907C3.55157 6.00125 3.55751 5.75156 3.57219 5.50344C3.63126 4.52031 4.45407 3.75 5.44594 3.75H6.25001V4.375C6.25001 4.72 6.53001 5 6.87501 5Z" fill="#818181"/>
+          </svg>
+
+      </div>
+    </div>
+
+    <!-- Reset to default button
+    <button
+      *ngIf="value && !disabled"
+      type="button"
+      class="clear-button"
+      (click)="clearDate()"
+      aria-label="Reset to default date"
+      title="Reset to 1/1/1999"
+    >
+      ×
+    </button> -->
+  </div>
+
+  <!-- Custom Calendar -->
+  <div *ngIf="isOpen" class="custom-calendar" [class.open]="isOpen">
+    <!-- Calendar Header -->
+    <div class="calendar-header">
+      <button type="button" class="nav-button" (click)="previousYear()" [disabled]="disabled" title="Previous Year">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left: -8px;">
+          <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="nav-button" (click)="previousMonth()" [disabled]="disabled" title="Previous Month">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="month-year" (click)="toggleYearSelector()">
+        {{ monthNames[currentMonth] }} {{ currentYear }}
+      </div>
+
+      <button type="button" class="nav-button" (click)="nextMonth()" [disabled]="disabled" title="Next Month">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="nav-button" (click)="nextYear()" [disabled]="disabled" title="Next Year">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left: -8px;">
+          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Year Selector -->
+    <div *ngIf="showYearSelector" class="year-selector">
+      <div class="year-selector-header">
+        <button type="button" class="nav-button" (click)="previousYearRange()" title="Previous 12 Years">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="year-range">{{ yearRangeStart }} - {{ yearRangeEnd }}</span>
+        <button type="button" class="nav-button" (click)="nextYearRange()" title="Next 12 Years">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="year-grid">
+        <button
+          *ngFor="let year of availableYears"
+          type="button"
+          class="year-button"
+          [class.selected]="year === currentYear"
+          (click)="selectYear(year)"
+        >
+          {{ year }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Day Names -->
+    <div class="day-names">
+      <div *ngFor="let dayName of dayNames" class="day-name">
+        {{ dayName }}
+      </div>
+    </div>
+
+    <!-- Calendar Days -->
+    <div class="calendar-days">
+      <div
+        *ngFor="let date of calendarDays; let i = index"
+        class="calendar-day"
+        [class.other-month]="!date"
+        [class.selected]="date && isDateSelected(date)"
+        [class.today]="date && isToday(date)"
+        [class.disabled]="date && isDateDisabled(date)"
+        (click)="date && !isDateDisabled(date) ? selectDate(date) : null"
+      >
+        {{ date ? date.getDate() : '' }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Text -->
+  <div *ngIf="helpText" class="help-text">
+    {{ helpText }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="hasError" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+</div>

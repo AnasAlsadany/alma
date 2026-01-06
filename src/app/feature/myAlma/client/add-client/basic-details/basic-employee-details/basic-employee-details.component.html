@@ -1,0 +1,72 @@
+<div class="form-row" [formGroup]="form">
+  <div class="form-group">
+
+    <app-select-input
+      [options]="titleOptions()"
+      [placeholder]="'SELECT_TITLE' | translate"
+      [searchable]="true"
+      [clearable]="true"
+      [customStyle]="true"
+      [label]="'TITLE' | translate"
+      [errorMessage]="getFieldError('title')"
+      formControlName="title"
+      [showError]="isFieldInvalid('title')"
+    ></app-select-input>
+
+  </div>
+
+  <div class="form-group">
+    <app-input-text
+      [label]="'FIRST_NAME' | translate"
+      [required]="true"
+      type="text"
+      formControlName="firstName"
+      [placeholder]="'ENTER_FIRST_NAME' | translate"
+      [errorMessage]="getFieldError('firstName')"
+      [showError]="isFieldInvalid('firstName')"
+    ></app-input-text>
+  </div>
+
+  <div class="form-group">
+    <app-input-text
+      [label]="'LAST_NAME' | translate"
+      [required]="true"
+      type="text"
+      formControlName="lastName"
+      [placeholder]="'ENTER_LAST_NAME' | translate"
+      [errorMessage]="getFieldError('lastName')"
+      [showError]="isFieldInvalid('lastName')"
+    ></app-input-text>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">
+      {{ "MOBILE_NUMBER" | translate }} <span class="required">*</span>
+    </label>
+    <div class="phone-input-group">
+      <app-select-input
+        [options]="countryCodeOptions"
+        [placeholder]="'SELECT' | translate"
+        [searchable]="false"
+        [customStyle]="true"
+        [clearable]="false"
+        [errorMessage]="getFieldError('countryCode')"
+        [showError]="isFieldInvalid('countryCode')"
+        formControlName="countryCode"
+      ></app-select-input>
+      <app-input-text
+        type="tel"
+        formControlName="mobileNumber"
+        [placeholder]="'000 - 000 - 0000'"
+        [maxLength]="15"
+        [errorMessage]="getFieldError('mobileNumber')"
+        [showError]="isFieldInvalid('mobileNumber')"
+      ></app-input-text>
+    </div>
+  </div>
+</div>
+
+<!-- Loading state when form is not yet initialized -->
+<div *ngIf="!form" class="form-loading">
+  <p>Loading form...</p>
+</div>

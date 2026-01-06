@@ -1,0 +1,61 @@
+<div class="frequent-flyer-section">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.FREQUENT_FLYER' | translate }}</h3>
+
+  <form [formGroup]="frequentFlyerForm">
+    <div formArrayName="frequentFlyers">
+      <div
+        *ngFor="let flyer of frequentFlyersArray.controls; let i = index"
+        [formGroupName]="i"
+        class="frequent-flyer-item"
+      >
+
+
+        <div class="form-grid">
+          <!-- Frequent Flyer Airlines -->
+          <div class="form-field">
+            <app-select-input
+              [options]="airlineOptions"
+              [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="airline"
+              [label]="'MENU.CORPORATE.FREQUENT_FLYER_AIRLINES' | translate"
+            ></app-select-input>
+            <div *ngIf="flyer.get('airline')?.invalid && flyer.get('airline')?.touched" class="field-error">
+              {{ 'MENU.CORPORATE.FREQUENT_FLYER_AIRLINES' | translate }} {{ 'IS_REQUIRED' | translate }}
+            </div>
+          </div>
+
+          <!-- Frequent Flyer Number -->
+          <div class="form-field">
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_FREQUENT_FLYER_NUMBER' | translate"
+              formControlName="frequentFlyerNumber"
+              [required]="true"
+              [label]="'MENU.CORPORATE.FREQUENT_FLYER_NUMBER' | translate"
+            ></app-input-text>
+            <div *ngIf="flyer.get('frequentFlyerNumber')?.invalid && flyer.get('frequentFlyerNumber')?.touched" class="field-error">
+              {{ 'MENU.CORPORATE.FREQUENT_FLYER_NUMBER' | translate }} {{ 'IS_REQUIRED' | translate }}
+            </div>
+          </div>
+
+          <button
+            *ngIf="frequentFlyersArray.length > 1"
+            type="button"
+            class="remove-btn"
+            (click)="removeFrequentFlyer(i)"
+          >
+            {{ 'MENU.CORPORATE.REMOVE' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Flyer Button - Only appears at the end -->
+    <div class="add-flyer-section">
+      <button  class="add-more-btn add-flyer-link" (click)="onAddFlyer()">
+        {{ 'MENU.CORPORATE.ADD_FLYER' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

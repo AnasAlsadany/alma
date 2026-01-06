@@ -1,0 +1,416 @@
+/* Main Card */
+.round-trip-card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  background-color: var(--main-bg);
+}
+.card-header-top{
+  padding: 10px 5px;
+  background: var(--muted-bg);
+  margin: 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.card-header-top .segment-label {
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.card-header-top .price-icon {
+  color: #00B652;
+  font-size: 18px;
+}
+
+.card-header-top .price-amount {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.card-header-top .upgrade-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.update{
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #00B652;
+  text-align: right;
+  margin-top: 4px;
+}
+/* Header Section */
+.card-header {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--main-border);
+  background: var(--main-bg);
+}
+
+/* Flight Segment */
+.flight-segment {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--main-border);
+}
+
+.segment-date {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  background: var(--muted-bg);
+  padding: 8px 16px;
+  margin: 0 -24px 12px -24px;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.flight-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Airline Info */
+.airline-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.airline-logo {
+  width: 48px;
+  height: 48px;
+  background: #D32F2F;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.airline-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.airline-code {
+  border: 1px solid #D3D3D3;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 2px;
+  color: var(--main-text);
+  display: inline-block;
+}
+
+.airline-badges {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.badge {
+  border: 1px solid #D3D3D3;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 12px;
+  color: var(--main-text);
+  background: var(--main-bg);
+}
+
+/* Flight Timeline */
+.flight-timeline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.time {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.progress-bar {
+  height: 2px;
+  background: #0A8A37;
+  flex: 1;
+  min-width: 100px;
+  margin-left: 10px;
+}
+
+.route-text {
+  font-size: 12px;
+  color: var(--main-text);
+  text-align: center;
+}
+
+/* Flight Meta */
+.flight-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 80px;
+}
+
+.duration {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  text-align: center;
+}
+
+.stops {
+  background: var(--main-bg);
+  padding: 2px 8px;
+  border-radius: 9px;
+  border: 1px solid #D3D3D3;
+  font-size: 10px;
+  color: var(--main-text);
+  text-align: center;
+}
+
+/* Price Section */
+.price-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 140px;
+  background: var(--muted-bg);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.price-icon {
+  color: #00B652;
+  font-size: 18px;
+  align-self: flex-start;
+}
+
+.price-amount {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  line-height: 1.2;
+  width: 100%;
+  text-align: right;
+}
+
+.upgrade-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  display: inline-block;
+}
+
+.upgrade-text {
+  color: #00B652;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  width: 100%;
+  text-align: right;
+}
+
+/* Footer */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  margin-bottom: 0;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.seats-info {
+  color: var(--main-text);
+  padding-right: 16px;
+  border-right: 1px solid var(--main-border);
+}
+
+.refundable-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--user-theme-color);
+  font-weight: 600;
+  padding-right: 16px;
+  border-right: 1px solid var(--main-border);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.view-details {
+  color: var(--secoundary-text);
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.view-details:hover {
+  opacity: 0.8;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-share {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-share:hover {
+  opacity: 0.7;
+}
+
+.btn-select {
+  padding: 10px 20px;
+  background: var(--user-theme-color);
+border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-select:hover {
+  color: white;
+}
+
+/* Corporate Message */
+.corporate-message {
+  background: #E8F5E9;
+  border: 1px solid #C8E6C9;
+  color: #0A8A37;
+  border-radius: 12px;
+  font-size: 12px;
+  margin: 20px ;
+}
+
+.corporate-message strong {
+  font-weight: 700;
+}
+
+/* Options Grid (بعد الـ card فقط - لا يغير تصميم الـ card) */
+.options-grid {
+  padding: 20px 24px;
+  border-top: 1px solid var(--main-border);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+    transform: translateY(0);
+  }
+}
+
+/* Toggle Button - نفس موضع flight-list-main-card */
+.toggle-btn-main {
+  position: absolute;
+  top: 100%;
+  right: 10px;
+  z-index: 0;
+}
+
+.toggle-btn {
+  background: var(--user-theme-color);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 0 0 24px 24px;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: var(--user-theme-color);
+  opacity: 0.9;
+}
+
+.toggle-btn svg {
+  transition: transform 0.2s ease;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .card-header {
+    flex-direction: column;
+  }
+
+  .flight-row {
+    flex-wrap: wrap;
+  }
+
+  .price-section {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+

@@ -1,0 +1,170 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>
+          {{ "RAISE_AN_SOS_REQUEST" | translate }}
+          <span class="sos-highlight">SOS</span>
+        </h2>
+        <p class="modal-description">
+          {{ "RAISE_SOS_DESCRIPTION" | translate }}
+        </p>
+      </div>
+      <button
+        class="close-btn"
+        (click)="onClose()"
+        [attr.aria-label]="'CLOSE' | translate"
+      >
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form [formGroup]="raiseSosForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <!-- Trip ID -->
+          <div class="form-group">
+            <label for="tripId" class="form-label">
+              {{ "TRIP_ID" | translate }}
+              <span class="required-asterisk">*</span>
+            </label>
+            <app-input-text
+              id="tripId"
+              formControlName="tripId"
+              [placeholder]="'ENTER_TRIP_ID' | translate"
+              [required]="true"
+              [showError]="isFieldInvalid('tripId')"
+              [errorMessage]="'TRIP_ID_REQUIRED' | translate"
+              [readonly]="false"
+            ></app-input-text>
+          </div>
+
+          <!-- Traveler Name -->
+          <div class="form-group">
+            <label for="travelerName" class="form-label">
+              {{ "TRAVELER_NAME" | translate }}
+              <span class="required-asterisk">*</span>
+            </label>
+            <app-input-text
+              id="travelerName"
+              formControlName="travelerName"
+              [placeholder]="'ENTER_TRAVELER_NAME' | translate"
+              [required]="true"
+              [showError]="isFieldInvalid('travelerName')"
+              [errorMessage]="'TRAVELER_NAME_REQUIRED' | translate"
+            ></app-input-text>
+          </div>
+
+          <!-- Corporate Name -->
+          <div class="form-group">
+            <label for="corporateName" class="form-label">
+              {{ "CORPORATE_NAME" | translate }}
+              <span class="required-asterisk">*</span>
+            </label>
+            <app-input-text
+              id="corporateName"
+              formControlName="corporateName"
+              [placeholder]="'ENTER_CORPORATE_NAME' | translate"
+              [required]="true"
+              [showError]="isFieldInvalid('corporateName')"
+              [errorMessage]="'CORPORATE_NAME_REQUIRED' | translate"
+            ></app-input-text>
+          </div>
+
+          <!-- Date of Issue -->
+          <div class="form-group">
+            <label for="dateOfIssue" class="form-label">
+              {{ "DATE_OF_ISSUE" | translate }}
+            </label>
+            <app-custom-date-picker
+              formControlName="dateOfIssue"
+              [placeholder]="'DD_MM_YYYY' | translate"
+            ></app-custom-date-picker>
+          </div>
+        </div>
+        <!-- Country -->
+        <div class="form-group">
+          <label for="country" class="form-label">
+            {{ "COUNTRY" | translate }} <span class="required-asterisk">*</span>
+          </label>
+          <app-select-input
+            formControlName="country"
+            [options]="countryOptions"
+            [placeholder]="'SELECT' | translate"
+            [customStyle]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('country')"
+            [errorMessage]="'COUNTRY_REQUIRED' | translate"
+          ></app-select-input>
+        </div>
+
+        <!-- Preferred Contact Method -->
+        <div class="form-group">
+          <label class="form-label">
+            {{ "PREFERRED_CONTACT_METHOD" | translate }}
+          </label>
+          <div class="contact-methods-container">
+            <label
+              class="contact-method-checkbox"
+              *ngFor="let method of contactMethods"
+            >
+              <input
+                type="checkbox"
+                [checked]="isContactMethodChecked(method.key)"
+                (change)="onContactMethodChange(method.key)"
+                class="checkbox-input"
+              />
+              <span class="checkbox-custom">
+                <span
+                  class="checkbox-checkmark"
+                  *ngIf="isContactMethodChecked(method.key)"
+                >
+                  <i class="fas fa-check"></i>
+                </span>
+              </span>
+              <span class="checkbox-label-text">{{
+                method.label | translate
+              }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Description of Incident -->
+        <div class="form-group">
+          <label for="incidentDescription" class="form-label">
+            {{ "DESCRIPTION_OF_INCIDENT" | translate }}
+          </label>
+          <textarea
+            id="incidentDescription"
+            formControlName="incidentDescription"
+            class="form-textarea"
+            [placeholder]="'WRITE_HERE' | translate"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn btn-cancel"
+            (click)="onClose()"
+            [disabled]="saving || loading"
+          >
+            {{ "CANCEL" | translate }}
+          </button>
+          <button
+            type="submit"
+            class="btn btn-save"
+            [disabled]="raiseSosForm.invalid || saving || loading"
+          >
+            <span *ngIf="saving || loading">{{ "SAVING" | translate }}...</span>
+            <span *ngIf="!saving && !loading">{{ "SAVE" | translate }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

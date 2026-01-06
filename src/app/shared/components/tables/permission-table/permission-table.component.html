@@ -1,0 +1,130 @@
+<div class="permission-table-container">
+  <!-- No Data State -->
+  <div *ngIf="sections.length === 0" class="no-permissions-message">
+    <p>{{ 'PERMISSION_TABLE.NO_CATEGORIES' | translate }}</p>
+  </div>
+
+  <!-- Permission Tables -->
+  <div class="permission-table" *ngFor="let section of sections; let sectionIndex = index">
+    <!-- Section Header -->
+    <div class="section-header">
+      <div class="section-title">
+        <label class="section-checkbox">
+          <input
+            type="checkbox"
+            [checked]="isSectionSelected(sectionIndex)"
+            [indeterminate]="isSectionPartiallySelected(sectionIndex)"
+            [disabled]="disabled"
+            (change)="onSelectAllSection(sectionIndex)"
+            class="checkbox-input">
+          <span class="checkbox-custom"></span>
+          <span class="section-title-text">{{ section.title }}</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Permission Table -->
+    <div class="permission-table-content">
+      <table class="permission-table-table">
+        <!-- Table Header -->
+        <thead>
+          <tr>
+            <th class="feature-column">{{ 'PERMISSION_TABLE.FEATURE' | translate }}</th>
+            <th class="permission-column" *ngIf="hasPermissionType(sectionIndex, 'view')">
+              <label class="column-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="isColumnSelected(sectionIndex, 'view')"
+                  [indeterminate]="isColumnPartiallySelected(sectionIndex, 'view')"
+                  [disabled]="disabled"
+                  (change)="onSelectAllColumn(sectionIndex, 'view')"
+                  class="checkbox-input">
+                <span class="checkbox-custom"></span>
+                <span class="column-title">{{ 'PERMISSION_TABLE.VIEW' | translate }}</span>
+              </label>
+            </th>
+            <th class="permission-column" *ngIf="hasPermissionType(sectionIndex, 'manage')">
+              <label class="column-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="isColumnSelected(sectionIndex, 'manage')"
+                  [indeterminate]="isColumnPartiallySelected(sectionIndex, 'manage')"
+                  [disabled]="disabled"
+                  (change)="onSelectAllColumn(sectionIndex, 'manage')"
+                  class="checkbox-input">
+                <span class="checkbox-custom"></span>
+                <span class="column-title">{{ 'PERMISSION_TABLE.MANAGE' | translate }}</span>
+              </label>
+            </th>
+            <th class="permission-column" *ngIf="hasPermissionType(sectionIndex, 'delete')">
+              <label class="column-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="isColumnSelected(sectionIndex, 'delete')"
+                  [indeterminate]="isColumnPartiallySelected(sectionIndex, 'delete')"
+                  [disabled]="disabled"
+                  (change)="onSelectAllColumn(sectionIndex, 'delete')"
+                  class="checkbox-input">
+                <span class="checkbox-custom"></span>
+                <span class="column-title">{{ 'PERMISSION_TABLE.DELETE' | translate }}</span>
+              </label>
+            </th>
+          </tr>
+        </thead>
+
+        <!-- Table Body -->
+        <tbody>
+          <tr *ngFor="let permissionKey of getPermissionKeys(section.permissions); let rowIndex = index"
+              class="permission-row">
+            <!-- Feature Column -->
+            <td class="feature-cell">
+              <div class="feature-info">
+                <div class="feature-name">{{ section.categories[permissionKey].name || permissionKey }}</div>
+                <div class="feature-description">{{ section.categories[permissionKey].description || '' }}</div>
+              </div>
+            </td>
+
+            <!-- View Permission -->
+            <td class="permission-cell" *ngIf="hasPermissionType(sectionIndex, 'view')">
+              <label class="permission-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="section.permissions[permissionKey].view"
+                  [disabled]="disabled"
+                  (change)="onPermissionChange(sectionIndex, permissionKey, 'view')"
+                  class="checkbox-input">
+                <span class="checkbox-custom"></span>
+              </label>
+            </td>
+
+            <!-- Manage Permission -->
+            <td class="permission-cell" *ngIf="hasPermissionType(sectionIndex, 'manage')">
+              <label class="permission-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="section.permissions[permissionKey].manage"
+                  [disabled]="disabled"
+                  (change)="onPermissionChange(sectionIndex, permissionKey, 'manage')"
+                  class="checkbox-input">
+                <span class="checkbox-custom"></span>
+              </label>
+            </td>
+
+            <!-- Delete Permission -->
+            <td class="permission-cell" *ngIf="hasPermissionType(sectionIndex, 'delete')">
+              <label class="permission-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="section.permissions[permissionKey].delete"
+                  [disabled]="disabled"
+                  (change)="onPermissionChange(sectionIndex, permissionKey, 'delete')"
+                  class="checkbox-input">
+                <span class="checkbox-custom"></span>
+              </label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="review-booking-container" *ngIf="!loading && bookingDetails">
+  <app-page-head [title]="'REVIEW_YOUR_BOOKINGS' | translate"></app-page-head>
+
+  <div class="page-description-container">
+    <div class="page-description">
+      <span>
+        {{ "TRIP_DATE" | translate }}:
+        {{ bookingDetails.trip_dates?.departure_date || bookingDetails.tripDate }}</span
+      >
+      <span>|</span>
+      <span> {{ "TRIP_ID" | translate }}: {{ bookingDetails.trip_id || bookingDetails.tripId }}</span>
+      <span>|</span>
+      <span>
+        {{ "TRIP_TYPE" | translate }}: {{ bookingDetails.trip_type || bookingDetails.tripType }}</span
+      >
+    </div>
+    <div class="page-trip-name">
+      <span>
+        {{ "TRIP_NAME" | translate }}: {{ bookingDetails.trip_name || bookingDetails.tripName }}</span
+      >
+    </div>
+  </div>
+
+  <div class="review-booking-content">
+    <!-- Left Column - Main Content -->
+    <div class="main-content">
+
+      <!-- Traveler Details -->
+      <div class="section-card">
+        <div class="section-header">
+          <h3>{{ 'TRAVELER_DETAILS' | translate }}</h3>
+        </div>
+
+        <div class="traveler-info">
+          <div class="traveler-name">{{ bookingDetails.traveler?.name }}</div>
+        </div>
+      </div>
+      <!-- Flights Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('flight')"
+        [booking]="booking"
+        serviceType="flight"
+        [showCorporateTag]="false"
+        titleKey="DEPARTURE_INFORMATION"
+      ></app-service-booking-card>
+
+
+    </div>
+
+    <!-- Right Column - Fare Summary & Actions -->
+    <div class="sidebar">
+      <!-- Fare Summary -->
+      <app-fars-card-details
+        [bookings]="bookingDetails?.bookings || []"
+        [baseFare]="bookingDetails?.fareSummary?.baseFare"
+        [otherServices]="bookingDetails?.fareSummary?.otherServices || []"
+        [totalTaxes]="bookingDetails?.fareSummary?.taxesAndFees || getTotalTaxes()"
+        [platformFees]="bookingDetails?.fareSummary?.platformFees || 0"
+        [discounts]="bookingDetails?.fareSummary?.discounts"
+        [totalCost]="bookingDetails?.fareSummary?.total || bookingDetails?.total_cost || 0"
+        [currency]="bookingDetails?.fareSummary?.currency || bookingDetails?.currency || 'SAR'"
+        [status]="bookingDetails?.status"
+        [formatCurrency]="formatCurrency.bind(this)"
+        [getBookingTypeLabel]="getBookingTypeLabel.bind(this)"
+        [showActionButtons]="false"
+      ></app-fars-card-details>
+
+      <!-- Gift Card Section -->
+      <div class="gift-card-section">
+        <label class="gift-card-label">{{ 'GIFT_CARD' | translate }}</label>
+        <div class="gift-card-input-group">
+          <app-input-text
+            [(ngModel)]="giftCardCode"
+            [placeholder]="'ENTER_GIFT_CARD_CODE' | translate"
+            [readonly]="giftCardVerified"
+            [ngModelOptions]="{standalone: true}"
+          ></app-input-text>
+          <app-custom-btn
+            *ngIf="!giftCardVerified"
+            [text]="'VERIFY' | translate"
+            [variant]="'primary'"
+            (buttonClick)="onVerifyGiftCard()"
+            [customClass]="'verify-btn'"
+          ></app-custom-btn>
+          <app-custom-btn
+            *ngIf="giftCardVerified"
+            [text]="'VERIFIED' | translate"
+            [variant]="'primary'"
+            [disabled]="true"
+            [customClass]="'verified-btn'"
+          ></app-custom-btn>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <app-custom-btn
+          [text]="'BOOK_NOW' | translate"
+          [variant]="'primary'"
+          (buttonClick)="onBookNow()"
+          [customClass]="'book-now-btn'"
+        ></app-custom-btn>
+        <app-custom-btn
+          [text]="'SUBMIT_FOR_APPROVAL' | translate"
+          [variant]="'secondary'"
+          (buttonClick)="onSubmitForApproval()"
+          [customClass]="'submit-approval-btn'"
+        ></app-custom-btn>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <div class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>{{ 'LOADING_BOOKING_DETAILS' | translate }}</p>
+  </div>
+</div>

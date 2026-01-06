@@ -1,0 +1,170 @@
+<div class="demo-container">
+  <div class="demo-header">
+    <h1>Shared Input Components Demo</h1>
+    <p>This demonstrates all the available shared input components with their features</p>
+  </div>
+
+  <form [formGroup]="demoForm" (ngSubmit)="onSubmit()" class="demo-form">
+    <div class="form-section">
+      <h2>Personal Information</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text
+            label="First Name"
+            placeholder="Enter your first name"
+            [required]="true"
+            [errorMessage]="getFieldError('firstName')"
+            [showError]="shouldShowError('firstName')"
+            formControlName="firstName"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            label="Last Name"
+            placeholder="Enter your last name"
+            [required]="true"
+            [errorMessage]="getFieldError('lastName')"
+            [showError]="shouldShowError('lastName')"
+            formControlName="lastName"
+          ></app-input-text>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text
+            label="Email Address"
+            type="email"
+            placeholder="Enter your email"
+            [required]="true"
+            [errorMessage]="getFieldError('email')"
+            [showError]="shouldShowError('email')"
+            formControlName="email"
+            icon="fas fa-envelope"
+            iconPosition="left"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-phone-input
+            label="Phone Number"
+            placeholder="Enter your phone number"
+            [required]="true"
+            [errorMessage]="getFieldError('phone')"
+            [showError]="shouldShowError('phone')"
+            formControlName="phone"
+          ></app-phone-input>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input
+            label="Country"
+            placeholder="Select your country"
+            [required]="true"
+            [options]="countryOptions"
+            [errorMessage]="getFieldError('country')"
+            [showError]="shouldShowError('country')"
+            formControlName="country"
+            [clearable]="true"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            label="Role"
+            placeholder="Select your role"
+            [required]="true"
+            [options]="roleOptions"
+            [errorMessage]="getFieldError('role')"
+            [showError]="shouldShowError('role')"
+            formControlName="role"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-date-input
+            label="Birth Date"
+            placeholder="Select your birth date"
+            [required]="true"
+            [errorMessage]="getFieldError('birthDate')"
+            [showError]="shouldShowError('birthDate')"
+            formControlName="birthDate"
+            [maxDate]="today.toISOString()"
+            [showCalendarIcon]="true"
+          ></app-date-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            label="Password"
+            type="password"
+            placeholder="Enter your password"
+            [required]="true"
+            [errorMessage]="getFieldError('password')"
+            [showError]="shouldShowError('password')"
+            formControlName="password"
+            [minLength]="8"
+            icon="fas fa-lock"
+            iconPosition="left"
+            helpText="Minimum 8 characters required"
+          ></app-input-text>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <app-textarea-input
+          label="Description"
+          placeholder="Tell us about yourself..."
+          [required]="true"
+          [rows]="4"
+          [maxLength]="500"
+          [showCharacterCount]="true"
+          [errorMessage]="getFieldError('description')"
+          [showError]="shouldShowError('description')"
+          formControlName="description"
+          helpText="Provide a brief description about yourself"
+        ></app-textarea-input>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="submit-btn" [disabled]="demoForm.invalid">
+        Submit Form
+      </button>
+      <button type="button" class="reset-btn" (click)="demoForm.reset()">
+        Reset Form
+      </button>
+    </div>
+  </form>
+
+  <div class="demo-info">
+    <h3>Features Demonstrated:</h3>
+    <ul>
+      <li><strong>Text Input:</strong> Basic text, email, password with icons and validation</li>
+      <li><strong>Phone Input:</strong> Country code selection with searchable dropdown</li>
+      <li><strong>Select Input:</strong> Single and multiple selection with <strong>optional search functionality</strong></li>
+      <li><strong>Textarea Input:</strong> Multi-line text with character count</li>
+      <li><strong>Date Input:</strong> Various date formats with calendar icon</li>
+      <li><strong>Form Validation:</strong> Required fields, email format, minimum length</li>
+      <li><strong>Error Handling:</strong> Dynamic error messages and styling</li>
+      <li><strong>Search & Filter:</strong> Type to search through options in select dropdowns</li>
+      <li><strong>Responsive Design:</strong> Mobile-friendly layouts with enhanced mobile dropdowns</li>
+    </ul>
+
+    <h4>New Search Features:</h4>
+    <ul>
+      <li><strong>Optional Search:</strong> Set <code>[searchable]="true"</code> to enable search</li>
+      <li><strong>Real-time Filtering:</strong> Options are filtered as you type</li>
+      <li><strong>Enhanced UX:</strong> Better mobile experience with full-screen dropdowns</li>
+      <li><strong>Keyboard Navigation:</strong> Full keyboard support for accessibility</li>
+    </ul>
+  </div>
+</div>

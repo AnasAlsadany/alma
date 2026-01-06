@@ -1,0 +1,57 @@
+.identity-proof-section {
+  position: relative;
+
+}
+.identity-proof-header{
+  display: flex;
+  justify-content: flex-end;
+}
+.identity-proof-container{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.toggle-field {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.radio-field {
+  grid-column: 1 / -1;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.remove-btn {
+  background: red;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+/* Field Error Messages */
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field-error::before {
+  content: "⚠";
+  font-size: 14px;
+}

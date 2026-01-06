@@ -1,0 +1,45 @@
+<section class="py-5">
+  <div class="position-relative">
+    <h2 class="fw-medium mb-2 fs-4">
+      {{ "TRENDING_DESTINATIONS.TITLE" | translate }}
+    </h2>
+
+    <p class="small mb-4">{{ "TRENDING_DESTINATIONS.SUBTITLE" | translate }}</p>
+
+    <div class="row g-4 position-relative">
+      <swiper-container
+        navigation="true"
+        slides-per-view="4"
+        space-between="16"
+        loop="true"
+        breakpoints='{
+    "576": { "slidesPerView": 1 },
+    "992": { "slidesPerView": 3 },
+    "1200": { "slidesPerView": 4 }
+  }'
+      >
+        @for ( item of categories; track item.id) {
+
+        <swiper-slide (click)="onSelect(item)">
+          <div
+            class="category-card position-relative overflow-hidden rounded-4 cursor-pointer"
+          >
+            <img
+              [src]="item.image"
+              [alt]="item.title"
+              class="w-100 category-image"
+            />
+
+            <div class="overlay"></div>
+
+            <div class="category-title">
+              {{ item.title }}
+            </div>
+          </div>
+        </swiper-slide>
+
+        }
+      </swiper-container>
+    </div>
+  </div>
+</section>

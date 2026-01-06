@@ -1,0 +1,58 @@
+/* Light <-> Dark inversion */
+.card {
+  background-color: var(--main-bg) !important;
+  border-color: var(--secondary-border-color) !important;
+}
+
+.text-main-text {
+  color: var(--secoundary-text);
+}
+
+.text-muted-text {
+  color: var(--forth-text);
+}
+
+.table-light {
+  background-color: var(--main-bg) !important;
+}
+
+.text-danger {
+  color: var(--third-bg) !important;
+}
+
+.text-fifth-text{
+  color: var(--main-text);
+}
+
+
+
+
+.text-size{
+  font-size: 14px;
+}
+
+.text-main-color{
+  color: var(--user-theme-color) !important;
+}
+
+
+:host ::ng-deep .table-color thead,
+:host ::ng-deep .table-color thead * {
+  background-color: var(--muted-bg) !important;
+  border-color: var(--main-border) !important;
+  color: var(--secoundary-text) !important;
+}
+
+:host ::ng-deep .table-color tbody,
+:host ::ng-deep .table-color tbody * {
+  background-color: var(--main-bg) !important;
+}
+
+:host ::ng-deep .table-color tbody td:first-child {
+  color: var(--secoundary-text) !important;
+}
+
+
+.table-responsive{
+  border:1px solid  var(--main-border) !important;
+}

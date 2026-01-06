@@ -1,0 +1,25 @@
+{
+  "service": "excursion",
+  "metrics": {
+    "totalBookings": 123,
+    "totalRevenue": 4000,
+    "totalUsers": 89,
+    "growthRate": 16.7
+  },
+  "recentBookings": [
+    {
+      "id": "EX1001",
+      "customer": "Jane Smith",
+      "amount": 320,
+      "date": "2024-01-06",
+      "status": "Confirmed"
+    },
+    {
+      "id": "EX1002",
+      "customer": "Mike Johnson",
+      "amount": 280,
+      "date": "2024-01-05",
+      "status": "Pending"
+    }
+  ]
+}

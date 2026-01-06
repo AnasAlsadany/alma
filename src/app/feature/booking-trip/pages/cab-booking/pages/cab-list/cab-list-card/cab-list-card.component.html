@@ -1,0 +1,227 @@
+<div class="cabs-list-container">
+  <!-- Recommended Section -->
+  @if (recommendedCabs().length > 0) {
+    <h2 class="section-title">{{ 'CAB_BOOKING.RECOMMENDED' | translate }}</h2>
+    <div class="cabs-list">
+      @for (cab of recommendedCabs(); track cab.id) {
+      <div class="cab-card">
+        <!-- Cab Image -->
+         <div class="head-img-info">
+            <div class="cab-image">
+          <img [src]="cab.image || 'assets/FakeImage/Cab model.svg'" [alt]="cab.model" />
+        </div>
+        <div class="info-header">
+
+          <div class="header-left">
+            <div class="d-flex gap-2">
+            <h3 class="cab-type">{{ cab.type }}</h3>
+            <div class="rating-row">
+              <span class="rating-value">{{ cab.rating }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="10.8" height="10.3" fill="#EF4137" class="bi bi-star-fill" viewBox="0 0 16 16">
+                <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+              </svg>
+            </div></div>
+            <div class="model-text">{{ cab.model }}</div>
+          </div>
+
+          <!-- Price Section -->
+          <div class="header-right">
+            <div class="price-wrapper">
+              <i class="fa-solid fa-flag price-flag"></i>
+              <span class="price-val">SAR {{ cab.price }}</span>
+            </div>
+            @if (cab.refundable) {
+              <span class="refundable-text">{{ 'CAB_BOOKING.REFUNDABLE' | translate }}</span>
+            } @else {
+              <span class="non-refundable-text">{{ 'CAB_BOOKING.NON_REFUNDABLE' | translate }}</span>
+            }
+          </div>
+        </div>
+         </div>
+
+
+        <!-- Cab Details -->
+        <div class="cab-info">
+          <!-- Top Section: Type, Rating & Model -->
+
+
+          <!-- Divider -->
+          <div class="card-divider"></div>
+
+          <!-- Specifications Section -->
+          <div class="specifications-row">
+            <div class="spec-item">
+              <span>{{ cab.seats }} {{ 'CAB_BOOKING.SEAT' | translate }}</span>
+            </div>
+            <div class="spec-divider">|</div>
+            <div class="spec-item">
+              <span>{{ cab.bags }} {{ 'CAB_BOOKING.BAG' | translate }}</span>
+            </div>
+            <div class="spec-divider">|</div>
+            <div class="spec-item">
+              <span>{{ cab.fuelType }}</span>
+            </div>
+            <div class="spec-divider">|</div>
+
+            <div class="cancellation-policy">
+              <span class="bullet">•</span>
+              <span> {{ 'CAB_BOOKING.FREE_CANCELLATION_TILL' | translate }} <span class="cancellation-day">{{ cab.cancellationPolicy }} {{ 'CAB_BOOKING.DAYS' | translate }}</span>  </span>
+            </div>
+            <!-- Footer: Actions -->
+          <div class="info-footer">
+            <div class="actions-wrapper">
+              <button class="btn-icon share-btn">
+                <img src="assets/icons/ic_share.svg" alt="share" width="20" height="20">
+              </button>
+              <button class="btn-book" (click)="onBookNow(cab.id)">{{ 'CAB_BOOKING.BOOK_NOW' | translate }}</button>
+            </div>
+          </div>
+
+          </div>
+
+
+          <!-- Corporate Fare Banner -->
+          @if (cab.hasCorporateFare) {
+            <div class="corporate-fare-banner">
+              <span>{{ cab.corporateFareMessage || ('CAB_BOOKING.CORPORATE_FARE_MSG' | translate) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  }
+
+  <!-- Other Section -->
+  @if (otherCabs().length > 0) {
+    <div class="other-section-header ">
+      <h2 class="section-title">{{ 'CAB_BOOKING.OTHER' | translate }}</h2>
+      <div class="show-options">
+        <app-checkbox-input
+          [label]="'CAB_BOOKING.SHOW_OPTIONS' | translate"
+          [(ngModel)]="showOptions">
+        </app-checkbox-input>
+      </div>
+    </div>
+    <div class="cabs-list">
+      @for (cab of paginatedOtherCabs(); track cab.id) {
+        <div class="cab-card">
+          <!-- Cab Image -->
+           <div class="head-img-info">
+              <div class="cab-image">
+            <img [src]="cab.image || 'assets/FakeImage/Cab model.svg'" [alt]="cab.model" />
+          </div>
+          <div class="info-header">
+
+            <div class="header-left">
+              <div class="d-flex gap-2">
+              <h3 class="cab-type">{{ cab.type }}</h3>
+              <div class="rating-row">
+                <span class="rating-value">{{ cab.rating }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="10.8" height="10.3" fill="#EF4137" class="bi bi-star-fill" viewBox="0 0 16 16">
+                  <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                </svg>
+              </div></div>
+              <div class="model-text">{{ cab.model }}</div>
+            </div>
+
+            <!-- Price Section -->
+            <div class="header-right">
+              <div class="price-wrapper">
+                <i class="fa-solid fa-flag price-flag"></i>
+                <span class="price-val">SAR {{ cab.price }}</span>
+              </div>
+              @if (cab.refundable) {
+                <span class="refundable-text">{{ 'CAB_BOOKING.REFUNDABLE' | translate }}</span>
+              } @else {
+                <span class="non-refundable-text">{{ 'CAB_BOOKING.NON_REFUNDABLE' | translate }}</span>
+              }
+            </div>
+          </div>
+           </div>
+
+
+          <!-- Cab Details -->
+          <div class="cab-info">
+            <!-- Top Section: Type, Rating & Model -->
+
+
+            <!-- Divider -->
+            <div class="card-divider"></div>
+
+            <!-- Specifications Section -->
+            <div class="specifications-row">
+              <div class="spec-item">
+                <span>{{ cab.seats }} {{ 'CAB_BOOKING.SEAT' | translate }}</span>
+              </div>
+              <div class="spec-divider">|</div>
+              <div class="spec-item">
+                <span>{{ cab.bags }} {{ 'CAB_BOOKING.BAG' | translate }}</span>
+              </div>
+              <div class="spec-divider">|</div>
+              <div class="spec-item">
+                <span>{{ cab.fuelType }}</span>
+              </div>
+              <div class="spec-divider">|</div>
+
+              <div class="cancellation-policy">
+                <span class="bullet">•</span>
+                <span> {{ 'CAB_BOOKING.FREE_CANCELLATION_TILL' | translate }} <span class="cancellation-day">{{ cab.cancellationPolicy }} {{ 'CAB_BOOKING.DAYS' | translate }}</span>  </span>
+              </div>
+              <!-- Footer: Actions -->
+            <div class="info-footer">
+              <div class="actions-wrapper">
+                <button class="btn-icon share-btn">
+                  <img src="assets/icons/ic_share.svg" alt="share" width="20" height="20">
+                </button>
+                <button class="btn-book" (click)="onBookNow(cab.id)">{{ 'CAB_BOOKING.BOOK_NOW' | translate }}</button>
+              </div>
+            </div>
+
+            </div>
+
+
+            <!-- Corporate Fare Banner -->
+            @if (cab.hasCorporateFare) {
+              <div class="corporate-fare-banner">
+              <span>{{ cab.corporateFareMessage || ('CAB_BOOKING.CORPORATE_FARE_MSG' | translate) }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Pagination -->
+  @if (showPagination()) {
+    <div class="pagination-container">
+      <div class="pagination-controls">
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === 1"
+          (click)="onPageChange(currentPage() - 1)"
+          title="Previous page">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        @for (page of getPageNumbers(); track $index) {
+          <button
+            class="pagination-btn page-number"
+            [class.active]="page === currentPage()"
+            (click)="onPageChange(page)">
+            {{ page }}
+          </button>
+        }
+
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === totalPages()"
+          (click)="onPageChange(currentPage() + 1)"
+          title="Next page">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  }
+</div>

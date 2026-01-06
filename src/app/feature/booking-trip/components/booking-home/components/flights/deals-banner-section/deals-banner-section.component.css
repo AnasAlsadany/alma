@@ -1,0 +1,49 @@
+.promo-card {
+  height: 260px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-3px);
+  border-color: #ddd !important;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.gradient-overlay {
+  opacity: 0.45;
+  transition: opacity .3s ease;
+}
+
+.promo-card:hover .gradient-overlay {
+  opacity: 0.7;
+}
+
+.badge-tag {
+  background-image: url("../../../../../../../../../public/assets/icons/Subtract2.svg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: black;
+    width: 52%;
+  letter-spacing: 1px;
+  margin-bottom: 5rem;
+}
+
+
+.theme-main-text{
+    color: var(--main-text);
+}
+
+.theme-secondary-text{
+    color: var(--secoundary-text);
+}
+
+.theme-main-bg{
+    background-color: var(--user-theme-color);
+}
+
+

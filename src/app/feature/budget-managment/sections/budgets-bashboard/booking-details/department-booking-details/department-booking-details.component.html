@@ -1,0 +1,61 @@
+<div class="table-container-booking-details">
+  <!-- Controls Section -->
+  <div class="table-controls">
+    <div class="left-controls">
+      <div class="page-size-selector">
+        <span class="control-label">{{ "SHOW" | translate }}</span>
+        <app-select-input
+          [ngModel]="pageSize()"
+          (ngModelChange)="onPageSizeChange($event)"
+          [options]="pageSizeOptions"
+          [customStyle]="true"
+        ></app-select-input>
+        <span class="control-label">{{ "ENTRIES" | translate }}</span>
+      </div>
+    </div>
+
+    <div class="right-controls">
+      <div class="search-container">
+        <app-input-text
+          [ngModel]="searchTerm()"
+          (ngModelChange)="searchTerm.set($event)"
+          (valueChange)="onSearch()"
+          [placeholder]="'SEARCH' | translate"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+        ></app-input-text>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-container">
+    <div *ngIf="!loading(); else loadingTemplate">
+      <app-custom-table
+        [data]="budgetData()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="tableConfig()"
+        [loading]="loading()"
+        (tableAction)="onTableAction($event)"
+      >
+      </app-custom-table>
+    </div>
+
+    <ng-template #loadingTemplate>
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p>{{ "LOADING_BUDGET_DATA" | translate }}</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Pagination Section -->
+  <app-pagination
+    *ngIf="!loading() && budgetData().length > 0"
+    [paginationData]="paginationData()"
+    [showInfo]="true"
+    [showControls]="true"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
+</div>

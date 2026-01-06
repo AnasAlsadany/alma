@@ -1,0 +1,18 @@
+<section>
+  <app-page-head [title]="'CHAT' | translate"></app-page-head>
+
+  <div class="chat-type">
+    <button routerLinkActive="active" [routerLink]="['platform-chat']" class="chat-type-btn">
+      {{ "CHAT" | translate }}
+    </button>
+    <button
+      routerLinkActive="active"
+      [routerLink]="['whatsapp']"
+      class="chat-type-btn"
+    >
+      {{ "Whatsapp" | translate }}
+    </button>
+  </div>
+
+  <router-outlet></router-outlet>
+</section>

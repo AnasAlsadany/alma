@@ -1,0 +1,13 @@
+<div class="edit-staff-feature">
+
+
+
+  <!-- Edit Form -->
+  <div *ngIf="staff && !loading && !error" class="edit-form-container">
+    <app-create-staff
+      #createStaffComponent
+      [staffToEdit]="staff"
+      (staffUpdated)="onStaffUpdated()"
+    ></app-create-staff>
+  </div>
+</div>

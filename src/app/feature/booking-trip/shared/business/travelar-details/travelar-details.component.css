@@ -1,0 +1,212 @@
+/* Traveler Details */
+.traveler-details {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Header Section */
+.td-header-section {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	margin-bottom: 8px;
+}
+
+.td-header-icon {
+	flex: 0 0 40px;
+	width: 40px;
+	height: 40px;
+}
+
+.td-header-icon-img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: contain;
+}
+
+.td-header-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.td-heading {
+	font-size: 16px;
+	margin: 0;
+	color: var(--secoundary-text);
+	font-weight: 600;
+}
+
+.td-subtitle {
+	font-size: 14px;
+	margin: 0;
+	color: var(--main-text);
+	opacity: 0.85;
+}
+
+/* Card Container */
+.td-card {
+	background: var(--main-bg);
+	border-radius: 16px;
+	border: 1px solid var(--main-border);
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+/* Traveler Section */
+.td-traveler-section {
+	overflow: hidden;
+}
+
+
+
+.bg-theme-card{
+  background-color: var(--card-bg) !important;
+}
+
+.td-traveler-header {
+	padding: 16px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+  border-radius: 12px;
+  margin: 8px 0px;
+	transition: background-color 0.2s ease;
+  background-color: var(--card-bg) !important;
+}
+
+
+
+/* Checkbox Input Wrapper */
+.td-checkbox-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	width: 100%;
+}
+
+.td-checkbox-input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: auto;
+	cursor: pointer;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	z-index: 1;
+}
+
+.td-checkbox-custom {
+	width: 15px;
+	height: 15px;
+	border: 2px solid var(--main-border);
+	border-radius: 4px;
+	position: relative;
+	flex-shrink: 0;
+	transition: all 0.2s ease;
+	background-color: var(--main-bg);
+  border-radius: 50%;
+}
+
+.td-checkbox-custom.checked {
+	border-color: var(--user-theme-color);
+	background-color: var(--user-theme-color);
+}
+
+.td-checkbox-custom.checked::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) rotate(45deg);
+	width: 5px;
+	height: 10px;
+	border: solid white;
+	border-width: 0 2px 2px 0;
+}
+
+.td-traveler-label {
+	font-size: 16px;
+	color: var(--secoundary-text);
+	font-weight: 500;
+	flex: 1;
+}
+
+/* Form Wrapper with Slide Animation */
+.td-traveler-form-wrapper {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+	padding: 0 0;
+}
+
+.td-traveler-form-wrapper.expanded {
+	max-height: 3000px;
+	padding: 20px 0;
+	border-top: 1px solid var(--main-border);
+	margin-top: 12px;
+}
+
+.td-traveler-form-content {
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+}
+
+.td-traveler-form-wrapper.expanded .td-traveler-form-content {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Add Traveler Button */
+.td-add {
+	padding-top: 12px;
+	margin-top: 8px;
+}
+
+.td-add-btn {
+	background: transparent;
+	border: none;
+	color: var(--user-theme-color, #d32f2f);
+	text-decoration: none;
+	font-weight: 500;
+	font-size: 14px;
+	padding: 0;
+	cursor: pointer;
+	text-decoration: underline;
+
+}
+
+
+
+/* Responsive */
+@media (max-width: 480px) {
+	.td-card {
+		padding: 14px;
+	}
+
+	.td-header-icon {
+		flex-basis: 36px;
+		width: 36px;
+		height: 36px;
+	}
+
+	.td-heading {
+		font-size: 16px !important;
+	}
+
+	.td-subtitle {
+		font-size: 13px;
+	}
+
+	.td-traveler-form-wrapper.expanded {
+		padding: 16px 0;
+	}
+}
+

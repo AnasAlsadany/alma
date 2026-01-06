@@ -1,0 +1,88 @@
+@if (visible) {
+<div class="view-request-backdrop" (click)="onClose()">
+  <div class="view-request-container" (click)="$event.stopPropagation()">
+    <div class="view-request-header">
+      <div class="title">
+        <span>{{ 'VIEW_REQUEST' | translate }}</span>
+        <span>{{ 'REQUESTED_BY_DESCRIPTION' | translate }}</span>
+      </div>
+      <button (click)="onClose()">
+        <i class="fas fa-close"></i>
+      </button>
+    </div>
+    <div class="view-request-body">
+      <!-- Request Details Table -->
+      <div class="view-request-body-item">
+        <app-custom-table
+          [data]="data()"
+          [columns]="columns()"
+          [actions]="actions()"
+          [config]="config()"
+        ></app-custom-table>
+      </div>
+
+      <!-- Select Passenger(s) Section -->
+      <div class="view-request-section">
+        <h3 class="section-title">{{ 'SELECT_PASSENGER' | translate }}</h3>
+        <div class="checkbox-list">
+          @for (passenger of passengers(); track passenger.id) {
+          <div class="checkbox-item">
+            <app-checkbox-input
+              [label]="passenger.name"
+              [ngModel]="passenger.selected"
+              [disabled]="true"
+            ></app-checkbox-input>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Refund Sector Section -->
+      <div class="view-request-section">
+        <h3 class="section-title">{{ 'REFUND_SECTOR' | translate }}</h3>
+        <div class="checkbox-list">
+          @for (sector of refundSectors(); track sector.id) {
+          <div class="checkbox-item">
+            <app-checkbox-input
+              [label]="sector.sector"
+              [ngModel]="sector.selected"
+              [disabled]="true"
+
+            ></app-checkbox-input>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Remark Section -->
+      <div class="view-request-section">
+        <h3 class="section-title">
+          {{ 'REMARK' | translate }} <span class="required">*</span>
+        </h3>
+        <app-textarea-input
+          [ngModel]="remark()"
+          [placeholder]="'ENTER_REMARK' | translate"
+          [rows]="4"
+          [readonly]="true"
+        ></app-textarea-input>
+      </div>
+
+      <!-- TMC Remarks Section -->
+      <div class="view-request-section">
+        <h3 class="section-title">{{ 'TMC_REMARKS' | translate }}</h3>
+        <div class="tmc-remark-subsection">
+          <h4 class="subsection-title">
+            {{ 'REMARK' | translate }} <span class="required">*</span>
+          </h4>
+          <app-textarea-input
+            [ngModel]="tmcRemark()"
+            [placeholder]="'ENTER_TMC_REMARK' | translate"
+            [rows]="4"
+            [readonly]="true"
+          ></app-textarea-input>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,42 @@
+.visa-form{
+  position: relative;
+
+}
+.visa-container{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.visa-item{
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+.remove-btn {
+  position: absolute;
+  right: 0;
+  top: -12px;
+  color: var(--svg-color);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+/* Field Error Messages */
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field-error::before {
+  content: "⚠";
+  font-size: 14px;
+}

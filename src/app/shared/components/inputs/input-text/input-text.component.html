@@ -1,0 +1,49 @@
+<div class="input-container">
+  <!-- Label -->
+  <label *ngIf="label" class="input-label" [for]="'input-' + label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Input Field -->
+  <div class="input-wrapper" [class.has-icon]="icon">
+    <!-- Left Icon -->
+    <i *ngIf="icon && iconPosition === 'left'" class="input-icon input-icon-left" [class]="icon"></i>
+
+    <input
+      [id]="'input-' + label"
+      [type]="type"
+      [placeholder]="placeholder"
+      [attr.maxlength]="maxLength"
+      [attr.minlength]="minLength"
+      [pattern]="pattern"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [class]="inputClasses"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      [attr.aria-describedby]="helpText ? 'help-' + label : null"
+      [attr.aria-invalid]="hasError"
+      [style.padding]="padding"
+    />
+
+    <!-- Right Icon -->
+    <i *ngIf="icon && iconPosition === 'right'" class="input-icon input-icon-right" [class]="icon"></i>
+
+    <!-- Right action slot (e.g., eye icon button) -->
+    <div class="right-slot">
+      <ng-content select="[slot='right-icon']"></ng-content>
+    </div>
+  </div>
+
+  <!-- Help Text -->
+  <div *ngIf="helpText" class="help-text" [id]="'help-' + label">
+    {{ helpText }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="hasError" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+</div>

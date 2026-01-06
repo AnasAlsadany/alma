@@ -1,0 +1,17 @@
+@if (open())
+{
+  <div class="dialog-overlay" (click)="closeDialog()">
+
+    <div class="dialog-card" 
+         [style.width]="width()" 
+         [style.height]="height()"
+         (click)="$event.stopPropagation()">
+      <div class="dialog-header">
+        <button class="close-btn" (click)="closeDialog()">×</button>
+      </div>
+
+      <ng-content></ng-content>
+    </div>
+
+  </div>
+}

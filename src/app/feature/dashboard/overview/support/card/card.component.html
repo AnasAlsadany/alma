@@ -1,0 +1,42 @@
+<div class="support-container">
+  <h3 class="support-title">Support</h3>
+  <div class="support-content">
+    <app-custom-card
+      [title]="'Concierge Total Request'"
+      [value]="data.support.conciergeTotalRequest"
+      [trend]="data.support.growthRate"
+      [timePeriod]="timePeriod"
+      [trendType]="data.support.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-headset'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Concierge Response Time'"
+      [value]="data.support.conciergeResponseTime"
+      [trend]="data.support.growthRate"
+      [timePeriod]="timePeriod"
+      [trendType]="data.support.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Concierge Closed Request'"
+        [value]="data.support.conciergeClosedRequest"
+      [trend]="data.support.conciergeClosedRequest"
+      [timePeriod]="timePeriod"
+      [trendType]="data.support.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-headset'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Modification'"
+      [value]="data.support.modification"
+      [trend]="data.support.modification"
+      [timePeriod]="timePeriod"
+      [trendType]="data.support.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="
+        data.support.growthRate > 0
+          ? 'fas fa-arrow-trend-up'
+          : 'fas fa-arrow-trend-down'
+      "
+    ></app-custom-card>
+  </div>
+</div>
+

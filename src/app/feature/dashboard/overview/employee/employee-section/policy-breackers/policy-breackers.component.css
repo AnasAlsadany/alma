@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure the custom table shows full content without scroll */
+::ng-deep .custom-table {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Remove any fixed heights and scroll from table body */
+::ng-deep .table-body {
+  height: auto !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Ensure table rows are fully visible */
+::ng-deep .table-row {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Hide unnecessary table features for better performance */
+::ng-deep .table-header {
+  display: none;
+}
+
+::ng-deep .table-search {
+  display: none;
+}
+
+::ng-deep .table-bulk-actions {
+  display: none;
+}
+
+::ng-deep .table-pagination {
+  display: none;
+}

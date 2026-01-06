@@ -1,0 +1,21 @@
+.booking-container,
+.adoption-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.booking-container{
+  margin-bottom: 24px;
+}
+
+.booking-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--main-text);
+}
+
+.booking-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}

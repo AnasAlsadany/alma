@@ -1,0 +1,238 @@
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass">
+    <h3>{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="payment-options">
+    <div class="corporate-wallet-option">
+      <label class="wallet-label">
+        <input
+          type="checkbox"
+          [checked]="useCorporateWallet"
+          (change)="onCorporateWalletToggle($any($event.target).checked)" />
+        <div class="wallet-info">
+          <span class="wallet-text">{{ 'CORPORATE_WALLET' | translate }}</span>
+          <span class="wallet-balance">{{ 'BALANCE' | translate }}: {{
+            getFormattedCurrency(corporateWalletBalance, currency) }}</span>
+          <i class="fas fa-wallet wallet-icon"></i>
+        </div>
+      </label>
+    </div>
+
+    <div class="payment-container">
+      <!-- Left Sidebar - Payment Methods -->
+      <div class="payment-methods-sidebar">
+        <button
+          type="button"
+          class="payment-tab"
+          [class.active]="selectedPaymentMethod === 'apple-pay'"
+          (click)="onPaymentMethodSelect('apple-pay')">
+          {{ 'APPLE_PAY' | translate }}
+        </button>
+        <button
+          type="button"
+          class="payment-tab"
+          [class.active]="selectedPaymentMethod === 'cards'"
+          (click)="onPaymentMethodSelect('cards')">
+          {{ 'CARDS' | translate }}
+        </button>
+        <button
+          type="button"
+          class="payment-tab"
+          [class.active]="selectedPaymentMethod === 'net-banking'"
+          (click)="onPaymentMethodSelect('net-banking')">
+          {{ 'NET_BANKING' | translate }}
+        </button>
+        <button
+          type="button"
+          class="payment-tab"
+          [class.active]="selectedPaymentMethod === 'madapay'"
+          (click)="onPaymentMethodSelect('madapay')">
+          {{ 'MADA_PAY' | translate }}
+        </button>
+      </div>
+
+      <!-- Right Content - Payment Method Forms -->
+      <div class="payment-content">
+
+        <!-- Card Details Form -->
+        <div class="payment-method-form"
+          *ngIf="selectedPaymentMethod === 'cards'">
+          <h4 class="content-title">{{ 'CARDS' | translate }}</h4>
+          <div class="card-type-selection">
+            <label class="card-type-option"
+              [class.selected]="selectedCardType === 'company'">
+              <input
+                type="radio"
+                name="cardType"
+                value="company"
+                [checked]="selectedCardType === 'company'"
+                (change)="onCardTypeSelect('company')" />
+              @if (!personal) {
+              <div class="card-type-chip">
+                <span class="card-type-name">{{ 'COMPANY_CARD' | translate
+                  }}</span>
+                <small class="card-type-hint">{{ 'VISA_MASTERCARD' | translate
+                  }}</small>
+              </div>
+              }
+            </label>
+
+            <label class="card-type-option"
+              [class.selected]="selectedCardType === 'cta'">
+              <input
+                type="radio"
+                name="cardType"
+                value="cta"
+                [checked]="selectedCardType === 'cta'"
+                (change)="onCardTypeSelect('cta')" />
+              <div class="card-type-chip">
+                <span class="card-type-name">{{ 'CTA_CARD' | translate }}</span>
+                <small class="card-type-hint">{{ 'VISA_MASTERCARD' | translate
+                  }}</small>
+              </div>
+            </label>
+
+            <label class="card-type-option"
+              [class.selected]="selectedCardType === 'personal'">
+              <input
+                type="radio"
+                name="cardType"
+                value="personal"
+                [checked]="selectedCardType === 'personal'"
+                (change)="onCardTypeSelect('personal')" />
+              <div class="card-type-chip">
+                <span class="card-type-name">{{ 'CREDIT_DEBIT_CARD' | translate
+                  }}</span>
+                <small class="card-type-hint">{{ 'ADD_PERSONAL_CARD' | translate
+                  }}</small>
+              </div>
+            </label>
+          </div>
+
+          <form [formGroup]="cardForm" class="card-form"
+            (ngSubmit)="onSubmitCardForm()">
+            <div class="form-row">
+              <app-input-text
+                [label]="'PROXY_NAME' | translate"
+                [placeholder]="'ENTER_NAME' | translate"
+                [required]="true"
+                [type]="'text'"
+                formControlName="proxyName"
+                [errorMessage]="getProxyNameError() | translate"
+                [showError]="shouldShowError(proxyName)"></app-input-text>
+
+              <app-input-text
+                [label]="'CARD_NUMBER' | translate"
+                [placeholder]="'ENTER_CARD_NUMBER' | translate"
+                [required]="true"
+                [type]="'text'"
+                [maxLength]="19"
+                formControlName="cardNumber"
+                [errorMessage]="getCardNumberError() | translate"
+                [showError]="shouldShowError(cardNumber)"></app-input-text>
+            </div>
+
+            <div class="form-row">
+              <app-input-text
+                [label]="'EXPIRY_MONTH' | translate"
+                placeholder="MM/YYYY"
+                [required]="true"
+                [type]="'text'"
+                [maxLength]="7"
+                formControlName="expiryMonth"
+                [errorMessage]="getExpiryMonthError() | translate"
+                [showError]="shouldShowError(expiryMonth)"></app-input-text>
+
+              <app-input-text
+                [label]="'CVV' | translate"
+                [placeholder]="'ENTER_CVV' | translate"
+                [required]="true"
+                [type]="'text'"
+                [maxLength]="4"
+                formControlName="cvv"
+                [errorMessage]="getCvvError() | translate"
+                [showError]="shouldShowError(cvv)"></app-input-text>
+            </div>
+          </form>
+        </div>
+
+        <!-- Net Banking Form -->
+        <div class="payment-method-form"
+          *ngIf="selectedPaymentMethod === 'net-banking'">
+          <h4 class="content-title">{{ "NET_BANKING" | translate }}</h4>
+          <h5 class="section-title">{{ "POPULAR_BANKS" | translate }}</h5>
+          <div class="banks-list">
+            <label
+              *ngFor="let bank of popularBanks"
+              class="bank-option"
+              [class.selected]="selectedBank === bank.key">
+              <input
+                type="radio"
+                name="bank"
+                [value]="bank.key"
+                [(ngModel)]="selectedBank"
+                [ngModelOptions]="{standalone: true}" />
+              <div class="bank-content">
+                <div class="bank-logo-placeholder">
+                  <span>{{ bank.abbreviation || bank.name.charAt(0) }}</span>
+                </div>
+                <span class="bank-name">{{ bank.name }}</span>
+                <span class="bank-abbreviation" *ngIf="bank.abbreviation">({{
+                  bank.abbreviation }})</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Apple Pay Form -->
+        <div class="payment-method-form"
+          *ngIf="selectedPaymentMethod === 'apple-pay'">
+          <h4 class="content-title">{{ "APPLE_PAY" | translate }}</h4>
+          <h5 class="section-title">{{ "CONTINUE_WITH_APPLE_PAY" | translate
+            }}</h5>
+
+          <ul class="benefits-list">
+            <li>{{ "SECURE_ENCRYPTED_TRANSACTIONS" | translate }}</li>
+            <li>{{ "WORKS_INSTANTLY_APPLE_DEVICES" | translate }}</li>
+          </ul>
+
+          <div class="apple-pay-button-wrapper">
+            <button type="button" class="apple-pay-button"
+              (click)="onApplePayClick()">
+              <svg class="apple-logo" width="18" height="22" viewBox="0 0 18 22"
+                fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M13.901 3.754c-1.488 1.352-3.582 1.752-5.477 1.598-.247-2.091.656-4.088 2.077-5.337C11.887-.294 13.8-.008 13.9 3.754zM14.429 5.17c-1.9-.156-3.528.729-4.678.729-1.18 0-3.028-.893-4.995-.867-2.04.026-3.927 1.186-4.98 3.017-2.127 3.687-.543 9.132 1.528 12.122 1.014 1.479 2.219 3.14 3.807 3.078 1.528-.062 2.1-.984 3.943-.984 1.823 0 2.344.984 3.942.953 1.629-.031 2.695-1.479 3.678-2.976 1.16-1.693 1.637-3.333 1.663-3.417-.036-.01-3.21-1.234-3.245-4.897-.031-3.103 2.535-4.591 2.655-4.678-1.45-2.114-3.703-2.35-4.493-2.391z"
+                  fill="white" />
+              </svg>
+              <span>{{ "PAY" | translate }}</span>
+            </button>
+          </div>
+
+          <div class="warning-message">
+            <div class="warning-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <p class="warning-text">{{ "APPLE_PAY_WARNING" | translate }}</p>
+          </div>
+        </div>
+
+        <!-- Mada Pay Form -->
+        <div class="payment-method-form"
+          *ngIf="selectedPaymentMethod === 'madapay'">
+          <h4 class="content-title">{{ "MADA_PAY" | translate }}</h4>
+          <h5 class="section-title">{{ "CONTINUE_WITH_MADA_PAY" | translate
+            }}</h5>
+
+          <div class="mada-pay-button-wrapper">
+            <button type="button" class="mada-pay-button"
+              (click)="onMadaPayClick()">
+              <span>{{ "PAY_WITH_MADA" | translate }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

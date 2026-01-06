@@ -1,0 +1,195 @@
+<div class="identity-proof-section">
+  <div class="section-header-identity">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.IDENTITY_PROOF' | translate }}</h3>
+    </div>
+  <form [formGroup]="identityProofForm">
+    <div formArrayName="identityProofs" class="identity-proof-container">
+      <div
+        *ngFor="let identityProof of identityProofsArray.controls; let i = index"
+        [formGroupName]="i"
+        class="identity-proof-item"
+      >
+        <div class="identity-proof-header">
+          <!-- <h4 class="identity-proof-title">Identity Document {{ i + 1 }}</h4> -->
+          <button
+            *ngIf="identityProofsArray.length > 1"
+            type="button"
+            class="remove-btn"
+            (click)="removeIdentityProof(i)"
+          >
+            {{ 'MENU.CORPORATE.REMOVE' | translate }}
+          </button>
+
+        </div>
+
+        <div class="form-grid">
+
+
+          <!-- Name -->
+          <div class="form-field">
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_NAME' | translate"
+              formControlName="name"
+              [required]="true"
+              [label]="'STAFF.IDENTITY_NAME' | translate"
+            ></app-input-text>
+            <div *ngIf="identityProof.get('name')?.invalid && identityProof.get('name')?.touched" class="field-error">
+              {{ 'MENU.CORPORATE.NAME' | translate }} {{ 'IS_REQUIRED' | translate }}
+            </div>
+          </div>
+
+          <!-- Document Type Selection -->
+          <div class="form-field">
+            <app-input-text
+              [placeholder]="'ENTER_PASSPORT_NUMBER' | translate"
+              formControlName="documentNumber"
+              [required]="true"
+              [maxlength]="10"
+              [label]="'PASSPORT_NUMBER' | translate"
+            ></app-input-text>
+            <div *ngIf="identityProof.get('documentNumber')?.invalid && identityProof.get('documentNumber')?.touched" class="field-error">
+              {{ getFieldError('documentNumber', i) }}
+            </div>
+          </div>
+
+          <!-- Document Expiry Date (Dynamic) -->
+          <div class="form-field">
+            <app-custom-date-picker
+              [label]="('PASSPORT_EXPIRY_DATE' | translate)"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="expiryDate"
+              [label]="'PASSPORT_EXPIRY_DATE' | translate"
+            ></app-custom-date-picker>
+            <div *ngIf="identityProof.get('expiryDate')?.invalid && identityProof.get('expiryDate')?.touched" class="field-error">
+              {{ 'PASSPORT_EXPIRY_DATE' | translate }} {{ 'IS_REQUIRED' | translate }}
+            </div>
+          </div>
+
+          <!-- Document Issue Date (Dynamic) -->
+          <div class="form-field">
+            <app-custom-date-picker
+              [label]="('PASSPORT_ISSUE_DATE' | translate)"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="issueDate"
+              [label]="'PASSPORT_ISSUE_DATE' | translate"
+            ></app-custom-date-picker>
+            <div *ngIf="identityProof.get('issueDate')?.invalid && identityProof.get('issueDate')?.touched" class="field-error">
+              {{ 'PASSPORT_ISSUE_DATE' | translate }} {{ 'IS_REQUIRED' | translate }}
+            </div>
+          </div>
+
+
+
+          <!-- National ID Section (Saudi Nationals) -->
+          <div class="form-field" *ngIf="isSaudiNational(i)">
+            <app-input-text
+              [placeholder]="'STAFF.ENTER_NATIONAL_ID_NAME' | translate"
+              formControlName="nationalIdName"
+              [required]="true"
+              [label]="'NATIONAL_ID_NAME' | translate"
+            ></app-input-text>
+            <div *ngIf="identityProof.get('nationalIdName')?.invalid && identityProof.get('nationalIdName')?.touched" class="field-error">
+              {{ getFieldError('nationalIdName', i) }}
+            </div>
+          </div>
+
+          <div class="form-field" *ngIf="isSaudiNational(i)">
+            <app-input-text
+              [placeholder]="'STAFF.ENTER_NATIONAL_ID_NUMBER' | translate"
+              formControlName="nationalIdNumber"
+              [required]="true"
+              [label]="'NATIONAL_ID_NUMBER' | translate"
+            ></app-input-text>
+            <div *ngIf="identityProof.get('nationalIdNumber')?.invalid && identityProof.get('nationalIdNumber')?.touched" class="field-error">
+              {{ getFieldError('nationalIdNumber', i) }}
+            </div>
+          </div>
+
+          <div class="form-field" *ngIf="isSaudiNational(i)">
+            <app-custom-date-picker
+              [label]="'STAFF.NATIONAL_ID_EXPIRY_DATE' | translate"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="nationalIdExpiryDate"
+              [label]="'NATIONAL_ID_EXPIRY_DATE' | translate"
+            ></app-custom-date-picker>
+            <div *ngIf="identityProof.get('nationalIdExpiryDate')?.invalid && identityProof.get('nationalIdExpiryDate')?.touched" class="field-error">
+              {{ getFieldError('nationalIdExpiryDate', i) }}
+            </div>
+          </div>
+
+          <div class="form-field" *ngIf="isSaudiNational(i)">
+            <app-custom-date-picker
+              [label]="'STAFF.NATIONAL_ID_ISSUE_DATE' | translate"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="nationalIdIssueDate"
+              [label]="'NATIONAL_ID_ISSUE_DATE' | translate"
+            ></app-custom-date-picker>
+            <div *ngIf="identityProof.get('nationalIdIssueDate')?.invalid && identityProof.get('nationalIdIssueDate')?.touched" class="field-error">
+              {{ getFieldError('nationalIdIssueDate', i) }}
+            </div>
+          </div>
+
+          <!-- Iqama Section (Non-Saudi Nationals) -->
+          <div class="form-field" *ngIf="!isSaudiNational(i)">
+            <app-input-text
+              [placeholder]="'STAFF.ENTER_IQAMA_NAME' | translate"
+              formControlName="iqamaName"
+              [required]="true"
+              [label]="'IQAMA_NAME' | translate"
+            ></app-input-text>
+            <div *ngIf="identityProof.get('iqamaName')?.invalid && identityProof.get('iqamaName')?.touched" class="field-error">
+              {{ getFieldError('iqamaName', i) }}
+            </div>
+          </div>
+
+          <div class="form-field" *ngIf="!isSaudiNational(i)">
+            <app-input-text
+              [placeholder]="'STAFF.ENTER_IQAMA_NUMBER' | translate"
+              formControlName="iqamaNumber"
+              [required]="true"
+              [label]="'IQAMA_NUMBER' | translate"
+            ></app-input-text>
+            <div *ngIf="identityProof.get('iqamaNumber')?.invalid && identityProof.get('iqamaNumber')?.touched" class="field-error">
+              {{ getFieldError('iqamaNumber', i) }}
+            </div>
+          </div>
+
+          <div class="form-field" *ngIf="!isSaudiNational(i)">
+            <app-custom-date-picker
+              [label]="'STAFF.IQAMA_EXPIRY_DATE' | translate"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="iqamaExpiryDate"
+              [label]="'IQAMA_EXPIRY_DATE' | translate"
+            ></app-custom-date-picker>
+            <div *ngIf="identityProof.get('iqamaExpiryDate')?.invalid && identityProof.get('iqamaExpiryDate')?.touched" class="field-error">
+              {{ getFieldError('iqamaExpiryDate', i) }}
+            </div>
+          </div>
+
+          <div class="form-field" *ngIf="!isSaudiNational(i)">
+            <app-custom-date-picker
+              [label]="'STAFF.IQAMA_ISSUE_DATE' | translate"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="iqamaIssueDate"
+              [label]="'IQAMA_ISSUE_DATE' | translate"
+            ></app-custom-date-picker>
+            <div *ngIf="identityProof.get('iqamaIssueDate')?.invalid && identityProof.get('iqamaIssueDate')?.touched" class="field-error">
+              {{ getFieldError('iqamaIssueDate', i) }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Add More Link -->
+  <!-- <div class="add-more-section">
+    <button class="add-more-btn" (click)="onAddMore()">{{ 'MENU.CORPORATE.ADD_MORE' | translate }}</button>
+  </div> -->
+</div>

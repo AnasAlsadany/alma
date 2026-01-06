@@ -1,0 +1,117 @@
+<div class="employee-list">
+  <!-- Custom Filters -->
+  <div class="filters">
+    <div class="show-items-dropdown">
+      <!-- Show Items Dropdown -->
+      <div class="filter-group ">
+        <label class="filter-label">{{ "TABLE.SHOW" | translate }}</label>
+        <app-select-input
+          [ngModel]="itemsPerPage()"
+          (ngModelChange)="onPageSizeChange($event)"
+          [options]="pageSizeOptions"
+          [customStyle]="true"
+        ></app-select-input>
+        <span class="control-label">{{ "ENTRIES" | translate }}</span>
+      </div>
+    </div>
+    <div class="show-bulk-actions-dropdown">
+      <!-- Bulk Actions Dropdown -->
+      <div class="filter-group">
+        <app-select-input
+          [options]="bulkActionOptions()"
+          [placeholder]="'TABLE.SELECT_ACTION' | translate"
+          [customStyle]="true"
+          [clearable]="false"
+          [ngModel]="null"
+          (ngModelChange)="onBulkActionSelect($event)"
+        ></app-select-input>
+      </div>
+
+      <div class="filter-group">
+        <app-select-input
+          [ngModel]="selectedRole()"
+          (ngModelChange)="onRoleChange($event)"
+          [options]="roleOptions()"
+          [customStyle]="true"
+          [placeholder]="'ALL_ROLES' | translate"
+        ></app-select-input>
+      </div>
+
+      <div class="filter-group">
+        <app-select-input
+          [ngModel]="selectedStatus()"
+          (ngModelChange)="onStatusChange($event)"
+          [options]="statusOptions()"
+          [customStyle]="true"
+          [placeholder]="'ALL_STATUS' | translate"
+        ></app-select-input>
+      </div>
+
+      <div class="filter-group">
+        <app-input-text
+          [ngModel]="searchTerm()"
+          (ngModelChange)="onSearchChange($event)"
+          [placeholder]="'SEARCH_PLACEHOLDER' | translate"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+        ></app-input-text>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="employees-grid" *ngIf="!loading() && employees().length > 0">
+    <app-custom-table
+      [data]="employees()"
+      [columns]="columns"
+      [actions]="actions"
+      [config]="config"
+      [useExternalFilters]="false"
+      (rowClick)="onRowClick($event)"
+      (rowSelect)="onRowSelect($event)"
+      (sortChange)="onSortChange($event)"
+      (bulkAction)="onBulkAction($event)"
+    >
+    </app-custom-table>
+
+    <!-- Custom Pagination -->
+    <app-pagination
+      [paginationData]="paginationData()"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPaginationPageChange($event)"
+    ></app-pagination>
+  </div>
+
+  <app-no-data
+  *ngIf="!loading() && employees().length === 0"
+  [title]="'NO_EMPLOYEES_FOUND' | translate"
+  [desc]="'NO_EMPLOYEES_FOUND_DESCRIPTION' | translate"
+  [btnText]="'ADD_EMPLOYEE_DESCRIPTION' | translate"
+  (buttonClick)="onAddEmployee()"
+  [svgComponent]="emptySvgComponent"
+  ></app-no-data>
+
+
+</div>
+
+<!-- Bulk Action Confirmation Dialog -->
+<app-confirm-card
+  *ngIf="showConfirmDialog()"
+  [showBackdrop]="true"
+  [backdropOpacity]="0.5"
+  [icon]="confirmIcon()"
+  [title]="confirmTitle()"
+  [description]="confirmDescription()"
+  [confirmText]="'CONFIRM'"
+  [cancelText]="'CANCEL'"
+  [confirmClass]="confirmClass()"
+  [cancelClass]="'btn-secondary'"
+  (backdropClick)="cancelConfirmation()"
+  (confirmClick)="onConfirmAction()"
+  (cancelClick)="cancelConfirmation()"
+>
+</app-confirm-card>

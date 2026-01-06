@@ -1,0 +1,42 @@
+.custom-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.custom-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.custom-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.custom-btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action {
+  font-size: 14px;
+}
+
+.btn-custom-theme {
+  background: transparent !important;
+  color: black;
+}
+
+
+

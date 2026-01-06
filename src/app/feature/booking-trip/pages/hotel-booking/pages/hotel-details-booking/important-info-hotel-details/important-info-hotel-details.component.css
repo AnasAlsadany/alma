@@ -1,0 +1,39 @@
+.important-info-container {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px #0000000F;
+  border: 1px solid var(--main-border);
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block: 16px;
+}
+
+.theme-text-main {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.bullet {
+  color: var(--secoundary-text);
+  font-weight: bold;
+  margin-top: 2px;
+}
+.head{
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  padding-bottom: 10px;
+}
+
+.text-theme {
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  color: var(--user-theme-color);
+}

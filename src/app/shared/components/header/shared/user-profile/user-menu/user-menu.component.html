@@ -1,0 +1,37 @@
+<section>
+  <!-- Navigation Links -->
+  <div class="menu-section">
+    <div class="menu-item" (click)="myProfile()" >
+      <span>{{ 'MENU.MY_PROFILE' | translate }}</span>
+    </div>
+    <div class="menu-item" (click)="myWallet()">
+      <span>{{ 'MENU.MY_WALLET' | translate }}</span>
+    </div>
+    <div class="menu-item" (click)="myTrips()">
+      <span>{{ 'MENU.MY_TRIPS' | translate }}</span>
+    </div>
+    <div class="menu-item" (click)="logout()">
+      <span>{{ 'MENU.LOGOUT' | translate }}</span>
+    </div>
+  </div>
+
+  <!-- Separator -->
+  <div class="separator"></div>
+
+  <div class="menu-option">
+    <!-- Theme Colors -->
+      <div class="theme-colors" *ngIf="user.role !== 'employee'">
+        <div
+          class="color-swatch"
+          *ngFor="let color of themeColors"
+          [style.background-color]="color.color"
+          [class.selected]="selectedThemeColor() === color.id"
+          (click)="selectThemeColor(color.id)"
+          [title]="color.name"
+        ></div>
+      </div>
+
+    <!-- Light/Dark Mode Toggle -->
+     <app-theme-toggle></app-theme-toggle>
+  </div>
+</section>

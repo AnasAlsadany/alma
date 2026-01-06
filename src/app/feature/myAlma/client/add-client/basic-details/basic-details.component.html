@@ -1,0 +1,9 @@
+<!-- BASIC DETAILS SECTION -->
+<div class="form-section" [formGroup]="form">
+  <h3 class="section-title">{{ "BASIC_DETAILS" | translate }}</h3>
+  <app-basic-employee-details [form]="form" [submitted]="submitted"></app-basic-employee-details>
+</div>
+
+<app-corporate-details [form]="form" [submitted]="submitted"></app-corporate-details>
+
+<app-payment-type [form]="form" [submitted]="submitted"></app-payment-type>

@@ -1,0 +1,53 @@
+.amenities-drawer-content {
+  padding: 16px;
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  background-color: var(--main-bg);
+  box-shadow: 0px 4px 12px #0000000F;
+}
+
+.amenity-section {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 16px;
+}
+
+.amenity-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+}
+
+.amenity-list {
+  list-style: none;
+  padding-left: 10px;
+  margin: 0;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main-text);
+  line-height: 1.5;
+}
+
+.bullet {
+  color: var(--main-text);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+
+::ng-deep .drawer-title {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+}

@@ -1,0 +1,49 @@
+<!-- User Profile Container -->
+<div class="user-profile-container">
+  <!-- User Profile Header -->
+  <div class="user-profile" (click)="toggleDropdown()">
+    <div class="profile-picture">
+      <img
+        *ngIf="hasProfileImage()"
+        loading="lazy"
+        [src]="profilePicture()"
+        alt="Profile"
+        (error)="onImageError($event)"
+        class="profile-image"
+      />
+      <div
+        *ngIf="!hasProfileImage()"
+        class="profile-initials"
+      >
+        {{ userInitials() }}
+      </div>
+    </div>
+    <div class="user-info">
+      <span class="user-name">{{ userName() }}</span>
+      <span class="user-role">{{ userRoleText() }}</span>
+    </div>
+    <div class="dropdown-arrow" [class.rotated]="isDropdownOpen()">
+      <svg
+        width="12"
+        height="8"
+        viewBox="0 0 12 8"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M11.5832 0.916504C11.2498 0.583171 10.7498 0.583171 10.4165 0.916504L5.99984 5.33317L1.58317 0.916504C1.24984 0.583171 0.749837 0.583171 0.416504 0.916504C0.0831706 1.24984 0.0831706 1.74984 0.416504 2.08317L5.4165 7.08317C5.58317 7.24984 5.83317 7.33317 5.99984 7.33317C6.1665 7.33317 6.4165 7.24984 6.58317 7.08317L11.5832 2.08317C11.9165 1.74984 11.9165 1.24984 11.5832 0.916504Z"
+          fill="#FF0000"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Dropdown Menu -->
+  <div
+    class="dropdown-menu"
+    *ngIf="isDropdownOpen()"
+    (clickOutside)="closeDropdown()"
+  >
+    <app-user-menu (closeMenu)="closeDropdown()"> </app-user-menu>
+  </div>
+</div>

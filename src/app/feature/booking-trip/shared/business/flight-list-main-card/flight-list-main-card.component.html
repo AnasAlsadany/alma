@@ -1,0 +1,173 @@
+<section [class.mb-5]="options.length > 1">
+  <div class="main-card mb-3  rounded-4 p-4 position-relative">
+
+    <div class="d-flex flex-wrap justify-content-between mb-4">
+
+      <!-- Airline -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Airline SVG -->
+        <div
+          class="airline-logo d-flex justify-content-center align-items-center rounded-2"
+          [style.background]="flight.airlineColor">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+            <path d="M2 12C2 12 8 8 12 12C16 16 22 12 22 12" stroke="white"
+              stroke-width="2" fill="none" />
+            <path d="M12 12L18 8" stroke="white" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="fw-bold airline-title">{{ mainFlight.airline }}</div>
+          <div class="airline-code">{{ mainFlight.airlineCode }}</div>
+        </div>
+      </div>
+
+      <!-- Times -->
+      <div class="d-flex flex-column align-items-center">
+
+        <div class="d-flex align-items-center justify-content-between mb-1">
+
+          <span class="time me-3">{{ mainFlight.departureTime }}</span>
+          <div class="progress-main d-flex align-items-center ">
+
+            <span class="bar flex-fill"></span>
+
+          </div>
+
+          <span class="time ms-3 ">
+            {{ mainFlight.arrivalTime }}
+            @if (true) {
+            <sup class="plus">+1</sup>
+            }
+          </span>
+        </div>
+
+        <div class="route small text-muted">
+          {{ mainFlight.departureCode }} - {{ mainFlight.arrivalCode }}
+        </div>
+
+      </div>
+
+      <!-- Duration -->
+      <div class="text-center">
+        <div class="duration fw-semibold">{{ mainFlight.duration }}</div>
+        <div class="stops">{{ mainFlight.stops }}</div>
+      </div>
+
+      <!-- Price -->
+      <div class="d-flex  gap-2">
+
+        <div class="text-end">
+          <div class="fw-medium price d-flex align-items-center gap-2">
+            @if (mainFlight.category === 'recommended') {
+            <i class="fa-solid fa-flag green-color"></i>
+
+            }@else {
+              <i class="fa-solid fa-flag"></i>
+            }
+
+            {{ mainFlight.currency }} {{ mainFlight.price }}
+
+            <div class="upgrade-icon">
+              <img src="./assets/icons/XMLID_90_.svg" alt="" class="w-100">
+            </div>
+          </div>
+          @if (mainFlight.category === 'recommended') {
+          <div class="upgrade">Upgraded Available</div>
+          }
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- meta -->
+    <div
+      class="d-flex justify-content-between align-items-center mb-3 small border-top border-color pt-3">
+      <div class="d-flex gap-3">
+        <span class=" theme-color-main border-end pe-2">{{ mainFlight.seatsLeft
+          }}
+          Seat Left</span>
+        <span class="fw-semibold border-end pe-2 d-flex align-items-center gap-2" [class.theme-color-main]="flight.refundable" [class.theme-color]="!flight.refundable">
+          <span class="refundable-dot"></span>
+          {{ flight.refundable ? 'Refundable' : 'Non-Refundable' }}
+        </span>
+        <span class="view-details theme-color-secondary"
+          (click)="openDetails()">{{ 'VIEW_DETAILS' | translate }}</span>
+      </div>
+
+      <div>
+        <button class="btn-share theme-color-secondary"
+          (click)="openShareDialog()">
+          <svg width="30" height="30" stroke="#666" fill="none" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+        <button class="btn select-btn"
+          (click)="goToTripDetails(flight.id)">{{ 'SELECT' | translate
+          }}</button>
+
+      </div>
+
+    </div>
+
+    <!-- Share dialog -->
+    <app-dialog [open]="shareDialogOpen" (close)="shareDialogOpen = false"
+      [width]="'600px'">
+      <app-share-dialog [flight]="flight"
+        (closeDialog)="shareDialogOpen = false"
+        (openShareItinerar)="handleOpenShareItinerar()"></app-share-dialog>
+    </app-dialog>
+
+    <!-- Full share itinerar dialog (From / To / Message) -->
+    <app-dialog [open]="shareItinerarOpen" (close)="shareItinerarOpen = false"
+      [width]="'600px'">
+      <app-share-itinerar-dialog
+        (closeDialog)="shareItinerarOpen = false"></app-share-itinerar-dialog>
+    </app-dialog>
+
+    @if (flight.perks?.length) {
+    <div class="promo text-center p-3 mb-4">
+      {{ flight.perks?.join(' ') }}
+    </div>
+    }
+
+    @if (expanded) {
+    <div class="options-grid row g-3">
+      @for(opt of options; track opt.id) {
+      <div class="col-md-4">
+        <flight-option-card [option]="opt"
+          [mainDepartureCode]="mainFlight.departureCode"
+          [mainArrivalCode]="mainFlight.arrivalCode"
+          (clickSelect)="onSelectOption($event)"></flight-option-card>
+      </div>
+      }
+    </div>
+    }
+
+    @if (options.length > 1) {
+    <div
+      class="d-flex justify-content-end toggle-btn-main">
+      <button class="toggle-btn  d-flex align-items-center gap-2"
+        (click)="toggle()">
+        @if (options.length > 10) {
+          <span>10 </span>
+        }
+        {{ expanded ? ('FLIGHT_BOOKING.HIDE_OPTIONS' | translate) :
+        ('FLIGHT_BOOKING.SHOW_OPTIONS' | translate) }}
+
+        <svg width="20" height="20"
+          [style.transform]="expanded ? 'rotate(0deg)' : 'rotate(180deg)'"
+          fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+          <path d="M5 9l5-5 5 5" />
+        </svg>
+      </button>
+    </div>
+    }
+  </div>
+</section>

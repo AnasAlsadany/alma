@@ -1,0 +1,21 @@
+<app-custom-table
+  [data]="archivedTripPurpose"
+  [columns]="columns"
+  [actions]="actions"
+  [config]="config"
+  [loading]="loading"
+></app-custom-table>
+
+<app-view-trip-purpose
+  *ngIf="showViewModal"
+  [tripPurposeData]="selectedRow"
+  (close)="closeViewModal()"
+  (edit)="onViewToEdit()"
+></app-view-trip-purpose>
+
+<app-edit-trip-purpose
+  [isVisible]="showEditModal"
+  [initialData]="selectedRow"
+  (close)="closeEditModal()"
+  (save)="onEditTripPurpose($event)"
+></app-edit-trip-purpose>

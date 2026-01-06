@@ -1,0 +1,131 @@
+<div class="visa-section">
+  <h3 class="section-title">
+    {{ "MENU.CORPORATE.ACTIVE_TRAVEL_VISAS" | translate }}
+  </h3>
+
+  <form [formGroup]="visaForm">
+    <div class="visa-container" formArrayName="visas">
+      <div
+        *ngFor="let visa of visasArray.controls; let i = index"
+        [formGroupName]="i"
+        class="visa-item"
+      >
+        <div class="form-grid visa-form">
+          <!-- Visa Type -->
+          <div class="form-field">
+            <app-select-input
+              [options]="visaTypeOptions"
+              [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="visaType"
+              [label]="'MENU.CORPORATE.VISA_TYPE' | translate"
+            ></app-select-input>
+            <div
+              *ngIf="
+                visa.get('visaType')?.invalid && visa.get('visaType')?.touched
+              "
+              class="field-error"
+            >
+              {{ "MENU.CORPORATE.VISA_TYPE" | translate }}
+              {{ "IS_REQUIRED" | translate }}
+            </div>
+          </div>
+
+          <!-- Visa Number -->
+          <div class="form-field">
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_VISA_NUMBER' | translate"
+              formControlName="visaNumber"
+              [required]="true"
+              [label]="'MENU.CORPORATE.VISA_NUMBER' | translate"
+            ></app-input-text>
+            <div
+              *ngIf="
+                visa.get('visaNumber')?.invalid &&
+                visa.get('visaNumber')?.touched
+              "
+              class="field-error"
+            >
+              {{ "MENU.CORPORATE.VISA_NUMBER" | translate }}
+              {{ "IS_REQUIRED" | translate }}
+            </div>
+          </div>
+
+          <!-- Issue Date -->
+          <div class="form-field">
+            <app-custom-date-picker
+              [label]="'MENU.CORPORATE.ISSUE_DATE' | translate"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="issueDate"
+            ></app-custom-date-picker>
+            <div
+              *ngIf="
+                visa.get('issueDate')?.invalid && visa.get('issueDate')?.touched
+              "
+              class="field-error"
+            >
+              {{ "MENU.CORPORATE.ISSUE_DATE" | translate }}
+              {{ "IS_REQUIRED" | translate }}
+            </div>
+          </div>
+
+          <!-- Expiry Date -->
+          <div class="form-field">
+            <app-custom-date-picker
+              [label]="'MENU.CORPORATE.EXPIRY_DATE' | translate"
+              [placeholder]="'SELECT_DATE' | translate"
+              [required]="true"
+              formControlName="expiryDate"
+            ></app-custom-date-picker>
+            <div
+              *ngIf="
+                visa.get('expiryDate')?.invalid &&
+                visa.get('expiryDate')?.touched
+              "
+              class="field-error"
+            >
+              {{ "MENU.CORPORATE.EXPIRY_DATE" | translate }}
+              {{ "IS_REQUIRED" | translate }}
+            </div>
+          </div>
+          <button
+            *ngIf="visasArray.length > 1"
+            type="button"
+            class="remove-btn"
+            (click)="removeVisa(i)"
+          >
+            <svg
+              width="16"
+              height="17"
+              viewBox="0 0 16 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M2.41924 4.96035C2.75435 4.93802 3.04411 5.19157 3.06645 5.52669L3.43937 11.1208C3.51223 12.2137 3.56415 12.9741 3.67811 13.5463C3.78867 14.1013 3.943 14.3951 4.16468 14.6025C4.38636 14.8098 4.68973 14.9443 5.25081 15.0177C5.82924 15.0934 6.59144 15.0946 7.68668 15.0946H8.31375C9.40899 15.0946 10.1712 15.0934 10.7496 15.0177C11.3107 14.9443 11.6141 14.8098 11.8357 14.6025C12.0574 14.3951 12.2117 14.1013 12.3223 13.5463C12.4363 12.9741 12.4882 12.2137 12.561 11.1208L12.934 5.52669C12.9563 5.19157 13.2461 4.93802 13.5812 4.96035C13.9163 4.98269 14.1698 5.27247 14.1475 5.60759L13.7717 11.2444C13.7024 12.2845 13.6464 13.1246 13.5151 13.7839C13.3785 14.4693 13.1463 15.0419 12.6666 15.4906C12.187 15.9394 11.6003 16.133 10.9074 16.2237C10.2408 16.3108 9.39886 16.3108 8.35648 16.3108H7.64395C6.60157 16.3108 5.75958 16.3108 5.09307 16.2237C4.40011 16.133 3.81345 15.9394 3.33378 15.4906C2.85412 15.0419 2.62188 14.4693 2.48535 13.7839C2.35402 13.1246 2.29802 12.2845 2.2287 11.2444L1.85293 5.60759C1.83059 5.27247 2.08414 4.98269 2.41924 4.96035Z"
+                fill="#818181"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M6.66643 0.500032L6.62921 0.500016C6.45375 0.499902 6.30087 0.499805 6.15653 0.522857C5.58629 0.613923 5.09284 0.9696 4.82613 1.4818C4.75862 1.61146 4.71037 1.75652 4.65499 1.92301L4.64322 1.95837L4.5645 2.19454C4.5491 2.24073 4.54481 2.25347 4.54108 2.26378C4.3991 2.65633 4.03096 2.92167 3.61368 2.93224C3.60271 2.93252 3.58928 2.93257 3.54059 2.93257H1.1081C0.772261 2.93257 0.5 3.20484 0.5 3.5407C0.5 3.87656 0.772261 4.14883 1.1081 4.14883H3.54754H3.56111H12.439H12.4525H14.8919C15.2277 4.14883 15.5 3.87656 15.5 3.5407C15.5 3.20484 15.2277 2.93257 14.8919 2.93257H12.4595C12.4107 2.93257 12.3974 2.93252 12.3863 2.93224C11.9691 2.92167 11.601 2.65631 11.4589 2.26377C11.4553 2.25352 11.4509 2.2405 11.4356 2.19454L11.3569 1.95837L11.345 1.92298C11.2896 1.75649 11.2414 1.61145 11.1739 1.4818C10.9072 0.9696 10.4137 0.613923 9.84349 0.522857C9.69917 0.499805 9.54633 0.499902 9.37087 0.500016L9.33357 0.500032H6.66643ZM5.68477 2.67751C5.65293 2.76553 5.61591 2.85066 5.57415 2.93257H10.4259C10.3841 2.85066 10.3472 2.76555 10.3153 2.67752L10.2839 2.58562L10.203 2.34299C10.1291 2.12121 10.1121 2.07598 10.0952 2.04356C10.0063 1.87282 9.84179 1.75426 9.65173 1.72391C9.61565 1.71814 9.56733 1.7163 9.33357 1.7163H6.66643C6.43267 1.7163 6.38443 1.71814 6.34831 1.72391C6.15824 1.75426 5.99375 1.87282 5.90484 2.04356C5.88796 2.07598 5.87094 2.12122 5.79701 2.34299L5.7161 2.58577C5.70392 2.62232 5.69443 2.65078 5.68477 2.67751Z"
+                fill="#818181"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Add More Link -->
+  <div class="add-more-section">
+    <button class="add-more-btn add-more-link" (click)="onAddMore()">
+      {{ "MENU.CORPORATE.ADD_MORE" | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+{
+  "TRAVEL_OPTIONS": {
+    "TITLE": "More travel options",
+    "SUBTITLE": "Budget-friendly hotels for Every Destination",
+    "TABS": {
+      "STAR": "Hotels by star rating",
+      "CITIES": "Popular cities",
+      "INTL": "Top international destinations",
+      "DOMESTIC": "Top domestic destinations"
+    }
+  }
+}

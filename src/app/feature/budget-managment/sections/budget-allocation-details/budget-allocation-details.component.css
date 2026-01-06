@@ -1,0 +1,143 @@
+.department-allocation-details-container{
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.department-allocation-header{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+::ng-deep app-page-head p {
+  display: none;
+}
+.budget-allocation-card {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+  padding: 20px;
+}
+
+.allocation-section{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--svg-color);
+  color: var(--main-text);
+}
+
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.field-value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.4;
+}
+
+.amount-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--main-text);
+}
+
+.budget-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.employees-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.employee-card {
+  background: var(--secondary-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  transition: box-shadow 0.2s ease;
+}
+
+.employee-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.employee-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-text);
+  margin-bottom: 8px;
+}
+
+.employee-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.employee-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .budget-allocation-details-container {
+    padding: 16px;
+  }
+
+  .budget-allocation-card {
+    padding: 16px;
+  }
+
+  .budget-details-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .employee-details {
+    gap: 6px;
+  }
+}

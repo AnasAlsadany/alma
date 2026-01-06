@@ -1,0 +1,110 @@
+<div class="client-details-container">
+  
+
+  <!-- Client Details Content -->
+  <div
+    *ngIf="clientDetails() && !loading() && !error()"
+    class="details-container"
+  >
+    <!-- Basic Details Section -->
+    <div *ngIf="clientDetails()?.basicDetails">
+      <app-basic-details
+        details
+        [clientDetails]="clientDetails()"
+      ></app-basic-details>
+    </div>
+
+    <hr />
+    <!-- Corporate Details Section -->
+    <div *ngIf="clientDetails()?.corporateDetails">
+      <app-corporate-details-image
+        [clientDetails]="clientDetails()!.corporateDetails.logo"
+      ></app-corporate-details-image>
+
+      <hr />
+      <app-corporate-details
+        *ngIf="clientDetails()?.corporateDetails"
+        [clientDetails]="clientDetails()!.corporateDetails"
+      ></app-corporate-details>
+    </div>
+
+    <hr
+      *ngIf="
+        clientDetails()?.groupDetails &&
+        clientDetails()!.groupDetails.length > 0
+      "
+    />
+
+    <!-- Group Details Section -->
+    <div *ngIf="clientDetails()?.groupDetails">
+      <app-group-details
+        *ngIf="clientDetails()!.groupDetails.length > 0"
+        [clientDetails]="clientDetails()!.groupDetails"
+      ></app-group-details>
+    </div>
+
+    <hr
+      *ngIf="
+        clientDetails()?.paymentTypes &&
+        (clientDetails()!.paymentTypes.default.length > 0 ||
+          clientDetails()!.paymentTypes.exception.length > 0)
+      "
+    />
+
+    <!-- Payment Type Section -->
+    <div *ngIf="clientDetails()?.paymentTypes">
+      <app-payment-type
+        *ngIf="
+          clientDetails()!.paymentTypes.default.length > 0 ||
+          clientDetails()!.paymentTypes.exception.length > 0
+        "
+        [clientDetails]="clientDetails()!.paymentTypes"
+      ></app-payment-type>
+    </div>
+
+    <hr
+      *ngIf="
+        clientDetails()?.services &&
+        clientDetails()!.services.default.length > 0
+      "
+    />
+
+    <!-- Services Section -->
+    <div *ngIf="clientDetails()?.services">
+      <app-services
+        *ngIf="clientDetails()!.services.default.length > 0"
+        [clientDetails]="clientDetails()!.services"
+      ></app-services>
+    </div>
+
+    <hr
+      *ngIf="
+        clientDetails()?.autoTicketing &&
+        clientDetails()!.autoTicketing.providers.length > 0
+      "
+    />
+
+    <!-- Auto Ticketing Section -->
+    <div *ngIf="clientDetails()?.autoTicketing">
+      <app-auto-ticketing
+        *ngIf="clientDetails()!.autoTicketing.providers.length > 0"
+        [clientDetails]="clientDetails()!.autoTicketing"
+      ></app-auto-ticketing>
+    </div>
+
+    <hr
+      *ngIf="
+        clientDetails()?.notepadEntriesInGDS &&
+        clientDetails()!.notepadEntriesInGDS.length > 0
+      "
+    />
+
+    <!-- Notepad Entries Section -->
+    <div *ngIf="clientDetails()?.notepadEntriesInGDS">
+      <app-notepad-details
+        *ngIf="clientDetails()!.notepadEntriesInGDS.length > 0"
+        [clientDetails]="clientDetails()!.notepadEntriesInGDS"
+      ></app-notepad-details>
+    </div>
+  </div>
+</div>

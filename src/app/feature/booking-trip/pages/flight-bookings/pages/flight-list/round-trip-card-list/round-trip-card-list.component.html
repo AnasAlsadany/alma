@@ -1,0 +1,156 @@
+  <div class="round-trip-card position-relative mb-3">
+  <div class="row gx-3 card-header-top align-items-center ">
+    <div class="col-md-6"><span class="segment-label">Departure</span>, {{ cardData.departure.date }}</div>
+    <div class="col-md-3"><span class="segment-label">Return</span>, {{ cardData.return.date }}</div>
+
+      <div class="col-md-3 price ms-auto d-flex flex-column align-items-end">
+        <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-flag price-icon"></i>
+      <span class="price-amount">{{ cardData.price }}</span>
+      @if (cardData.upgradeAvailable) {
+      <img src="/assets/icons/XMLID_90_.svg" alt="upgrade" class="upgrade-icon">
+      }
+      </div>
+      @if (cardData.upgradeAvailable) {
+      <div class="update">Upgrade Available</div>
+      }
+    </div>
+  </div>
+  <div class="card-header">
+
+    <!-- Departure Section -->
+    <div class="flight-segment">
+      <div class="flight-row">
+        <div class="airline-info">
+          <div class="airline-logo">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+              <path d="M2 12C2 12 8 8 12 12C16 16 22 12 22 12" stroke="white" stroke-width="2" fill="none" />
+              <path d="M12 12L18 8" stroke="white" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="airline-title">{{ cardData.departure.airline }}</div>
+            <div class="airline-code">{{ cardData.departure.airlineCode }}</div>
+          </div>
+        </div>
+        <div class="flight-timeline">
+          <div class="time-row">
+            <span class="time">{{ cardData.departure.departureTime }}</span>
+            <div class="progress-bar"></div>
+            <span class="time">{{ cardData.departure.arrivalTime }}</span>
+          </div>
+          <div class="route-text">{{ cardData.departure.route }}</div>
+        </div>
+        <div class="flight-meta">
+          <div class="duration">{{ cardData.departure.duration }}</div>
+          <div class="stops">{{ cardData.departure.stops }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Return Section -->
+    <div class="flight-segment">
+      <div class="flight-row">
+        <div class="airline-info">
+          <div class="airline-logo">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+              <path d="M2 12C2 12 8 8 12 12C16 16 22 12 22 12" stroke="white" stroke-width="2" fill="none" />
+              <path d="M12 12L18 8" stroke="white" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="airline-title">{{ cardData.return.airline }}</div>
+            @if (cardData.return.badges && cardData.return.badges.length > 0) {
+            <div class="airline-badges">
+              @for (badge of cardData.return.badges; track badge) {
+              <span class="badge">{{ badge }}</span>
+              }
+            </div>
+            } @else {
+            <div class="airline-code">{{ cardData.return.airlineCode || '' }}</div>
+            }
+          </div>
+        </div>
+        <div class="flight-timeline">
+          <div class="time-row">
+            <span class="time">{{ cardData.return.departureTime }}</span>
+            <div class="progress-bar"></div>
+            <span class="time">{{ cardData.return.arrivalTime }}</span>
+          </div>
+          <div class="route-text">{{ cardData.return.route }}</div>
+        </div>
+        <div class="flight-meta">
+          <div class="duration">{{ cardData.return.duration }}</div>
+          <div class="stops">{{ cardData.return.stops }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="card-footer">
+    <div class="footer-left">
+      <span class="seats-info">{{ cardData.seatsLeft }} Seats Left</span>
+      <span class="refundable-status" [class.refundable]="cardData.refundable" [class.non-refundable]="!cardData.refundable">
+        <span class="status-dot"></span>
+        {{ cardData.refundable ? 'Refundable' : 'Non-Refundable' }}
+      </span>
+      <span class="view-details" (click)="onViewDetails()">{{ 'VIEW_DETAILS' | translate }}</span>
+    </div>
+    <div class="footer-right">
+      <button class="btn-share" (click)="onShare()">
+        <svg width="30" height="30" stroke="#666" fill="none" stroke-width="2" stroke-linecap="round">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      </button>
+      <button class="btn-select" (click)="onSelect()">{{ 'SELECT' | translate }}</button>
+    </div>
+  </div>
+
+  <!-- Corporate Message -->
+  @if (cardData.corporateMessage) {
+  <div class="corporate-message text-center p-2 mb-4">
+    {{ cardData.corporateMessage }}
+  </div>
+  }
+
+  <!-- Options Grid (Expandable) - بعد الـ card فقط -->
+  @if (expanded) {
+  <div class="options-grid row g-3">
+    @for(opt of options; track opt.id) {
+    <div class="col-md-4">
+      <flight-option-card
+        [option]="opt"
+        [mainDepartureCode]="mainDepartureCode"
+        [mainArrivalCode]="mainArrivalCode"
+        (clickSelect)="onSelectOption($event)">
+      </flight-option-card>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- Toggle Button - نفس موضع flight-list-main-card -->
+  @if (options.length > 1) {
+  <div class="d-flex justify-content-end toggle-btn-main">
+    <button class="toggle-btn d-flex align-items-center gap-2" (click)="toggle()">
+      @if (options.length > 10) {
+        <span>10 </span>
+      }
+      {{ expanded ? ('FLIGHT_BOOKING.HIDE_OPTIONS' | translate) : ('FLIGHT_BOOKING.SHOW_OPTIONS' | translate) }}
+      <svg width="20" height="20"
+        [style.transform]="expanded ? 'rotate(0deg)' : 'rotate(180deg)'"
+        fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+        <path d="M5 9l5-5 5 5" />
+      </svg>
+    </button>
+  </div>
+  }
+</div>
+
+
+

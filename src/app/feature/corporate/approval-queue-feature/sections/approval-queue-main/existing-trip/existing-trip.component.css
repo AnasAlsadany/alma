@@ -1,0 +1,274 @@
+.existing-trip-container {
+  min-height: 100vh;
+}
+
+/* Trips List */
+.trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Trip Card */
+.trip-card {
+  background: var(--forth-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px;
+}
+
+.trip-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.trip-detail-icon {
+  cursor: pointer;
+  color: var(--user-theme-color);
+  font-size: 18px;
+}
+
+.trip-detail-icon:hover {
+  opacity: 0.8;
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trip-badge.existing-badge {
+  background: #FFF3E0;
+  color: #F57C00;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-text {
+  text-transform: uppercase;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trip-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.right-side,
+.left-side {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.trip-image {
+  min-width: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  border-radius: 8px;
+}
+
+.trip-image i {
+  font-size: 24px;
+  color: var(--user-theme-color);
+}
+
+.trip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.top {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.trip-type {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.trip-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.left-side .trip-info {
+  align-items: flex-end;
+  gap: 0;
+}
+
+.requester {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+.requester-role {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+/* Trip Details */
+.trip-details {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  text-transform: capitalize;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  word-break: break-word;
+}
+
+/* Card Footer */
+.card-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.btn-action-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.download-btn {
+  min-width: 160px;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-spinner i {
+  font-size: 48px;
+  color: var(--user-theme-color);
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner p {
+  font-size: 16px;
+  color: var(--main-text);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .existing-trip-container {
+    padding: 16px;
+  }
+
+  .trip-details {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-action-container {
+    width: 100%;
+  }
+
+  .download-btn {
+    width: 100%;
+  }
+
+  .trip-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.download-ticket-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--user-theme-color);
+  cursor: pointer;
+  text-decoration: underline;
+
+}

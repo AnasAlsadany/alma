@@ -1,0 +1,89 @@
+<div class="edit-preferences-container">
+  <div class="edit-preferences-header">
+    <span>Edit Preferences</span>
+  </div>
+
+  <form [formGroup]="preferencesForm" (ngSubmit)="updatePreferences()" class="preferences-form">
+    <div class="form-group">
+      <app-select-input
+        label="Seat preferences"
+        placeholder="Select seat preference"
+        [required]="true"
+        [options]="seatPreferencesOptions"
+        [clearable]="true"
+        [searchable]="true"
+        [customStyle]="true"
+        [errorMessage]="getErrorMessage('seatPreferences')"
+        [showError]="hasError('seatPreferences')"
+        formControlName="seatPreferences"
+      ></app-select-input>
+    </div>
+
+    <div class="form-group">
+      <app-select-input
+        label="Meal"
+        placeholder="Select meal preference"
+        [required]="true"
+        [options]="mealOptions"
+        [clearable]="true"
+        [searchable]="true"
+        [customStyle]="true"
+        [errorMessage]="getErrorMessage('meal')"
+        [showError]="hasError('meal')"
+        formControlName="meal"
+      ></app-select-input>
+    </div>
+
+    <div class="form-group">
+      <label for="frequentFlyerNumber" class="required">Frequent flyer number</label>
+      <input
+        type="text"
+        id="frequentFlyerNumber"
+        formControlName="frequentFlyerNumber"
+        class="form-input"
+        placeholder="Enter frequent flyer number"
+      >
+      <div *ngIf="hasError('frequentFlyerNumber')" class="error-message">
+        {{ getErrorMessage('frequentFlyerNumber') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <app-select-input
+        label="Frequent flyer airlines"
+        placeholder="Select airline"
+        [required]="true"
+        [options]="frequentFlyerAirlinesOptions"
+        [clearable]="true"
+        [searchable]="true"
+        [customStyle]="true"
+        [errorMessage]="getErrorMessage('frequentFlyerAirlines')"
+        [showError]="hasError('frequentFlyerAirlines')"
+        formControlName="frequentFlyerAirlines"
+      ></app-select-input>
+    </div>
+
+    <div class="toggle-group">
+      <div class="toggle-item">
+        <label for="travelAlerts" class="toggle-label">Travel alerts</label>
+        <div class="toggle-switch"  (click)="toggle(1)">
+
+          <span [class]="originalDetails().travelAlerts?'toggle-slider checked':'toggle-slider'"></span>
+        </div>
+      </div>
+
+      <div class="toggle-item">
+        <label for="allBillingEntities" class="toggle-label">All billing entities</label>
+        <div class="toggle-switch" (click)="toggle(2)">
+
+          <span [class]="originalDetails().allBillingEntities?'toggle-slider checked':'toggle-slider'" ></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="cancelEditAction()">CANCEL</button>
+      <button type="submit" class="btn-update" [disabled]="preferencesForm.invalid">UPDATE</button>
+    </div>
+  </form>
+</div>

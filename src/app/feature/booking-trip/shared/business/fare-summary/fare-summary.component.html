@@ -1,0 +1,208 @@
+<div class="fare-summary-container">
+
+
+
+  <div [class]="cardClass()">
+    <h3>{{ titleKey() | translate }}</h3>
+
+    <div class="fare-breakdown">
+      <!-- Base Fare -->
+      @if (baseFareItems().length > 0) {
+      <div class="fare-section">
+        <div class="section-title">
+          {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.BASE_FARE" | translate }}
+        </div>
+
+        @for (item of baseFareItems(); track item.name) {
+        <div class="fare-item">
+          <span class="item-name">{{ item.name | uppercase | translate }}</span>
+          <span class="item-amount">
+            {{ item.amount | currency : currency() }}
+          </span>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Other Services -->
+      @if (otherServices().length > 0) {
+      <div class="fare-section">
+        <div class="section-title">
+          {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.OTHER_SERVICES" | translate }}
+        </div>
+
+        @for (service of otherServices(); track service.name) {
+        <div class="fare-item">
+          <span class="item-name">{{ service.name | translate }}</span>
+          <span class="item-amount">
+            {{ service.amount | currency : currency() }}
+          </span>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Discounts -->
+      @if (discounts().amount > 0) {
+      <div class="fare-section">
+        <div class="fare-item discount">
+          {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.DISCOUNTS" | translate }} ({{
+            discounts().percentage
+          }}%)
+          <span class="item-amount">
+            -{{ discounts().amount | currency : currency() }}
+          </span>
+        </div>
+      </div>
+      }
+
+      <!-- Total -->
+      <div class="fare-total">
+        <span class="total-label">{{
+          "FLIGHT_BOOKING.FARE_SUMMARY_OGB.TOTAL_FARE" | translate
+        }}</span>
+        <span class="total-amount">
+          {{ totalCost() | currency : currency() }}
+        </span>
+      </div>
+
+    <!-- Step 1: Details -->
+
+      @if (currentStep() === 1) {
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.CONTINUE' | translate"
+          [variant]="'primary'"
+          (buttonClick)="onContinue()"
+          [customClass]="'book-btn'"
+        ></app-custom-btn>
+      }
+    <!-- Step 2: Seats -->
+
+      @if (currentStep() === 2) {
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.CONTINUE' | translate"
+          [variant]="'primary'"
+          (buttonClick)="onContinue()"
+          [customClass]="'book-btn'"
+        ></app-custom-btn>
+
+      }
+
+
+
+
+    </div>
+  </div>
+
+
+
+
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+
+
+
+
+
+    <!-- Step 3: Confirmation -->
+    @if (currentStep() === 3) {
+    <app-custom-btn
+      [text]="
+        'FLIGHT_BOOKING.FARE_SUMMARY_OGB.CONTINUE_TO_CHECKOUT' | translate
+      "
+      [variant]="'primary'"
+      (buttonClick)="onCheckout()"
+      [customClass]="'book-btn'"
+    ></app-custom-btn>
+    <app-custom-btn
+      [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.PROCESSING_HOLD' | translate"
+      variant="secondary"
+      (buttonClick)="onBook()"
+      [customClass]="'book-btn'"
+    >
+    </app-custom-btn>
+    }
+
+    <!-- Step 4: Payment -->
+    @if (currentStep() === 4) {
+      @if (requiresApproval()) {
+          <section class="gift-card-section mb-4">
+            <h2>{{ 'FLIGHT_BOOKING.FARE_SUMMARY_OGB.GIFT_CARD' | translate }}</h2>
+
+
+      <div class="position-relative w-100 gift-card-wrapper">
+        <input
+          type="text"
+          aria-label="Gift Card Code"
+          class="form-control gift-card-input"
+        />
+
+    <div class="gift-card-btn-wrapper">
+      <app-custom-btn
+        [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.VERIFIED' | translate"
+        [variant]="'primary'"
+        (buttonClick)="onBook()"
+        customClass="py-1 px-3"
+></app-custom-btn>
+    </div>
+  </div>
+</section>
+
+
+
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.BOOK_NOW' | translate"
+          [variant]="'primary'"
+          (buttonClick)="onBook()"
+          [customClass]="'book-btn'"
+        ></app-custom-btn>
+
+
+        <app-custom-btn
+      [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.SUBMIT_FOR_APPROVAL' | translate"
+      variant="secondary"
+      (buttonClick)="onSubmitApproval()"
+      [customClass]="'submit-btn'"
+    >
+    </app-custom-btn>
+
+
+      } @else {
+
+    <section class="gift-card-section mb-4">
+      <h2 class="fw-bold fs-5 text-dark mb-3">
+        {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.GIFT_CARD" | translate }}
+      </h2>
+
+      <div class="position-relative w-100 gift-card-wrapper">
+        <input
+          type="text"
+          aria-label="Gift Card Code"
+          class="form-control gift-card-input"
+        />
+
+    <div class="gift-card-btn-wrapper">
+      <app-custom-btn
+        [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.VERIFIED' | translate"
+        [variant]="'primary'"
+        (buttonClick)="onBook()"
+customClass="py-1 px-3"      ></app-custom-btn>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+    <app-custom-btn
+      [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.BOOK_NOW' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onBook()"
+      [customClass]="'book-btn'"
+    ></app-custom-btn>
+    } }
+  </div>
+</div>
+

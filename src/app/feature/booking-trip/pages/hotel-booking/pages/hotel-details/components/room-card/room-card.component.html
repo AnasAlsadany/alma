@@ -1,0 +1,70 @@
+<div class="room-card">
+  <!-- Left Column Wrapper -->
+  <div class="left-column">
+    <!-- Image -->
+    <div class="room-image">
+      <img [src]="room().image" [alt]="room().name">
+      <div class="image-gallery-icon">
+        <i class="fa-solid fa-chevron-left"></i>
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="room-details-left">
+      <h4 class="room-title">{{ room().name }}</h4>
+      <div class="features-list">
+        @for (feature of room().features; track feature) {
+          <div class="feature-item">
+            <i class="fa-solid fa-check feature-check"></i>
+            <span>{{ feature }}</span>
+          </div>
+        }
+      </div>
+      <a href="#" class="details-link" (click)="openDrawer(); $event.preventDefault()">{{ 'HOTEL_DETAILS.ROOM_DETAILS' | translate }}</a>
+    </div>
+  </div>
+
+  <!-- Right: Options Table -->
+  <div class="room-options">
+    @for (opt of room().options; track opt.name) {
+      <div class="option-row">
+        <!-- Option Info -->
+        <div class="option-info">
+          <div class="opt-name">{{ opt.name }}</div>
+          <ul class="opt-inclusions">
+            @if (!opt.refundable) {
+              <li class="non-refund">• Non-refundable</li>
+            }
+            @for (inc of opt.inclusions; track inc) {
+              <li>• {{ inc }}</li>
+            }
+            @if (opt.inclusions.length === 0 && !opt.refundable) {
+              <li>• No inclusions</li>
+            }
+          </ul>
+          <a href="#" class="view-more" (click)="openDrawer(); $event.preventDefault()">{{ 'HOTEL_DETAILS.VIEW_MORE' | translate }}</a>
+        </div>
+
+        <!-- Option Price & Action -->
+        <div class="option-action">
+          <div class="price-block">
+            <i class="fa-solid fa-flag text-success me-1"></i>
+            <span class="currency">{{ opt.currency }}</span>
+            <span class="amount">{{ opt.price }}</span>
+            <span class="tax">(Incl. Tax)</span>
+          </div>
+          <button class="btn-select" (click)="navigateToBooking()">{{ 'HOTEL_DETAILS.SELECT_ROOM' | translate }}</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Room Details Drawer -->
+<app-hotel-details-drawer
+  [visible]="isDrawerOpen()"
+  [room]="room()"
+  (visibleChange)="isDrawerOpen.set($event)">
+</app-hotel-details-drawer>
+

@@ -1,0 +1,56 @@
+<div class="d-flex flex-column align-items-center mb-2">
+
+  <!-- SEARCH BOX -->
+  <div class="py-3 rounded w-100 search-box">
+
+    <div class="row align-items-center g-3">
+
+      <!-- Trip Type -->
+      <div class="col-12 col-lg-auto">
+        <div class="search-field trip-type-field">
+          <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TYPE' | translate }}</div>
+          <div class="sf-value">
+            <app-select-input [(ngModel)]="tripType" [options]="tripTypeOptions"
+              [customStyle]="true"
+              (valueChange)="onFieldChange('tripType',$event)"></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- From (Multi City Route) -->
+      <div class="col-md-6">
+        <div class="search-field route-field">
+          <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.FROM' | translate }}</div>
+          <div class="sf-value">
+            <app-select-input [(ngModel)]="routeDisplay" [options]="routeOptions"
+              [customStyle]="true"
+              (valueChange)="onFieldChange('routeDisplay',$event)"></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAVELERS -->
+      <div class="col-12 col-lg-auto">
+        <div class="search-field travelers-field">
+          <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TRAVELERS_CLASS' | translate }}</div>
+          <div class="sf-value">
+            <app-select-input [(ngModel)]="travelers"
+              [options]="travelersOptions" [customStyle]="true"
+              (valueChange)="onFieldChange('travelers',$event)"></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH BUTTON -->
+      <div class="col-md-1 btn-style">
+        <button class="btn search-btn" (click)="onSearchClick()">
+          <i class="fa-solid fa-magnifying-glass fs-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+

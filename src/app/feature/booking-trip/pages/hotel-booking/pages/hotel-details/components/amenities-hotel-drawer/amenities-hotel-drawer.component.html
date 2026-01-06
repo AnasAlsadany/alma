@@ -1,0 +1,73 @@
+<app-drawer
+  [visible]="internalVisible()"
+  (visibleChange)="onDrawerVisibleChange($event)"
+  [header]="'HOTEL_DETAILS.AMENITIES' | translate"
+  width="500px">
+
+  <div class="amenities-drawer-content">
+    <!-- Popular Amenities -->
+    <div class="amenity-section">
+      <h4 class="section-title">{{ 'HOTEL_DETAILS.POPULAR_AMENITIES' | translate }}</h4>
+      <ul class="amenity-list">
+        @for (item of amenities().popular; track item) {
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Basic Facilities -->
+    <div class="amenity-section">
+      <h4 class="section-title">{{ 'HOTEL_DETAILS.BASIC_FACILITIES' | translate }}</h4>
+      <ul class="amenity-list">
+        @for (item of amenities().basic; track item) {
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- General Services -->
+    <div class="amenity-section">
+      <h4 class="section-title">{{ 'HOTEL_DETAILS.GENERAL_SERVICES' | translate }}</h4>
+      <ul class="amenity-list">
+        @for (item of amenities().general; track item) {
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Transfer -->
+    <div class="amenity-section">
+      <h4 class="section-title">{{ 'HOTEL_DETAILS.TRANSFER' | translate }}</h4>
+      <ul class="amenity-list">
+        @for (item of amenities().transfer; track item) {
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Food and Drinks -->
+    <div class="amenity-section">
+      <h4 class="section-title">{{ 'HOTEL_DETAILS.FOOD_AND_DRINKS' | translate }}</h4>
+      <ul class="amenity-list">
+        @for (item of amenities().food; track item) {
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</app-drawer>

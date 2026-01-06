@@ -1,0 +1,122 @@
+<form class="search-section home-search mb-5" [formGroup]="cabSearchForm"
+  (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <!-- Service type radio group (Rental / Transfer) -->
+    <div class="trip-type">
+      <app-radio-input
+        formControlName="serviceType"
+        [options]="serviceTypeOptions"
+        name="serviceType"
+        direction="horizontal">
+      </app-radio-input>
+    </div>
+
+    <!-- Main search bar -->
+    <div class="search-bar">
+      <!-- Pick up / Drop off fields -->
+      <div class="search-fields">
+        <div class="search-field position-relative">
+          <app-select-input
+            formControlName="pickUpLocation"
+            [label]="'HOME_SEARCH.PICK_UP_LOCATION' | translate"
+            [placeholder]="'HOME_SEARCH.PICK_UP_LOCATION' | translate"
+            [options]="locationOptions"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+
+          <div class="swap-wrap">
+            <button type="button" class="swap-btn" (click)="swapLocations()"
+              [attr.aria-label]="'HOME_SEARCH.SWAP' | translate">
+              <img src="/assets/icons/ic_switch.svg" alt="swap"
+                class="swap-icon" />
+            </button>
+          </div>
+        </div>
+        <div class="search-field">
+          <app-select-input
+            formControlName="dropOffLocation"
+            [label]="'HOME_SEARCH.DROP_OFF_LOCATION' | translate"
+            [placeholder]="'HOME_SEARCH.DROP_OFF_LOCATION' | translate"
+            [options]="locationOptions"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          @if (isRental()) {
+          <div class="sub-text">{{ getLocationSecondaryDetail('dropOffLocation') || 'Riyadh Saudi Arabia' }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- Departure -->
+      <div class="search-field position-relative">
+        <app-custom-date-picker formControlName="departureDate"
+          [label]="'HOME_SEARCH.DEPARTURE' | translate"
+          [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('departureDate') || 'Sunday' }}</div>
+        <div class="date-formatted">{{ getFormattedDate('departureDate') || '22 Jun\'25' }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <!-- Return - only show for Rental -->
+      @if (isRental()) {
+      <div class="search-field position-relative">
+        <app-custom-date-picker formControlName="returnDate"
+          [label]="'HOME_SEARCH.RETURN' | translate"
+          [placeholder]="'HOME_SEARCH.ADD_RETURN_DATE' | translate"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('returnDate') || ('HOME_SEARCH.ADD_RETURN_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('returnDate') || '' }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+      }
+
+      <!-- Pick up time -->
+      <div class="search-field position-relative">
+        <app-select-input
+          formControlName="pickUpTime"
+          [label]="'HOME_SEARCH.PICK_UP_TIME' | translate"
+          [options]="timeOptions"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <div class="sub-text" style="font-weight: 400;">{{ getPickUpTimeDetail() || 'Add time' }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+
+      <!-- Drop off time - only show for Rental -->
+      @if (isRental()) {
+      <div class="search-field position-relative">
+        <app-select-input
+          formControlName="dropOffTime"
+          [label]="'HOME_SEARCH.DROP_OFF_TIME' | translate"
+          [options]="timeOptions"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <div class="sub-text" style="font-weight: 400;">{{ getDropOffTimeDetail() || 'Add time' }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+      }
+
+      <!-- Booking For -->
+      <div class="search-field position-relative">
+        <app-select-input
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <div class="sub-text">{{ getBookingForSecondaryDetail() || 'ahmedraisi@badael.co' }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+
+    <div class="search-actions">
+      <app-custom-btn type="submit" [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+  </div>
+</form>
+
+
+

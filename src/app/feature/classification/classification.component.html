@@ -1,0 +1,46 @@
+<div class="classification-container">
+  <div class="classification-header">
+    <h1>{{ 'CLASSIFICATION_MANAGEMENT' | translate }}</h1>
+    <p>{{ 'CLASSIFICATION_MANAGEMENT_DESCRIPTION' | translate }}</p>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <button
+      class="tab-button"
+      [class.active]="activeTab() === 'grade'"
+      (click)="setActiveTab('grade')">
+      {{ 'GRADE' | translate }}
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab() === 'destination'"
+      (click)="setActiveTab('destination')">
+      {{ 'DESTINATION' | translate }}
+    </button>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="classification-content">
+    <div *ngIf="activeTab() === 'grade'" class="tab-content">
+      <div class="tab-header">
+        <h3>{{ 'GRADES' | translate }}</h3>
+        <button class="add-btn" (click)="openAddGradeModal()">
+          <i class="fa fa-plus"></i>
+          {{ 'ADD_CLASSIFICATION' | translate }}
+        </button>
+      </div>
+      <app-grade-list-feature></app-grade-list-feature>
+    </div>
+    <div *ngIf="activeTab() === 'destination'" class="tab-content">
+      <div class="tab-header">
+        <h3>{{ 'DESTINATIONS' | translate }}</h3>
+        <button class="add-btn" (click)="openAddDestinationModal()">
+          <i class="fa fa-plus"></i>
+          {{ 'ADD_CLASSIFICATION' | translate }}
+        </button>
+      </div>
+      <app-distination-list-feature ></app-distination-list-feature>
+    </div>
+  </div>
+</div>

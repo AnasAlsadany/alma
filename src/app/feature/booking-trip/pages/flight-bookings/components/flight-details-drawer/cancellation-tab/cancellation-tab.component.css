@@ -1,0 +1,79 @@
+.theme-text-primary {
+  color: var(--user-theme-color, #007bff);
+}
+
+.theme-icon-muted {
+  color: var(--svg-color, #999999);
+}
+
+.head{
+  border-bottom: 1px solid var(--main-border) !important;
+}
+
+.text-small {
+  font-size: 14px !important;
+}
+
+.card-body h5 {
+  font-size: 18px !important;
+  color: var(--secoundary-text) !important;
+}
+
+
+.card-body {
+  background-color: var(--main-bg) !important;
+
+}
+
+
+/* Theme-based color classes */
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.theme-text-secondary {
+  color: var(--secoundary-text);
+}
+
+.theme-text-primary {
+  color: var(--user-theme-color);
+}
+
+table.theme-bg-main {
+  background-color: var(--main-bg) !important;
+  color: var(--secoundary-text) !important;
+}
+
+hr{
+  color: var(--muted-bg) !important;
+
+}
+
+
+.table-responsive{
+  background-color: var(--main-bg) !important;
+  border-color:  var(--main-border) !important;
+}
+
+
+ .card-scroll{
+  scrollbar-width: none  !important;
+}
+
+:host ::ng-deep .table-color thead,
+:host ::ng-deep .table-color thead * {
+  background-color: var(--muted-bg) !important;
+  border-color: var(--main-border) !important;
+  color: var(--secoundary-text) !important;
+}
+
+:host ::ng-deep .table-color tbody,
+:host ::ng-deep .table-color tbody * {
+  background-color: var(--main-bg) !important;
+}
+
+:host ::ng-deep .table-color tbody td:first-child {
+  color: var(--secoundary-text) !important;
+}
+
+

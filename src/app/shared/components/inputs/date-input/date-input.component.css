@@ -1,0 +1,168 @@
+.date-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.date-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-asterisk {
+  color: #E33939;
+  font-weight: bold;
+}
+
+.date-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-date {
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 4px;
+  background-color: var(--secondary-bg);
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.form-date:focus {
+  outline: none;
+  border-color: var(--user-theme-color, #007bff);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.form-date:hover {
+  border-color: var(--user-theme-color, #007bff);
+}
+
+.form-date::placeholder {
+  color: #999;
+}
+
+.form-date.date-error {
+  border-color: #E33939;
+}
+
+.form-date.date-error:focus {
+  border-color: #E33939;
+  box-shadow: 0 0 0 2px rgba(227, 57, 57, 0.1);
+}
+
+.form-date.date-disabled {
+  background-color: #F5F5F5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.form-date.date-readonly {
+  background-color: #F9F9F9;
+  cursor: default;
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+  font-size: 16px;
+}
+
+/* Date input specific styling */
+.form-date[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+.form-date[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+.form-date[type="month"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+.form-date[type="week"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+.help-text {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #E33939;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.error-message::before {
+  content: "⚠";
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .form-date {
+    padding: 10px 36px 10px 14px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .calendar-icon {
+    right: 14px;
+  }
+}

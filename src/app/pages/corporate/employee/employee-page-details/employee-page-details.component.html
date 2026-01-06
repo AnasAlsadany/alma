@@ -1,0 +1,30 @@
+<!-- Full Page Layout - Alma Employee Details -->
+<div class="employee-details-page">
+
+  <!-- Page Header with Breadcrumbs -->
+  <div class="page-header">
+
+  <app-page-head
+    [subTitle]="'EMPLOYEE' | translate"
+    [title]="employeeName"
+  ></app-page-head>
+  <app-custom-btn
+    [text]="'EDIT_EMPLOYEE' | translate"
+    [variant]="'primary'"
+    [customClass]="'text-uppercase'"
+    (buttonClick)="onEdit()"
+    [icon]="'fas fa-edit'"
+  ></app-custom-btn>
+  </div>
+
+  <!-- Employee Details Content -->
+  <div class="employee-content">
+    <app-employee-details-feature
+      [isVisible]="true"
+      [employeeId]="employeeId || undefined"
+      (close)="onClose()">
+    </app-employee-details-feature>
+  </div>
+
+</div>
+

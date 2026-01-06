@@ -1,0 +1,154 @@
+<div class="totp-setup-container">
+  <div class="card">
+    <div class="card-header">
+      <h2>{{ 'TOTP_SETUP_TITLE' | translate }}</h2>
+      <p class="subtitle">{{ 'TOTP_SETUP_SUBTITLE' | translate }}</p>
+    </div>
+
+    <div class="card-content">
+      <!-- Step 1: Enrollment -->
+      <div *ngIf="step === 'enroll'" class="step-container">
+        <div class="step-header">
+          <h3>{{ 'TOTP_STEP_1_TITLE' | translate }}</h3>
+          <p>{{ 'TOTP_STEP_1_DESCRIPTION' | translate }}</p>
+        </div>
+
+        <div class="loading-container" *ngIf="isLoading">
+          <div class="spinner"></div>
+          <p>{{ 'TOTP_GENERATING_QR' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Step 2: QR Code Display -->
+      <div *ngIf="step === 'verify'" class="step-container">
+        <div class="step-header">
+          <h3>{{ 'TOTP_STEP_2_TITLE' | translate }}</h3>
+          <p>{{ 'TOTP_STEP_2_DESCRIPTION' | translate }}</p>
+        </div>
+
+        <div class="qr-container">
+          <div class="qr-code">
+            <img [src]="qrCode" alt="TOTP QR Code" *ngIf="qrCode">
+          </div>
+
+          <div class="manual-setup" *ngIf="secret">
+            <h4>{{ 'TOTP_MANUAL_SETUP' | translate }}</h4>
+            <p>{{ 'TOTP_MANUAL_INSTRUCTIONS' | translate }}</p>
+            <div class="secret-container">
+              <input
+                type="text"
+                [value]="secret"
+                readonly
+                class="secret-input"
+                #secretInput>
+              <button
+                type="button"
+                class="copy-btn"
+                (click)="copyToClipboard(secretInput.value)">
+                {{ 'COPY' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="verification-form">
+          <h4>{{ 'TOTP_VERIFY_CODE' | translate }}</h4>
+          <form [formGroup]="totpForm" (ngSubmit)="verifyTOTP()">
+            <div class="form-group">
+              <label for="totpCode">{{ 'TOTP_CODE' | translate }}</label>
+              <input
+                type="text"
+                id="totpCode"
+                formControlName="totpCode"
+                placeholder="123456"
+                maxlength="6"
+                class="form-control"
+                [class.error]="totpForm.get('totpCode')?.invalid && totpForm.get('totpCode')?.touched">
+              <div class="error-message" *ngIf="totpForm.get('totpCode')?.invalid && totpForm.get('totpCode')?.touched">
+                <span *ngIf="totpForm.get('totpCode')?.errors?.['required']">
+                  {{ 'TOTP_CODE_REQUIRED' | translate }}
+                </span>
+                <span *ngIf="totpForm.get('totpCode')?.errors?.['pattern']">
+                  {{ 'TOTP_CODE_INVALID' | translate }}
+                </span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="totpForm.invalid || isLoading">
+                <span *ngIf="isLoading" class="spinner-small"></span>
+                {{ 'VERIFY_TOTP' | translate }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="retryEnrollment()">
+                {{ 'RETRY' | translate }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Step 3: Complete -->
+      <div *ngIf="step === 'complete'" class="step-container">
+        <div class="success-container">
+          <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h3>{{ 'TOTP_SETUP_SUCCESS' | translate }}</h3>
+          <p>{{ 'TOTP_SETUP_SUCCESS_MESSAGE' | translate }}</p>
+        </div>
+
+        <div class="backup-codes-container" *ngIf="backupCodes.length > 0">
+          <div class="codes-header">
+            <h4>{{ 'TOTP_BACKUP_CODES' | translate }}</h4>
+            <p class="warning">{{ 'TOTP_BACKUP_CODES_WARNING' | translate }}</p>
+          </div>
+
+          <div class="backup-codes">
+            <div class="code-item" *ngFor="let code of backupCodes; let i = index">
+              <span class="code-number">{{ i + 1 }}.</span>
+              <span class="code-value">{{ code }}</span>
+              <button
+                type="button"
+                class="copy-code-btn"
+                (click)="copyToClipboard(code)"
+                title="Copy code">
+                <i class="fa-solid fa-copy"></i>
+
+              </button>
+            </div>
+          </div>
+
+          <div class="backup-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="downloadBackupCodes()">
+              {{ 'DOWNLOAD_BACKUP_CODES' | translate }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="copyAllCodes()">
+              {{ 'COPY_ALL_CODES' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="goToProfile()">
+            {{ 'CONTINUE_TO_PROFILE' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

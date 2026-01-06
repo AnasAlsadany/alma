@@ -1,0 +1,275 @@
+.phone-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.phone-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: .5rem;
+}
+
+.required-asterisk {
+  color: var(--user-theme-color);
+  font-weight: bold;
+}
+
+.phone-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.country-code-selector {
+  position: relative;
+
+}
+
+.country-code-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px ;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 4px 0 0 4px;
+  background-color: var(--secondary-bg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.country-code-button:hover {
+  border-color: var(--user-theme-color);
+}
+
+.country-code-button.open {
+  border-color: var(--user-theme-color);
+  border-bottom-left-radius: 0;
+}
+
+.country-code-button:disabled {
+  background-color: var(--secondary-bg);
+  cursor: not-allowed;
+}
+
+.country-flag {
+  font-size: 18px;
+}
+
+.country-code {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  color: var(--svg-color);
+  transition: transform 0.3s ease;
+}
+
+.country-code-button.open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.country-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 300px;
+  overflow: hidden;
+  display: none;
+}
+
+.country-dropdown.open {
+  display: block;
+}
+
+.dropdown-search {
+  padding: 12px;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+    border: 1px solid var(--secondary-border-color);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--user-theme-color);
+}
+
+.country-list {
+  max-height: 250px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--svg-color) transparent;
+}
+
+.country-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.country-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.country-list::-webkit-scrollbar-thumb {
+  background-color: var(--svg-color);
+  border-radius: 2px;
+}
+
+.country-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--secoundary-text);
+}
+
+.country-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: none;
+  background: none;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: left;
+
+}
+
+.country-option:hover {
+  background-color: var(--secondary-bg);
+}
+
+.country-option.selected {
+  background-color: var(--user-theme-color);
+  color: white;
+}
+
+.country-option .country-flag {
+  font-size: 16px;
+  min-width: 20px;
+}
+
+.country-option .country-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.country-option .country-dial-code {
+  font-size: 12px;
+  color: var(--svg-color);
+  font-weight: 500;
+}
+
+.country-option.selected .country-dial-code {
+  color: var(--secoundary-text);
+}
+
+.phone-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 0 4px 4px 0;
+  background-color: var(--secondary-bg);
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.phone-input:focus {
+  outline: none;
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.phone-input::placeholder {
+  color: var(--svg-color);
+}
+
+.phone-input.input-error {
+  border-color: red;
+}
+
+.phone-input.input-error:focus {
+    border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 2px rgba(227, 57, 57, 0.1);
+}
+
+.phone-input.input-disabled {
+  background-color: var(--secondary-bg);
+  color: #999;
+  cursor: not-allowed;
+}
+
+.help-text {
+  font-size: 12px;
+  color: var(--svg-color);
+  margin: 0;
+}
+
+.error-message {
+  font-size: 12px;
+  color: var(--user-theme-color);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.error-message::before {
+  content: "⚠";
+  color: var(--user-theme-color);
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .phone-wrapper {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .country-code-selector {
+    min-width: 100%;
+  }
+
+  .country-code-button {
+    border-radius: 4px;
+    justify-content: center;
+  }
+
+  .phone-input {
+    border-radius: 4px;
+  }
+
+  .country-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    max-width: 400px;
+    max-height: 80vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+}

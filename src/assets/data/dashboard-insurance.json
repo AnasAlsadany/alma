@@ -1,0 +1,25 @@
+{
+  "service": "insurance",
+  "metrics": {
+    "totalBookings": 45,
+    "totalRevenue": 3000,
+    "totalUsers": 32,
+    "growthRate": 8.9
+  },
+  "recentBookings": [
+    {
+      "id": "IN1001",
+      "customer": "Emma Davis",
+      "amount": 250,
+      "date": "2024-01-08",
+      "status": "Confirmed"
+    },
+    {
+      "id": "IN1002",
+      "customer": "John Doe",
+      "amount": 180,
+      "date": "2024-01-07",
+      "status": "Completed"
+    }
+  ]
+}

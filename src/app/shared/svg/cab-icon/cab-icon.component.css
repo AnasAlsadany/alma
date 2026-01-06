@@ -1,0 +1,11 @@
+svg {
+  color:  var(--user-theme-color);
+  transition: transform 0.3s ease, fill 0.2s ease;
+}
+
+
+
+/* When the dropdown is open, change the arrow color to match the active state */
+svg.rotated path {
+  fill: var(--user-theme-color);
+}

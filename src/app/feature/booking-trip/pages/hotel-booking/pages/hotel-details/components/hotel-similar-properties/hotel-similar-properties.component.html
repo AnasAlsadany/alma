@@ -1,0 +1,23 @@
+<section class="py-5">
+  <div class="position-relative">
+    <div class="row gx-4">
+      <h3 class="section-title">Similar Properties</h3>
+      <swiper-container
+        navigation="true"
+        slides-per-view="3"
+        space-between="16"
+        loop="true"
+        breakpoints='{
+          "576": { "slidesPerView": 1 },
+          "992": { "slidesPerView": 3 },
+          "1200": { "slidesPerView": 3 }
+        }'>
+        @for (prop of properties(); track prop.id) {
+          <swiper-slide>
+            <app-similar-hotel-card [hotel]="prop"></app-similar-hotel-card>
+          </swiper-slide>
+        }
+      </swiper-container>
+    </div>
+  </div>
+</section>

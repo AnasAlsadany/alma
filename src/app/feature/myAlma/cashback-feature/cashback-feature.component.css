@@ -1,0 +1,7 @@
+::ng-deep .corporate-action-buttons {
+  display: none;
+}
+
+::ng-deep .cashback-action-buttons {
+  display: block;
+}

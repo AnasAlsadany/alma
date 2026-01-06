@@ -1,0 +1,84 @@
+<div class="policies-container">
+  <h1 class="policies-title">{{ "POLICIES" | translate }}</h1>
+
+  <div class="policy-settings-card">
+    <h2 class="policy-settings-title">{{ "POLICY_SETTINGS" | translate }}</h2>
+
+    <form [formGroup]="policiesForm" class="policies-form">
+
+      <!-- Block Over-Budget Bookings -->
+      <div class="policy-item">
+        <div class="policy-info">
+          <h3 class="policy-title">{{ "BLOCK_OVER_BUDGET_BOOKINGS" | translate }}</h3>
+          <p class="policy-description">{{ "BLOCK_OVER_BUDGET_DESCRIPTION" | translate }}</p>
+        </div>
+        <div class="policy-controls">
+          <app-radio-input
+            [options]="yesNoOptions"
+            [name]="'blockOverBudget'"
+            [direction]="'horizontal'"
+            formControlName="blockOverBudget">
+          </app-radio-input>
+        </div>
+      </div>
+
+      <!-- Notify Finance or Admin Team -->
+      <div class="policy-item">
+        <div class="policy-info">
+          <h3 class="policy-title">{{ "NOTIFY_FINANCE_ADMIN" | translate }}</h3>
+          <p class="policy-description">{{ "NOTIFY_FINANCE_DESCRIPTION" | translate }}</p>
+        </div>
+        <div class="policy-controls">
+          <app-radio-input
+            [options]="yesNoOptions"
+            [name]="'notifyFinance'"
+            [direction]="'horizontal'"
+            formControlName="notifyFinance">
+          </app-radio-input>
+        </div>
+      </div>
+
+      <!-- Booking Spend Limit -->
+      <div class="policy-item">
+        <div class="policy-info">
+          <h3 class="policy-title">{{ "BOOKING_SPEND_LIMIT" | translate }}</h3>
+          <p class="policy-description">{{ "BOOKING_SPEND_LIMIT_DESCRIPTION" | translate }}</p>
+        </div>
+        <div class="policy-controls">
+          <div class="spend-limit-container">
+            <app-input-text
+              [placeholder]="'Enter amount'"
+              [required]="true"
+              type="number"
+              formControlName="bookingSpendLimit">
+            </app-input-text>
+            <div class="currency-suffix">SAR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approval-Based Override -->
+      <div class="policy-item">
+        <div class="policy-info">
+          <h3 class="policy-title">{{ "APPROVAL_BASED_OVERRIDE" | translate }}</h3>
+          <p class="policy-description">{{ "APPROVAL_OVERRIDE_DESCRIPTION" | translate }}</p>
+        </div>
+        <div class="policy-controls">
+          <app-radio-input
+            [options]="yesNoOptions"
+            [name]="'approvalOverride'"
+            [direction]="'horizontal'"
+            formControlName="approvalOverride">
+          </app-radio-input>
+        </div>
+      </div>
+
+    </form>
+
+    <div class="add-new-section">
+      <button type="button" class="add-new-btn" (click)="onAddNew()">
+        {{ "ADD_NEW" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

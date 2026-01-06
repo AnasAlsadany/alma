@@ -1,0 +1,57 @@
+/* Section Card */
+.section-card {
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0px 1px 1px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--secondary-border-color);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+/* Booking Info Grid */
+.booking-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.value {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .booking-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

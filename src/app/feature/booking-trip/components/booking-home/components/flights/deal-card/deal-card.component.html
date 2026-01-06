@@ -1,0 +1,35 @@
+<div class="deal-card  border rounded-4 p-4 h-100">
+
+  <div class="d-flex align-items-center mb-4">
+    <img [src]="deal()?.logo" [alt]="deal()?.airline"
+         class=" p-1 me-1"
+         style="width:45px; height:45px; object-fit:contain">
+
+    <div>
+      <div class="  small mb-1 theme-secondary-text">{{ deal()?.airline }}</div>
+      <div class=" text-mini theme-main-text">
+        {{ deal()?.class }} | {{ deal()?.date }}
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center mb-3">
+    <span class="fw-bold small  theme-secondary-text">{{ deal()?.from }}</span>
+
+    <img src="./assets/icons/ic_switch.svg" alt="icon switch" class="mx-2 ">
+
+    <span class="fw-bold small theme-secondary-text ">{{ deal()?.to }}</span>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+    <div class=" d-flex align-items-center">
+      <i class="fa-solid fa-flag fw-bold small me-1 fs-5 text-success"></i>
+      <span class="fw-medium theme-secondary-text">
+        {{ deal()?.price }}
+      </span>
+    </div>
+
+    <i class="fa-solid fa-arrow-right arrow-move theme-main-icon"></i>
+  </div>
+
+</div>

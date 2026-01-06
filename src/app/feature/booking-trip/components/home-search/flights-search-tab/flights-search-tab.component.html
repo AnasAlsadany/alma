@@ -1,0 +1,197 @@
+<form class="search-section home-search mb-5" [formGroup]="flightSearchForm"
+  (ngSubmit)="onSubmit()">
+  <!-- Trip type radio group (One way / Round Trip / Multi city) -->
+  <div class="search-main-bar">
+    <div class="trip-type">
+      <app-radio-input
+        formControlName="tripType"
+        [options]="tripTypeOptions"
+        name="tripType"
+        direction="horizontal">
+      </app-radio-input>
+    </div>
+
+    <!-- Main search bar - always visible -->
+    <div class="search-bar ">
+      <!-- From / To fields -->
+      <div class="search-fields ">
+        <div class="search-field  position-relative">
+          <app-select-input
+            formControlName="from"
+            [label]="'HOME_SEARCH.FROM' | translate"
+            [placeholder]="'HOME_SEARCH.FROM' | translate"
+            [options]="airportOptions"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          <div class="sub-text">{{ getAirportDetail('from') ||
+            'JED, King Abdulaziz Intl Saudi Ar...' }}</div>
+
+          <div class="swap-wrap">
+            <button type="button" class="swap-btn" (click)="swapFromTo()"
+              [attr.aria-label]="'HOME_SEARCH.SWAP' | translate">
+              <img src="/assets/icons/ic_switch.svg" alt="swap"
+                class="swap-icon" />
+            </button>
+          </div>
+        </div>
+        <div class="search-field  ">
+          <app-select-input
+            formControlName="to"
+            [label]="'HOME_SEARCH.TO' | translate"
+            [placeholder]="'HOME_SEARCH.TO' | translate"
+            [options]="airportOptions"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          <div class="sub-text">{{ getAirportDetail('to') ||
+            'DXB, Dubai International United...' }}</div>
+        </div>
+      </div>
+
+      <!-- Departure -->
+      <div class="search-field position-relative">
+        <app-custom-date-picker formControlName="departureDate"
+          [label]="'HOME_SEARCH.DEPARTURE' | translate"
+          [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('departureDate') || 'Sunday' }}</div>
+        <div class="date-formatted">{{ getFormattedDate('departureDate') || '22 Jun\'25' }}</div>
+
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <!-- Return - hidden when Multi City -->
+      @if (flightSearchForm.get('tripType')?.value !== 'multi') {
+      <div class="search-field position-relative">
+        <app-custom-date-picker formControlName="returnDate"
+          [label]="'HOME_SEARCH.RETURN' | translate"
+          [placeholder]="'HOME_SEARCH.RETURN' | translate"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('returnDate') || 'Sunday' }}</div>
+        <div class="date-formatted">{{ getFormattedDate('returnDate') || '22 Jun\'25' }}</div>
+
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+      }
+
+      <!-- Class -->
+      <div class="search-field position-relative">
+        <app-select-input
+          formControlName="travelClass"
+          [label]="'HOME_SEARCH.CLASS' | translate"
+          [placeholder]="'HOME_SEARCH.CLASS' | translate"
+          [options]="classOptions"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+
+      <!-- Booking For -->
+      <div class="search-field position-relative">
+        <app-select-input
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+
+    <!-- Multi-city additional rows - appear below main bar -->
+    @if (flightSearchForm.get('tripType')?.value === 'multi') {
+    <div class="multi-city-list">
+      @for (seg of segments.controls; let i = $index; track i) {
+      <div class="multi-row" [formGroup]="getSegmentGroup(i)">
+        <!-- From / To fields -->
+        <div class="search-fields">
+          <div class="search-field position-relative">
+            <app-select-input
+              formControlName="from"
+              [label]="'HOME_SEARCH.FROM' | translate"
+              [placeholder]="'HOME_SEARCH.FROM' | translate"
+              [options]="airportOptions"
+              [searchable]="true"
+              [clearable]="false"></app-select-input>
+            <div class="sub-text">{{ getSegmentAirportDetail(i, 'from') ||
+              ('HOME_SEARCH.SELECT_CITY' | translate) }}</div>
+          </div>
+          <div class="search-field">
+            <app-select-input
+              formControlName="to"
+              [label]="'HOME_SEARCH.TO' | translate"
+              [placeholder]="'HOME_SEARCH.TO' | translate"
+              [options]="airportOptions"
+              [searchable]="true"
+              [clearable]="false"></app-select-input>
+            <div class="sub-text">{{ getSegmentAirportDetail(i, 'to') ||
+              ('HOME_SEARCH.SELECT_CITY' | translate) }}</div>
+          </div>
+        </div>
+        <!-- Departure -->
+        <div class="search-field position-relative">
+          <app-custom-date-picker formControlName="departureDate"
+            [label]="'HOME_SEARCH.DEPARTURE' | translate"
+            [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+            class="w-100"></app-custom-date-picker>
+          <div class="date-day-name">{{ getSegmentDateSubtext(i, 'departureDate') || 'Sunday' }}</div>
+          <div class="date-formatted">{{ getSegmentFormattedDate(i, 'departureDate') || '22 Jun\'25' }}</div>
+          <i class="calender-icon fa-regular fa-calendar"></i>
+        </div>
+
+        <!-- Add City Button - between Departure and X -->
+        @if (segments.length < 6 && i === segments.length - 1) {
+        <div class="add-city-action">
+          <button type="button" class="add-city-link" (click)="addCity()">
+            <i class="fa-solid fa-plus me-2"></i>
+            {{ 'HOME_SEARCH.ADD_ANOTHER_CITY' | translate }}
+          </button>
+        </div>
+        }
+
+        <!-- Spacer to push X button to end -->
+        <div class="row-spacer"></div>
+
+        <!-- Remove button - at end of every row -->
+        <div class="multi-actions">
+          <button type="button" class="remove-city-btn" (click)="removeCity(i)"
+            [attr.aria-label]="'HOME_SEARCH.REMOVE_CITY' | translate">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" fill="#f0f0f0" />
+              <path d="M8 8L16 16M16 8L8 16" stroke="#888" stroke-width="2"
+                stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+      }
+
+    </div>
+    }
+
+    <!-- corparet and staff only  -->
+    <!-- Add-ons: hotel / car rent checkboxes -->
+    <div *appShowIf="{roles: ['corporate', 'staff']}" class="search-addons row">
+      <div class="col-12">
+        <div class="addons-flex">
+          <div class="addon-item">
+            <app-checkbox-input formControlName="addHotel"
+              [label]="'HOME_SEARCH.ADD_HOTEL' | translate"></app-checkbox-input>
+          </div>
+          <div class="addon-item">
+            <app-checkbox-input formControlName="addCar"
+              [label]="'HOME_SEARCH.ADD_CAR' | translate"></app-checkbox-input>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="search-actions">
+      <app-custom-btn type="submit" [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+
+  </div>
+</form>

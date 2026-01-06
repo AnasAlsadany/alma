@@ -1,0 +1,134 @@
+.list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 25px;
+  list-style: none;
+  padding: 1px 0;
+  margin: 0;
+}
+
+.list-item {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding: 10px 0;
+  color: #575757;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+/* Only non-dropdown items change color on hover */
+.list-item:hover {
+  color: var(--user-theme-color) !important;
+}
+
+.active{
+  color: var(--user-theme-color);
+
+}
+
+/* Only the title should change on active state */
+.list-item.active .title {
+  color: var(--user-theme-color);
+}
+
+.has-menu .mega-menu {
+  position: absolute;
+  top: 43px;
+  /* left: 0; */
+  background: #FFFFFF;
+  border: 1px solid #E8E5E5;
+  border-radius: 8px;
+  padding: 16px 24px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  color: #575757;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+}
+
+.mega-menu-part {
+  position: absolute;
+  top: 43px;
+  /* left: 0; */
+  background: #FFFFFF;
+  border: 1px solid #E8E5E5;
+  border-radius: 8px;
+  padding: 16px 24px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mega-menu-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+}
+.list-head{
+  padding-bottom: 10px;
+}
+
+/* hide when not open */
+.has-menu:not(.open) .mega-menu {
+  display: none;
+}
+
+.has-menu.open .mega-menu {
+  display: grid;
+}
+
+.menu-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-link {
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  text-wrap: nowrap;
+  color: #575757;
+  transition: color 0.2s ease;
+}
+
+.menu-link:hover {
+  color: var(--user-theme-color);
+}
+
+/* local-only additions */
+.menu-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: #E8E5E5;
+  margin-top: 8px;
+}
+
+
+
+.menu-link.strong {
+  color: #030514;
+  font-weight: 700;
+}
+
+.list-head {
+  color: #969696;
+  font-size: 12px;
+  font-weight: 500;
+  text-wrap: nowrap;
+}
+
+.menu-footer{
+  display: flex;
+  justify-content: space-between;
+
+}

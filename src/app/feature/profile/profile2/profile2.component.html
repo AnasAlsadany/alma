@@ -1,0 +1,115 @@
+<div class="profile-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <app-page-head
+        [title]="'PROFILE' | translate"
+        [description]="
+          'MANAGE_YOUR_PROFILE_INFORMATION_AND_SETTINGS' | translate
+        "
+      ></app-page-head>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Left Sidebar -->
+    <app-profile-sidebar
+      [userProfile]="userProfile()"
+      [totpEnabled]="totpEnabled()"
+      (logout)="logout()"
+      (logoSelected)="onLogoSelected($event)"
+    ></app-profile-sidebar>
+    <!-- Right Content Area -->
+    <app-profile-main-details
+      [userProfile]="userProfile()"
+      [profileData]="profileData()"
+      (editSection)="editSection($event)"
+      (editIdentity)="editIdentity()"
+      (editIqama)="editIqama()"
+      (deleteFamilyMember)="deleteFamilyMember($event)"
+      (editFamilyMember)="editFamilyMember($event)"
+    ></app-profile-main-details>
+  </div>
+
+  <div class="back" [style.display]="isEditMode() ? 'block' : 'none'"></div>
+  <div class="edit-modal" [class.show]="isEditMode()">
+    @if (isEditBasicMode() || isEditPassportMode() || isEditIqamaMode()) {
+    <div class="edit-modal-content">
+      @if (isEditBasicMode()) {
+      <app-edit-basic
+        [basicDetails]="userProfile()"
+        (cancelEdit)="onCancelEdit()"
+        (dataUpdated)="loadProfileData()"
+      >
+      </app-edit-basic>
+      } @else if (isEditPassportMode()) {
+      <app-edit-passport
+        [passportDetails]="passportDetailsForEdit()"
+        (dataToParent)="onPassportDetailsUpdated($event)"
+        (cancelEdit)="onCancelEdit()"
+        (dataUpdated)="loadProfileData()"
+      >
+      </app-edit-passport>
+      } @else if (isEditIqamaMode()) {
+      <app-edit-passport
+        [passportDetails]="iqamas()[editingIqamaIndex()]"
+        (dataToParent)="onIqamaDetailsUpdated($event)"
+        (cancelEdit)="onCancelEdit()"
+        (dataUpdated)="loadProfileData()"
+      >
+      </app-edit-passport>
+      }
+
+      <div class="close" (click)="close()">
+        <span><i class="fa-solid fa-x"></i></span>
+      </div>
+    </div>
+    } @if (isEditPassMode() || isEditPreferencesMode()) {
+    <div class="edit-modal2-content">
+      @if (isEditPassMode()) {
+      <app-password
+        (dataToParent)="onChangePass($event)"
+        (cancelEdit)="onCancelEdit()"
+        (dataUpdated)="loadProfileData()"
+      >
+      </app-password>
+      } @else if (isEditPreferencesMode()) {
+      <app-edit-preferences
+        [preferencesDetails]="profileData().preferences"
+        (dataToParent)="onPreferencesUpdated($event)"
+        (cancelEdit)="onCancelEditPreferences()"
+      >
+      </app-edit-preferences>
+      }
+      <div class="close" (click)="close()">
+        <span><i class="fa-solid fa-x"></i></span>
+      </div>
+    </div>
+    } @if (isEditMemberMode()) {
+    <div class="edit-modal3-content">
+      <app-member
+        (dataToParent)="addFamilyMember($event)"
+        [data]="memberDataForComponent"
+        (cancelEdit)="onCancelEdit()"
+      ></app-member>
+      <div class="close" (click)="close()">
+        <span><i class="fa-solid fa-x"></i></span>
+      </div>
+    </div>
+    }
+  </div>
+
+  <div class="logout">
+    <div class="x"></div>
+    <div class="icon"></div>
+    <div class="text">
+      <div class="head"></div>
+      <div class="par"></div>
+      <div class="btns">
+        <div class="no"></div>
+        <div class="yes"></div>
+      </div>
+    </div>
+  </div>
+</div>

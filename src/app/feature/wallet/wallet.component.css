@@ -1,0 +1,399 @@
+.wallet-component {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wallet-card-section {
+
+  display: grid;
+  grid-template-columns: .75fr 1.25fr 1fr 1fr;
+  gap: 20px;
+}
+
+.admin-wallet-section {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr 2fr !important;
+  gap: 20px;
+}
+
+.admin-wallet-section app-select-input {
+  width: 100% !important;
+}
+
+app-select-input {
+  width: 100% !important;
+}
+.wallet-card {
+  flex: 1;
+  border-radius: 12px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  border-radius: 6px;
+  padding: 8px;
+  width: fit-content;
+  background-color: var(--forth-bg);
+}
+
+.admin-tab-item,
+a.admin-tab-item {
+  padding: 8px 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 6px;
+  background: transparent;
+  text-decoration: none;
+  display: inline-block;
+}
+
+
+
+.admin-tab-item.active {
+  background-color: var(--user-theme-color);
+  color: #fff;
+}
+
+.card-1 {
+  background-color: var(--card-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: #FF6F00;
+  /* min-width: 270px; */
+}
+
+.value-conatiner {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 500;
+  color: #FF6F00;
+}
+
+.svg {
+  display: flex;
+  align-items: center;
+}
+
+
+.card-2 {
+  background-color: var(--card-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  /* min-width: 460px; */
+}
+
+.card-2-full-width {
+  grid-column: span 2;
+}
+
+::ng-deep .custom-btn {
+  width: 100%;
+}
+
+app-custom-btn,
+app-input-text {
+  width: 100%;
+}
+
+
+.card-3 {
+  background-color: var(--card-secondary-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  /* min-width: 370px; */
+}
+
+.reward-section {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 50px;
+}
+
+.reward-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+}
+
+.reward-name {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.reward-link {
+  font-size: 14px;
+  font-weight: 400;
+  color: red;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.card-3 .footer {
+  background-color: var(--footer-secondary-bg) !important;
+  padding: 16px 20px;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 0 12px 12px;
+  cursor: pointer;
+  color: var(--secoundary-text);
+}
+
+
+.card-4 {
+  background-color: var(--card-tertiary-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  /* min-width: 370px; */
+  position: relative;
+
+}
+
+.voucher-section {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 50px;
+}
+
+.voucher-name {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.card-4 .footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--footer-tertiary-bg) !important;
+  padding: 16px 20px;
+  width: 100%;
+  border-radius: 0 0 12px 12px;
+  cursor: pointer;
+  color: var(--secoundary-text);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+
+.label {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: #000;
+}
+
+/* Responsive (additive, no overrides to your current desktop styles) */
+@media (max-width: 1200px) {
+  .wallet-card-section {
+    grid-template-columns: 1fr 1fr 1fr;
+    /* 3 columns on large tablets */
+  }
+}
+
+@media (max-width: 992px) {
+  .wallet-card-section {
+    grid-template-columns: 1fr 1fr;
+    /* 2 columns on tablets */
+  }
+  .admin-wallet-section{
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+
+  .form-group {
+    flex-wrap: wrap;
+    /* allow fields to wrap nicely */
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wallet-card-section {
+    grid-template-columns: 1fr;
+    /* stack cards on mobile */
+  }
+
+
+
+  .form-group {
+    flex-direction: column;
+    /* stack inputs */
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  app-custom-btn,
+  app-input-text,
+  :host ::ng-deep .custom-btn {
+    width: 100%;
+  }
+  .admin-wallet-section{
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+
+.transaction-history {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transaction-history h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .show-items select,
+.filter-container .search-filter input,
+.filter-container .date-filter input {
+  height: 40px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+@media (max-width: 768px) {
+  .filter-container {
+    gap: 12px;
+  }
+
+}
+
+/* Pagination styles (additive, minimal) */
+.wallet-pagination {
+  margin-top: 12px;
+  background: var(--forth-bg);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--secoundary-text);
+}
+
+.wallet-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-btn {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--secondary-border-color);
+  background: var(--secondary-bg);
+  color: var(--secoundary-text);
+}
+
+.page-btn.active {
+  color: #E53935;
+  /* red like screenshot */
+  border-color: transparent;
+  background: #fff;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.transaction-history-container {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}

@@ -1,0 +1,1886 @@
+{
+  "data": [
+    {
+      "type": "booking",
+      "id": "1",
+      "attributes": {
+        "trip_id": "1",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Amr Al-Rashid",
+        "trip_name": "Trip 1",
+        "service": "flight",
+        "status": "Draft",
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "otherServices": [
+          {
+            "type": "hotel",
+            "id": "HTL-1",
+            "attributes": {
+              "trip_id": "1",
+              "service": "hotel",
+              "provider": "Hyatt Place Riyadh Al Sulaimania",
+              "location": "Riyadh, Saudi Arabia",
+              "details": {
+                "type": "hotel",
+                "hotel_name": "Hyatt Place Riyadh Al Sulaimania",
+                "provider": "Hyatt Place Riyadh Al Sulaimania",
+                "location": "Riyadh, Saudi Arabia",
+                "check_in": "2025-06-22",
+                "check_out": "2025-06-24",
+                "meal_plan": "Breakfast",
+                "requested_on": "2025-06-20",
+                "rating": 3,
+                "bed_type": "King Bed",
+                "guests": 1,
+                "room_count": 1,
+                "room_type": "Deluxe",
+                "policy_status": {
+                  "refundable": true,
+                  "in_policy": true
+                },
+                "price": {
+                  "amount": 999,
+                  "currency": "SAR"
+                },
+                "status": "Pending"
+              },
+              "status": "Draft",
+              "requestedBy": "Badael",
+              "trip_date": "2025-06-20",
+              "trip_type": "Business",
+              "requestedOn": "2025-06-20"
+            }
+          },
+          {
+            "type": "car_rental",
+            "id": "CAR-1",
+            "attributes": {
+              "trip_id": "1",
+              "booking_type": "Business",
+              "corporate_name": "Corporate 1",
+              "traveler_name": "Traveler 2",
+              "trip_name": "Trip 2",
+              "service": "car_rental",
+              "status": "Draft",
+              "fareSummary": {
+                "baseFare": {
+                  "car_rental": 2309
+                },
+                "taxesAndFees": 100,
+                "platformFees": 5,
+                "discounts": {
+                  "percentage": 0,
+                  "amount": 0
+                },
+                "total": 2414,
+                "currency": "SAR"
+              },
+              "start_date": "2021-01-01",
+              "end_date": "2021-01-05",
+              "details": {
+                "trip_id": "1",
+                "type": "car_rental",
+                "provider": "Budget Rent a Car",
+                "car_model": "Toyota Innova",
+                "pickup_location": "King Khalid Intl Airport (RUH)",
+                "dropoff_location": "Jeddah Airport (JED)",
+                "pickup_date": "2025-06-22",
+                "pickup_time": "10:00 AM",
+                "dropoff_date": "2025-06-24",
+                "dropoff_time": "10:00 AM",
+                "duration": "3 days",
+                "fare_class": "Business",
+                "requested_on": "2025-06-20",
+                "departure_date": "2025-06-22",
+                "price": {
+                  "amount": 2309,
+                  "currency": "SAR"
+                },
+                "policy_status": {
+                  "refundable": true,
+                  "in_policy": true
+                },
+                "supplier_name": "Budget Rent a Car",
+                "is_refundable": true,
+                "service_reference": "CAR-2025-06-22-001",
+                "status": "Pending",
+                "created_at": "2025-06-20"
+              },
+              "requestedBy": "Badael",
+              "trip_date": "2025-06-20",
+              "trip_type": "Business",
+              "requestedOn": "2025-06-20"
+            }
+          }
+        ],
+        "fareSummary": {
+          "baseFare": {
+            "flight": 2309
+          },
+          "otherServices": [
+            {
+              "name": "Meal",
+              "amount": 100
+            },
+            {
+              "name": "Baggage",
+              "amount": 50
+            }
+          ],
+          "taxesAndFees": 150,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 4.11,
+            "amount": 30
+          },
+          "total": 2500,
+          "currency": "SAR"
+        },
+        "itineraries": [
+          {
+            "duration": "PT2H30M",
+            "segments": [
+              {
+                "departure": {
+                  "iataCode": "DXB",
+                  "terminal": "3",
+                  "at": "2025-06-22T11:40:00"
+                },
+                "arrival": {
+                  "iataCode": "LHR",
+                  "terminal": "5",
+                  "at": "2025-06-22T15:10:00"
+                },
+                "carrierCode": "EK",
+                "number": "123",
+                "aircraft": {
+                  "code": "737"
+                },
+                "duration": "PT2H30M",
+                "id": "1",
+                "numberOfStops": 0,
+                "blacklistedInEU": false
+              }
+            ]
+          },
+          {
+            "duration": "PT7H15M",
+            "segments": [
+              {
+                "departure": {
+                  "iataCode": "LHR",
+                  "terminal": "5",
+                  "at": "2025-06-30T15:25:00"
+                },
+                "arrival": {
+                  "iataCode": "DXB",
+                  "terminal": "3",
+                  "at": "2025-06-30T22:40:00"
+                },
+                "carrierCode": "EK",
+                "number": "456",
+                "aircraft": {
+                  "code": "777"
+                },
+                "duration": "PT7H15M",
+                "id": "2",
+                "numberOfStops": 0,
+                "blacklistedInEU": false
+              }
+            ]
+          }
+        ],
+        "price": {
+          "currency": "SAR",
+          "total": "2500.00",
+          "base": "2309.00",
+          "fees": [
+            {
+              "amount": "150.00",
+              "type": "SUPPLIER"
+            },
+            {
+              "amount": "5.00",
+              "type": "TICKETING"
+            }
+          ],
+          "grandTotal": "2500.00"
+        },
+        "pricingOptions": {
+          "fareType": [
+            "PUBLISHED"
+          ],
+          "includedCheckedBagsOnly": true
+        },
+        "validatingAirlineCodes": [
+          "EK"
+        ],
+        "travelerPricings": [
+          {
+            "travelerId": "1",
+            "fareOption": "STANDARD",
+            "travelerType": "ADULT",
+            "price": {
+              "currency": "SAR",
+              "total": "2500.00",
+              "base": "2309.00"
+            },
+            "fareDetailsBySegment": [
+              {
+                "segmentId": "1",
+                "cabin": "BUSINESS",
+                "fareBasis": "J",
+                "class": "J",
+                "includedCheckedBags": {
+                  "quantity": 2,
+                  "weight": 32,
+                  "weightUnit": "KG"
+                }
+              },
+              {
+                "segmentId": "2",
+                "cabin": "BUSINESS",
+                "fareBasis": "J",
+                "class": "J",
+                "includedCheckedBags": {
+                  "quantity": 2,
+                  "weight": 32,
+                  "weightUnit": "KG"
+                }
+              }
+            ]
+          }
+        ],
+        "lastTicketingDate": "2025-06-20",
+        "numberOfBookableSeats": 9,
+        "source": "GDS",
+        "instantTicketingRequired": false,
+        "nonHomogeneous": false,
+        "oneWay": false,
+        "details": {
+          "airline": "Emirates",
+          "trip_name": "dubai trip",
+          "flight_number": "EK 123",
+          "service_reference": "EK 123",
+          "departure_date": "Sunday, 22 June 2025, 11:40",
+          "return_date": "Sunday, 30 June 2025, 15:25",
+          "from": "Dubai",
+          "to": "London",
+          "stops": "Non Stop",
+          "duration": "2h 30m",
+          "last_ticket_date": "2025-06-20",
+          "cabin_class": "Business",
+          "aircraft_type": "Boeing 737",
+          "fare_class": "Business",
+          "passengers": 1,
+          "direction": "departure",
+          "baggage": {
+            "cabin": "2 x 32kg",
+            "checkIn": "2 x 32kg"
+          },
+          "seats": {
+            "row": "10",
+            "column": "A",
+            "seat_type": "Economy"
+          },
+          "meal": {
+            "meal_type": "Vegetarian",
+            "meal_description": "Vegetarian meal"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Emirates",
+          "is_refundable": true,
+          "created_at": "2025-06-20"
+        },
+        "return_trip": {
+          "airline": "Emirates",
+          "trip_name": "dubai trip - Return",
+          "flight_number": "EK 456",
+          "service_reference": "EK 456",
+          "departure_date": "Sunday, 30 June 2025, 15:25",
+          "from": "London",
+          "to": "Dubai",
+          "stops": "Non Stop",
+          "duration": "7h 15m",
+          "last_ticket_date": "2025-06-28",
+          "cabin_class": "Business",
+          "aircraft_type": "Boeing 777",
+          "fare_class": "Business",
+          "passengers": 1,
+          "direction": "return",
+          "baggage": {
+            "cabin": "2 x 32kg",
+            "checkIn": "2 x 32kg"
+          },
+          "seats": {
+            "row": "15",
+            "column": "B",
+            "seat_type": "Business"
+          },
+          "meal": {
+            "meal_type": "Halal",
+            "meal_description": "Halal meal"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Emirates",
+          "is_refundable": true,
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "role": "Staff",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "approvedOn": "2025-06-20",
+        "cancelledOn": "2025-06-20",
+        "cancellationReason": "Cancelled",
+        "refundAmount": 100,
+        "paymentMethod": "Credit Card",
+        "additional_tr_number": "TR-123456",
+        "reason_for_travel": "Business trip",
+        "travel_remark": "Travel for business purposes",
+        "bill_to_client": false,
+        "cost_center": "CC100",
+        "billing_entity": "Company Name"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "19",
+      "attributes": {
+        "trip_id": "19",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 19",
+        "trip_name": "Trip 19",
+        "additional_tr_number": "TR-19-000",
+        "service": "flight",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "flight": 2100 },
+          "taxesAndFees": 120,
+          "platformFees": 5,
+          "total": 2225,
+          "currency": "SAR"
+        },
+        "details": {
+          "airline": "Emirates",
+          "flight_number": "EK 210",
+          "service_reference": "EK-210",
+          "departure_date": "2025-09-15T08:30",
+          "return_date": "2025-09-18T16:10",
+          "from": "DXB",
+          "to": "LHR",
+          "stops": "Non Stop",
+          "duration": "7h 40m",
+          "cabin_class": "Business",
+          "fare_class": "J",
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Emirates",
+          "is_refundable": true,
+          "created_at": "2025-09-01"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-15",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-01",
+        "supplier_name": "Emirates",
+        "is_refundable": true,
+        "service_reference": "EK-210-INPROG"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "20",
+      "attributes": {
+        "trip_id": "20",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 20",
+        "trip_name": "Trip 20",
+        "additional_tr_number": "TR-20-000",
+        "service": "hotel",
+        "status": "In Progress",
+        "approved": true,
+        "fareSummary": {
+          "baseFare": { "hotel": 1400 },
+          "taxesAndFees": 90,
+          "platformFees": 5,
+          "total": 1495,
+          "currency": "SAR"
+        },
+        "details": {
+          "type": "hotel",
+          "hotel_name": "Marriott London",
+          "location": "London, UK",
+          "check_in": "2025-10-02",
+          "check_out": "2025-10-05",
+          "meal_plan": "Breakfast",
+          "bed_type": "King",
+          "room_type": "Executive",
+          "guests": 1,
+          "room_count": 1,
+          "policy_status": { "refundable": true, "in_policy": true },
+          "price": { "amount": 1400, "currency": "SAR" },
+          "supplier_name": "Marriott",
+          "is_refundable": true,
+          "service_reference": "HTL-2025-10-02-001",
+          "created_at": "2025-09-05"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-10-02",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-05",
+        "supplier_name": "Marriott",
+        "is_refundable": true,
+        "service_reference": "HTL-2025-10-02-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "21",
+      "attributes": {
+        "trip_id": "21",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 21",
+        "trip_name": "Trip 21",
+        "additional_tr_number": "TR-21-000",
+        "service": "car_rental",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "car_rental": 1100 },
+          "taxesAndFees": 60,
+          "platformFees": 5,
+          "total": 1165,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "21",
+          "type": "car_rental",
+          "provider": "Hertz",
+          "car_model": "BMW 3 Series",
+          "pickup_location": "LHR Airport",
+          "dropoff_location": "LHR Airport",
+          "pickup_date": "2025-09-16",
+          "pickup_time": "09:00 AM",
+          "dropoff_date": "2025-09-20",
+          "dropoff_time": "09:00 AM",
+          "duration": "4 days",
+          "fare_class": "Premium",
+          "price": { "amount": 1100, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Hertz",
+          "is_refundable": true,
+          "service_reference": "CAR-2025-09-16-001",
+          "status": "In Progress",
+          "created_at": "2025-09-02"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-16",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-02",
+        "supplier_name": "Hertz",
+        "is_refundable": true,
+        "service_reference": "CAR-2025-09-16-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "22",
+      "attributes": {
+        "trip_id": "22",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 22",
+        "trip_name": "Trip 22",
+        "additional_tr_number": "TR-22-000",
+        "service": "visa",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "visa": 800 },
+          "taxesAndFees": 30,
+          "platformFees": 5,
+          "total": 835,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "22",
+          "type": "Visa",
+          "provider": "UK Business Visa",
+          "visa_type": "Business",
+          "duration_days": 90,
+          "Valid_From": "2025-09-20",
+          "Valid_To": "2025-12-20",
+          "applied_on": "2025-08-30",
+          "price": { "amount": 800, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "UK Visa Center",
+          "is_refundable": true,
+          "service_reference": "VISA-2025-09-20-001",
+          "status": "In Progress",
+          "created_at": "2025-08-30"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-30",
+        "supplier_name": "UK Visa Center",
+        "is_refundable": true,
+        "service_reference": "VISA-2025-09-20-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "23",
+      "attributes": {
+        "trip_id": "23",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 23",
+        "trip_name": "Trip 23",
+        "additional_tr_number": "TR-23-000",
+        "service": "insurance",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "insurance": 450 },
+          "taxesAndFees": 25,
+          "platformFees": 5,
+          "total": 480,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "23",
+          "type": "Insurance",
+          "provider": "MetLife",
+          "insurance_type": "Travel",
+          "start_date": "2025-09-18",
+          "end_date": "2025-09-28",
+          "price": { "amount": 450, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "MetLife",
+          "is_refundable": true,
+          "service_reference": "INS-2025-09-18-001",
+          "status": "In Progress",
+          "created_at": "2025-09-01"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-18",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-01",
+        "supplier_name": "MetLife",
+        "is_refundable": true,
+        "service_reference": "INS-2025-09-18-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "24",
+      "attributes": {
+        "trip_id": "24",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 24",
+        "trip_name": "Trip 24",
+        "additional_tr_number": "TR-24-000",
+        "service": "vacation package",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "package": 9500 },
+          "taxesAndFees": 300,
+          "platformFees": 5,
+          "total": 9805,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "24",
+          "type": "Vacation Package",
+          "provider": "Bali Escape",
+          "package_name": "Bali Escape",
+          "destination": "Bali",
+          "location": "Denpasar",
+          "start_date": "2025-11-05",
+          "end_date": "2025-11-11",
+          "price": { "amount": 9500, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Bali Escape",
+          "is_refundable": true,
+          "service_reference": "PKG-2025-11-05-001",
+          "status": "In Progress",
+          "created_at": "2025-09-03"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-11-05",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-03",
+        "supplier_name": "Bali Escape",
+        "is_refundable": true,
+        "service_reference": "PKG-2025-11-05-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "25",
+      "attributes": {
+        "trip_id": "25",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 25",
+        "trip_name": "Trip 25",
+        "additional_tr_number": "TR-25-000",
+        "service": "cruise",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "cruise": 520 },
+          "taxesAndFees": 45,
+          "platformFees": 5,
+          "total": 570,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "25",
+          "type": "Cruise",
+          "provider": "Costa Cruises",
+          "ship_name": "Costa Smeralda",
+          "trip_type": "Mediterranean",
+          "to": "Mediterranean",
+          "departure_date": "2026-04-10",
+          "arrival_date": "2026-04-17",
+          "deck": "Deck 8",
+          "room_type": "Ocean View",
+          "bed_type": "Twin",
+          "meal_plan": "All Inclusive",
+          "price": { "amount": 520, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Costa Cruises",
+          "is_refundable": true,
+          "service_reference": "CRU-2026-04-10-001",
+          "status": "In Progress",
+          "created_at": "2025-09-04"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2026-04-10",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-04",
+        "supplier_name": "Costa Cruises",
+        "is_refundable": true,
+        "service_reference": "CRU-2026-04-10-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "26",
+      "attributes": {
+        "trip_id": "26",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 26",
+        "trip_name": "Trip 26",
+        "additional_tr_number": "TR-26-000",
+        "service": "mobile plan",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "mobile_plan": 180 },
+          "taxesAndFees": 12,
+          "platformFees": 5,
+          "total": 197,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "26",
+          "type": "Mobile Plan",
+          "provider": "AT&T",
+          "location": "USA",
+          "plan_type": "Local",
+          "data_type": "Data + Voice",
+          "validity_days": 20,
+          "price": { "amount": 180, "currency": "SAR" },
+          "policy_status": { "refundable": false, "in_policy": true },
+          "supplier_name": "AT&T",
+          "is_refundable": false,
+          "service_reference": "MOB-2025-09-10-001",
+          "status": "In Progress",
+          "created_at": "2025-09-06"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-10",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-06",
+        "supplier_name": "AT&T",
+        "is_refundable": false,
+        "service_reference": "MOB-2025-09-10-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "27",
+      "attributes": {
+        "trip_id": "27",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 3",
+        "traveler_name": "Traveler 27",
+        "trip_name": "Trip 27",
+        "additional_tr_number": "TR-27-000",
+        "service": "experience",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": { "experience": 260 },
+          "taxesAndFees": 18,
+          "platformFees": 5,
+          "total": 283,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "27",
+          "type": "Experience",
+          "provider": "London Experiences",
+          "title": "Thames Evening Cruise",
+          "location": "London, UK",
+          "address": "Thames Pier, London",
+          "departure_date": "2025-10-12",
+          "start_time": "6:30 PM",
+          "price": { "amount": 260, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "London Experiences",
+          "is_refundable": true,
+          "service_reference": "EXP-2025-10-12-001",
+          "status": "In Progress",
+          "created_at": "2025-09-07"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-10-12",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-07",
+        "supplier_name": "London Experiences",
+        "is_refundable": true,
+        "service_reference": "EXP-2025-10-12-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "10",
+      "attributes": {
+        "trip_id": "10",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 10",
+        "trip_name": "Trip 10",
+        "additional_tr_number": "TR-10-000",
+        "service": "flight",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": { "flight": 1800 },
+          "otherServices": [],
+          "taxesAndFees": 100,
+          "platformFees": 5,
+          "total": 1905,
+          "currency": "SAR"
+        },
+        "details": {
+          "airline": "Saudia",
+          "flight_number": "SV 101",
+          "service_reference": "SV-101",
+          "departure_date": "2025-08-01T09:00",
+          "return_date": "2025-08-05T15:00",
+          "from": "Riyadh",
+          "to": "Jeddah",
+          "stops": "Non Stop",
+          "duration": "1h 30m",
+          "cabin_class": "Economy",
+          "fare_class": "Y",
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Saudia",
+          "is_refundable": true,
+          "created_at": "2025-07-15"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-08-01",
+        "trip_type": "Business",
+        "requestedOn": "2025-07-15",
+        "supplier_name": "Saudia",
+        "is_refundable": true,
+        "service_reference": "SV-101-BOOKED"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "11",
+      "attributes": {
+        "trip_id": "11",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 11",
+        "trip_name": "Trip 11",
+        "additional_tr_number": "TR-11-000",
+        "service": "hotel",
+        "status": "Draft",
+        "fareSummary": {
+          "baseFare": { "hotel": 1200 },
+          "otherServices": [],
+          "taxesAndFees": 80,
+          "platformFees": 5,
+          "total": 1285,
+          "currency": "SAR"
+        },
+        "details": {
+          "type": "hotel",
+          "hotel_name": "Hilton Riyadh",
+          "location": "Riyadh, Saudi Arabia",
+          "check_in": "2025-09-10",
+          "check_out": "2025-09-12",
+          "meal_plan": "Breakfast",
+          "bed_type": "Queen",
+          "room_type": "Superior",
+          "guests": 1,
+          "room_count": 1,
+          "policy_status": { "refundable": true, "in_policy": true },
+          "price": { "amount": 1200, "currency": "SAR" },
+          "supplier_name": "Hilton",
+          "is_refundable": true,
+          "service_reference": "HTL-2025-09-10-001",
+          "created_at": "2025-08-01"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-10",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-01",
+        "supplier_name": "Hilton",
+        "is_refundable": true,
+        "service_reference": "HTL-2025-09-10-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "12",
+      "attributes": {
+        "trip_id": "12",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 12",
+        "trip_name": "Trip 12",
+        "additional_tr_number": "TR-12-000",
+        "service": "car_rental",
+        "status": "Cancelled",
+        "fareSummary": {
+          "baseFare": { "car_rental": 900 },
+          "otherServices": [],
+          "taxesAndFees": 50,
+          "platformFees": 5,
+          "total": 955,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "12",
+          "type": "car_rental",
+          "provider": "Avis",
+          "car_model": "Hyundai Elantra",
+          "pickup_location": "Riyadh Airport",
+          "dropoff_location": "Riyadh Airport",
+          "pickup_date": "2025-08-20",
+          "pickup_time": "08:00 AM",
+          "dropoff_date": "2025-08-22",
+          "dropoff_time": "08:00 AM",
+          "duration": "2 days",
+          "fare_class": "Standard",
+          "price": { "amount": 900, "currency": "SAR" },
+          "policy_status": { "refundable": false, "in_policy": true },
+          "supplier_name": "Avis",
+          "is_refundable": false,
+          "service_reference": "CAR-2025-08-20-001",
+          "status": "Cancelled",
+          "created_at": "2025-08-05"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-08-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-05",
+        "supplier_name": "Avis",
+        "is_refundable": false,
+        "service_reference": "CAR-2025-08-20-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "13",
+      "attributes": {
+        "trip_id": "13",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 13",
+        "trip_name": "Trip 13",
+        "additional_tr_number": "TR-13-000",
+        "service": "visa",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": { "visa": 750 },
+          "taxesAndFees": 25,
+          "platformFees": 5,
+          "total": 780,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "13",
+          "type": "Visa",
+          "provider": "UAE Tourist Visa",
+          "visa_type": "Tourist",
+          "duration_days": 30,
+          "Valid_From": "2025-09-01",
+          "Valid_To": "2025-09-30",
+          "applied_on": "2025-08-10",
+          "price": { "amount": 750, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "UAE Visa Center",
+          "is_refundable": true,
+          "service_reference": "VISA-2025-09-01-001",
+          "status": "Booked",
+          "created_at": "2025-08-10"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-01",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-10",
+        "supplier_name": "UAE Visa Center",
+        "is_refundable": true,
+        "service_reference": "VISA-2025-09-01-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "14",
+      "attributes": {
+        "trip_id": "14",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 14",
+        "trip_name": "Trip 14",
+        "additional_tr_number": "TR-14-000",
+        "service": "insurance",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": { "insurance": 400 },
+          "taxesAndFees": 20,
+          "platformFees": 5,
+          "total": 425,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "14",
+          "type": "Insurance",
+          "provider": "AXA",
+          "insurance_type": "Travel",
+          "start_date": "2025-09-05",
+          "end_date": "2025-09-15",
+          "price": { "amount": 400, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "AXA",
+          "is_refundable": true,
+          "service_reference": "INS-2025-09-05-001",
+          "status": "Booked",
+          "created_at": "2025-08-12"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-05",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-12",
+        "supplier_name": "AXA",
+        "is_refundable": true,
+        "service_reference": "INS-2025-09-05-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "15",
+      "attributes": {
+        "trip_id": "15",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 15",
+        "trip_name": "Trip 15",
+        "additional_tr_number": "TR-15-000",
+        "service": "vacation package",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": { "package": 18000 },
+          "taxesAndFees": 500,
+          "platformFees": 5,
+          "total": 18505,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "15",
+          "type": "Vacation Package",
+          "provider": "Maldives Retreat",
+          "package_name": "Maldives Retreat",
+          "destination": "Maldives",
+          "location": "Male",
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-07",
+          "price": { "amount": 18000, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Maldives Retreat",
+          "is_refundable": true,
+          "service_reference": "PKG-2025-12-01-001",
+          "status": "Booked",
+          "created_at": "2025-08-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-12-01",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-20",
+        "supplier_name": "Maldives Retreat",
+        "is_refundable": true,
+        "service_reference": "PKG-2025-12-01-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "16",
+      "attributes": {
+        "trip_id": "16",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 16",
+        "trip_name": "Trip 16",
+        "additional_tr_number": "TR-16-000",
+        "service": "cruise",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": { "cruise": 600 },
+          "taxesAndFees": 60,
+          "platformFees": 5,
+          "total": 665,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "16",
+          "type": "Cruise",
+          "provider": "MSC Cruises",
+          "ship_name": "MSC Seaview",
+          "trip_type": "Mediterranean",
+          "to": "Mediterranean",
+          "departure_date": "2026-03-10",
+          "arrival_date": "2026-03-17",
+          "deck": "Deck 9",
+          "room_type": "Balcony",
+          "bed_type": "Queen",
+          "meal_plan": "All Inclusive",
+          "price": { "amount": 600, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "MSC Cruises",
+          "is_refundable": true,
+          "service_reference": "CRU-2026-03-10-001",
+          "status": "Booked",
+          "created_at": "2025-08-22"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2026-03-10",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-22",
+        "supplier_name": "MSC Cruises",
+        "is_refundable": true,
+        "service_reference": "CRU-2026-03-10-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "17",
+      "attributes": {
+        "trip_id": "17",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 17",
+        "trip_name": "Trip 17",
+        "additional_tr_number": "TR-17-000",
+        "service": "mobile plan",
+        "status": "Draft",
+        "fareSummary": {
+          "baseFare": { "mobile_plan": 150 },
+          "taxesAndFees": 10,
+          "platformFees": 5,
+          "total": 165,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "17",
+          "type": "Mobile Plan",
+          "provider": "O2 UK",
+          "location": "United Kingdom",
+          "plan_type": "Local",
+          "data_type": "Data + Voice",
+          "validity_days": 15,
+          "price": { "amount": 150, "currency": "SAR" },
+          "policy_status": { "refundable": false, "in_policy": true },
+          "supplier_name": "O2",
+          "is_refundable": false,
+          "service_reference": "MOB-2025-08-25-001",
+          "status": "Draft",
+          "created_at": "2025-08-25"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-01",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-25",
+        "supplier_name": "O2",
+        "is_refundable": false,
+        "service_reference": "MOB-2025-08-25-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "18",
+      "attributes": {
+        "trip_id": "18",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 2",
+        "traveler_name": "Traveler 18",
+        "trip_name": "Trip 18",
+        "additional_tr_number": "TR-18-000",
+        "service": "experience",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": { "experience": 220 },
+          "taxesAndFees": 15,
+          "platformFees": 5,
+          "total": 240,
+          "currency": "SAR"
+        },
+        "details": {
+          "trip_id": "18",
+          "type": "Experience",
+          "provider": "Desert Adventures",
+          "title": "Riyadh Desert Safari",
+          "location": "Riyadh, Saudi Arabia",
+          "address": "Riyadh Desert Camp",
+          "departure_date": "2025-10-05",
+          "start_time": "3:00 PM",
+          "price": { "amount": 220, "currency": "SAR" },
+          "policy_status": { "refundable": true, "in_policy": true },
+          "supplier_name": "Desert Adventures",
+          "is_refundable": true,
+          "service_reference": "EXP-2025-10-05-001",
+          "status": "Booked",
+          "created_at": "2025-08-26"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-10-05",
+        "trip_type": "Business",
+        "requestedOn": "2025-08-26",
+        "supplier_name": "Desert Adventures",
+        "is_refundable": true,
+        "service_reference": "EXP-2025-10-05-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "112",
+      "attributes": {
+        "trip_id": "112",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Amr Al-Rashid",
+        "trip_name": "Trip 1",
+        "service": "flight",
+        "status": "Cancelled",
+        "fareSummary": {
+          "baseFare": {
+            "flight": 2309
+          },
+          "otherServices": [],
+          "taxesAndFees": 150,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 4.11,
+            "amount": 30
+          },
+          "total": 2500,
+          "currency": "SAR"
+        },
+        "additional_tr_number": "TR-123456",
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "airline": "Emirates",
+          "trip_name": "dubai trip",
+          "flight_number": "EK 123",
+          "service_reference": "EK 123",
+          "departure_date": "Sunday, 22 June 2025, 11:40",
+          "from": "Dubai",
+          "to": "London",
+          "stops": "Non Stop",
+          "duration": "2h 30m",
+          "last_ticket_date": "2025-06-20",
+          "cabin_class": "Business",
+          "aircraft_type": "Boeing 737",
+          "fare_class": "Business",
+          "passengers": 1,
+          "direction": "departure",
+          "baggage": {
+            "cabin": "2 x 32kg",
+            "checkIn": "2 x 32kg"
+          },
+          "seats": {
+            "row": "10",
+            "column": "A",
+            "seat_type": "Economy"
+          },
+          "meal": {
+            "meal_type": "Vegetarian",
+            "meal_description": "Vegetarian meal"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Emirates",
+          "is_refundable": true,
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "role": "Staff",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "approvedOn": "2025-06-20",
+        "cancelledOn": "2025-06-20",
+        "cancellationReason": "Cancelled",
+        "refundAmount": 100,
+        "paymentMethod": "Credit Card"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "2",
+      "attributes": {
+        "trip_id": "2",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 1",
+        "trip_name": "Trip 2",
+        "service": "hotel",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": {
+            "hotel": 999
+          },
+          "otherServices": [],
+          "taxesAndFees": 50,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 1054,
+          "currency": "SAR"
+        },
+        "additional_tr_number": "TR-123456",
+        "reason_for_travel": "Business trip",
+        "travel_remark": "Travel for business purposes",
+        "bill_to_client": false,
+        "cost_center": "CC100",
+        "billing_entity": "Company Name",
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "type": "Hotel",
+          "hotel_name": "Hyatt Place Riyadh Al Sulaimania",
+          "provider": "Hyatt Hotels",
+          "room_type": "Deluxe",
+          "location": "Riyadh, Saudi Arabia",
+          "check_in": "2025-06-22",
+          "check_out": "2025-06-24",
+          "meal_plan": "Breakfast",
+          "requested_on": "2025-06-20",
+          "price": {
+            "amount": 999,
+            "currency": "SAR"
+          },
+          "bed_type": "King Bed",
+          "guests": 1,
+          "room_count": 1,
+          "rating": 4.5,
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Hyatt Hotels",
+          "is_refundable": true,
+          "service_reference": "HTL-2025-06-22-001",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Hyatt Hotels",
+        "is_refundable": true,
+        "service_reference": "HTL-2025-06-22-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "3",
+      "attributes": {
+        "trip_id": "3",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 2",
+        "trip_name": "Trip 2",
+        "additional_tr_number": "TR-3-000",
+        "service": "car_rental",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": {
+            "car_rental": 2309
+          },
+          "otherServices": [],
+          "taxesAndFees": 100,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 2414,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "3",
+          "type": "car_rental",
+          "provider": "Budget Rent a Car",
+          "car_model": "Toyota Camry",
+          "pickup_location": "King Khalid Intl Airport (RUH)",
+          "dropoff_location": "King Khalid Intl Airport (RUH)",
+          "pickup_date": "2025-06-22",
+          "pickup_time": "10:00 AM",
+          "dropoff_date": "2025-06-25",
+          "dropoff_time": "10:00 AM",
+          "duration": "3 days",
+          "fare_class": "Business",
+          "requested_on": "2025-06-20",
+          "departure_date": "2025-06-22",
+          "price": {
+            "amount": 2309,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Budget Rent a Car",
+          "is_refundable": true,
+          "service_reference": "CAR-2025-06-22-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Budget Rent a Car",
+        "is_refundable": true,
+        "service_reference": "CAR-2025-06-22-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "4",
+      "attributes": {
+        "trip_id": "4",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 3",
+        "trip_name": "Trip 3",
+        "additional_tr_number": "TR-4-000",
+        "service": "visa",
+        "status": "Cancelled",
+        "fareSummary": {
+          "baseFare": {
+            "visa": 999
+          },
+          "otherServices": [],
+          "taxesAndFees": 50,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 1054,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "4",
+          "type": "Visa",
+          "provider": "Saudi Arabia E-Visa",
+          "visa_type": "E-Visa",
+          "duration_days": 30,
+          "Valid_From": "2025-07-01",
+          "Valid_To": "2025-07-31",
+          "applied_on": "2025-06-20",
+          "price": {
+            "amount": 999,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": false,
+            "in_policy": true
+          },
+          "supplier_name": "Saudi Arabia E-Visa",
+          "is_refundable": false,
+          "service_reference": "VISA-2025-07-01-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Saudi Arabia E-Visa",
+        "is_refundable": false,
+        "service_reference": "VISA-2025-07-01-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "5",
+      "attributes": {
+        "trip_id": "5",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 4",
+        "trip_name": "Trip 4",
+        "additional_tr_number": "TR-5-000",
+        "service": "insurance",
+        "status": "Declined",
+        "fareSummary": {
+          "baseFare": {
+            "insurance": 999
+          },
+          "otherServices": [],
+          "taxesAndFees": 50,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 1054,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "5",
+          "type": "Insurance",
+          "provider": "Arabia Insurance",
+          "insurance_type": "Individual",
+          "start_date": "2025-07-01",
+          "end_date": "2025-07-31",
+          "booked_on": "2025-06-20",
+          "price": {
+            "amount": 999,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Arabia Insurance",
+          "is_refundable": true,
+          "service_reference": "INS-2025-07-01-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Arabia Insurance",
+        "is_refundable": true,
+        "service_reference": "INS-2025-07-01-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "6",
+      "attributes": {
+        "trip_id": "6",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 5",
+        "trip_name": "Trip 5",
+        "additional_tr_number": "TR-6-000",
+        "service": "vacation package",
+        "status": "In Progress",
+        "approved": false,
+        "fareSummary": {
+          "baseFare": {
+            "package": 25785
+          },
+          "otherServices": [],
+          "taxesAndFees": 500,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 26290,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "6",
+          "type": "Vacation Package",
+          "provider": "Singapore Honeymoon in Luxury",
+          "package_name": "Singapore Honeymoon in Luxury",
+          "destination": "Singapore",
+          "location": "Singapore",
+          "start_date": "2026-07-31",
+          "end_date": "2026-08-04",
+          "requested_on": "2025-06-20",
+          "price": {
+            "amount": 25785,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Singapore Honeymoon in Luxury",
+          "is_refundable": true,
+          "service_reference": "PKG-2026-07-31-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Singapore Honeymoon in Luxury",
+        "is_refundable": true,
+        "service_reference": "PKG-2026-07-31-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "7",
+      "attributes": {
+        "trip_id": "7",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 6",
+        "trip_name": "Trip 6",
+        "additional_tr_number": "TR-7-000",
+        "service": "cruise",
+        "status": "Draft",
+        "fareSummary": {
+          "baseFare": {
+            "cruise": 396
+          },
+          "otherServices": [],
+          "taxesAndFees": 50,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 451,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "7",
+          "type": "Cruise",
+          "provider": "Royal Caribbean",
+          "ship_name": "Icon of the Seas",
+          "trip_type": "7 Nights Eastern Caribbean",
+          "to": "Eastern Caribbean",
+          "departure_date": "2026-10-10",
+          "arrival_date": "2026-10-17",
+          "deck": "Deck 10",
+          "room_type": "Ocean View Balcony",
+          "bed_type": "King Bed",
+          "meal_plan": "All Inclusive",
+          "requested_on": "2025-06-20",
+          "price": {
+            "amount": 396,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Royal Caribbean",
+          "is_refundable": true,
+          "service_reference": "CRU-2026-10-10-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Royal Caribbean",
+        "is_refundable": true,
+        "service_reference": "CRU-2026-10-10-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "8",
+      "attributes": {
+        "trip_id": "8",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 7",
+        "trip_name": "Trip 7",
+        "additional_tr_number": "TR-8-000",
+        "service": "mobile plan",
+        "status": "Booked",
+        "fareSummary": {
+          "baseFare": {
+            "mobile_plan": 307
+          },
+          "otherServices": [],
+          "taxesAndFees": 30,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 342,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "8",
+          "type": "Mobile Plan",
+          "provider": "Liberation Mobile (France)",
+          "location": "France",
+          "plan_type": "Local",
+          "data_type": "Data Only",
+          "validity_days": 30,
+          "requested_on": "2025-06-20",
+          "price": {
+            "amount": 307,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": false,
+            "in_policy": true
+          },
+          "supplier_name": "Liberation Mobile",
+          "is_refundable": false,
+          "service_reference": "MOB-2025-06-20-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Liberation Mobile",
+        "is_refundable": false,
+        "service_reference": "MOB-2025-06-20-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "9",
+      "attributes": {
+        "trip_id": "9",
+        "booking_type": "Business",
+        "corporate_name": "Corporate 1",
+        "traveler_name": "Traveler 8",
+        "trip_name": "Trip 8",
+        "additional_tr_number": "TR-9-000",
+        "service": "experience",
+        "status": "Cancelled",
+        "fareSummary": {
+          "baseFare": {
+            "experience": 182
+          },
+          "otherServices": [],
+          "taxesAndFees": 20,
+          "platformFees": 5,
+          "discounts": {
+            "percentage": 0,
+            "amount": 0
+          },
+          "total": 207,
+          "currency": "SAR"
+        },
+        "start_date": "2021-01-01",
+        "end_date": "2021-01-05",
+        "details": {
+          "trip_id": "9",
+          "type": "Experience",
+          "provider": "Riyadh Adventures",
+          "title": "Edge of the World with 4x4 Vehicles, Sunset Dinner and Stargazing",
+          "location": "Riyadh, Saudi Arabia",
+          "address": "Edge of the World, Riyadh, Saudi Arabia",
+          "departure_date": "2025-07-31",
+          "start_time": "4:00 PM",
+          "requested_on": "2025-06-20",
+          "price": {
+            "amount": 182,
+            "currency": "SAR"
+          },
+          "policy_status": {
+            "refundable": true,
+            "in_policy": true
+          },
+          "supplier_name": "Riyadh Adventures",
+          "is_refundable": true,
+          "service_reference": "EXP-2025-07-31-001",
+          "status": "Pending",
+          "created_at": "2025-06-20"
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-06-20",
+        "trip_type": "Business",
+        "requestedOn": "2025-06-20",
+        "supplier_name": "Riyadh Adventures",
+        "is_refundable": true,
+        "service_reference": "EXP-2025-07-31-001"
+      }
+    },
+    {
+      "type": "booking",
+      "id": "AM-1",
+      "attributes": {
+        "trip_id": "AM-1",
+        "booking_type": "Business",
+        "corporate_name": "Corporate Amadeus",
+        "traveler_name": "Amadeus Traveler",
+        "trip_name": "Amadeus Sample Trip",
+        "additional_tr_number": "TR-AM-000",
+        "service": "flight",
+        "status": "In Progress",
+        "amadeus": {
+          "type": "flight-offer",
+          "id": "1",
+          "source": "GDS",
+          "itineraries": [
+            {
+              "duration": "PT7H40M",
+              "segments": [
+                {
+                  "departure": { "iataCode": "DXB", "terminal": "3", "at": "2025-09-15T08:30:00" },
+                  "arrival": { "iataCode": "LHR", "terminal": "5", "at": "2025-09-15T13:10:00" },
+                  "carrierCode": "EK",
+                  "number": "210",
+                  "aircraft": { "code": "777" },
+                  "duration": "PT7H40M",
+                  "id": "1",
+                  "numberOfStops": 0,
+                  "blacklistedInEU": false
+                }
+              ]
+            },
+            {
+              "duration": "PT7H35M",
+              "segments": [
+                {
+                  "departure": { "iataCode": "LHR", "terminal": "5", "at": "2025-09-18T10:35:00" },
+                  "arrival": { "iataCode": "DXB", "terminal": "3", "at": "2025-09-18T20:10:00" },
+                  "carrierCode": "EK",
+                  "number": "211",
+                  "aircraft": { "code": "777" },
+                  "duration": "PT7H35M",
+                  "id": "2",
+                  "numberOfStops": 0,
+                  "blacklistedInEU": false
+                }
+              ]
+            }
+          ],
+          "price": {
+            "currency": "SAR",
+            "total": "2225.00",
+            "base": "2100.00",
+            "fees": [
+              { "amount": "120.00", "type": "SUPPLIER" },
+              { "amount": "5.00", "type": "TICKETING" }
+            ],
+            "grandTotal": "2225.00"
+          },
+          "pricingOptions": {
+            "fareType": ["PUBLISHED"],
+            "includedCheckedBagsOnly": true
+          },
+          "validatingAirlineCodes": ["EK"],
+          "travelerPricings": [
+            {
+              "travelerId": "1",
+              "fareOption": "STANDARD",
+              "travelerType": "ADULT",
+              "price": { "currency": "SAR", "total": "2225.00", "base": "2100.00" },
+              "fareDetailsBySegment": [
+                {
+                  "segmentId": "1",
+                  "cabin": "BUSINESS",
+                  "fareBasis": "J",
+                  "class": "J",
+                  "includedCheckedBags": { "quantity": 2, "weight": 32, "weightUnit": "KG" }
+                },
+                {
+                  "segmentId": "2",
+                  "cabin": "BUSINESS",
+                  "fareBasis": "J",
+                  "class": "J",
+                  "includedCheckedBags": { "quantity": 2, "weight": 32, "weightUnit": "KG" }
+                }
+              ]
+            }
+          ]
+        },
+        "requestedBy": "Badael",
+        "trip_date": "2025-09-15",
+        "trip_type": "Business",
+        "requestedOn": "2025-09-01",
+        "supplier_name": "Emirates",
+        "is_refundable": true,
+        "service_reference": "EK-210-AM"
+      }
+    }
+  ],
+  "meta": {
+    "count": 10,
+    "links": {
+      "self": "/v1/bookings"
+    }
+  },
+  "dictionaries": {
+    "carriers": {
+      "EK": "Emirates",
+      "SV": "Saudia"
+    },
+    "locations": {
+      "DXB": "Dubai",
+      "LHR": "London",
+      "RUH": "Riyadh",
+      "JED": "Jeddah"
+    }
+  }
+}

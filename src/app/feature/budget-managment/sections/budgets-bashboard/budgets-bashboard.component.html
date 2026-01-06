@@ -1,0 +1,26 @@
+<div class="noData" *ngIf="noData()" style="min-height: 80vh;">
+  <app-no-data
+    [title]="'No Budgets Set Yet' | translate"
+    [desc]="'No data available' | translate "
+    [isBtn]="true"
+    [btnText]="'Add New Budget' | translate"
+    [btnPadding]="'13px 16px'"
+    [icon]="'fas fa-plus'"
+    [svgComponent]="BudgetNotfoundComponent"
+    (btnClick)="navigateToAddBudget()"
+  ></app-no-data>
+</div>
+
+
+<div class="dashboard-content" *ngIf="!noData()">
+
+  <div class="chart-container">
+    <app-chart></app-chart>
+  </div>
+
+  <div class="booking-details-container">
+    <app-booking-details></app-booking-details>
+  </div>
+
+
+</div>

@@ -1,0 +1,33 @@
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chat-type {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  background-color: var(--forth-bg);
+  padding: 10px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.chat-type-btn {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  transition: all 0.2s ease;
+}
+
+.chat-type-btn.active{
+  background-color: var(--user-theme-color);
+  color: #FFFFFF;
+}

@@ -1,0 +1,141 @@
+<div class="slider-backdrop" *ngIf="open" (click)="onClose()"></div>
+
+<div class="slider-panel" [class.open]="open">
+  <div class="slider-header">
+    <h3>
+      {{
+        (mode === "create" ? "ADD_APPROVAL_FLOW" : "EDIT_APPROVAL_FLOW")
+          | translate
+      }}
+    </h3>
+    <button class="icon-btn" (click)="onClose()" aria-label="Close">×</button>
+  </div>
+
+  <form [formGroup]="form" class="slider-body">
+    <div class="group">
+      <div class="radio-row">
+        <div class="radio-col approval-type">
+          <label
+            ><input type="radio" value="blast" formControlName="type" />
+            {{ 'BLAST_APPROVAL_FLOW' | translate }}
+            <span class="text-danger"> ({{ 'RECOMMENDED' | translate }}) </span></label
+          >
+          <p>
+            {{ 'BLAST_APPROVAL_FLOW_DESCRIPTION' | translate }}
+          </p>
+        </div>
+        <div class="radio-col approval-type">
+          <label
+            ><input
+              type="radio"
+              value="sequential"
+              formControlName="type"
+            />
+            {{ 'SEQUENTIAL_APPROVAL_FLOW' | translate }}</label
+          >
+          <p>
+            {{ 'SEQUENTIAL_APPROVAL_FLOW_DESCRIPTION' | translate }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <label class="head-title" >{{ 'APPROVAL_WORKFLOW' | translate }}</label>
+      <p>{{ 'APPROVAL_WORKFLOW_DESCRIPTION' | translate }}</p>
+      <div class="radio-col">
+        <label
+          ><input
+            type="radio"
+            value="out_of_policy"
+            formControlName="workflow_trigger"
+          />
+          {{ 'OUT_OF_POLICY_ONLY' | translate }} ({{ 'RECOMMENDED' | translate }})</label
+        >
+        <label
+          ><input
+            type="radio"
+            value="all_bookings"
+            formControlName="workflow_trigger"
+          />
+          {{ 'ALL_BOOKINGS' | translate }}</label
+        >
+        <label
+          ><input type="radio" value="no_approval" formControlName="workflow_trigger" />
+          {{ 'NO_APPROVAL' | translate }}</label
+        >
+      </div>
+    </div>
+
+    <div class="group">
+      <app-input-text
+        [label]="'APPROVAL_PROCESS_NAME' | translate"
+        [placeholder]="'ENTER_NAME' | translate"
+        [required]="true"
+        formControlName="name"
+      ></app-input-text>
+    </div>
+
+    <div class="group">
+      <label>{{ 'APPROVAL_PROCESS_FOR' | translate }}</label>
+      <div class="toggle-buttons">
+        <button
+          type="button"
+          class="toggle-btn"
+          [class.active]="form.get('processFor')?.value === 'employee'"
+          (click)="form.get('processFor')?.setValue('employee')">
+          {{ 'EMPLOYEE' | translate }}
+        </button>
+        <button
+          type="button"
+          class="toggle-btn"
+          [class.active]="form.get('processFor')?.value === 'classification'"
+          (click)="form.get('processFor')?.setValue('classification')">
+          {{ 'CLASSIFICATION' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="group" *ngIf="form.get('processFor')?.value === 'employee'">
+      <label>{{ 'EMPLOYEE' | translate }}</label>
+      <app-select-input
+        [options]="employeeOptions"
+        [placeholder]="'Select' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [multiple]="true"
+        formControlName="employees"
+        [clearable]="false"
+      ></app-select-input>
+    </div>
+
+    <div
+      class="group"
+      *ngIf="form.get('processFor')?.value === 'classification'"
+    >
+      <label>{{ 'CLASSIFICATION' | translate }}</label>
+      <app-select-input
+        [options]="classificationOptions"
+        [placeholder]="'Select' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [multiple]="true"
+        formControlName="classifications"
+        [clearable]="false"
+      ></app-select-input>
+    </div>
+  </form>
+
+  <div class="slider-footer">
+    <app-custom-btn
+      [text]="'CANCEL' | translate"
+      [variant]="'secondary'"
+      (click)="onClose()"
+    ></app-custom-btn>
+    <app-custom-btn
+      [text]="(mode === 'create' ? 'SAVE' : 'UPDATE') | translate"
+      [variant]="'primary'"
+      (click)="onSubmit()"
+    ></app-custom-btn>
+  </div>
+</div>

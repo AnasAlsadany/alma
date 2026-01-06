@@ -1,0 +1,29 @@
+<div class="expense-report-container">
+  @if(data.length > 0) {
+  <div class="report-table">
+    <app-custom-table
+      [data]="data"
+      [columns]="columns"
+      [actions]="actions"
+      [config]="config"
+    >
+    </app-custom-table>
+
+    <app-pagination
+      [paginationData]="paginationData"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+  } @else{
+    <div class="no-data">
+      <app-no-data
+        [svgComponent]="NoReportsComponent"
+        [title]="'NO_REPORTS' | translate"
+        [desc]="'NO_REPORTS_DESCRIPTION' | translate"
+        [isBtn]="false"
+      ></app-no-data>
+    </div>
+  }
+</div>

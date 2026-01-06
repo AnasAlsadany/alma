@@ -1,0 +1,38 @@
+.traveler-form-container {
+  width: 100%;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.traveler-form {
+  width: 100%;
+}
+
+/* Ensure consistent spacing */
+.row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .traveler-form-container {
+    padding: 16px;
+  }
+
+  .col-12 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+

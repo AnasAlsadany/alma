@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <header>
+    <app-booking-page-head
+      [title]="'FLIGHT_BOOKING.COMPLETE_YOUR_BOOKINGS' | translate"
+      [bookingDetails]="bookingDetails"
+      [tripName]="bookingData.trip_name"
+      [action]="action"></app-booking-page-head>
+  </header>
+
+  <main class="mt-5">
+    <!-- trip -->
+    <app-trip-details-card
+      [flight]="flight()"
+      [title]="'FLIGHT_BOOKING.FLIGHTS_SUMMARY' | translate"></app-trip-details-card>
+
+    <!-- traveler name  -->
+    <section class="mb-5">
+      <app-line-details-card
+        [titleKey]="'FLIGHT_BOOKING.TRAVELER_DETAILS' | translate"
+        [lineDetails]="bookingData.traveler_name"
+        [editable]="true"></app-line-details-card>
+
+    </section>
+
+    <!-- seat & meals -->
+    <section class="mb-5 fs-4">
+      <app-line-details-card
+        [titleKey]="'FLIGHT_BOOKING.SEAT_MEALS' | translate"
+        [lineDetails]="'FLIGHT_BOOKING.DEPARTURE_SEAT_MEAL_DESC' | translate"
+        [editable]="true"
+        class="fs-4"></app-line-details-card>
+
+    </section>
+
+    <!-- multi service -->
+    <app-step-conformation-multi-service-card
+      (backToHome)="backtohome()"></app-step-conformation-multi-service-card>
+
+  </main>
+
+  <!-- corp and staff for persolnal out of police -->
+  @if (shouldShowPersonalSection() && bookingFor() === 'Business' && flightType() === 'One Way' && outOfPolicy()) {
+    <div>
+      <app-no-policy-corp-staff-payment></app-no-policy-corp-staff-payment>
+
+      <div class="mt-4">
+        <app-payment-options-card
+          titleKey="Payment Via(80)"
+          [personal]="true"></app-payment-options-card>
+      </div>
+    </div>
+  }
+</div>

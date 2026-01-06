@@ -1,0 +1,223 @@
+.review-booking-container {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-description-container {
+  border-radius: 8px;
+}
+
+.page-description {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+::ng-deep .form-input.input-readonly{
+  background: var(--secondary-bg) !important;
+}
+.page-description span {
+  color: var(--secoundary-text);
+}
+
+::ng-deep .custom-btn {
+  width: 100% !important;
+}
+
+.page-trip-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.review-booking-content {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 24px;
+  height: fit-content;
+}
+
+.section-card {
+  background: var(--main-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.traveler-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.traveler-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+/* Gift Card Section */
+.gift-card-section {
+  background: var(--card-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.gift-card-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-bottom: 12px;
+}
+
+.gift-card-input-group {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.gift-card-input-group app-input-text {
+  flex: 1;
+}
+
+.verify-btn,
+.verified-btn {
+  min-width: 100px;
+  white-space: nowrap;
+}
+
+.verified-btn {
+  background: var(--user-theme-color) !important;
+  opacity: 1 !important;
+  cursor: default !important;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-now-btn {
+  width: 100%;
+  padding: 14px 24px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  background: var(--user-theme-color) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.submit-approval-btn {
+  width: 100%;
+  padding: 14px 24px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  background: white !important;
+  color: var(--user-theme-color) !important;
+  border: 2px solid var(--user-theme-color) !important;
+}
+
+.submit-approval-btn:hover {
+  background: var(--forth-bg) !important;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  text-align: center;
+}
+
+.loading-spinner i {
+  font-size: 48px;
+  color: var(--user-theme-color);
+  margin-bottom: 16px;
+}
+
+.loading-spinner p {
+  font-size: 16px;
+  color: var(--secoundary-text);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .review-booking-content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .review-booking-container {
+    padding: 16px;
+  }
+
+  .page-description {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .page-description span:not(:last-child) {
+    display: none;
+  }
+
+  .gift-card-input-group {
+    flex-direction: column;
+  }
+
+  .verify-btn,
+  .verified-btn {
+    width: 100%;
+  }
+}
+

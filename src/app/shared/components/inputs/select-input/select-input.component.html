@@ -1,0 +1,151 @@
+<div class="select-container">
+  <!-- Label -->
+  <label *ngIf="label" class="select-label" [for]="'select-' + label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Native Select Field (only when not searchable and not custom) -->
+  <div *ngIf="!searchable && !customStyle" class="select-wrapper">
+    <select
+      [id]="'select-' + label"
+      [multiple]="multiple"
+      [disabled]="disabled"
+      [class]="inputClasses"
+      (change)="onSelectionChange($event)"
+      (blur)="onBlur()"
+      (focus)="onFocus()"
+      [attr.aria-describedby]="helpText ? 'help-' + label : null"
+      [attr.aria-invalid]="hasError"
+    >
+      <!-- Placeholder option -->
+      <option *ngIf="!multiple" value="" disabled selected>
+        {{ placeholder }}
+      </option>
+
+      <!-- Options -->
+      <option
+        *ngFor="let option of filteredOptions"
+        [value]="option.value"
+        [disabled]="option.disabled"
+      >
+        {{ option.label }}
+      </option>
+    </select>
+
+    <!-- Clear button for single select -->
+    <button
+      *ngIf="clearable && !multiple && value && !disabled"
+      type="button"
+      class="clear-button"
+      (click)="clearSelection()"
+      aria-label="Clear selection"
+    >
+      ×
+    </button>
+
+    <!-- Dropdown arrow -->
+    <div class="select-arrow">
+      <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+        <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Custom Select Field (when searchable OR customStyle is true) -->
+  <div *ngIf="searchable || customStyle" class="custom-select-wrapper">
+    <div class="custom-select-display" (click)="toggleDropdown()">
+      <!-- Multiple selection with tags -->
+      <div *ngIf="multiple && isValueArray() && getValueLength() > 0" class="selected-tags">
+        <span *ngFor="let val of getValueArray(); let i = index" class="selected-tag">
+          {{ getOptionLabel(val) }}
+          <button type="button" class="tag-remove" (click)="removeTag($event, i)">&times;</button>
+        </span>
+      </div>
+      <!-- Single selection or placeholder -->
+      <span *ngIf="!multiple || !isValueArray() || getValueLength() === 0" class="custom-select-value">{{ displayValue }}</span>
+      <div class="custom-select-arrow" [class.rotated]="isOpen">
+        <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+          <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Clear button for custom select -->
+    <button
+      *ngIf="clearable && value && !disabled"
+      type="button"
+      class="custom-clear-button"
+      (click)="clearSelection()"
+      aria-label="Clear selection"
+    >
+      ×
+    </button>
+  </div>
+
+  <!-- Custom Dropdown with Search (when searchable is true) -->
+  <div *ngIf="searchable" class="custom-dropdown" [class.open]="isOpen">
+    <!-- Search Input -->
+    <div class="search-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search {{ label.toLowerCase() || 'options' }}..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchInput($event)"
+        (focus)="onSearchFocus()"
+        (blur)="onSearchBlur()"
+      />
+      <i class="search-icon fas fa-search"></i>
+    </div>
+
+    <!-- Options List -->
+    <div class="options-list">
+      <div
+        *ngFor="let option of filteredOptions"
+        class="option-item"
+        [class.selected]="isOptionSelected(option)"
+        [class.disabled]="option.disabled"
+        (click)="selectOption(option)"
+      >
+        {{ option.label }}
+      </div>
+
+      <!-- No results message -->
+      <div *ngIf="filteredOptions.length === 0" class="no-results">
+        No {{ label.toLowerCase() || 'options' }} found
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Dropdown without Search (when customStyle is true but not searchable) -->
+  <div *ngIf="!searchable && customStyle" class="custom-dropdown" [class.open]="isOpen">
+    <!-- Options List -->
+    <div class="options-list">
+      <div
+        *ngFor="let option of filteredOptions"
+        class="option-item"
+        [class.selected]="isOptionSelected(option)"
+        [class.disabled]="option.disabled"
+        (click)="selectOption(option)"
+      >
+        {{ option.label }}
+      </div>
+
+      <!-- No data message -->
+      <div *ngIf="filteredOptions.length === 0" class="no-results">
+        {{'NO_OPTIONS_AVAILABLE' | translate}}
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Text -->
+  <div *ngIf="helpText" class="help-text" [id]="'help-' + label">
+    {{ helpText }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="hasError" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+</div>

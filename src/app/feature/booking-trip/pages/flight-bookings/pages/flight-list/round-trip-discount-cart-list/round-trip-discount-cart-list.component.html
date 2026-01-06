@@ -1,0 +1,78 @@
+<div class="discount-card">
+  <div class="card-container">
+    <!-- Left: Departure -->
+    <div class="flight-segment">
+      <div class="segment-title">Departure - Saudia</div>
+      <div class="segment-body">
+        <div class="logo-wrapper">
+          <div class="logo-circle">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect width="48" height="48" rx="4" fill="#0E8540"/>
+              <g transform="translate(24, 24)">
+                <path d="M0,-10 L-3,2 L0,-2 L3,2 Z" fill="white"/>
+                <path d="M-8,4 L0,2 L8,4" stroke="white" stroke-width="1.5" fill="none"/>
+              </g>
+            </svg>
+          </div>
+
+        </div>
+        <div class="time-info">
+          <div class="time-row">
+            <span class="time-text">11:40</span>
+            <div class="time-line"></div>
+            <span class="time-text">15:25</span>
+          </div>
+          <div class="fare-text">SAR 602</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Separator -->
+    <div class="separator-line"></div>
+
+    <!-- Middle: Return -->
+    <div class="flight-segment">
+      <div class="segment-title">Return - Saudia</div>
+      <div class="segment-body">
+        <div class="logo-wrapper">
+          <div class="logo-circle">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect width="48" height="48" rx="4" fill="#0E8540"/>
+              <g transform="translate(24, 24)">
+                <path d="M0,-10 L-3,2 L0,-2 L3,2 Z" fill="white"/>
+                <path d="M-8,4 L0,2 L8,4" stroke="white" stroke-width="1.5" fill="none"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="time-info">
+          <div class="time-row">
+            <span class="time-text">17:30</span>
+            <div class="time-line"></div>
+            <span class="time-text">19:30</span>
+          </div>
+          <div class="fare-text">SAR 604</div>
+        </div>
+      </div>
+    </div>
+    <div class="separator-line"></div>
+
+    <!-- Right: Pricing & Button -->
+    <div class="pricing-segment">
+      <div class="price-wrapper">
+
+          <span class="price-current"><span class="price-strikethrough">SAR 1,206</span>SAR 1,106</span>
+        <div class="discount-badge">SAR 100 Discount</div>
+        <a class="view-link">View Details</a>
+      </div>
+      <div class="button-wrapper">
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.CONTINUE' | translate"
+          [variant]="'primary'"
+          [customClass]="'action-btn'"
+          (buttonClick)="onContinue()">
+        </app-custom-btn>
+      </div>
+    </div>
+  </div>
+</div>

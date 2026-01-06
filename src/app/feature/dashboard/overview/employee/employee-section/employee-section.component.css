@@ -1,0 +1,181 @@
+.employee-container {
+  background: var(--main-bg);
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  padding: 24px;
+  width: 100%;
+  max-width: 100%;
+  box-shadow: 0 1px 3px var(--secondary-border-color);
+  box-sizing: border-box;
+  overflow: visible;
+  height: auto;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-button:hover {
+  color: var(--main-text);
+  background-color: var(--hover-background);
+}
+
+.tab-button.active {
+  color: var(--main-text);
+  border-bottom-color: var(--border-color);
+  font-weight: 600;
+}
+
+/* Ensure child components show full content */
+.employee-container app-savers,
+.employee-container app-policy-breackers {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  height: auto;
+}
+
+.table-container {
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .employee-container {
+    padding: 16px;
+  }
+
+  .header h3 {
+    font-size: 16px;
+  }
+
+  .tab-button {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 576px) {
+  .employee-container {
+    padding: 12px;
+  }
+
+  .tabs {
+    flex-direction: column;
+    border-bottom: none;
+  }
+
+  .tab-button {
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    text-align: left;
+  }
+
+  .tab-button.active {
+    border-left-color: var(--primary-color);
+    border-bottom-color: transparent;
+  }
+
+  .table-container {
+    font-size: 12px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
+
+/* Large Desktop Screens (1400px and up) */
+@media (min-width: 1400px) {
+  .employee-container {
+    padding: 32px;
+  }
+
+  .header h3 {
+    font-size: 20px;
+  }
+
+  .tab-button {
+    padding: 16px 24px;
+    font-size: 15px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 20px 16px;
+    font-size: 15px;
+  }
+}
+
+/* Desktop Screens (1200px to 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .employee-container {
+    padding: 28px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 18px 14px;
+  }
+}
+
+/* Large Tablets and Small Desktop (992px to 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .employee-container {
+    padding: 24px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 16px 12px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .header h3 {
+    font-weight: 500; /* Slightly lighter for better rendering */
+  }
+
+  .tab-button {
+    font-weight: 400;
+  }
+
+  .tab-button.active {
+    font-weight: 500;
+  }
+}

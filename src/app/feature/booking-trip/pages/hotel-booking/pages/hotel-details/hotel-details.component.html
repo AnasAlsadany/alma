@@ -1,0 +1,42 @@
+<div class="hotel-details-container py-4">
+
+  <!-- Header Section (Title, Location, Images) -->
+  <app-hotel-header [hotel]="hotel()" />
+
+  <!-- Navigation Tabs -->
+  <app-hotel-nav-tabs />
+
+  <!-- Overview Section -->
+  <div id="overview" class="section">
+    <app-hotel-overview-section
+      [description]="hotel().description"
+      [stats]="overviewStats()"
+    />
+  </div>
+
+  <!-- Amenities Section -->
+  <div id="amenities" class="section">
+    <app-hotel-amenities-section [amenities]="amenities()" />
+  </div>
+
+  <!-- Rooms Section -->
+  <div id="rooms" class="section">
+    <app-hotel-rooms-section [rooms]="rooms()" />
+  </div>
+
+  <!-- Location Map Section -->
+  <div id="location" class="section">
+    <app-hotel-location-map />
+  </div>
+
+  <!-- Reviews Section -->
+  <div id="reviews" class="section">
+    <app-hotel-reviews-section [reviewsData]="reviews()" />
+  </div>
+
+  <!-- Similar Properties Section -->
+  <div id="similar" class="section">
+    <app-hotel-similar-properties [properties]="similarProperties()" />
+  </div>
+
+</div>

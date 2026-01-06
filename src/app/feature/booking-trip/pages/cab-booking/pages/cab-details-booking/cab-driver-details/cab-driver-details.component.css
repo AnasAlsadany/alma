@@ -1,0 +1,26 @@
+.driver-details-container {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px #0000000F;
+  border: 1px solid var(--main-border);
+}
+
+.head-theme {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+.border-bottom-card{
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 16px;
+}
+.theme-text-main {
+  color: var(--main-text);
+  font-size: 14px;
+}
+
+.driver-form {
+  margin-top: 1rem;
+}
+

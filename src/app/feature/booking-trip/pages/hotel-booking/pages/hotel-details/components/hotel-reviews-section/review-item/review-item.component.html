@@ -1,0 +1,23 @@
+<div class="review-item">
+  <div class="user-row">
+    <div class="avatar">
+      <!-- Use the static image as requested -->
+      <img src="assets/FakeImage/image copy.png" alt="User">
+    </div>
+    <div class="user-meta">
+      <div class="user-name-row">
+        <span class="user-name">{{ review().user }}</span>
+        <span class="separator">|</span>
+        <div class="rating-stars">
+          @for (star of [1,2,3,4,5]; track star) {
+            <i class="fa-solid fa-star star-icon" [class.active]="star <= review().rating"></i>
+          }
+        </div>
+        <span class="review-date">{{ review().date }}</span>
+      </div>
+      <div class="review-content">
+        <p class="comment">{{ review().comment }}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="role-view-page">
+  <div class="header">
+    <app-page-head subTitle="{{'ROLE_NAME' | translate}}" [title]="role?.name"></app-page-head>
+
+    <div class="actions">
+      <app-custom-btn
+        [text]="'EDIT_ROLE' | translate"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        (buttonClick)="editRole()"
+        [icon]="'fas fa-edit'"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="role-container">
+    <app-role-add
+      #roleAdd
+      [disabled]="true"
+      (role)="onRoleLoaded($event)"
+    ></app-role-add>
+  </div>
+</div>

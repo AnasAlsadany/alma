@@ -1,0 +1,43 @@
+<div class="net-banking-container">
+  <h2 class="section-title">{{ "POPULAR_BANKS" | translate }}</h2>
+
+  <div class="banks-list">
+    <label
+      *ngFor="let bank of popularBanks"
+      class="bank-option"
+      [class.selected]="selectedBank === bank.key"
+    >
+      <input
+        type="radio"
+        name="bank"
+        [value]="bank.key"
+        [(ngModel)]="selectedBank"
+      />
+      <div class="bank-content">
+        <div class="bank-logo" *ngIf="bank.logo">
+          <img [src]="bank.logo" [alt]="bank.name" />
+        </div>
+        <div class="bank-logo-placeholder" *ngIf="!bank.logo">
+          <span>{{ bank.abbreviation || bank.name.charAt(0) }}</span>
+        </div>
+        <span class="bank-name">{{ bank.name }}</span>
+        <span class="bank-abbreviation" *ngIf="bank.abbreviation">({{ bank.abbreviation }})</span>
+      </div>
+    </label>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="form-actions">
+    <button type="button" class="btn-cancel" (click)="onCancel()">
+      {{ 'CANCEL' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn-primary"
+      (click)="onSubmit()"
+      [disabled]="!selectedBank"
+    >
+      {{ 'TOP_UP_WALLET' | translate }}
+    </button>
+  </div>
+</div>

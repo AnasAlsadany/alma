@@ -1,0 +1,76 @@
+/* User Menu Styles */
+
+
+.menu-item {
+
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+
+.menu-item span {
+  font-size: 12px;
+  color: #030514;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.separator {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 8px 16px;
+}
+
+.menu-option {
+  padding: 8px 0;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Theme Colors */
+.theme-colors {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 123, 255, 0.5);
+}
+
+.color-swatch.selected {
+  border-color: #f9fafb;
+  border-width: 3px;
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 2px rgba(0, 123, 255, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+
+

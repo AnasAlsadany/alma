@@ -1,0 +1,95 @@
+<div class="matrics-container">
+  <h3 class="matrics-title">Matrics</h3>
+  <div class="matrics-content">
+    <app-custom-card
+      [title]="'Total Savings'"
+      [value]="data.metrics.totalSavings"
+      [trend]="data.metrics.growthRate"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-wallet'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Total Transaction'"
+      [value]="data.metrics.totalTransaction"
+      [trend]="data.metrics.growthRate"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-wallet'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Pending Approval'"
+      [value]="data.metrics.pendingApproval"
+      [trend]="data.metrics.pendingApproval"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'All Avg. Advance booking'"
+      [value]="data.metrics.avgAdvanceBooking"
+      [trend]="data.metrics.avgAdvanceBooking"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="
+        data.metrics.growthRate > 0
+          ? 'fas fa-arrow-trend-up'
+          : 'fas fa-arrow-trend-down'
+      "
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'Trip Decline'"
+      [value]="data.metrics.tripDecline"
+      [trend]="data.metrics.tripDecline"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="
+        data.metrics.growthRate > 0
+          ? 'fas fa-arrow-trend-up'
+          : 'fas fa-arrow-trend-down'
+      "
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Cancelled'"
+      [value]="data.metrics.totalSpends"
+      [trend]="data.metrics.totalSpends"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-cancel'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Policy Compliance'"
+      [value]="data.metrics.policyCompliance"
+      [trend]="data.metrics.policyCompliance"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fa-solid fa-shield'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'Total Out of Policy'"
+      [value]="data.metrics.totalOutOfPolicy"
+      [trend]="data.metrics.totalOutOfPolicy"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fa-solid fa-shield'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Total Carbon Emission'"
+      [value]="data.metrics.totalCarbonEmission"
+      [trend]="data.metrics.totalCarbonEmission"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-leaf'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Avg Approval Time'"
+      [value]="data.metrics.avgApprovalTime"
+      [trend]="data.metrics.avgApprovalTime"
+      [timePeriod]="timePeriod"
+      [trendType]="data.metrics.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+  </div>
+</div>

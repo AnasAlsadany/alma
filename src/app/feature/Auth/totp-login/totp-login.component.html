@@ -1,0 +1,134 @@
+<section>
+  <div class="login-container">
+    <!-- Logo and Header -->
+    <div class="login-header auth-header">
+      <div class="logo">
+        <img ngSrc="./assets/login/Logo.png" alt="Alma" priority width="159" height="63" />
+      </div>
+    </div>
+
+    <!-- TOTP Login Form -->
+    <form class="login-form" (ngSubmit)="loginWithTOTP()" [formGroup]="totpLoginForm">
+      <div class="form-header">
+        <h1 class="login-title">{{ 'TOTP_LOGIN.TITLE' | translate }}</h1>
+        <p class="login-subtitle">
+          {{ 'TOTP_LOGIN.SUBTITLE' | translate }}
+        </p>
+      </div>
+
+      <div class="form-group-container">
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email" class="form-label">{{ 'TOTP_LOGIN.WORK_EMAIL' | translate }} *</label>
+          <div>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              formControlName="email"
+              autocomplete="email"
+              [class.inputError]="emailInvalid()"
+              [placeholder]="'TOTP_LOGIN.EMAIL_PLACEHOLDER' | translate"
+              [class.error]="emailInvalid()"
+            />
+            <div
+              class="error-message"
+              *ngIf="emailInvalid()"
+            >
+              <span
+                class="error-msg"
+                *ngIf="emailErrors()?.['email'] || emailErrors()?.['required']"
+                >{{ 'TOTP_LOGIN.EMAIL_REQUIRED' | translate }}</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- TOTP Code Field -->
+        <div class="form-group">
+          <label for="totpCode" class="form-label">{{ 'TOTP_LOGIN.AUTHENTICATION_CODE' | translate }} *</label>
+          <div>
+            <input
+              type="text"
+              id="totpCode"
+              name="totpCode"
+              class="form-input totp-input"
+              formControlName="totpCode"
+              autocomplete="one-time-code"
+              inputmode="numeric"
+              [class.inputError]="totpCodeInvalid()"
+              [placeholder]="'TOTP_LOGIN.CODE_PLACEHOLDER' | translate"
+              maxlength="6"
+              [class.error]="totpCodeInvalid()"
+            />
+            <div
+              class="error-message"
+              *ngIf="totpCodeInvalid()"
+            >
+              <span
+                class="error-msg"
+                *ngIf="totpCodeErrors()?.['required']"
+                >{{ 'TOTP_LOGIN.CODE_REQUIRED' | translate }}</span
+              >
+              <span
+                class="error-msg"
+                *ngIf="totpCodeErrors()?.['pattern']"
+                >{{ 'TOTP_LOGIN.CODE_PATTERN' | translate }}</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Login Error Message -->
+        <span class="error-message" *ngIf="loginError()">
+          {{ loginError() }}
+        </span>
+      </div>
+
+      <div class="btn-container">
+        <!-- TOTP Login Button -->
+        <button
+          type="submit"
+          class="btn btn-primary login-btn"
+          [disabled]="totpLoginForm.invalid || isLoading()"
+        >
+          <span *ngIf="!isLoading()">{{ 'TOTP_LOGIN.LOGIN_BUTTON' | translate }}</span>
+          <span *ngIf="isLoading()">{{ 'TOTP_LOGIN.LOGGING_IN' | translate }}</span>
+        </button>
+
+        <div class="social-login">
+          <span>{{ 'TOTP_LOGIN.OR_LOGIN_WITH' | translate }}</span>
+          <div class="social-icon">
+            <button
+              type="button"
+              class="link-btn"
+              (click)="goToRegularLogin()">
+              {{ 'TOTP_LOGIN.USE_PASSWORD_LOGIN' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div class="forgot-password">
+          <a
+
+            class="forgot-password-link"
+            (click)="goToPasswordReset()"
+            >{{ 'TOTP_LOGIN.FORGOT_PASSWORD' | translate }}</a
+          >
+        </div>
+      </div>
+
+      <!-- Help Section -->
+      <div class="help-section">
+        <h4>{{ 'TOTP_LOGIN.HELP_TITLE' | translate }}</h4>
+        <ul>
+          <li>{{ 'TOTP_LOGIN.HELP_1' | translate }}</li>
+          <li>{{ 'TOTP_LOGIN.HELP_2' | translate }}</li>
+          <li>{{ 'TOTP_LOGIN.HELP_3' | translate }}</li>
+        </ul>
+      </div>
+    </form>
+  </div>
+</section>

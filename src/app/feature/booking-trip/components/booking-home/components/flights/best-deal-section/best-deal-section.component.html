@@ -1,0 +1,52 @@
+<section class="mb-5">
+
+  <div
+    class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+    <div>
+      <h2 class="fw-medium  theme-secondary-text fs-4">{{ 'BEST_DEALS.TITLE'
+        | translate }}</h2>
+      <p class="theme-main-text small mt-1">
+        {{ 'BEST_DEALS.SUBTITLE' | translate }}
+      </p>
+    </div>
+
+    <div class="bg-light p-1 rounded-3 mt-3 mt-md-0 d-inline-flex">
+      <button
+        class="btn btn-sm fw-bold px-3 me-1 theme-main-text"
+        [ngClass]="activeType() === 'International' ? 'theme-main-bg text-white shadow-sm' : 'btn-light theme-main-text'"
+        (click)="setActive('International')">
+        {{ 'BEST_DEALS.INTERNATIONAL' | translate }}
+      </button>
+
+      <button
+        class="btn btn-sm fw-bold px-3"
+        [ngClass]="activeType() === 'Domestic' ? 'theme-main-bg text-white shadow-sm' : 'btn-light theme-main-text'"
+        (click)="setActive('Domestic')">
+        {{ 'BEST_DEALS.DOMESTIC' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    @if (activeType() === 'International') {
+
+    @for (deal of internationalDeals(); track $index) {
+    <div class="col-12 col-md-6 col-lg-3">
+      <app-deal-card [deal]="deal" />
+    </div>
+    }
+
+    } @else {
+
+    @for (deal of domesticDeals(); track $index) {
+    <div class="col-12 col-md-6 col-lg-3">
+      <app-deal-card [deal]="deal" />
+    </div>
+    }
+
+    }
+
+  </div>
+
+</section>

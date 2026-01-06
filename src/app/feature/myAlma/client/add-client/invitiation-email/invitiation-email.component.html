@@ -1,0 +1,30 @@
+<div class="form-section">
+
+  <div class="settings-container">
+    <!-- Left Section: INVITATION EMAIL -->
+    <div class="setting-section">
+      <h4 class="section-title">{{ 'INVITATION_EMAIL' | translate }}</h4>
+      <div class="setting-content">
+        <app-checkbox-input
+          [(ngModel)]="invitationEmailDisabled"
+        ></app-checkbox-input>
+        <span class="setting-description">
+          {{ 'DO_NOT_SEND_INVITATION_EMAIL_CORPORATE' | translate }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Section: SHOW FAIR -->
+    <div class="setting-section">
+      <h4 class="section-title">{{ 'SHOW_FAIR' | translate }}</h4>
+      <div class="setting-content">
+        <app-checkbox-input
+          [(ngModel)]="showFairOnly"
+        ></app-checkbox-input>
+        <span class="setting-description">
+          {{ 'SHOW_PUBLISHED_FARES_ONLY' | translate }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

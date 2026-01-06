@@ -1,0 +1,44 @@
+<!-- Custom Templates
+<ng-template #statusTemplate let-row let-column="column">
+  <span class="status-badge" [class]="'status-' + row.status.toLowerCase()">
+    {{ row.status }}
+  </span>
+</ng-template>
+
+<ng-template #creditLimitTemplate let-row let-column="column">
+  <span class="credit-limit">
+    ${{ row.creditLimit.toLocaleString() }}
+  </span>
+</ng-template> -->
+
+@if (data.length === 0) {
+<div class="no-data empty-component">
+  <app-no-data
+    [svgComponent]="ClientNotfoundComponent"
+    [title]="'NO_GROUPS_YET' | translate"
+    [desc]="'ADD_FIRST_GROUP_MSG' | translate"
+    [isBtn]="true"
+    [btnText]="'ADD_GROUP' | translate"
+    btnPadding="13px 16px"
+    btnFontSize="14px"
+    btnBorderRadius="6px"
+    btnFontWeight="500"
+    (buttonClick)="onAddClient()"
+  ></app-no-data>
+</div>
+}
+<!-- Custom Table -->
+<app-custom-table
+  *ngIf="data().length > 0"
+  [data]="data()"
+  [columns]="columns"
+  [actions]="actions"
+  (rowClick)="onRowClick($event)"
+  (rowSelect)="onRowSelect($event)"
+  (pageChange)="onPageChange($event)"
+  (sortChange)="onSortChange($event)"
+  (filterChange)="onFilterChange($event)"
+  (bulkAction)="onBulkAction($event)"
+>
+</app-custom-table>
+

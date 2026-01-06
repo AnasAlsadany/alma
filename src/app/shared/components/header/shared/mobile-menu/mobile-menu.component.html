@@ -1,0 +1,43 @@
+<div class="mobile-menu-wrapper">
+    <!-- Mobile Header Bar -->
+    <div class="mobile-header">
+        <div class="logo-section" routerLink="/">
+            <img [src]="logo" alt="Logo" class="mobile-logo" />
+        </div>
+
+        <div class="header-actions">
+            <app-notification></app-notification>
+            <button class="hamburger-btn" (click)="toggleMenu()" [attr.aria-expanded]="isOpen()">
+                <i class="fa-solid" [class.fa-bars]="!isOpen()" [class.fa-xmark]="isOpen()"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="drawer-overlay" [class.show]="isOpen()" (click)="closeMenu()"></div>
+
+    <!-- Mobile Drawer -->
+    <div class="drawer" [class.open]="isOpen()">
+        <div class="drawer-header">
+            <div class="user-info-brief" *ngIf="user">
+                <app-user-profile [user]="user" [dataUser]="dataUser"></app-user-profile>
+            </div>
+            <button class="close-btn" (click)="closeMenu()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="drawer-content">
+            <div class="action-items">
+                <app-wallet-box [user]="user"></app-wallet-box>
+                <div class="lang-switch">
+                    <app-lang-toggle></app-lang-toggle>
+                </div>
+            </div>
+
+            <div class="navigation-section" (click)="handleNavigationClick($event)">
+                <app-navigation-bar [user]="user"></app-navigation-bar>
+            </div>
+        </div>
+    </div>
+</div>

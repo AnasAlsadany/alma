@@ -1,0 +1,33 @@
+<div class="cashback-caontainer">
+  <app-page-head
+    title="{{ 'CASHBACK_LIST.TITLE' | translate }}"
+    description="{{ 'CASHBACK_LIST.DESCRIPTION' | translate }}"
+  ></app-page-head>
+
+  <div class="cashback-route">
+    <ul class="routes">
+      <li routerLink="corporate" routerLinkActive="active">{{ 'CASHBACK_LIST.TAB_CORPORATE' | translate }}</li>
+      <li routerLink="cashback" routerLinkActive="active">{{ 'CASHBACK_LIST.TAB_CASHBACK_SCHEMA' | translate }}</li>
+    </ul>
+    <div class="action">
+      <div class="corporate-action-buttons">
+        <app-custom-btn
+          text="{{ 'CASHBACK_LIST.EXPORT_REPORT' | translate }}"
+          icon="fas fa-download"
+          (buttonClick)="exportReport()"
+        ></app-custom-btn>
+      </div>
+      <div class="cashback-action-buttons">
+        <app-custom-btn
+          text="{{ 'ADD_CASHBACK_SCHEMA' | translate }}"
+          icon="fas fa-plus"
+          (buttonClick)="addCashbackSchema()"
+        ></app-custom-btn>
+      </div>
+    </div>
+  </div>
+
+  <div class="cashback-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

@@ -1,0 +1,215 @@
+@if (flightType() != 'Multi City') {
+<app-searchbar-list-flights (search)="handleQuickSearch($event)"
+  class="mb-4"></app-searchbar-list-flights>
+}
+  @if (flightType() === 'Multi City') {
+  <app-searchbar-multi-city></app-searchbar-multi-city>
+  }
+
+@if (flightType() === 'Multi City' || flightType() === 'Round Trip') {
+  <div class="d-flex justify-content-between align-items-center complete" >
+    <p class="mb-0">{{ 'FLIGHT_BOOKING.COMPLETE_BOOKING_OFFLINE' | translate }}</p>
+    <a  class="text-theme cursor-pointer">{{ 'FLIGHT_BOOKING.REQUEST_NOW' | translate }}</a>
+  </div>
+}
+
+<section class="row">
+  <div class="col-md-3">
+    <app-filters-sidebar class="sidebar"
+      (filtersChanged)="handleFilterChange($event)" [showFilters]="flightType()"></app-filters-sidebar>
+  </div>
+  <div class="col-md-9">
+
+    @if (flightType() === 'Multi City' || flightType() === 'Round Trip' && combindFlight() === false) {
+    <div class="mb-4">
+      <div class="trip-segments-wrapper">
+        <!-- Departure Segment (Active/Selected) -->
+        <button
+          type="button"
+          [class.trip-segment-active]="selectedSegment() === 'departure'"
+          [class.trip-segment-inactive]="selectedSegment() !== 'departure'"
+          class="trip-segment"
+          (click)="selectSegment('departure')">
+          {{ searchState().from }} → {{ searchState().to }} ,{{ getFormattedDateShort(searchState().departureDate) }}
+        </button>
+
+        <!-- Return Segment (Inactive) -->
+        @if (searchState().tripType === 'Round Trip' && searchState().returnDate) {
+        <button
+          type="button"
+          [class.trip-segment-active]="selectedSegment() === 'return'"
+          [class.trip-segment-inactive]="selectedSegment() !== 'return'"
+          class="trip-segment"
+          (click)="selectSegment('return')">
+          {{ searchState().to }} → {{ searchState().from }} ,{{ getFormattedDateShort(searchState().returnDate) }}
+        </button>
+        }
+      </div>
+    </div>
+  }
+  @if (combindFlight() === false) {
+    <div class="results-header">
+      @if (recommendedFlights().length > 0) {
+      <div>
+        <p class="eyebrow">{{ 'FLIGHT_BOOKING.RECOMMENDED' | translate }}</p>
+      </div>
+
+      }
+      <button class="ghost d-none" type="button"
+        (click)="sendFiltersToApi()">Send
+        Payload</button>
+    </div>
+
+    @if (recommendedFlights().length === 0 && otherFlights().length === 0) {
+    <div class="mt-5 pt-5">
+      <app-no-data
+        [svgComponent]="noAllBookingDataSvg"
+        [title]="'Unfortunately, there are no available<br>flights matching your search.'"
+        [desc]="'Looks like there are no flights for your chosen date. Try changing your search and give it another go!'"
+        [isBtn]="false"></app-no-data>
+      
+      <div class="d-flex justify-content-center mt-4">
+        <button class="back-to-search-btn small">BACK TO SEARCH</button>
+      </div>
+    </div>
+    }
+    <div class="recommended-grid">
+      @if (recommendedFlights().length) {
+      @for (flight of recommendedFlights(); track trackByFlight($index,
+      flight)) {
+      <flight-main-card [flight]="flight" [featured]="true"
+        (detailsClick)="openModal()"></flight-main-card>
+      }
+      }
+    </div>
+    @if (otherFlights().length > 0) {
+    <div class="divider my-2 mt-5 d-flex justify-content-between align-items-center">
+
+      <span class="h6 eyebrow ">{{ 'FLIGHT_BOOKING.OTHER_FLIGHTS' | translate
+        }}</span>
+        <div class="show-options">
+        <app-checkbox-input
+          [label]="'CAB_BOOKING.SHOW_OPTIONS' | translate"
+          >
+        </app-checkbox-input>
+      </div>
+    </div>
+
+    }
+
+    <div class="other-list ">
+      @if (otherFlights().length) {
+      @for (flight of paginatedOther(); track $index) {
+      <flight-main-card [flight]="flight" (detailsClick)="openModal()"
+        [compact]="true"></flight-main-card>
+      }
+      }
+    </div>
+
+    <!-- Pagination (same design) -->
+
+    @if (otherFlights().length > 0 || recommendedFlights().length || 0) {
+
+    }
+    }
+    @if (flightType() === 'Round Trip' && combindFlight() === true) {
+    <div class="results-header">
+      @if (recommendedRoundTrip().length > 0) {
+      <div>
+        <p class="eyebrow">{{ 'FLIGHT_BOOKING.RECOMMENDED' | translate }}</p>
+      </div>
+      }
+    </div>
+
+    <div class="recommended-grid">
+      @if (recommendedRoundTrip().length) {
+      @for (card of recommendedRoundTrip(); track card.id) {
+      <app-round-trip-card-list
+        [cardData]="card"
+        (viewDetailsClick)="openModal()"
+        (shareClick)="onRoundTripShare(card.id)"
+        (selectClick)="onRoundTripSelect(card.id)">
+      </app-round-trip-card-list>
+      }
+      }
+    </div>
+
+    @if (otherRoundTrip().length > 0) {
+    <div class="divider my-2 mt-5 ">
+      <span class="h6 eyebrow">{{ 'FLIGHT_BOOKING.OTHER_FLIGHTS' | translate }}</span>
+
+    </div>
+    
+    }
+
+    <div class="other-list ">
+      @if (otherRoundTrip().length) {
+      @for (card of otherRoundTrip(); track card.id) {
+      <app-round-trip-card-list
+        [cardData]="card"
+        (viewDetailsClick)="openModal()"
+        (shareClick)="onRoundTripShare(card.id)"
+        (selectClick)="onRoundTripSelect(card.id)">
+      </app-round-trip-card-list>
+      }
+      }
+    </div>
+    }
+    @if (flightType() === 'Round Trip') {
+    <app-round-trip-discount-cart-list></app-round-trip-discount-cart-list>
+    }
+    <div class="pagination-container">
+
+      <div class="pagination-controls">
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === 1"
+          (click)="onPageChange(currentPage() - 1)"
+          title="Previous page">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        @for ( page of getPageNumbers() ;track $index) {
+        <button
+          class="pagination-btn page-number"
+          [class.active]="page === currentPage()"
+          (click)="onPageChange(page)">
+          {{ page }}
+        </button>
+        }
+
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === totalPages()"
+          (click)="onPageChange(currentPage() + 1)"
+          title="Next page">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+
+    <!-- <div class="payload-card">
+      <div class="payload-header">
+        <strong>API payload preview</strong>
+        <small>Ready to send with filters + search criteria</small>
+      </div>
+      <pre>{{ apiPayload() | json }}</pre>
+    </div> -->
+  </div>
+</section>
+
+<!-- drawer -->
+
+<div class="p-4">
+
+  <app-drawer
+    [visible]="showDetails()"
+    (visibleChange)="showDetails.set($event)"
+    [header]="'FLIGHT_BOOKING.FLIGHTS_DETAILS' | translate"
+    width="1100px"
+    styleClass="flight-details-drawer">
+    <app-flight-details-drawer />
+  </app-drawer>
+
+</div>

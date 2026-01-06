@@ -1,0 +1,282 @@
+<div class="new-trip-container">
+  <!-- Approval Requests List -->
+  <div *ngIf="!loading() && approvalData()?.trips?.length" class="approval-list">
+    <div *ngFor="let trip of approvalData()?.trips" class="trip-card">
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="trip-badge">
+          <span class="badge-text">New Trip</span>
+        </div>
+        <div class="trip-detail-icon" (click)="onViewDetails(trip)">
+          <i [class]="arLang() ? 'fas fa-arrow-left' : 'fas fa-arrow-right'" style="color: var(--user-theme-color);"></i>
+
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body">
+        <!-- Trip Title -->
+        <div class="trip-title">
+          <div class="right-side">
+            <div class="trip-image">
+              <i [class]="getTripIcon(trip.type)"></i>
+            </div>
+            <div class="trip-info">
+              <div class="top">
+                <div class="trip-type">
+                  <p *ngIf="trip.type">{{ trip.type }} :</p>
+                </div>
+                <div class="trip-name">
+                  <p *ngIf="getTripName(trip)">{{ getTripName(trip) }}</p>
+                </div>
+              </div>
+
+              <div class="bottom">
+                <div class="trip-direction" >
+                  <p *ngIf=" isFlight(trip) && trip.from && trip.to">
+                    {{ trip.from }} <span class="arrow">→</span> {{ trip.to }}
+                  </p>
+                </div>
+                <div class="trip-rating" *ngIf="isHotel(trip) && trip.rating">
+                  <p *ngIf="trip.rating">
+                      <i class="fas fa-star"></i>
+                    {{ trip.rating }}</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="left-side">
+            <div class="trip-info">
+              <span class="requester">{{ getRequesterName() }}</span>
+              <span class="requester-role"> Employee </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trip Details -->
+        <div class="trip-details">
+          <div class="detail-row">
+            <span class="label">Trip ID</span>
+            <span class="value">{{ trip.trip_id }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Trip Name</span>
+            <span class="value">
+              {{  trip.type }}
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Cost Center</span>
+            <span class="value">{{ approvalData()?.employee?.department }}</span>
+          </div>
+          <div class="detail-row" *ngIf="trip.requested_on">
+            <span class="label">Requested On</span>
+            <span class="value">{{ formatDate(trip.requested_on) }}</span>
+          </div>
+
+          <!-- Flight specific fields -->
+          <ng-container *ngIf="isFlight(trip)">
+            <div *ngIf="trip.from && trip.to" class="detail-row">
+              <span class="label">{{ 'ROUTE' | translate }}</span>
+              <span class="value">{{ trip.from }} → {{ trip.to }}</span>
+            </div>
+            <div *ngIf="trip.departure_date" class="detail-row">
+              <span class="label">{{ 'DEPARTURE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.departure_date) }}</span>
+            </div>
+            <div *ngIf="trip.fare_class" class="detail-row">
+              <span class="label">{{ 'FARE_CLASS' | translate }}</span>
+              <span class="value">{{ trip.fare_class }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Hotel specific fields -->
+          <ng-container *ngIf="isHotel(trip)">
+            <div *ngIf="trip.check_in && trip.check_out" class="detail-row">
+              <span class="label">{{ 'CHECK_IN_CHECKOUT_DATE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.check_in) }} - {{ formatDate(trip.check_out) }}</span>
+            </div>
+            <div *ngIf="trip.meal_plan" class="detail-row">
+              <span class="label">{{ 'MEAL_PLAN' | translate }}</span>
+              <span class="value">{{ trip.meal_plan }}</span>
+            </div>
+            <div *ngIf="trip.rating" class="detail-row">
+              <span class="label">{{ 'RATING' | translate }}</span>
+              <span class="value">{{ trip.rating }} {{ 'STARS' | translate }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Car Rental specific fields -->
+          <ng-container *ngIf="isCarRental(trip)">
+            <div *ngIf="trip.departure_date" class="detail-row">
+              <span class="label">{{ 'DEPARTURE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.departure_date) }}</span>
+            </div>
+            <div *ngIf="trip.fare_class" class="detail-row">
+              <span class="label">{{ 'FARE_CLASS' | translate }}</span>
+              <span class="value">{{ trip.fare_class }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Visa specific fields -->
+          <ng-container *ngIf="isVisa(trip)">
+            <div *ngIf="trip.applied_on" class="detail-row">
+              <span class="label">{{ 'APPLIED_ON' | translate }}</span>
+              <span class="value">{{ formatDate(trip.applied_on) }}</span>
+            </div>
+            <div *ngIf="trip.visa_type" class="detail-row">
+              <span class="label">{{ 'VISA_TYPE' | translate }}</span>
+              <span class="value">{{ trip.visa_type }}</span>
+            </div>
+            <div *ngIf="trip.visa_plan" class="detail-row">
+              <span class="label">{{ 'VISA_PLAN' | translate }}</span>
+              <span class="value">{{ trip.visa_plan }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Insurance specific fields -->
+          <ng-container *ngIf="isInsurance(trip)">
+            <div *ngIf="trip.booked_on" class="detail-row">
+              <span class="label">{{ 'BOOKED_ON' | translate }}</span>
+              <span class="value">{{ formatDate(trip.booked_on) }}</span>
+            </div>
+            <div *ngIf="trip.insurance_type" class="detail-row">
+              <span class="label">{{ 'INSURANCE_TYPE' | translate }}</span>
+              <span class="value">{{ trip.insurance_type }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Cruise specific fields -->
+          <ng-container *ngIf="isCruise(trip)">
+            <div *ngIf="trip.start_date && trip.end_date" class="detail-row">
+              <span class="label">{{ 'DEPART_ARRIVAL_DATE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.start_date) }} - {{ formatDate(trip.end_date) }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Holidays specific fields -->
+          <ng-container *ngIf="isHolidays(trip)">
+            <div *ngIf="trip.start_date && trip.end_date" class="detail-row">
+              <span class="label">{{ 'START_END_DATE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.start_date) }} - {{ formatDate(trip.end_date) }}</span>
+            </div>
+          </ng-container>
+
+          <!-- eSIM specific fields -->
+          <ng-container *ngIf="isEsim(trip)">
+            <div *ngIf="trip.plan_type" class="detail-row">
+              <span class="label">{{ 'PLAN_TYPE' | translate }}</span>
+              <span class="value">{{ trip.plan_type }}</span>
+            </div>
+            <div *ngIf="trip.data_type" class="detail-row">
+              <span class="label">{{ 'DATA_TYPE' | translate }}</span>
+              <span class="value">{{ trip.data_type }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Excursion specific fields -->
+          <ng-container *ngIf="isExcursion(trip)">
+            <div *ngIf="trip.departure_date" class="detail-row">
+              <span class="label">{{ 'DEPARTURE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.departure_date) }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Train specific fields -->
+          <ng-container *ngIf="isTrain(trip)">
+            <div *ngIf="trip.from && trip.to" class="detail-row">
+              <span class="label">{{ 'ROUTE' | translate }}</span>
+              <span class="value">{{ trip.from }} → {{ trip.to }}</span>
+            </div>
+            <div *ngIf="trip.departure_date" class="detail-row">
+              <span class="label">{{ 'DEPARTURE' | translate }}</span>
+              <span class="value">{{ formatDate(trip.departure_date) }}</span>
+            </div>
+            <div *ngIf="trip.fare_class" class="detail-row">
+              <span class="label">{{ 'FARE_CLASS' | translate }}</span>
+              <span class="value">{{ trip.fare_class }}</span>
+            </div>
+          </ng-container>
+
+          <!-- Common Price field -->
+          <div *ngIf="trip.price" class="detail-row">
+            <span class="label">{{ 'PRICE' | translate }}</span>
+            <span class="value">{{ trip.price.currency }} {{ trip.price.amount.toLocaleString() }}</span>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <!-- Card Footer -->
+      <div class="card-footer">
+        <!-- Policy Message -->
+        <div class="policy-message">
+          <i class="fas fa-info-circle"></i>
+          <p>{{ approvalData()?.policy?.note }}</p>
+        </div>
+        <div class="btn-action-container">
+          <button
+            type="button"
+            class="btn btn-decline"
+            (click)="onDecline(trip)"
+          >
+            {{ "DECLINE" | translate }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-approve"
+            (click)="onApprove(trip)"
+          >
+            {{ "APPROVE" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading() && !approvalData()?.trips?.length" class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-inbox"></i>
+    </div>
+    <h3>{{ "No pending requests" | translate }}</h3>
+    <p>
+      {{ "There are no new trip requests to review at this time." | translate }}
+    </p>
+  </div>
+
+  <!-- Reject Confirmation Dialog -->
+  <div
+    class="reject-dialog-overlay"
+    *ngIf="showRejectDialog()"
+    (click)="closeRejectDialog()"
+  >
+    <div class="reject-dialog" (click)="$event.stopPropagation()">
+      <div class="reject-dialog-header">
+        <h3>{{ "DECLINE" | translate }}</h3>
+        <button class="close-btn" (click)="closeRejectDialog()">&times;</button>
+      </div>
+      <div class="reject-dialog-body">
+        <app-textarea-input
+          [label]="'REJECT_REASON' | translate"
+          [placeholder]="'REJECT_REASON' | translate"
+          [rows]="3"
+          [required]="true"
+          [maxLength]="255"
+          [ngModel]="rejectReason()"
+          (ngModelChange)="rejectReason.set($event)"
+          [errorMessage]="'REJECT_REASON_REQUIRED' | translate"
+          [showError]="rejectReasonError()"
+        ></app-textarea-input>
+      </div>
+      <div class="reject-dialog-footer">
+        <button class="btn btn-cancel" (click)="closeRejectDialog()">
+          {{ "CANCEL" | translate }}
+        </button>
+        <button class="btn btn-reject" (click)="confirmReject()">
+          {{ "SUBMIT" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

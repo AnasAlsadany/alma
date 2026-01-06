@@ -1,0 +1,14 @@
+{
+  "/auth": {
+    "target": "https://new.codetech-sa-dev.com",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api": {
+    "target": "https://new.codetech-sa-dev.com",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

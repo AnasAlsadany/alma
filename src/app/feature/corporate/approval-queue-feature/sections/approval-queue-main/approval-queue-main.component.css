@@ -1,0 +1,222 @@
+.approval-queue-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.approval-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  line-height: 1.2;
+}
+
+.page-description {
+  font-size: 16px;
+  color: var(--main-text);
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.filter-section {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-input {
+  min-width: 180px;
+}
+
+.search-input-container {
+  position: relative;
+  min-width: 200px;
+}
+
+/* Custom Search Input Styles */
+.search-input {
+  min-width: 200px;
+}
+
+.search-input app-input-text ::ng-deep .input-container {
+  margin: 0;
+}
+
+.search-input app-input-text ::ng-deep .input-wrapper {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+.search-input app-input-text ::ng-deep .input-wrapper:hover {
+  border-color: #ccc;
+}
+
+.search-input app-input-text ::ng-deep .input-wrapper:focus-within {
+  border-color: #ff0000;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+.search-input app-input-text ::ng-deep input {
+  padding: 12px 16px 12px 40px;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.search-input app-input-text ::ng-deep input::placeholder {
+  color: #999;
+  font-size: 14px;
+}
+
+.search-input app-input-text ::ng-deep .input-icon {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Custom Select Input Styles */
+.filter-input app-select-input ::ng-deep .select-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+.filter-input app-select-input ::ng-deep .select-container:hover {
+  border-color: #ccc;
+}
+
+.filter-input app-select-input ::ng-deep .select-container:focus-within {
+  border-color: #ff0000;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+.filter-input app-select-input ::ng-deep .select-trigger {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #666;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.filter-input app-select-input ::ng-deep .select-trigger::placeholder {
+  color: #999;
+  font-size: 14px;
+}
+
+.filter-input app-select-input ::ng-deep .select-arrow {
+  color: #999;
+  font-size: 12px;
+}
+
+.filter-input app-select-input ::ng-deep .select-dropdown {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: white;
+  z-index: 1000;
+}
+
+.filter-input app-select-input ::ng-deep .select-option {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+  transition: background-color 0.2s ease;
+}
+
+.filter-input app-select-input ::ng-deep .select-option:hover {
+  background-color: #f5f5f5;
+}
+
+.filter-input app-select-input ::ng-deep .select-option.selected {
+  background-color: #ff0000;
+  color: white;
+}
+
+.selection-container{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+}
+ul{
+  padding: 0;
+  margin: 0;
+}
+.selection-item {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+
+}
+.selection-item li {
+  cursor: pointer;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  border-bottom: 2px solid var(--secondary-border-color);
+}
+
+.selection-item li:hover {
+  color: var(--user-theme-color);
+}
+
+.selection-item li.active {
+  color: var(--user-theme-color);
+  border-bottom: 2px solid var(--user-theme-color);
+}
+
+
+
+
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .approval-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-section {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .approval-queue-container {
+    padding: 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .filter-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-input,
+  .search-input-container {
+    min-width: 100%;
+  }
+}

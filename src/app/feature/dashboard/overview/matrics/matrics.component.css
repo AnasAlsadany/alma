@@ -1,0 +1,178 @@
+.matrics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.matrics-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--main-text);
+  margin-bottom: 8px;
+}
+
+.matrics-content {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+app-custom-card {
+  width: calc(20% - 16px);
+  min-width: 200px;
+}
+
+/* Large Desktop Screens (1400px and up) */
+@media (min-width: 1400px) {
+  .matrics-container {
+  }
+
+  .matrics-title {
+    font-size: 20px;
+  }
+
+  app-custom-card {
+    width: calc(20% - 20px);
+    min-width: 220px;
+  }
+
+  .matrics-content {
+    gap: 20px;
+  }
+}
+
+/* Desktop Screens (1200px to 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  app-custom-card {
+    width: calc(25% - 16px);
+    min-width: 200px;
+  }
+}
+
+/* Large Tablets and Small Desktop (992px to 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .matrics-container {
+    padding: 0 12px;
+  }
+
+  .matrics-title {
+    font-size: 17px;
+  }
+
+  app-custom-card {
+    width: calc(33.333% - 16px);
+    min-width: 180px;
+  }
+
+  .matrics-content {
+    gap: 12px;
+  }
+}
+
+/* Tablets (768px to 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .matrics-container {
+    padding: 0 8px;
+  }
+
+  .matrics-title {
+    font-size: 16px;
+  }
+
+  app-custom-card {
+    width: calc(50% - 12px);
+    min-width: 160px;
+  }
+
+  .matrics-content {
+    gap: 12px;
+  }
+}
+
+/* Large Mobile Devices (576px to 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .matrics-container {
+    padding: 0 8px;
+    gap: 12px;
+  }
+
+  .matrics-title {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  app-custom-card {
+    width: calc(50% - 8px);
+    min-width: 140px;
+  }
+
+  .matrics-content {
+    gap: 8px;
+    justify-content: center;
+  }
+}
+
+/* Small Mobile Devices (up to 575px) */
+@media (max-width: 575px) {
+  .matrics-container {
+    padding: 0 4px;
+    gap: 8px;
+  }
+
+  .matrics-title {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  app-custom-card {
+    width: 100%;
+    min-width: unset;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .matrics-content {
+    gap: 8px;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Extra Small Mobile Devices (up to 375px) */
+@media (max-width: 375px) {
+  .matrics-container {
+    padding: 0 2px;
+  }
+
+  .matrics-title {
+    font-size: 13px;
+  }
+
+  app-custom-card {
+    max-width: 280px;
+  }
+}
+
+/* Landscape Mobile Orientation */
+@media (max-width: 767px) and (orientation: landscape) {
+  .matrics-content {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  app-custom-card {
+    width: calc(50% - 8px);
+    min-width: 120px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .matrics-title {
+    font-weight: 600; /* Slightly lighter for better rendering */
+  }
+}

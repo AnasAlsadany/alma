@@ -1,0 +1,100 @@
+.cab-card-container {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 12px #0000000F;
+  border: 1px solid var(--main-border);
+}
+
+.cab-image {
+  flex: 0 0 112px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.head-theme {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.text-theme {
+  color: var(--user-theme-color);
+}
+
+.location-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.text-muted-theme {
+  color: var(--main-text);
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+}
+
+.policy-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #EF4137;
+  display: inline-block;
+}
+
+.policy-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: #EF4137;
+}
+
+.edit-icon {
+  width: 32px !important;
+  height: 24px !important;
+  border-left: 2px solid var(--border-color);
+  cursor: pointer;
+  padding-left: 8px !important;
+}
+::ng-deep .line-details-card-header h3{
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text) !important;
+  margin: 0 !important;
+
+}
+.policy-status {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.green-color {
+  color: #00B652;
+}
+
+@media (max-width: 768px) {
+  .cab-card-container {
+    flex-direction: column;
+  }
+
+  .cab-image {
+    flex: none;
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+  }
+}

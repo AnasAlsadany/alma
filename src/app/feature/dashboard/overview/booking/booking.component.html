@@ -1,0 +1,60 @@
+<div class="booking-container">
+  <h3 class="booking-title">Bookings</h3>
+  <div class="booking-content">
+    <app-custom-card
+      [title]="'Total Bookings'"
+      [value]="data.bookings.totalBookings"
+      [trend]="data.bookings.growthRate"
+      [timePeriod]="timePeriod"
+      [trendType]="data.bookings.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="
+        data.bookings.growthRate > 0
+          ? 'fas fa-arrow-trend-up'
+          : 'fas fa-arrow-trend-down'
+      "
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Total Revenue'"
+      [value]="data.bookings.totalRevenue"
+      [trend]="data.bookings.growthRate"
+      [timePeriod]="timePeriod"
+      [trendType]="data.bookings.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="
+        data.bookings.growthRate > 0
+          ? 'fas fa-arrow-trend-up'
+          : 'fas fa-arrow-trend-down'
+      "
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Total Spends'"
+      [value]="data.bookings.totalSpends"
+      [trend]="data.bookings.totalSpends"
+      [timePeriod]="timePeriod"
+      [trendType]="data.bookings.growthRate > 0 ? 'positive' : 'negative'"
+      [icon]="'fa-solid fa-wallet'"
+    ></app-custom-card>
+  </div>
+</div>
+<div class="adoption-container">
+  <h3 class="booking-title">Adoption</h3>
+  <div class="booking-content">
+    <app-custom-card
+      [title]="'Booked By Travelers'"
+      [value]="data.adoption.bookedByTravelers"
+      icon="fa-solid fa-user"
+      description="Booked By Travelers"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Booking Via App'"
+      [value]="data.adoption.bookingViaApp"
+      icon="fa-solid fa-mobile"
+      description="Booking Via App"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'Total Active Users'"
+      [value]="data.adoption.totalActiveUsers"
+      icon="fa-solid fa-users"
+      description="Total Active Users"
+    ></app-custom-card>
+  </div>
+</div>

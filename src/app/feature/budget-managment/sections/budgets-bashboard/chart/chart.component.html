@@ -1,0 +1,18 @@
+<div class="chart-container">
+  <div class="chart-header">
+    <h2 class="chart-title">{{'Dashboard' | translate}}</h2>
+    <div class="time-period-dropdown">
+      <app-select-input
+        [ngModel]="timePeriod()"
+        (ngModelChange)="onTimePeriodChange($event)"
+        [options]="timePeriodOptions"
+        [customStyle]="true"
+      ></app-select-input>
+    </div>
+  </div>
+  <div class="chart-content-container">
+    <div class="chart-wrapper">
+      <canvas #budgetChart></canvas>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="role-list-page">
+<div class="header">
+  <app-page-head
+    [title]="'ROLES' | translate"
+    [description]="'Role_page_description' | translate"
+  ></app-page-head>
+
+  <app-custom-btn
+    [text]="'ADD_NEW_ROLE' | translate"
+    [variant]="'primary'"
+    [customClass]="'text-uppercase'"
+    [icon]="'fas fa-plus'"
+    (buttonClick)="onAddRole()"
+  ></app-custom-btn>
+</div>
+
+<app-role-list></app-role-list>
+</div>

@@ -1,0 +1,152 @@
+.create-cashback-schema {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.create-cashback-schema-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.action {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.create-cashback-schema-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--main-bg, #ffffff);
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color, #e0e0e0);
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-text, #333);
+  margin-bottom: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.form-row-full {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Currency Field Styles */
+.form-field-currency {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+}
+
+.form-field-currency ::ng-deep .input-container {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.form-field-currency ::ng-deep .input-container input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.form-field-currency ::ng-deep .input-wrapper {
+  flex: 1;
+}
+
+.currency-btn {
+  height: 40px;
+  min-width: 70px;
+  padding: 0 16px;
+  border: 1px solid var(--secondary-border-color, #e0e0e0);
+  border-left: none;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  background-color: #f5f5f5;
+  color: var(--main-text, #333);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+app-input-text {
+  width: 100%;
+}
+
+.currency-btn:disabled {
+  opacity: 1;
+  cursor: default;
+  background-color: #f5f5f5;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .create-cashback-schema {
+    padding: 16px;
+  }
+
+  .form-row-full {
+    grid-template-columns: 1fr;
+  }
+
+  .create-cashback-schema-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .action {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .action app-custom-btn {
+    flex: 1;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+

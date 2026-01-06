@@ -1,0 +1,36 @@
+.footer-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+p {
+  margin: 0;
+
+}
+
+.footer-right  {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+
+}
+
+a , span {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--main-text);
+  text-decoration: none;
+}
+
+.footer-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--main-text);
+
+}

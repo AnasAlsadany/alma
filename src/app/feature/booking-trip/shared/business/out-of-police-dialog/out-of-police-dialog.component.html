@@ -1,0 +1,40 @@
+<div class="out-of-policy-dialog">
+  <div class="dialog-header mb-4">
+    <h2 class="dialog-title">Purpose of Selecting a Out of Policy Fare</h2>
+    <p class="dialog-subtitle">Please provide a valid business reason for selecting a fare outside the approved travel policy.</p>
+  </div>
+
+  <form [formGroup]="reasonForm" class="dialog-form">
+    <!-- Radio Options -->
+    <div class="mb-4">
+      <app-radio-input
+        formControlName="reason"
+        [options]="reasonOptions"
+        name="reason"
+        direction="vertical">
+      </app-radio-input>
+    </div>
+
+    <!-- Textarea for Other Reason -->
+    <div class="mb-4">
+      <app-textarea-input
+        formControlName="otherReason"
+        [label]="'Write reason'"
+        [placeholder]="'Enter a message (optional)'"
+        [rows]="5"
+        [resize]="'vertical'">
+      </app-textarea-input>
+    </div>
+
+    <!-- Continue Button -->
+    <div class="dialog-footer">
+      <app-custom-btn
+        [text]="'CONTINUE TO BOOK'"
+        [variant]="'primary'"
+        [fullWidth]="true"
+        [customClass]="'continue-btn'"
+        (buttonClick)="onContinue()">
+      </app-custom-btn>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,36 @@
+.form-container{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--secondary-border-color);
+
+}
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-title{
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+  width: 100%;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E0E0E0;
+}
+.form-group{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+@media (max-width: 678px) {
+  .form-group{
+    flex-direction: column;
+  }
+}

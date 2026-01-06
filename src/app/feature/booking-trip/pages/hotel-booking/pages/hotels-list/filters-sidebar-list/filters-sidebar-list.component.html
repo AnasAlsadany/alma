@@ -1,0 +1,126 @@
+<div class="filters-container">
+  <!-- Map Preview -->
+  <div class="map-section mb-4">
+    <div class="map-preview">
+      <button class="btn-map" (click)="exploreMap()">
+        <i class="fa-solid fa-location-dot"></i>
+        {{ 'HOTEL_LIST.EXPLORE_ON_MAP' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Sort By -->
+  <div class="section mb-2">
+    <label class="section-label mb-2">{{ 'HOTEL_LIST.SORT_BY' | translate }}</label>
+    <app-select-input
+      [options]="sortOptions()"
+      [(ngModel)]="selectedSortBy"
+      [placeholder]="'HOTEL_LIST.SELECT' | translate"
+      [customStyle]="true">
+    </app-select-input>
+  </div>
+
+  <!-- Filters Header -->
+  <div class="section d-flex justify-content-between align-items-center py-2 mb-2 border-top">
+    <h6 class="filter-header mb-0">{{ 'HOTEL_LIST.FILTERS' | translate }}</h6>
+    <button class="btn-reset" (click)="resetFilters()">{{ 'HOTEL_LIST.RESET' | translate }}</button>
+  </div>
+
+  <!-- Search by Location -->
+  <div class="section  border-top">
+    <app-input-text
+      [placeholder]="'HOTEL_LIST.SEARCH_BY_LOCATION' | translate"
+      [(ngModel)]="searchQuery"
+      icon="fa-solid fa-magnifying-glass"
+      iconPosition="right">
+    </app-input-text>
+  </div>
+
+  <!-- Source Accordion -->
+  <div class="accordion-item">
+    <div class="accordion-header" (click)="toggle('source')">
+      <span>{{ 'HOTEL_LIST.SOURCE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['source']) {
+      <div class="accordion-content">
+        @for (source of sources; track source.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="source.name"
+              [(ngModel)]="source.checked">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Hotel Type -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('hotelType')">
+      <span>{{ 'HOTEL_LIST.HOTEL_TYPE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['hotelType'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+  </div>
+
+  <!-- Price Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('price')">
+      <span>{{ 'HOTEL_LIST.PRICE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['price'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['price']) {
+      <div class="accordion-content ">
+        <div class="price-chip-container ">
+          <span class="price-chip">SAR {{ price() | number }}</span>
+        </div>
+        <div class="slider-container">
+          <div class="slider-track-bg"></div>
+          <div class="slider-track-fill" [style.width.%]="((price() - 270) / (4595 - 270)) * 100"></div>
+          <input
+            type="range"
+            min="270"
+            max="4595"
+            [value]="price()"
+            (input)="onPriceChange($any($event.target).value)"
+            class="slider-input" />
+        </div>
+        <div class="price-range-labels d-flex justify-content-between mt-1">
+          <span>SAR 270</span>
+          <span>SAR 4,595</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Star Rating Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('starRating')">
+      <span>{{ 'HOTEL_LIST.STAR_RATING' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['starRating'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['starRating']) {
+      <div class="accordion-content">
+        @for (star of starRatings; track star.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="star.name | translate"
+              [(ngModel)]="star.checked">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Amenities, Guest Type, etc. (Collapsed) -->
+  @for (section of ['amenities', 'guestType', 'foodDining', 'distanceCenter']; track section) {
+    <div class="accordion-item border-top">
+      <div class="accordion-header" (click)="toggle(section)">
+        <span>{{ 'HOTEL_LIST.' + section.toUpperCase() | translate }}</span>
+        <i class="fa" [ngClass]="expanded()[section] ? 'fa-minus' : 'fa-plus'"></i>
+      </div>
+    </div>
+  }
+</div>

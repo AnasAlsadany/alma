@@ -1,0 +1,117 @@
+/* Search Field - Same Design as searchbar-list-flights */
+.search-field {
+  border: 1px solid var(--main-border);
+  border-radius: 4px;
+  padding: 2px 10px;
+  min-height: 52px;
+  height: 52px;
+  background: var(--main-bg);
+  cursor: pointer;
+  transition: border-color .2s ease;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.trip-type-field {
+  width: 127px !important;
+  min-width: 127px !important;
+}
+
+.route-field {
+  min-width: 300px;
+}
+
+.travelers-field {
+  width: 180px !important;
+  min-width: 180px !important;
+}
+
+.sf-label {
+  font-size: 11px;
+  color: #6c757d;
+  text-transform: uppercase;
+}
+
+.sf-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sf-value.placeholder {
+  color: #aaa;
+  font-weight: 600;
+}
+
+.search-btn {
+  background: var(--user-theme-color);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  transition: 0.2s;
+  border: none;
+}
+
+.search-btn:hover {
+  background: #e03d30;
+}
+
+/* Select Input Styling */
+::ng-deep .search-field app-select-input .custom-select-display {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  width: 100% !important;
+  font-weight: 600 !important;
+}
+
+::ng-deep .search-field app-select-input {
+  width: 100% !important;
+}
+
+::ng-deep .search-field .sf-value {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .trip-type-field,
+  .travelers-field {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .route-field {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-field {
+    min-height: 48px;
+    height: 48px;
+  }
+
+  .search-btn {
+    width: 100%;
+    height: 48px;
+  }
+}
+
+.btn-style {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+:host-context([dir="rtl"]) .btn-style {
+  margin-right: auto;
+  margin-left: 0;
+
+}

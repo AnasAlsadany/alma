@@ -1,0 +1,162 @@
+<!-- Modal Backdrop -->
+<div
+  *ngIf="isVisible"
+  class="modal-backdrop show"
+  (click)="onBackdropClick($event)"
+>
+  <!-- Modal Content -->
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <button type="button" class="close-btn" (click)="onClose()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <h2 class="modal-title">{{ 'MENU.CORPORATE.ADD_GUEST' | translate }}</h2>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form [formGroup]="guestForm" class="guest-form">
+        <div class="form-grid">
+          <!-- Title -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.TITLE' | translate }}</label>
+            <app-select-input
+              [options]="titleOptions"
+              [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="title"
+            ></app-select-input>
+          </div>
+
+          <!-- First Name -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.FIRST_NAME' | translate }}</label>
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_FIRST_NAME' | translate"
+              formControlName="firstName"
+              [required]="true"
+            ></app-input-text>
+          </div>
+
+          <!-- Middle Name -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.MIDDLE_NAME' | translate }}</label>
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_MIDDLE_NAME' | translate"
+              formControlName="middleName"
+            ></app-input-text>
+          </div>
+
+          <!-- Last Name -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.LAST_NAME' | translate }}</label>
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_LAST_NAME' | translate"
+              formControlName="lastName"
+              [required]="true"
+            ></app-input-text>
+          </div>
+
+          <!-- Mobile Number -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.MOBILE_NUMBER' | translate }}</label>
+            <app-phone-input
+              [placeholder]="'ENTER_MOBILE_NUMBER' | translate"
+              formControlName="mobileNumber"
+              [required]="true"
+            ></app-phone-input>
+          </div>
+
+          <!-- Email -->
+          <div class="form-field">
+            <label class="field-label">{{ 'EMAIL' | translate }}</label>
+            <app-input-text
+              [placeholder]="'MENU.CORPORATE.ENTER_EMAIL_ADDRESS' | translate"
+              formControlName="email"
+              [required]="true"
+              type="email"
+            ></app-input-text>
+          </div>
+
+          <!-- Country -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.COUNTRIES' | translate }}</label>
+            <app-select-input
+              [options]="countryOptions"
+              [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="country"
+            ></app-select-input>
+          </div>
+
+          <!-- Nationality -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.NATIONALITY' | translate }}</label>
+            <app-select-input
+              [options]="nationalityOptions"
+              [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="nationality"
+            ></app-select-input>
+          </div>
+
+          <!-- Expiry Date -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.EXPIRY_LINK' | translate }}</label>
+            <app-custom-date-picker
+              [placeholder]="'SELECT_DATE' | translate"
+              formControlName="expiryDate"
+              [required]="true"
+            ></app-custom-date-picker>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-field">
+            <label class="field-label">{{ 'MENU.CORPORATE.PAYMENT_METHOD' | translate }}</label>
+            <app-select-input
+              [options]="paymentMethodOptions"
+              [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="paymentMethod"
+            ></app-select-input>
+          </div>
+
+          <!-- Service Rules -->
+          <div class="form-field column-2">
+            <label class="field-label">{{ 'MENU.CORPORATE.SERVICE_RULES' | translate }}</label>
+            <app-textarea-input
+              [placeholder]="'ENTER' | translate"
+              formControlName="serviceRules"
+              [required]="true"
+              [rows]="1"
+            ></app-textarea-input>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <app-custom-btn
+        [text]="'CANCEL'"
+        [variant]="'secondary'"
+        [customClass]="'text-uppercase'"
+        (buttonClick)="onClose()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'SAVE'"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        [disabled]="!guestForm.valid"
+        (buttonClick)="onSave()"
+      ></app-custom-btn>
+    </div>
+  </div>
+</div>

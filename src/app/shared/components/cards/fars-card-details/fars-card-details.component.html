@@ -1,0 +1,190 @@
+<!-- Fare Summary -->
+
+<div class="fare-summary-container">
+  @if(approvedStatus && bookingButtonType === 'In Progress') {
+  <div class="approved-hint">
+    <span>{{
+      "YOUR_TRIP_REQUEST_IS_APPROVED_NOW_YOU_CAN_PROCEED_FURTHER" | translate
+    }}</span>
+  </div>
+  }
+  <div [ngClass]="cardClass">
+    <h3>{{ titleKey | translate }}</h3>
+
+    <div class="fare-breakdown">
+      <!-- Base Fare -->
+      <div
+        class="fare-section"
+        *ngIf="
+          getBaseFareItems().length > 0 || (bookings && bookings.length > 0)
+        "
+      >
+        <div class="section-title">{{ "BASE_FARE" | translate }}</div>
+        <!-- Show from baseFare object if available -->
+        <ng-container *ngIf="getBaseFareItems().length > 0">
+          <div class="fare-item" *ngFor="let item of getBaseFareItems()">
+            <span class="item-name">
+              {{ item.name | translate }}
+            </span>
+            <span class="item-amount">{{
+              getFormattedCurrency(item.amount, currency)
+            }}</span>
+          </div>
+        </ng-container>
+        <!-- Also show bookings that are not in baseFare -->
+        <ng-container *ngIf="bookings && bookings.length > 0">
+          <ng-container *ngFor="let booking of bookings">
+            <div class="fare-item" *ngIf="!isBookingInBaseFare(booking.type)">
+              <span class="item-name">
+                {{ getBookingLabel(booking.type) | translate }}
+              </span>
+              <span class="item-amount">{{
+                getFormattedCurrency(
+                  booking.price || 0,
+                  booking.currency || currency
+                )
+              }}</span>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <!-- Other Service -->
+      <div
+        class="fare-section"
+        *ngIf="
+          getTotalTaxes() > 0 ||
+          platformFees > 0 ||
+          (otherServices && otherServices.length > 0)
+        "
+      >
+        <div class="section-title">{{ "OTHER_SERVICE" | translate }}</div>
+        <!-- Taxes & Fees -->
+        <div class="fare-item" *ngIf="getTotalTaxes() > 0">
+          <span class="item-name">{{ "TAXES_FEES" | translate }}</span>
+          <span class="item-amount">{{
+            getFormattedCurrency(getTotalTaxes(), currency)
+          }}</span>
+        </div>
+        <!-- Platform Fees -->
+        <div class="fare-item" *ngIf="platformFees > 0">
+          <span class="item-name">{{ "PLATFORM_FEES" | translate }}</span>
+          <span class="item-amount">{{
+            getFormattedCurrency(platformFees, currency)
+          }}</span>
+        </div>
+        <!-- Other Services -->
+        <div class="fare-item" *ngFor="let service of otherServices">
+          <span class="item-name">
+            {{ service.name }}
+          </span>
+          <span class="item-amount">{{
+            getFormattedCurrency(service.amount, currency)
+          }}</span>
+        </div>
+      </div>
+
+      <!-- Discounts -->
+      <div class="fare-section" *ngIf="discounts && discounts.amount > 0">
+        <div class="fare-item discount">
+          <span class="item-name">
+            {{ "DISCOUNTS" | translate }} ({{ discounts.percentage }}%)
+          </span>
+          <span class="item-amount"
+            >-{{ getFormattedCurrency(discounts.amount, currency) }}</span
+          >
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="fare-total">
+        <span class="total-label">{{ "TOTAL_FARE" | translate }}</span>
+        <span class="total-amount">{{
+          getFormattedCurrency(totalCost, currency)
+        }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons" *ngIf="showActionButtons">
+    <app-custom-btn
+      [text]="'ACCEPT' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onAccept()"
+      [customClass]="'accept-btn'"
+    >
+    </app-custom-btn>
+
+    <app-custom-btn
+      [text]="'REJECT' | translate"
+      [variant]="'secondary'"
+      (buttonClick)="onReject()"
+      [customClass]="'reject-btn'"
+    >
+    </app-custom-btn>
+  </div>
+
+  @if(showBookingButton) {
+  <div class="action-buttons">
+    @if(bookingButtonType === 'Draft') {
+    <app-custom-btn
+      [text]="'CONTINUE_TO_CHECKOUT' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onBook()"
+      [customClass]="'book-btn'"
+    >
+    </app-custom-btn>
+
+    }@else if(bookingButtonType === 'In Progress'&& !approvedStatus){
+    <app-custom-btn
+      [text]="'MODIFY' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onBook()"
+      [customClass]="'submit-btn'"
+    >
+    </app-custom-btn>
+    }@else if(bookingButtonType === 'In Progress'&& approvedStatus){
+    <app-custom-btn
+      [text]="'VIEW_REQUEST' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onViewRequest()"
+      [customClass]="'submit-btn'"
+    >
+    </app-custom-btn>
+    }@else if(bookingButtonType === 'Cancelled'){
+    <app-custom-btn
+      [text]="'DOWNLOAD_INVOICE' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onBook()"
+      [customClass]="'cancel-btn'"
+    >
+    </app-custom-btn>
+
+    }@else if(bookingButtonType === 'Booked'){
+    <app-custom-btn
+      [text]="'DOWNLOAD_TICKET' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onBook()"
+      [customClass]="'book-btn'"
+    >
+    </app-custom-btn>
+    }@else if (bookingButtonType === 'Review'){
+    <app-custom-btn
+      [text]="'SUBMIT_FOR_APPROVAL' | translate"
+      [variant]="'primary'"
+      (buttonClick)="onApprove()"
+      [customClass]="'submit-btn'"
+    >
+    </app-custom-btn>
+    <app-custom-btn
+      [text]="'BOOK_NOW' | translate"
+      [variant]="'secondary'"
+      (buttonClick)="onBook()"
+      [customClass]="'submit-btn'"
+    >
+    </app-custom-btn>
+    }
+  </div>
+  }
+</div>

@@ -1,0 +1,13 @@
+<!-- Admin Header (now shows corporate design) -->
+<section>
+  <app-corporate-header *ngIf="isCorporate()" [user]="currentUser()">
+  </app-corporate-header>
+
+  <!-- Corporate Header (now shows admin design) -->
+  <app-admin-header *ngIf="isAdmin()" [user]="currentUser()">
+  </app-admin-header>
+
+  <!-- Staff Header -->
+  <app-staff-header *ngIf="isStaff()" [user]="currentUser()"> </app-staff-header>
+</section>
+

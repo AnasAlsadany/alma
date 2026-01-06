@@ -1,0 +1,106 @@
+<div class="edit-basic-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <span class="page-title">{{"Edit Basic Details" | translate}}</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="form-container">
+      <form [formGroup]="basicForm" class="basic-form">
+        <!-- Form Fields -->
+        <div class="form-row">
+          <div class="form-group">
+            <app-select-input
+              label="{{'TITLE' | translate}}"
+              placeholder="{{'SELECT_TITLE' | translate}}"
+              [options]="titleOptions()"
+              [clearable]="true"
+              [searchable]="true"
+              [customStyle]="true"
+              formControlName="title"
+            ></app-select-input>
+          </div>
+          <div class="form-group">
+            <app-input-text
+              label="{{'FIRST_NAME' | translate}}"
+              type="text"
+              placeholder="{{'ENTER_FIRST_NAME' | translate}}"
+              [required]="true"
+              [errorMessage]="getErrorMessage('firstName')"
+              [showError]="hasError('firstName')"
+              formControlName="firstName"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-input-text
+              label="{{'MIDDLE_NAME' | translate}}"
+              type="text"
+              placeholder="{{'ENTER_MIDDLE_NAME' | translate}}"
+              [required]="true"
+              [errorMessage]="getErrorMessage('middleName')"
+              [showError]="hasError('middleName')"
+              formControlName="middleName"
+            ></app-input-text>
+          </div>
+          <div class="form-group">
+            <app-input-text
+              label="{{'LAST_NAME' | translate}}"
+              type="text"
+              placeholder="{{'ENTER_LAST_NAME' | translate}}"
+              [required]="true"
+              [errorMessage]="getErrorMessage('lastName')"
+              [showError]="hasError('lastName')"
+              formControlName="lastName"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-select-input
+              label="{{'GENDER' | translate}}"
+              placeholder="{{'SELECT_GENDER' | translate}}"
+              [options]="genderOptions"
+              [searchable]="true"
+              [customStyle]="true"
+              formControlName="gender"
+            ></app-select-input>
+          </div>
+          @if (isMember) {
+            <div class="form-group">
+              <app-input-text
+                label="{{'RELATION' | translate}}"
+                type="text"
+                placeholder="{{'ENTER_RELATION' | translate}}"
+                [required]="true"
+                [errorMessage]="getRelationErrorMessage()"
+                [showError]="!relation.valid && relation.touched"
+                [formControl]="relation"
+              ></app-input-text>
+            </div>
+          }
+          <div class="form-group">
+            <app-custom-date-picker
+              label="{{'DATE_OF_BIRTH' | translate}}"
+                placeholder="{{'SELECT_DATE_OF_BIRTH' | translate}}"
+              [required]="true"
+              [errorMessage]="getErrorMessage('dateOfBirth')"
+              [showError]="hasError('dateOfBirth')"
+              formControlName="dateOfBirth"
+            ></app-custom-date-picker>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Action Buttons -->
+    @if (!isMember) {
+      <div class="action-buttons">
+        <button class="cancel-btn" type="button" (click)="cancelEditAction()">{{"CANCEL" | translate}}</button>
+        <button class="update-btn" type="button" (click)="updateBasicDetails()">{{"UPDATE" | translate}}</button>
+      </div>
+    }
+  </div>
+</div>

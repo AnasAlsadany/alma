@@ -1,0 +1,36 @@
+<section>
+  <div class="booking-page-head">
+    <app-page-head [title]="title"></app-page-head>
+    <div class="details" *ngIf="bookingDetails && bookingDetails.length > 0">
+      @for (detail of bookingDetails; track detail.key; let index = $index) {
+      <div class="details-item">
+        <span class="detail-item"> {{ detail.key | translate }}: </span>
+        <div class="details-value">{{ detail.value }}</div>
+      </div>
+      <div
+        class="details-separator"
+        *ngIf="bookingDetails.length > 1 && index !== bookingDetails.length - 1"
+      >
+        |
+      </div>
+      }
+
+    </div>
+    <div class="page-trip-name" *ngIf="tripName">
+      <span class="page-trip-name-text">{{ "TRIP_NAME" | translate }}:</span>
+      <span class="page-trip-name-value">{{ tripName }}</span>
+      <ng-content select="[icon]"></ng-content>
+      <span
+        class="page-trip-name-status"
+        *ngIf="status"
+        [class]="'status-badge ' + getStatusClass(status)"
+        >{{ status | translate }}</span
+      >
+    </div>
+  </div>
+  <div class="action_btn" *ngIf="action">
+    <button class="btn" (click)="actionClick.emit()">
+      {{action}}
+    </button>
+  </div>
+</section>

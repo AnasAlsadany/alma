@@ -1,0 +1,110 @@
+ <div class=" d-flex flex-column align-items-center mb-2">
+
+  <!-- SEARCH BOX -->
+  <div class="py-3  rounded w-100 search-box">
+
+    <div class="row align-items-center g-3">
+
+      <!-- Trip Type -->
+      <div class="col-12 col-lg-auto">
+        <div class="search-field trip-type-field">
+          <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TYPE' | translate
+            }}</div>
+          <div class="sf-value">
+            <app-select-input [(ngModel)]="tripType" [options]="tripTypeOptions"
+              [customStyle]="true"
+              (valueChange)="onFieldChange('tripType',$event)"></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- From / To + SWAP -->
+      <div class="col-12 col-lg-4 d-flex position-relative gap-2">
+
+        <div class="flex-grow-1">
+          <div class="search-field">
+            <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.FROM' | translate
+              }}</div>
+            <div class="sf-value">
+              <app-select-input [(ngModel)]="from" [options]="cityOptions"
+                (valueChange)="onFieldChange('from',$event)"
+                [searchable]="true"></app-select-input>
+            </div>
+          </div>
+        </div>
+        <div class="swap-wrapper position-relative flex-shrink-0">
+
+          <button class="swap-btn" (click)="swap()">
+            <i class="fa-solid fa-right-left fa-6"></i>
+          </button>
+        </div>
+        <div class="flex-grow-1">
+          <div class="search-field">
+            <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TO' | translate
+              }}</div>
+            <div class="sf-value">
+              <app-select-input [(ngModel)]="to" [options]="cityOptions"
+                (valueChange)="onFieldChange('to',$event)"
+                [searchable]="true"></app-select-input>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DATES -->
+      <div class="col-12 col-lg-3">
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="search-field position-relative">
+              <app-custom-date-picker
+                [(ngModel)]="departureDate"
+                (ngModelChange)="onFieldChange('departureDate',$event)"
+                [label]="'FLIGHT_BOOKING.SEARCHBAR.DEPARTURE' | translate"
+                [placeholder]="'Select date'"
+                class="w-100"></app-custom-date-picker>
+              <div class="date-formatted-full" [class.placeholder]="!departureDate">{{ departureDate ? getFormattedDateFull(departureDate) : 'Select date' }}</div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="search-field position-relative">
+              <app-custom-date-picker
+                [(ngModel)]="returnDate"
+                (ngModelChange)="onFieldChange('returnDate',$event)"
+                [label]="'FLIGHT_BOOKING.SEARCHBAR.RETURN' | translate"
+                [placeholder]="'Select date'"
+                class="w-100"></app-custom-date-picker>
+              <div class="date-formatted-full">{{ returnDate ? getFormattedDateFull(returnDate) : '' }}</div>
+              @if (!returnDate) {
+                <div class="date-day-name">Select date</div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAVELERS -->
+      <div class="col-12 col-lg-2">
+        <div class="search-field">
+          <div class="sf-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TRAVELERS_CLASS' |
+            translate }}</div>
+          <div class="sf-value">
+            <app-select-input [(ngModel)]="travelers"
+              [options]="travelersOptions" [customStyle]="true"
+              (valueChange)="onFieldChange('travelers',$event)"></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH BUTTON -->
+      <div class="col-12 col-lg-1 btn-search-margin">
+        <button class="btn search-btn " (click)="onSearchClick()">
+          <i class="fa-solid fa-magnifying-glass fs-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

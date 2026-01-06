@@ -1,0 +1,39 @@
+<div class="drawer-content">
+  <app-tabs
+    [tabs]="tabs"
+    [(activeTab)]="currentTab">
+  </app-tabs>
+
+  @if (currentTab() === 'FLIGHT_BOOKING.FLIGHT_INFORMATION') {
+    <div class="tab-content theme-bg-main fade-in">
+       
+        <app-flight-information-card [flight]="flight[0]"></app-flight-information-card>
+     
+    </div>
+
+  }
+  
+
+  @else if (currentTab() === 'FLIGHT_BOOKING.CANCELLATION') {
+    <div class="tab-content fade-in">
+      <div class="card border rounded-4 mb-4  ">
+    <h5 class="m-4 fw-medium theme-text-secondary">{{ 'FLIGHT_BOOKING.FLIGHT_CANCELLATION_POLICY' | translate }}</h5>
+
+  @for (flight of flight; track $index) {
+        <app-cancellation-tab [flight]="flight"></app-cancellation-tab>
+      }
+</div>
+        
+    </div>
+  }
+
+  
+  @else {
+    <div class="empty-state">
+      <p>{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+    </div>
+  }
+</div>
+
+
+

@@ -1,0 +1,35 @@
+<!-- otp.component.html -->
+<div class="otp-wrapper">
+  <div class="otp-inputs flex-row-dir">
+    <input
+      *ngFor="let d of digits; let i = index; trackBy: trackByIndex"
+      #otpInput
+      class="otp-box"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      [disabled]="disabled"
+      maxlength="1"
+      (input)="onInput($event, i)"
+      (keydown)="onKeyDown($event, i)"
+      (paste)="onPaste($event, i)"
+      [type]="mask ? 'password' : 'text'"
+      [attr.aria-label]="translationService.instant('OTP_COMPONENT.OTP_DIGIT') + ' ' + (i + 1)"
+    />
+  </div>
+  <div class="resend-row" *ngIf="!disabledTime">
+    <span>{{ 'OTP_COMPONENT.DIDNT_RECEIVE' | translate }} </span>
+    <button
+      type="button"
+      class="resend-link"
+      (click)="onResend()"
+      [disabled]="disabled || isResending"
+      [attr.aria-label]="'OTP_COMPONENT.RESEND_NOW' | translate"
+    >
+      <span *ngIf="!isResending">{{ 'OTP_COMPONENT.RESEND_NOW' | translate }}</span>
+      <span *ngIf="isResending">{{ 'OTP_COMPONENT.SENDING' | translate }}</span>
+    </button>
+  </div>
+  <div class="resend-row">
+    <span *ngIf="disabledTime" class="timer" >{{ 'OTP_COMPONENT.RESEND_OTP_IN' | translate }} {{ timerDisplay }}</span>
+  </div>
+</div>

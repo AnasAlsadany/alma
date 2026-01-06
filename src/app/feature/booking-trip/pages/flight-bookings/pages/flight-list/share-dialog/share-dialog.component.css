@@ -1,0 +1,66 @@
+/* share-dialog styles */
+.share-dialog .itinerary-card {
+	background: #fff;
+	border: 1px solid #f0f0f0;
+}
+.share-dialog .badge {
+	font-size: 0.8rem;
+	border-radius: 6px;
+	padding: 0.2rem 0.4rem;
+}
+.share-dialog .btn-light {
+	border: none;
+	font-size: 1.2rem;
+}
+
+
+.route{
+  font-size: 12px;
+}
+
+
+.bar{
+  width: 50px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+
+.duration {
+  font-size: 12px;
+  color: var(--secoundary-text);
+}
+
+.stops {
+  background: var(--main-bg);
+  padding: 2px 3px;
+  border-radius: 9px;
+  border: 1px solid #D3D3D3;
+  font-size: 8px;
+  color: var(--main-text);
+}
+
+.font-sm{
+  font-size: 8px;
+}
+
+
+.theme-text-main{
+  color: var(--secoundary-text);
+}
+
+.text-theme {
+  color: var(--main-text);
+}
+
+
+.main-text{
+  color: var(--user-theme-color);
+}
+
+
+
+.card{
+  background-color: var(--main-bg) !important;
+  border-color: var(--main-border) !important;
+}

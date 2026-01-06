@@ -1,0 +1,128 @@
+/* Theme CSS Custom Properties */
+:root {
+  --user-theme-color: #FF0000;
+  /* --dir: left; Default to left for LTR */
+}
+/* Theme styles - Add theme-related CSS variables and styles here */
+
+[dir="rtl"] {
+  --dir: right;
+}
+
+[dir="ltr"] {
+  --dir: left;
+}
+
+/* Dark theme class styles */
+.light{
+
+  --main-bg : #FFFFFF ;
+  --secondary-bg : #FFFFFF;
+  --third-bg : #EF4137 ;
+  --forth-bg : #F6F8FA ;
+  --card-bg : #F6F8FA ;
+  --card-secondary-bg : #E3F9ED ;
+  --card-tertiary-bg : #F4F5FF ;
+  --notification-bg : #FFFFFF ;
+
+  --footer-bg : #D1EEDE ;
+  --footer-secondary-bg : #c3f5d9 ;
+  --footer-tertiary-bg : #E3E5F9 ;
+
+
+
+  --main-border : #f0f0f0 ;
+  --secondary-border : #e0e0e0;
+
+  --main-text : #575757 ;
+  --secoundary-text: #030514;
+  --therdy-text: #575757;
+  --forth-text: #969696;
+  --fifth-text: #161717;
+
+  --border-color : #D6D6D6;
+  --secondary-border-color : #E8E5E5;
+
+  --svg-color : #818181;
+
+  --muted-bg : #E9ECEE;
+
+
+}
+
+.dark{
+  --main-bg : #262626 ;
+  --secondary-bg : #434343;
+  --third-bg : #FFE9E9 ;
+  --forth-bg : #333333 ;
+  --card-bg : #333333 ;
+  --card-secondary-bg : #333333 ;
+  --card-tertiary-bg : #333333 ;
+  --footer-bg : #221f1f ;
+  --footer-secondary-bg : #221f1f ;
+  --footer-tertiary-bg : #221f1f ;
+  --notification-bg : #383838 ;
+  --main-border : #414141 ;
+  --secondary-border : #262626;
+
+  --main-text : #9A9A9A ;
+  --secoundary-text: #FFFFFF;
+  --therdy-text: #9A9A9A;
+  --forth-text: #FFFFFF;
+  --fifth-text: #ffffff;
+
+  --border-color : #464646;
+  --secondary-border-color : #414141;
+
+  --svg-color : #9A9A9A;
+
+  --muted-bg : #414141;
+
+
+
+}
+
+.btn-primary-theme{
+  background-color: var(--user-theme-color);
+  color: #FFFFFF;
+}
+
+
+
+/* for right to left in arabic language */
+[dir="rtl"] .left-right-15 {
+  right: unset !important;
+  left: 15px !important;
+}
+[dir="rtl"] .left-right-0 {
+  right: 0 !important;
+  left: unset !important;
+}
+
+
+[dir="rtl"] .flex-row-dir {
+  flex-direction: row-reverse !important;
+}
+
+
+
+
+
+
+/* for right to left in arabic language */
+[dir="ltr"] .left-right-15 {
+  right: 15px !important;
+  left: unset !important;
+}
+
+
+[dir="ltr"] .left-right-0 {
+  left: 0 !important;
+  right: unset !important;
+}
+
+[dir="ltr"] .flex-row-dir {
+  flex-direction: row !important;
+}
+
+

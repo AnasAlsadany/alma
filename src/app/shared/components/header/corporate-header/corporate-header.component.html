@@ -1,0 +1,38 @@
+<div class="admin-header">
+  <!-- Desktop Header -->
+  <div class="desktop-header-content">
+    <!-- Top Header Section -->
+    <div class="top-header">
+      <div class="left-section">
+        <!-- Alma Travel Logo -->
+        <div class="logo-section">
+          <div class="corporate-logo" routerLink="/" style="cursor: pointer;">
+            <img [src]="corporateLogo()" class="corporate-image" alt="Alma Logo" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="right-section">
+        <!-- Wallet -->
+        <app-wallet-box [user]="user"></app-wallet-box>
+        <!-- Book a Trip -->
+        <app-book-trip-btn></app-book-trip-btn>
+        <!-- Notifications -->
+        <app-notification></app-notification>
+        <!-- Language Toggle -->
+        <app-lang-toggle></app-lang-toggle>
+        <!-- User Profile -->
+        <app-user-profile [user]="user" [dataUser]="dataUser()"></app-user-profile>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navigation-bar">
+      <app-navigation-bar [user]="user"></app-navigation-bar>
+    </div>
+  </div>
+
+  <!-- Mobile Header -->
+  <app-mobile-menu [user]="user" [dataUser]="dataUser()" [logo]="corporateLogo()">
+  </app-mobile-menu>
+</div>

@@ -1,0 +1,64 @@
+.reward-logs-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+p{
+  margin: 0;
+  padding: 0;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+hr{
+  border: 1px solid var(--secondary-border-color);
+}
+.form-item{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.item-label{
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+.item-value{
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}

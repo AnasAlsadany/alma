@@ -1,0 +1,162 @@
+<div class="container ">
+  <h4 class="mb-4 text-main-text fw-medium">{{
+    'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.TITLE' | translate }}</h4>
+
+  <div class="card border rounded-4 mb-4 ">
+    <div class="card-body ">
+      <h6 class=" text-main-text  ms-2">{{
+        'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ADDITIONAL_BAGGAGE' | translate
+        }}</h6>
+      <ul class="list-disc ps-4 text-muted-text">
+        <li class="text-size">{{
+          'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.CANCELLATION_CHANGE_POLICY' |
+          translate }}</li>
+      </ul>
+    </div>
+    <hr class="m-0 text-fifth-text" />
+    <div class="card-body ms-2">
+      <div class="mb-4 mt-3">
+        <h6 class=" mb-2 text-main-text">{{
+          'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.CHECKED_BAGGAGE' | translate
+          }}</h6>
+        <p class="text-muted-text text-size mb-3">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.POLICY_NOTE' | translate }}
+        </p>
+        <!-- For loop on it  -->
+
+        <!-- <div>
+            <div class="mb-3 fw-medium d-flex align-items-center text-main-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ROUTE' | translate }}: {{ route() }}
+        </div>
+
+        <div class="table-responsive border rounded-3">
+          <table class="table mb-0 text-sm">
+            <colgroup>
+      <col style="width: 40%">
+      <col style="width: 60%">
+    </colgroup>
+            <thead class="table-light">
+              <tr>
+                <th scope="col"    class="fw-medium ">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.TIME' | translate }}</th>
+                <th scope="col" class="fw-medium">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.POLICY' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody >
+              <tr>
+                <td class="p-4 border-0">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ANYTIME' | translate }}</td>
+                <td class="text-danger  border-0">{{ 'FLIGHT_BOOKING.NON_REFUNDABLE_NOTE' | translate }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </div> -->
+
+        <!-- <div>
+            <div class="mb-3 fw-medium d-flex align-items-center text-main-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ROUTE' | translate }}: {{ route() }}
+        </div>
+
+        <div class="table-responsive border rounded-3">
+          <table class="table mb-0 text-sm">
+            <colgroup>
+      <col style="width: 40%">
+      <col style="width: 60%">
+    </colgroup>
+            <thead class="table-light">
+              <tr>
+                <th scope="col"    class="fw-medium ">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.TIME' | translate }}</th>
+                <th scope="col" class="fw-medium">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.POLICY' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody >
+              <tr>
+                <td class="p-4 border-0">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ANYTIME' | translate }}</td>
+                <td class="text-danger  border-0">{{ 'FLIGHT_BOOKING.NON_REFUNDABLE_NOTE' | translate }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        -->
+
+        @for(policy of policies(); track $index) {
+
+        @if(policy.table) {
+
+        <div class="mb-4 ">
+
+          <!-- ROUTE (replace route() with policy.title or route if exists) -->
+          <div
+            class="mb-3 fw-medium h6  d-flex align-items-center text-main-text">
+            {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ROUTE' | translate }}: {{
+            policy.route }}
+          </div>
+
+          <!-- TABLE -->
+          <div class="table-responsive rounded-3">
+
+            <table class="table table-color mb-0 text-sm">
+
+              <colgroup>
+                <col style="width: 40%">
+                <col style="width: 60%">
+              </colgroup>
+
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" class="fw-medium">
+                    {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.TIME' | translate }}
+                  </th>
+                  <th scope="col" class="fw-medium">
+                    {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.POLICY' | translate
+                    }}
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for(row of policy.table.rows; track $index) {
+                <tr>
+                  <td class="p-4 border-0">
+                    {{ row.time }}
+                  </td>
+                  <td class="text-main-color border-0">
+                    {{ row.policy }}
+                  </td>
+                </tr>
+                }
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+        }
+        }
+
+      </div>
+
+      <div class="mb-4 text-size">
+        <h3 class="h6 mb-2 text-muted-text">{{
+          'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.PURCHASE_CONFIRMATION_TITLE' |
+          translate }}</h3>
+        <p class="small text-fifth-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.PURCHASE_CONFIRMATION_DESC' |
+          translate }}
+        </p>
+      </div>
+
+      <div class="text-size">
+        <h3 class="h6 mb-2  text-muted-text ">{{
+          'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.GUIDELINES_TITLE' | translate
+          }}</h3>
+        <p class="small text-fifth-text ">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.GUIDELINES_DESC' | translate
+          }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

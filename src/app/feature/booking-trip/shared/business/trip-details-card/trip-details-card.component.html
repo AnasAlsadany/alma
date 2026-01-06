@@ -1,0 +1,209 @@
+<div class="theme-card rounded-4 overflow-hidden shadow-sm mb-4">
+
+  <!-- HEADER -->
+  <div class="p-4 pb-0 cursor-pointer theme-header-bg" (click)="toggleAccordion()">
+    @if(!dropdown()) {
+    @if(flight().destination){
+
+    <h6 class="theme-text-secondary border-bottom pb-3 text-size">{{
+      'FLIGHT_BOOKING.DESTINATION' | translate }} : {{ flight().destination
+      }}</h6>
+    } @else {
+    <h5 class="theme-text-secondary border-bottom pb-3 text-size">{{ title()
+      }}</h5>
+    }
+    }
+
+    <div class="d-flex align-items-center flex-wrap gap-3 ">
+
+      <!-- Logo & Airline -->
+      <div class="d-flex align-items-center flex-grow-1 col-md-2">
+        <img [src]="flight().airline.logo" [alt]="flight().airline.name"
+          class="img-fluid me-3" style="width: 40px; object-fit: contain;">
+        <div>
+          <h5 class="fw-medium mb-0 text-size theme-text-secondary">{{
+            flight().airline.name }}</h5>
+        </div>
+      </div>
+
+      <!-- Route -->
+
+      <!-- Status & Toggle -->
+      <div
+        class="d-flex flex-grow-1 col-md-5 justify-content-end align-items-start gap-3">
+        <div class="text-end">
+          <div class="d-flex flex-column align-items-start mb-2">
+
+            <!-- Refundable -->
+            @if (flight().status.isRefundable) {
+            <span class="text-success text-size-sm-2 ">
+              <i class="fa-solid fa-check-circle me-1"></i> {{
+              'FLIGHT_BOOKING.REFUNDABLE' | translate }}
+            </span>
+            } @else {
+            <span class="theme-text-primary text-size-sm-2 ">
+              <i class="fa-solid fa-circle fa-2xs me-1"></i> {{
+              'FLIGHT_BOOKING.NON_REFUNDABLE' | translate }}
+            </span>
+            }
+
+            <!-- Policy -->
+            @if (flight().status.inPolicy) {
+            <span class="text-success text-size-sm-2 ">
+              <i class="fa-solid fa-circle-check me-1"></i> {{
+              'FLIGHT_BOOKING.IN_POLICY' | translate }}
+            </span>
+            } @else {
+            <span class="theme-text-primary text-size-sm-2 ">
+              <i class="fa-solid fa-ban me-1"></i> {{
+              'FLIGHT_BOOKING.OUT_POLICY' | translate }}
+            </span>
+            }
+
+          </div>
+        </div>
+
+        <!-- Dropdown / Custom Icon -->
+        <div class="theme-icon-muted transition-icon">
+          @if (dropdown()) {
+          <i class="fa-solid fa-chevron-down" [class.rotate-180]="isOpen()"></i>
+          } @else {
+          <!-- Custom SVG button -->
+          <button class="btn p-0 border-0 bg-transparent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+                fill="#EF4137" />
+              <path
+                d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+                fill="#EF4137" />
+            </svg>
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="d-flex align-items-center flex-grow-1  mflight mb-2 ">
+      <div class="d-flex align-items-center  size-trip h6 theme-text-secondary">
+        <span>{{ flight().departure.location.city }} ({{
+          flight().departure.location.code }})</span>
+        <i class="fa-solid fa-arrow-right theme-text-primary mx-3"></i>
+        <span>{{ flight().arrival.location.city }} ({{
+          flight().arrival.location.code }})</span>
+      </div>
+    </div>
+
+    <!-- Date/Time Summary -->
+    <div class="row mt-0 px-4 pb-4 ms-3 text-size">
+      <div class="col-12 d-flex gap-4 theme-text-main">
+        <div class="d-flex align-items-center">
+          <i class="fa-regular fa-calendar me-2 fs-6"></i>
+          <span class="theme-text-secondary text-size-sm">{{ flight().date
+            }}</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <i class="fa-regular fa-clock me-2 fs-6"></i>
+          <span class="theme-text-secondary text-size-sm">
+            {{ flight().departure.time }} - {{ flight().arrival.time }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  @if (isOpen() && dropdown()) {
+  <div class="p-4 theme-border-top ">
+    <div class="row g-4 flex-row-dir m-2 theme-card rounded-2 p-3 ">
+      <!-- Departure -->
+      <div class="col-md-3 border-end-custom   ">
+        <div class="d-flex gap-3">
+          <div class="mt-1">
+            <i class="fa-solid fa-plane-arrival theme-text-primary fs-5"></i>
+          </div>
+          <div class="d-flex gap-3">
+            <div>
+              <div class="fw-medium fs-6 theme-text-secondary">{{
+                flight().arrival.time }}</div>
+              <div class="fw-bold theme-text-secondary mb-1">{{
+                flight().arrival.location.code }}</div>
+            </div>
+            <div>
+              <div class="fw-bold theme-text-secondary">{{
+                flight().arrival.location.city }}</div>
+              <div class="small theme-text-main">{{
+                flight().arrival.location.airportName }}</div>
+              <div class="text-size-sm theme-text-main">{{
+                flight().arrival.location.terminal }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrival -->
+      <div class="col-md-3 border-end-custom">
+        <div class="d-flex gap-3">
+          <div class="mt-1">
+            <i class="fa-solid fa-plane-arrival theme-text-primary fs-5"></i>
+          </div>
+          <div class="d-flex gap-3">
+            <div>
+              <div class="fw-medium fs-6 theme-text-secondary">{{
+                flight().arrival.time }}</div>
+              <div class="fw-medium fs-6 theme-text-secondary mb-1">{{
+                flight().arrival.location.code }}</div>
+            </div>
+            <div>
+              <div class="fw-medium fs-6 theme-text-secondary">{{
+                flight().arrival.location.city }}</div>
+              <div class="small theme-text-main">{{
+                flight().arrival.location.airportName }}</div>
+              <div class="small theme-text-main">{{
+                flight().arrival.location.terminal }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duration -->
+      <div
+        class="col-md-2 border-end-custom d-flex flex-column justify-content-center align-items-center">
+        <div class="fw-medium fs-6 theme-text-secondary">{{ flight().duration
+          }}</div>
+        <div
+          class="badge theme-badge rounded-pill mt-1 fw-normal px-3 theme-text-main theme-border-main">
+          {{ flight().type }}
+        </div>
+      </div>
+
+      <!-- Baggage -->
+      <div class="col-md-4 ps-md-4">
+        <!-- Cabin -->
+        <div class="d-flex align-items-center mb-2 theme-text-main">
+          <i class="fa-solid fa-briefcase me-3 fs-6"></i>
+          <span>{{ flight().baggage.cabin ? ('FLIGHT_BOOKING.CABIN_BAG_INCLUDED'
+            | translate) : ('FLIGHT_BOOKING.NO_CABIN_BAG' | translate) }}</span>
+        </div>
+
+        <!-- Checked -->
+        <div class="d-flex align-items-center theme-text-main">
+          <div class="position-relative me-3">
+            <i class="fa-solid fa-suitcase fs-6 theme-text-primary"></i>
+            @if (!flight().baggage.checked) {
+            <span
+              class="position-absolute top-50 start-50 translate-middle theme-text-primary fw-bold"
+              style="font-size: 1.2rem; transform: translate(-50%, -50%) rotate(45deg);">/</span>
+            }
+          </div>
+          <span class="text-size-sm">
+            {{ flight().baggage.checked ?
+            ('FLIGHT_BOOKING.CHECKED_BAGGAGE_INCLUDED' | translate) :
+            ('FLIGHT_BOOKING.CHECK_IN_BAGGAGE_NOT_INCLUDED' | translate) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>

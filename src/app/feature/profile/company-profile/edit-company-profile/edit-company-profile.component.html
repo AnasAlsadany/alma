@@ -1,0 +1,239 @@
+<div class="edit-profile-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <h1 class="page-title">{{ "EDIT_PROFILE" | translate }}</h1>
+      <button class="toggle-logo-btn" (click)="toggleLogoMode()">
+        {{
+          isEditingDarkLogo()
+            ? ("EDIT_LIGHT_LOGO" | translate)
+            : ("EDIT_DARK_LOGO" | translate)
+        }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Company Logo Section -->
+    <div class="logo-section">
+      <h2 class="section-title">
+        {{
+          isEditingDarkLogo()
+            ? ("DARK_COMPANY_LOGO" | translate)
+            : ("LIGHT_COMPANY_LOGO" | translate)
+        }}
+      </h2>
+      <div class="logo-card">
+        <div class="company-logo">
+          <img
+            *ngIf="logoPreview()"
+            [src]="logoPreview()"
+            alt="Company Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="upload-btn" type="button" (click)="triggerFileInput()">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M8.58399 5.4825L9.36519 4.44179C9.75222 3.92617 9.91518 3.29087 9.82415 2.6524C9.73312 2.01392 9.39956 1.44992 8.88394 1.06288C7.82024 0.264627 6.30393 0.479151 5.50504 1.54413L1.20692 7.27004C-0.0738553 8.97796 1.0656 11.0124 1.11462 11.0984C1.18082 11.2136 1.29222 11.2957 1.42208 11.3256C1.459 11.3345 1.81548 11.4135 2.31264 11.4135C3.11663 11.4135 4.28664 11.2079 5.06708 10.1677L8.48456 5.61497C8.50442 5.59631 8.52294 5.57563 8.53988 5.55309C8.55687 5.53049 8.57158 5.50688 8.58399 5.4825ZM1.84858 10.4287C2.34574 10.4892 3.59978 10.5318 4.30319 9.59416L7.48356 5.35728L5.15072 3.6058L1.97017 7.84296C1.25275 8.80035 1.64743 9.97228 1.84858 10.4287ZM5.72376 2.84247L8.05691 4.59345L8.60131 3.86824C9.08446 3.22531 8.95396 2.30929 8.31103 1.82613C7.66746 1.34425 6.7508 1.47474 6.26828 2.11704L5.72376 2.84247Z"
+              fill="#030514"
+            />
+            <path
+              d="M10.9234 11.2466H6.86396C6.60042 11.2466 6.38654 11.0327 6.38654 10.7692C6.38654 10.5056 6.60042 10.2917 6.86396 10.2917H10.9234C11.1869 10.2917 11.4008 10.5056 11.4008 10.7692C11.4008 11.0327 11.1869 11.2466 10.9234 11.2466Z"
+              fill="#030514"
+            />
+          </svg>
+        </button>
+        <input
+          #fileInput
+          type="file"
+          accept="image/*"
+          (change)="onLogoSelected($event)"
+          style="display: none"
+        />
+      </div>
+    </div>
+
+    <!-- Basic Details Section -->
+    <div class="details-section">
+      <h2 class="section-title">{{ "BASIC_DETAILS" | translate }}</h2>
+      <div class="details-card">
+        <form [formGroup]="profileForm" class="profile-form">
+          <!-- Row 1 -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"
+                >{{ "CORPORATE_NAME" | translate }} *</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                formControlName="corporateName"
+                [class.error]="hasError('corporateName')"
+              />
+              <div class="error-message" *ngIf="hasError('corporateName')">
+                {{ getErrorMessage("corporateName") }}
+              </div>
+            </div>
+            <!-- <div class="form-group">
+              <label class="form-label">{{ "EMAIL" | translate }} *</label>
+              <input
+                type="email"
+                class="form-input"
+                formControlName="email"
+                [class.error]="hasError('email')"
+                readonly
+              />
+            </div> -->
+            <div class="form-group">
+              <label class="form-label"
+                >{{ "BUILDING_NUMBER" | translate }} *</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                formControlName="buildingNumber"
+                [class.error]="hasError('buildingNumber')"
+              />
+              <div class="error-message" *ngIf="hasError('buildingNumber')">
+                {{ getErrorMessage("buildingNumber") }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >{{ "STREET_NAME" | translate }} *</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                formControlName="streetName"
+                [class.error]="hasError('streetName')"
+              />
+              <div class="error-message" *ngIf="hasError('streetName')">
+                {{ getErrorMessage("streetName") }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"
+                >{{ "DISTRICT_NEIGHBORHOOD" | translate }} *</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                formControlName="district"
+                [class.error]="hasError('district')"
+              />
+              <div class="error-message" *ngIf="hasError('district')">
+                {{ getErrorMessage("district") }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ "CITY_NAME" | translate }} *</label>
+              <input
+                type="text"
+                class="form-input"
+                formControlName="city"
+                [class.error]="hasError('city')"
+              />
+              <div class="error-message" *ngIf="hasError('city')">
+                {{ getErrorMessage("city") }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >{{ "POSTAL_CODE" | translate }} *</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                formControlName="postalCode"
+                [class.error]="hasError('postalCode')"
+              />
+              <div class="error-message" *ngIf="hasError('postalCode')">
+                {{ getErrorMessage("postalCode") }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">{{ "UNIT_NUMBER" | translate }}</label>
+              <input
+                type="text"
+                class="form-input"
+                formControlName="unitNumber"
+              />
+            </div>
+            <div class="form-group">
+              <app-select-input
+                [label]="'COUNTRY' | translate"
+                [placeholder]="'SELECT_COUNTRY' | translate"
+                [required]="true"
+                [options]="countryOptions()"
+                [searchable]="true"
+                [clearable]="false"
+                [errorMessage]="getErrorMessage('country')"
+                [showError]="hasError('country')"
+                formControlName="country"
+              ></app-select-input>
+            </div>
+            <div class="form-group">
+              <app-select-input
+                [label]="'CURRENCY' | translate"
+                [placeholder]="'SELECT_CURRENCY' | translate"
+                [required]="true"
+                [options]="currencyOptions"
+                [searchable]="true"
+                [clearable]="false"
+                [errorMessage]="getErrorMessage('currency')"
+                [showError]="hasError('currency')"
+                formControlName="currency"
+              ></app-select-input>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="form-row">
+            <div class="form-group">
+              <app-select-input
+                [label]="'TIMEZONE' | translate"
+                [placeholder]="'SELECT_TIMEZONE' | translate"
+                [required]="true"
+                [options]="timezoneOptions"
+                [searchable]="true"
+                [clearable]="false"
+                [errorMessage]="getErrorMessage('timezone')"
+                [showError]="hasError('timezone')"
+                formControlName="timezone"
+              ></app-select-input>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button class="cancel-btn" type="button" (click)="cancelEdit()">
+        {{ "CANCEL" | translate }}
+      </button>
+      <button class="save-btn" type="button" (click)="saveProfile()">
+        {{ "SAVE" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

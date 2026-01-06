@@ -1,0 +1,335 @@
+.credit-control-list-container{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.credit-control-list-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.credit-control-list-body{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.credit-control-list-body-empty{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .show-items select,
+.filter-container .search-filter input,
+.filter-container .date-filter input {
+  height: 40px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .filter-container {
+    gap: 12px;
+  }
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}
+
+
+
+/* Fallback with ng-deep for maximum specificity */
+:host ::ng-deep .custom-action-btn {
+  width: 80px !important;
+  height: 36px !important;
+  min-width: 80px !important;
+  min-height: 36px !important;
+  max-width: 80px !important;
+  max-height: 36px !important;
+  color: white !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+:host ::ng-deep .action-btn {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+
+}
+
+/* ACCEPT button - Green background */
+:host ::ng-deep .btn-success.custom-action-btn {
+  background: #28a745 !important; /* Green background */
+  color: white !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+:host ::ng-deep .btn-success.custom-action-btn:hover {
+  background: #218838 !important;
+}
+
+/* REJECT button - Red background */
+:host ::ng-deep .btn-danger.custom-action-btn {
+  background: #dc3545 !important;
+  color: white !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+:host ::ng-deep .btn-danger.custom-action-btn:hover {
+  background: #c82333 !important;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--main-bg, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 0;
+  border-bottom: 1px solid var(--secondary-border-color, #e5e7eb);
+  margin-bottom: 24px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--main-text, #111827);
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--secoundary-text, #6b7280);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  background-color: var(--forth-bg, #f3f4f6);
+  color: var(--main-text, #111827);
+}
+
+.modal-body {
+  padding: 0 24px 24px;
+}
+
+.request-details {
+  background: var(--forth-bg, #f9fafb);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--secondary-border-color, #e5e7eb);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  min-width: 120px;
+}
+
+.detail-value {
+  color: var(--main-text, #111827);
+  font-size: 14px;
+  text-align: right;
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text, #111827);
+  margin-bottom: 8px;
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 4px;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--secondary-border-color, #e5e7eb);
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  min-width: 100px;
+}
+
+.btn-cancel {
+  background-color: var(--forth-bg, #f3f4f6);
+  color: var(--main-text, #111827);
+  border: 1px solid var(--secondary-border-color, #d1d5db);
+}
+
+.btn-cancel:hover {
+  background-color: var(--secondary-bg, #e5e7eb);
+}
+
+.btn-success {
+  background-color: #10b981;
+  color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #059669;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .modal-content {
+    margin: 20px;
+    max-width: none;
+  }
+
+  .modal-header,
+  .modal-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+}
+
+

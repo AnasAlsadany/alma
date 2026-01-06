@@ -1,0 +1,35 @@
+
+
+
+<app-custom-table
+  [data]="classifications()"
+  [columns]="columns"
+  [actions]="actions"
+  [config]="config"
+  [loading]="loading()"
+></app-custom-table>
+
+<!-- Add Destination Modal -->
+<app-add-destination
+*ngIf="showAddModal()"
+[isVisible]="showAddModal()"
+(close)="closeAddModal()"
+(save)="onAddClassification($event)"
+></app-add-destination>
+
+<!-- Edit Classification Modal -->
+<app-edit-classification
+*ngIf="showEditModal()"
+[isVisible]="showEditModal()"
+[initialData]="selectedRow()"
+(close)="closeEditModal()"
+(save)="onEditClassification($event)"
+></app-edit-classification>
+
+<!-- View Classification Modal -->
+<app-view-classification
+*ngIf="showViewModal()"
+[isVisible]="showViewModal()"
+[classificationData]="selectedRow()"
+(close)="closeViewModal()"
+></app-view-classification>

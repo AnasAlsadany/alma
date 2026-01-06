@@ -1,0 +1,23 @@
+<div class="section-group">
+  <div class="sectio-row">
+    <div class="title">
+      {{ "SERVICES" | translate }}
+    </div>
+  </div>
+  <div class="table-row-details">
+    <div class="table-item">
+      <div class="table-item-value">
+        {{ "Default" | translate }}
+      </div>
+      <div class="table">
+        <app-custom-table
+          [data]="clientDetails.default"
+          [columns]="servicesColumns"
+          [config]="tableConfig"
+          [actions]="servicesActions">
+        </app-custom-table>
+      </div>
+    </div>
+
+  </div>
+</div>

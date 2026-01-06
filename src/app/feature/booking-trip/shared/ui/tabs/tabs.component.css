@@ -1,0 +1,31 @@
+.tabs-container {
+  display: inline-flex; 
+  background-color: var(--forth-bg); /* Slightly lighter standard gray */
+  padding: 4px; 
+  border-radius: 8px; 
+  margin-bottom: 24px; 
+}
+
+.tab-item {
+  padding: 8px 24px; /* Wider click area */
+  cursor: pointer; 
+  font-size: 14px !important; /* 14px */
+  font-weight: 500; 
+  color: var(--forth-text); 
+  border-radius: 6px; 
+  transition: all 0.2s ease-in-out;
+  border: none;
+  background: transparent;
+}
+
+.tab-item:hover {
+  color: var(--secoundary-text);
+  background-color: var(--secondary-border-color);
+}
+
+.tab-item.active {
+  background-color: var(--user-theme-color); 
+  color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+}

@@ -1,0 +1,155 @@
+<div class="create-cashback-schema">
+  <div class="create-cashback-schema-header">
+    <app-page-head
+      title="{{ 'EDIT_CASHBACK_SCHEMA' | translate }}"
+      description="{{ 'EDIT_CASHBACK_SCHEMA_DESCRIPTION' | translate }}"
+    ></app-page-head>
+    <div class="action">
+      <app-custom-btn
+        text="{{ 'CANCEL' | translate }}"
+        (buttonClick)="onCancel()"
+        variant="secondary"
+      ></app-custom-btn>
+      <app-custom-btn
+        text="{{ 'UPDATE' | translate }}"
+        (buttonClick)="onUpdate()"
+        variant="primary"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <form [formGroup]="cashbackSchemaForm" class="create-cashback-schema-body">
+    <!-- SCHEME DETAILS Section -->
+    <div class="form-section">
+      <h3 class="section-title">{{ 'SCHEME_DETAILS' | translate }}</h3>
+
+      <!-- Row 1 -->
+      <div class="form-row">
+        <div class="form-field">
+          <app-input-text
+            [label]="'TIER_LEVEL' | translate"
+            [placeholder]="'ENTER_TIER_LEVEL' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('tierLevel')"
+            [showError]="isFieldInvalid('tierLevel')"
+            formControlName="tierLevel"
+          ></app-input-text>
+        </div>
+
+        <div class="form-field">
+          <app-select-input
+            [label]="'SERVICES' | translate"
+            [placeholder]="'SELECT_SERVICES' | translate"
+            [options]="serviceOptions"
+            [required]="true"
+            [errorMessage]="getFieldError('services')"
+            [showError]="isFieldInvalid('services')"
+            formControlName="services"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <div class="form-field">
+          <app-select-input
+            [label]="'PERIOD' | translate"
+            [placeholder]="'SELECT_PERIOD' | translate"
+            [options]="periodOptions"
+            [required]="true"
+            [errorMessage]="getFieldError('period')"
+            [showError]="isFieldInvalid('period')"
+            formControlName="period"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <div class="form-field">
+          <app-custom-date-picker
+            [label]="'START_DATE' | translate"
+            [placeholder]="'SELECT_STARTING_DATE' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('startDate')"
+            [showError]="isFieldInvalid('startDate')"
+            formControlName="startDate"
+          ></app-custom-date-picker>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="form-row">
+        <div class="form-field">
+          <div class="form-field-currency">
+            <app-input-text
+              [label]="'MINIMUM_AMOUNT' | translate"
+              [type]="'number'"
+              [placeholder]="'0'"
+              [required]="true"
+              [errorMessage]="getFieldError('minimumAmount')"
+              [showError]="isFieldInvalid('minimumAmount')"
+              formControlName="minimumAmount"
+            ></app-input-text>
+            <button type="button" class="currency-btn" disabled>
+              {{ 'SAR' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <div class="form-field-currency">
+            <app-input-text
+              [label]="'MAXIMUM_AMOUNT' | translate"
+              [type]="'number'"
+              [placeholder]="'0'"
+              [required]="true"
+              [errorMessage]="getFieldError('maximumAmount')"
+              [showError]="isFieldInvalid('maximumAmount')"
+              formControlName="maximumAmount"
+            ></app-input-text>
+            <button type="button" class="currency-btn" disabled>
+              {{ 'SAR' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <app-input-text
+            [label]="'INCENTIVE_PERCENTAGE' | translate"
+            [placeholder]="'ENTER_INCENTIVE_PERCENTAGE' | translate"
+            [type]="'number'"
+            [required]="true"
+            [errorMessage]="getFieldError('incentivePercentage')"
+            [showError]="isFieldInvalid('incentivePercentage')"
+            formControlName="incentivePercentage"
+          ></app-input-text>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEME RULE Section -->
+    <div class="form-section">
+      <h3 class="section-title">{{ 'SCHEME_RULE' | translate }}</h3>
+
+      <div class="form-row-full">
+        <div class="form-field">
+          <app-textarea-input
+            [label]="'APPLICABLE_RULES' | translate"
+            [placeholder]="'ENTER_APPLICABLE_RULES' | translate"
+            [required]="true"
+            [rows]="4"
+            [errorMessage]="getFieldError('applicableRules')"
+            [showError]="isFieldInvalid('applicableRules')"
+            formControlName="applicableRules"
+          ></app-textarea-input>
+        </div>
+
+        <div class="form-field">
+          <app-textarea-input
+            [label]="'EXCLUSION_RULES' | translate"
+            [placeholder]="'ENTER_EXCLUSION_RULES' | translate"
+            [required]="false"
+            [rows]="4"
+            formControlName="exclusionRules"
+          ></app-textarea-input>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,124 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>{{ isDestination ? ('EDIT_DESTINATION' | translate) : ('EDIT_GRADE' | translate) }}</h2>
+        <p class="modal-description">{{ isDestination ? ('EDIT_DESTINATION_DESCRIPTION' | translate) : ('EDIT_CLASSIFICATION_DESCRIPTION' | translate) }}</p>
+      </div>
+      <button class="close-btn" (click)="onClose()">
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form [formGroup]="classificationForm" (ngSubmit)="onSubmit()">
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="name" class="form-label">{{ 'NAME' | translate }} *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-input"
+            [placeholder]="'ENTER_CLASSIFICATION_NAME' | translate"
+            [class.error]="isFieldInvalid('name')"
+          />
+          <div *ngIf="isFieldInvalid('name')" class="error-message">
+            {{ 'NAME_IS_REQUIRED' | translate }}
+          </div>
+        </div>
+
+        <!-- Description Input -->
+        <div class="form-group">
+          <label for="description" class="form-label">{{ 'Description' | translate }} *</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            class="form-input"
+            [placeholder]="'ENTER_CLASSIFICATION_DESCRIPTION' | translate"
+            rows="3"
+            [class.error]="isFieldInvalid('description')"
+          ></textarea>
+          <div *ngIf="isFieldInvalid('description')" class="error-message">
+            {{ 'DESCRIPTION_IS_REQUIRED' | translate }}
+          </div>
+        </div>
+
+        <!-- Level Input (only for grades) -->
+        <div class="form-group" *ngIf="!isDestination">
+          <label for="level" class="form-label">{{ 'LEVEL' | translate }}</label>
+          <input
+            type="number"
+            id="level"
+            formControlName="level"
+            class="form-input"
+            [placeholder]="'ENTER_LEVEL' | translate"
+            min="1"
+            [class.error]="isFieldInvalid('level')"
+          />
+          <div *ngIf="isFieldInvalid('level')" class="error-message">
+            <span *ngIf="classificationForm.get('level')?.errors?.['pattern']">
+              {{ 'LEVEL_MUST_BE_NUMBER' | translate }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Destination Selection (only for grades) -->
+        <div class="form-group" *ngIf="!isDestination">
+          <label for="classification_id" class="form-label">{{ 'DESTINATION' | translate }}</label>
+          <app-select-input
+            [label]="''"
+            [placeholder]="'SELECT_DESTINATION' | translate"
+            [options]="destinationOptions"
+            [multiple]="false"
+            [customStyle]="true"
+            [required]="false"
+            [showError]="false"
+            formControlName="classification_id"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <!-- Active Status -->
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              formControlName="is_active"
+              class="checkbox-input"
+            />
+            <span class="checkbox-text mx-1">{{ 'ACTIVE' | translate }}</span>
+          </label>
+        </div>
+
+        <!-- User Multi-Select -->
+        <div class="form-group">
+          <app-select-input
+            [label]="'ASSIGNED_USERS' | translate"
+            [placeholder]="'SELECT_USERS' | translate"
+            [options]="employeeOptions"
+            [multiple]="true"
+            [customStyle]="true"
+            [required]="false"
+            [showError]="false"
+            formControlName="user_ids"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" (click)="onClose()" [disabled]="loading">
+            {{ 'CANCEL' | translate }}
+          </button>
+          <button type="submit" class="btn btn-save" [disabled]="classificationForm.invalid || loading">
+            <span *ngIf="loading">{{ 'UPDATING' | translate }}...</span>
+            <span *ngIf="!loading">{{ 'UPDATE' | translate }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

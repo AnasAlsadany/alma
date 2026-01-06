@@ -1,0 +1,367 @@
+<div class="service-fee-container">
+  <!-- Header -->
+  <div class="header-section">
+    <app-page-head
+      [title]="'SERVICE_FEE' | translate"
+      [description]="'SERVICE_FEE_DESCRIPTION' | translate"
+    ></app-page-head>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Left Sidebar - Corporate Selection -->
+    <div class="corporate-sidebar">
+      <div class="sidebar-header">
+        <h3 class="sidebar-title">{{ "CORPORATE" | translate }}</h3>
+      </div>
+
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="{{ 'SELECT_CORPORATE' | translate }}"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+
+      <div class="corporate-list">
+        <div
+          *ngFor="let corporate of filteredCorporates"
+          class="corporate-item"
+          [class.selected]="selectedCorporate?.id === corporate.id"
+          (click)="selectCorporate(corporate)"
+        >
+          {{ corporate.name }}
+        </div>
+        <div
+          class="corporate-item"
+          *ngIf="filteredCorporates.length === 0 && corporates.length > 0"
+        >
+          {{ "NO_CORPORATES_FOUND" | translate }}
+        </div>
+        <div class="corporate-item" *ngIf="corporates.length === 0">
+          {{ "NO_CORPORATE" | translate }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Content - Service Fee Configuration -->
+    <div class="service-fee-content" *ngIf="selectedCorporate">
+      <!-- Corporate Name Header -->
+      <div class="content-header">
+        <h2 class="corporate-name">{{ selectedCorporate.name }}</h2>
+      </div>
+
+      <!-- Service Type Tabs -->
+      <ul class="service-tabs">
+        <li
+          *ngFor="let tab of serviceTabs"
+          class="service-tab"
+          [class.active]="activeServiceTab === tab"
+          (click)="selectServiceTab(tab)"
+        >
+          {{ tab | translate }}
+        </li>
+      </ul>
+
+      <!-- Service Content with Tables -->
+      <div class="service-content">
+
+        <!-- Flight Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'FLIGHT'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="flightDefaultFees"
+                [columns]="flightTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="flightExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="flightExceptionFees"
+                [columns]="flightTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotel Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'HOTEL'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="hotelDefaultFees"
+                [columns]="hotelTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="hotelExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="hotelExceptionFees"
+                [columns]="hotelTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cab Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'CAB'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="cabDefaultFees"
+                [columns]="cabTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="cabExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="cabExceptionFees"
+                [columns]="cabTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Train Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'TRAIN'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="trainDefaultFees"
+                [columns]="trainTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="trainExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="trainExceptionFees"
+                [columns]="trainTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cruise Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'CRUISE'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="cruiseDefaultFees"
+                [columns]="cruiseTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="cruiseExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="cruiseExceptionFees"
+                [columns]="cruiseTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Holidays Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'HOLIDAYS'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="holidaysDefaultFees"
+                [columns]="holidaysTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="holidaysExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="holidaysExceptionFees"
+                [columns]="holidaysTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visa Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'VISA'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="visaDefaultFees"
+                [columns]="visaTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="visaExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="visaExceptionFees"
+                [columns]="visaTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insurance Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'INSURANCE'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="insuranceDefaultFees"
+                [columns]="insuranceTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="insuranceExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="insuranceExceptionFees"
+                [columns]="insuranceTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- eSim Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'ESIM'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="esimDefaultFees"
+                [columns]="esimTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="esimExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="esimExceptionFees"
+                [columns]="esimTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excursion Service Fee Tab -->
+        <div *ngIf="activeServiceTab === 'EXCURSION'" class="tab-content">
+          <!-- Default Section -->
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="excursionDefaultFees"
+                [columns]="excursionTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+
+          <!-- Exception Section -->
+          <div class="exception-section" *ngIf="excursionExceptionFees.length > 0">
+            <h3 class="section-title">{{ "EXCEPTION" | translate }}</h3>
+            <div class="table-container">
+              <app-custom-table
+                [data]="excursionExceptionFees"
+                [columns]="excursionTableColumns"
+                [actions]="tableActions"
+                [config]="tableConfig"
+              ></app-custom-table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

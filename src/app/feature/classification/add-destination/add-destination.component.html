@@ -1,0 +1,88 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>{{ 'ADD_CLASSIFICATION' | translate }}</h2>
+        <p class="modal-description">{{ 'ADD_CLASSIFICATION_DESCRIPTION' | translate }}</p>
+      </div>
+      <button class="close-btn" (click)="onClose()">
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form [formGroup]="destinationForm" (ngSubmit)="onSubmit()">
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="name" class="form-label">{{ 'NAME' | translate }} *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-input"
+            [placeholder]="'ENTER_CLASSIFICATION_NAME' | translate"
+            [class.error]="isFieldInvalid('name')"
+          />
+          <div *ngIf="isFieldInvalid('name')" class="error-message">
+            {{ 'NAME_IS_REQUIRED' | translate }}
+          </div>
+        </div>
+
+        <!-- Description Input -->
+        <div class="form-group">
+          <label for="description" class="form-label">{{ 'Description' | translate }} *</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            class="form-input"
+            [placeholder]="'ENTER_CLASSIFICATION_DESCRIPTION' | translate"
+            rows="3"
+            [class.error]="isFieldInvalid('description')"
+          ></textarea>
+          <div *ngIf="isFieldInvalid('description')" class="error-message">
+            {{ 'DESCRIPTION_IS_REQUIRED' | translate }}
+          </div>
+        </div>
+
+        <!-- Active Status -->
+        <div class="form-group checkbox-container">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              formControlName="is_active"
+              class="checkbox-input"
+            />
+            <span class="checkbox-text mx-1">{{ 'ACTIVE' | translate }}</span>
+          </label>
+        </div>
+
+        <!-- User Multi-Select -->
+        <div class="form-group">
+          <app-select-input
+            [label]="'ASSIGNED_USERS' | translate"
+            [placeholder]="'SELECT_USERS' | translate"
+            [options]="employeeOptions"
+            [multiple]="true"
+            [customStyle]="true"
+            [required]="false"
+            [showError]="false"
+            formControlName="users"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" (click)="onClose()">
+            {{ 'CANCEL' | translate }}
+          </button>
+          <button type="submit" class="btn btn-save" [disabled]="destinationForm.invalid">
+            {{ 'SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

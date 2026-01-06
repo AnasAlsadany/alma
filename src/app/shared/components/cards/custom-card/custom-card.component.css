@@ -1,0 +1,148 @@
+.custom-card {
+  background: var(--main-bg, white);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-title-section {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text, #1f2937);
+  line-height: 1.2;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--secondary-text, #6b7280);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.card-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 20px;
+  color: var(--main-text, #1f2937);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--main-text, #1f2937);
+  line-height: 1;
+}
+
+.card-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.trend-positive {
+  color: var(--secondary-text, #6b7280);
+}
+
+.trend-negative {
+  color: var(--secondary-text, #6b7280);
+}
+
+.trend-neutral {
+  color: var(--secondary-text, #6b7280);
+}
+
+.card-description {
+  font-size: 14px;
+  color: var(--secondary-text, #6b7280);
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+/* Card Variants */
+.custom-card.compact {
+  padding: 16px;
+}
+
+.custom-card.compact .card-value {
+  font-size: 24px;
+}
+
+.custom-card.large {
+  padding: 24px;
+}
+
+.custom-card.large .card-value {
+  font-size: 32px;
+}
+
+.custom-card.centered {
+  text-align: center;
+}
+
+.custom-card.centered .card-header {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.custom-card.centered .card-icon {
+  margin-bottom: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .custom-card {
+    padding: 16px;
+  }
+
+  .card-value {
+    font-size: 24px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
+.fa-arrow-trend-up{
+  color: var(--green, #00A854);
+}
+.fa-arrow-trend-down{
+  color: var(--red, #DC2626);
+}
+.fa-minus{
+  color: var(--secondary-text, #6b7280);
+}

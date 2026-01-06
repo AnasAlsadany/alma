@@ -1,0 +1,15 @@
+<button
+  [type]="type"
+  [disabled]="disabled"
+  [class]="'btn-' + variant + '-theme ' + customClass"
+  [style.padding]="padding"
+  [style.border-radius]="borderRadius"
+  [style.font-weight]="fontWeight"
+  (click)="onClick($event)"
+  class="custom-btn">
+  <div class="icon" *ngIf="icon || svgIcon">
+    <i *ngIf="icon && !svgIcon" [class]="icon"></i>
+    <img *ngIf="svgIcon" [src]="svgIcon" alt="icon" width="20" height="20" />
+  </div>
+  <div [style.font-size]="fontSize">{{ text }}</div>
+</button>

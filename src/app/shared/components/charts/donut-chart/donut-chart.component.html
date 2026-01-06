@@ -1,0 +1,25 @@
+<div class="donut-chart-container">
+  <div class="chart-header" *ngIf="title || subtitle">
+    <h3 class="chart-title" *ngIf="title">{{ title }}</h3>
+    <p class="chart-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  </div>
+
+  <div class="chart-content">
+    <div class="chart-wrapper">
+      <div #chartContainer class="chart-svg"></div>
+    </div>
+
+    <div class="chart-legend" *ngIf="showLegend">
+      <div class="legend-item" *ngFor="let item of data; let i = index">
+        <div class="legend-color" [style.background-color]="getColor(i)"></div>
+        <div class="legend-content">
+          <span class="legend-name">{{ item.name }}</span>
+          <span class="legend-value" *ngIf="showValues">
+            {{ getPercentage(item.value) }}%
+            <span *ngIf="item.amount" class="legend-amount">({{ item.amount | currency:'SAR':'symbol':'1.0-0' }})</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

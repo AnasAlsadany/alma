@@ -1,0 +1,61 @@
+<h3 class="section-title">{{ 'HOTEL_DETAILS.AMENITIES' | translate }}</h3>
+
+<div class="amenities-container">
+  <!-- Popular -->
+  <div class="amenity-column">
+    <h4 class="col-title">{{ 'HOTEL_DETAILS.POPULAR_AMENITIES' | translate }}</h4>
+    <ul class="amenity-list">
+      @for (item of amenities().popular; track item) {
+        <li><span class="bullet">•</span> {{ item }}</li>
+      }
+      <li class="show-all"><a (click)="openDrawer(); $event.preventDefault()">{{ 'HOTEL_DETAILS.SHOW_ALL' | translate }}</a></li>
+    </ul>
+  </div>
+
+  <!-- Basic -->
+  <div class="amenity-column">
+    <h4 class="col-title">{{ 'HOTEL_DETAILS.BASIC_FACILITIES' | translate }}</h4>
+    <ul class="amenity-list">
+      @for (item of amenities().basic; track item) {
+        <li><span class="bullet">•</span> {{ item }}</li>
+      }
+    </ul>
+  </div>
+
+  <!-- General -->
+  <div class="amenity-column">
+    <h4 class="col-title">{{ 'HOTEL_DETAILS.GENERAL_SERVICES' | translate }}</h4>
+    <ul class="amenity-list">
+      @for (item of amenities().general; track item) {
+        <li><span class="bullet">•</span> {{ item }}</li>
+      }
+    </ul>
+  </div>
+
+  <!-- Transfer -->
+  <div class="amenity-column">
+    <h4 class="col-title">{{ 'HOTEL_DETAILS.TRANSFER' | translate }}</h4>
+    <ul class="amenity-list">
+      @for (item of amenities().transfer; track item) {
+        <li><span class="bullet">•</span> {{ item }}</li>
+      }
+    </ul>
+  </div>
+
+  <!-- Food -->
+  <div class="amenity-column">
+    <h4 class="col-title">{{ 'HOTEL_DETAILS.FOOD_AND_DRINKS' | translate }}</h4>
+    <ul class="amenity-list">
+      @for (item of amenities().food; track item) {
+        <li><span class="bullet">•</span> {{ item }}</li>
+      }
+    </ul>
+  </div>
+</div>
+
+<!-- Amenities Drawer -->
+<app-amenities-hotel-drawer
+  [visible]="isDrawerOpen()"
+  [amenities]="amenities()"
+  (visibleChange)="isDrawerOpen.set($event)">
+</app-amenities-hotel-drawer>

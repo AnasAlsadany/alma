@@ -1,0 +1,30 @@
+<h3 class="section-title">{{ 'HOTEL_DETAILS.OVERVIEW' | translate }}</h3>
+<div class="overview-card">
+  <p class="description-text">{{ description() }}</p>
+
+  <div class="stats-grid d-flex flex-wrap gap-3">
+    @for (stat of stats(); track $index) {
+      <div class="stat-card">
+        @if (stat.isRating) {
+          <span class="rating-number">{{ stat.icon }}</span>
+          <i class="fa-solid fa-star star-tiny"></i>
+          <span class="stat-label rating-text">
+            {{ stat.label }}
+            @if (stat.subLabel) {
+              <span class="stat-sublabel">{{ stat.subLabel }}</span>
+            }
+          </span>
+        } @else {
+          <div class="icon-wrapper">
+            @if (stat.isImage) {
+              <img [src]="stat.icon" alt="" class="stat-icon-img">
+            } @else {
+              <i [class]="stat.icon"></i>
+            }
+          </div>
+          <span class="stat-label">{{ stat.label }}</span>
+        }
+      </div>
+    }
+  </div>
+</div>

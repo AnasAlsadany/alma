@@ -1,0 +1,20 @@
+.share-itinerar-dialog .buttons-container {
+  justify-content: flex-start;
+}
+
+.share-itinerar-dialog .buttons-container app-custom-btn {
+  flex: 0 0 auto;
+}
+
+.share-itinerar-dialog .buttons-container app-custom-btn ::ng-deep .custom-btn {
+  min-height: 44px;
+  height: 44px;
+  white-space: nowrap;
+}
+
+
+.theme-text-main{
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+}

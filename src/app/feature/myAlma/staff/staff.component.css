@@ -1,0 +1,6 @@
+.staff-container {
+  padding: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  gap: 20px;
+}

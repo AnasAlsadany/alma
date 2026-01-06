@@ -1,0 +1,82 @@
+<app-tabs
+    [tabs]="tabs"
+    [(activeTab)]="currentTab">
+  </app-tabs>
+
+<div class="cancellation-drawer-content">
+  <!-- Tabs -->
+
+  @if (currentTab() === 'FLIGHT_BOOKING.CANCELLATION') {
+    <!-- Subtitle -->
+    <p class="subtitle head-theme mb-4">{{ 'CAB_BOOKING.CANCELLATION.TITLE' | translate }}</p>
+
+    <!-- Cab Card Component -->
+    <div class="mb-4">
+      <app-cab-compleate-card [cabData]="cabData()" [refundable]="false"></app-cab-compleate-card>
+    </div>
+
+    <!-- Cancellation Fee Section -->
+    <div class="mb-4 border-top-card">
+    <h6 class="section-title head-theme mb-2">{{ 'CAB_BOOKING.CANCELLATION.FEE_TITLE' | translate }}</h6>
+    <p class="description theme-text-main mb-2">
+      {{ 'CAB_BOOKING.CANCELLATION.FEE_DESC' | translate }}
+    </p>
+
+    <!-- Fee Table -->
+    <div class="table-responsive border theme-bg-main rounded-3 mb-4">
+      <table class="table table-color mb-0 theme-bg-main">
+        <colgroup>
+          <col style="width: 50%">
+          <col style="width: 50%">
+        </colgroup>
+        <thead class="theme-bg-main">
+          <tr class="theme-bg-main">
+            <th scope="col" class="head-table p-3 head-theme">{{ 'CAB_BOOKING.CANCELLATION.REQUEST_TIME' | translate }}</th>
+            <th scope="col" class="head-table p-3 head-theme">{{ 'CAB_BOOKING.CANCELLATION.ADULT_TICKETS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-4 border-0 theme-text-main">
+              <div>{{ 'CAB_BOOKING.CANCELLATION.CURRENT_TIME_PERIOD' | translate }}</div>
+              <div class="small text-muted">{{ 'CAB_BOOKING.CANCELLATION.BEFORE_PICKUP' | translate }}</div>
+            </td>
+            <td class="text-danger p-4 border-0">{{ 'CAB_BOOKING.CANCELLATION.NON_REFUNDABLE_TAX' | translate }}</td>
+          </tr>
+          <tr>
+            <td class="p-4 border-0 theme-text-main">{{ 'CAB_BOOKING.CANCELLATION.AFTER_PICKUP' | translate }}</td>
+            <td class="text-danger p-4 border-0">{{ 'CAB_BOOKING.CANCELLATION.NON_REFUNDABLE_TAX' | translate }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Additional Policy Details -->
+    <ul class="policy-list">
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main text-string">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span><strong>{{ 'CAB_BOOKING.CANCELLATION.FREE_CANCELLATION_LABEL' | translate }}</strong> <br/>{{ 'CAB_BOOKING.CANCELLATION.FREE_CANCELLATION_DESC' | translate }}</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main text-string">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span><strong>{{ 'CAB_BOOKING.CANCELLATION.PAID_CANCELLATION_LABEL' | translate }}</strong> <br/> {{ 'CAB_BOOKING.CANCELLATION.PAID_CANCELLATION_DESC' | translate }}</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main text-string">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span><strong>{{ 'CAB_BOOKING.CANCELLATION.REFUND_TIMELINE_LABEL' | translate }}</strong> <br/> {{ 'CAB_BOOKING.CANCELLATION.REFUND_TIMELINE_DESC' | translate }}</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 theme-text-main text-string">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span><strong>{{ 'CAB_BOOKING.CANCELLATION.NOTE_LABEL' | translate }}</strong> {{ 'CAB_BOOKING.CANCELLATION.NOTE_DESC' | translate }}</span>
+      </li>
+    </ul>
+    </div>
+  }
+
+  @else if (currentTab() === 'FLIGHT_BOOKING.OTHER_POLICY') {
+    <div class="tab-content fade-in">
+      <p class="subtitle head-theme mb-4">{{ 'CAB_BOOKING.CANCELLATION.OTHER_POLICY' | translate }}</p>
+      <!-- Other Policy content can be added here -->
+    </div>
+  }
+</div>

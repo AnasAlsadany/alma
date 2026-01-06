@@ -1,0 +1,152 @@
+<section class="container-body">
+  <div class="allbooking-details-container">
+    <div class="container-header">
+      <app-booking-page-head
+        [title]="'BOOKING_DETAILS' | translate"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="tripName()"
+        [status]="status()"
+        [action]="action()"
+        (actionClick)="onActionClick()"
+      ></app-booking-page-head>
+      <div class="completion-status" *ngIf="isBooked()">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="10" cy="10" r="10" fill="#00B652" />
+          <path
+            d="M14.9022 6.38965C14.5839 6.05751 14.0672 6.05772 13.7485 6.38965L8.55613 11.8018L6.24835 9.39647C5.92968 9.06432 5.41313 9.06432 5.09447 9.39647C4.7758 9.72861 4.7758 10.267 5.09447 10.5991L7.97907 13.6058C8.1383 13.7717 8.3471 13.8549 8.55591 13.8549C8.76473 13.8549 8.97372 13.7719 9.13295 13.6058L14.9022 7.59232C15.2208 7.2604 15.2208 6.72178 14.9022 6.38965Z"
+            fill="white"
+          />
+        </svg>
+
+        <span class="status-label">{{ "COMPLETION_DONE" | translate }}</span>
+      </div>
+      <div
+        class="cancellation-status"
+        *ngIf="isCancelled()"
+      >
+        <div
+          class="status-label d-flex flex-row gap-1 align-items-center justify-content-between"
+        >
+          <span> {{ "REFUNDABLE_AMOUNT" | translate }} </span>
+          <span class="refundable-amount">
+            {{ bookingData().refundAmount }} SAR
+          </span>
+        </div>
+        <span class="status-value">
+          <span> {{ "CANCELLED_ON" | translate }} </span>
+          <span> {{ bookingData().cancelledOn }} </span>
+        </span>
+      </div>
+    </div>
+    <div class="allbooking-details-body">
+      @if(isFlightService() && hasReturnDate())
+      {
+      <app-service-booking-card
+        [booking]="bookingData()"
+        serviceType="flight"
+        [showCorporateTag]="false"
+        [titleKey]="'DEPARTURE_INFORMATION' | translate"
+      ></app-service-booking-card>
+      } @if(isFlightService() && hasReturnDate())
+      {
+      <app-service-booking-card
+        [booking]="bookingData()"
+        serviceType="flight"
+        [showCorporateTag]="false"
+        [titleKey]="'RETURN_INFORMATION' | translate"
+      ></app-service-booking-card>
+      }@else {
+      <app-service-booking-card
+        [booking]="bookingData()"
+        [serviceType]="bookingData().service"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+      }
+      <!-- If the service is flight and the status is Draft -->
+      @if(isFlightService() && isDraft()) {
+      <app-line-details-card
+        titleKey="TRAVELER_DETAILS"
+        [lineDetails]="bookingData().traveler_name"
+        [editable]="true"
+      ></app-line-details-card>
+      <app-line-details-card
+        *ngIf="
+          isFlightService() &&
+          bookingData().details?.seats &&
+          bookingData().details?.meal
+        "
+        titleKey="SEATS_AND_MEAL"
+        [lineDetails]="
+          bookingData().details.seats.row +
+          ' ' +
+          bookingData().details.seats.column +
+          ' ' +
+          bookingData().details.seats.seat_type +
+          ' ' +
+          bookingData().details.meal.meal_type +
+          ' ' +
+          bookingData().details.meal.meal_description
+        "
+        [editable]="true"
+      ></app-line-details-card>
+      }@else {
+      <app-traveler-details-card
+        [primaryTraveler]="{
+          name: bookingData().traveler_name,
+          role: bookingData().role
+        }"
+        [titleKey]="'TRAVELER_DETAILS' | translate"
+      ></app-traveler-details-card>
+      <app-booking-details-card
+        [requestedBy]="bookingData().requestedBy"
+        [requestedOn]="bookingData().requestedOn"
+        [approvedOn]="bookingData().approvedOn"
+        [cancelledOn]="bookingData().cancelledOn"
+        [cancellationReason]="bookingData().cancellationReason"
+        [refundAmount]="bookingData().refundAmount"
+        [paymentMethod]="bookingData().paymentMethod"
+      ></app-booking-details-card>
+      <app-company-details-card
+        [billingEntity]="bookingData().corporate_name"
+        [costCenter]="bookingData().cost_center"
+        [reasonForTravel]="bookingData().reason_for_travel"
+        [billToClient]="bookingData().bill_to_client"
+        [travelRemark]="bookingData().travel_remark"
+        [titleKey]="'COMPANY_DETAILS' | translate"
+      ></app-company-details-card>
+      <app-additional-info-details-card
+        [additionalTRNumber]="bookingData().additional_tr_number"
+        [titleKey]="'ADDITIONAL_INFORMATION' | translate"
+      ></app-additional-info-details-card>
+      }
+    </div>
+  </div>
+  <div class="fars-container">
+    <app-fars-card-details
+      [bookings]="bookingData()?.bookings || []"
+      [baseFare]="bookingData()?.fareSummary?.baseFare"
+      [otherServices]="bookingData().fareSummary?.otherServices"
+      [totalTaxes]="bookingData().fareSummary?.taxesAndFees"
+      [platformFees]="bookingData().fareSummary?.platformFees"
+      [discounts]="bookingData().fareSummary?.discounts"
+      [totalCost]="bookingData().fareSummary?.total"
+      [showBookingButton]="true"
+      [bookingButtonType]="status()"
+      [showActionButtons]="false"
+      (bookClick)="onBook()"
+      [approvedStatus]="bookingData().approved"
+      (viewRequestClick)="onViewRequest()"
+    ></app-fars-card-details>
+  </div>
+</section>
+
+<app-request-view
+  [visible]="showViewRequest()"
+  (close)="hideViewRequest()"
+></app-request-view>

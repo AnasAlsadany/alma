@@ -1,0 +1,54 @@
+<div class="explore-map-page">
+  <!-- Map Section - Background -->
+  <div class="map-section">
+    <form [formGroup]="mapControlsForm" class="map-controls ms-5">
+      <app-input-text
+        formControlName="filter"
+        placeholder="Filter"
+        icon="fa-solid fa-sliders"
+        iconPosition="right"
+        [padding]="'8px 16px'"
+        class="map-control-input"
+      />
+      <app-input-text
+        formControlName="search"
+        placeholder="Search"
+        icon="fa-solid fa-magnifying-glass"
+        iconPosition="right"
+        [padding]="'8px 16px'"
+        class="map-control-input"
+      />
+    </form>
+    <div id="hotel-map" class="hotel-map"></div>
+  </div>
+
+  <!-- Content Overlay - Above Map -->
+  <div class="content-overlay">
+    <!-- Search Bar -->
+    <app-searchbar-hotel-list class="searchbar-wrapper" />
+
+    <!-- Hotel List Section -->
+    <div class="hotel-list-section">
+      <div class="list-header">
+        <h2 class="list-title">
+          {{ 'HOTEL_LIST.EXPLORE_ON_MAP' | translate }}
+        </h2>
+        <button class="btn-close" (click)="goBack()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="list-content">
+        <app-hotel-main-card-list
+          [hotels]="hotelsForList()"
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          [itemsPerPage]="itemsPerPage"
+          [showPagination]="false"
+          [sectionTitle]="''"
+          (pageChange)="onPageChange($event)"
+          (bookNow)="onBookNow($event)"
+        />
+      </div>
+    </div>
+  </div>
+</div>

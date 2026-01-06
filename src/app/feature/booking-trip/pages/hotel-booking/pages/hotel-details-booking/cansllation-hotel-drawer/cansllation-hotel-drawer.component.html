@@ -1,0 +1,75 @@
+<div class="cancellation-drawer-content">
+  <!-- Subtitle -->
+  <p class="subtitle head-theme mb-3">{{ 'HOTEL_BOOKING.HOTEL_CANCELLATION_POLICIES' | translate }}</p>
+
+  <!-- Room Type -->
+  <div class="mb-4">
+    <h6 class="room-type head-theme mb-3">King Room</h6>
+  </div>
+
+  <!-- Cancellation Fee Section -->
+  <div class="mb-4">
+    <h6 class="section-title head-theme mb-2">{{ 'HOTEL_BOOKING.CANCELLATION_FEE_PER_PASSENGER' | translate }}</h6>
+    <p class="description theme-text-main mb-2">
+      Change and cancellation fees apply as per the policies outlined on the website.
+    </p>
+
+    <!-- Bullet Points with Green Checkmarks -->
+    <ul class="policy-list mb-4">
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span>Free Cancellation till 21 Jun, 2:59 PM</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span>No refund if cancelled after 21 Jun, 3:00 PM</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main">
+        <i class="fa-solid fa-check green-color mt-1"></i>
+        <span>Cancellations are only allowed before the Check-In Time.</span>
+      </li>
+    </ul>
+
+    <!-- Fee Table -->
+    <div class="table-responsive border theme-bg-main rounded-3 mb-4">
+      <table class="table table-color mb-0 theme-bg-main">
+        <colgroup>
+          <col style="width: 50%">
+          <col style="width: 50%">
+        </colgroup>
+        <thead class="theme-bg-main">
+          <tr class="theme-bg-main">
+            <th scope="col" class=" head-table p-3 head-theme">{{ 'HOTEL_BOOKING.DATE' | translate }}</th>
+            <th scope="col" class="head-table p-3 head-theme">{{ 'HOTEL_BOOKING.FEE' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-4 border-0 theme-text-main">Before 21 Jun, 2:59 PM</td>
+            <td class="text-danger p-4 border-0">Non-refundable. Tax non-refundable.</td>
+          </tr>
+          <tr>
+            <td class="p-4 border-0 theme-text-main">After 21 Jun, 3:00 PM</td>
+            <td class="text-danger p-4 border-0">100.0% of booking amount</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Additional Bullet Points -->
+    <ul class="policy-list">
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main">
+        <!-- <i class="fa-solid fa-check green-color mt-1"></i> -->
+        <span>•</span>
+
+        <span>Complimentary Breakfast is available.</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 theme-text-main">
+        <!-- <i class="fa-solid fa-check green-color mt-1"></i> -->
+        <span>•</span>
+
+        <span>Complimentary Lunch Or Dinner is available.</span>
+      </li>
+    </ul>
+  </div>
+</div>

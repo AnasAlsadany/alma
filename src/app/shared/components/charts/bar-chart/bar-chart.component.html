@@ -1,0 +1,23 @@
+<div class="bar-chart-container">
+  <div class="chart-header" *ngIf="title || subtitle">
+    <h3 class="chart-title" *ngIf="title">{{ title }}</h3>
+    <p class="chart-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  </div>
+
+  <div class="chart-content">
+    <div class="chart-wrapper">
+      <div #chartContainer class="chart-svg"></div>
+    </div>
+
+    <div class="chart-legend" *ngIf="showSecondaryValues">
+      <div class="legend-item">
+        <div class="legend-color" [style.background-color]="barColor"></div>
+        <span class="legend-label">Bookings</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" [style.background-color]="secondaryBarColor"></div>
+        <span class="legend-label">Spend</span>
+      </div>
+    </div>
+  </div>
+</div>

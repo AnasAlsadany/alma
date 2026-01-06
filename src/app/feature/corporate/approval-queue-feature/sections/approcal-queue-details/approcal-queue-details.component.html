@@ -1,0 +1,188 @@
+<div class="booking-details-container" *ngIf="!loading && bookingDetails">
+  <div class="page-header">
+    <app-page-head [title]="'BOOKING_DETAILS' | translate"></app-page-head>
+    <div class="page-description-container">
+      <div class="page-description">
+        <span>
+          {{ "TRIP_DATE" | translate }}:
+          {{ bookingDetails.trip_dates?.departure_date }}</span
+        >
+        <span>|</span>
+        <span> {{ "TRIP_ID" | translate }}: {{ bookingDetails.trip_id }}</span>
+        <span>|</span>
+        <span>
+          {{ "TRIP_TYPE" | translate }}: {{ bookingDetails.trip_type }}</span
+        >
+      </div>
+      <div class="page-trip-name">
+        <span>
+          {{ "TRIP_NAME" | translate }}: {{ bookingDetails.trip_name }}</span
+        >
+        <span
+          *ngIf="bookingDetails.status"
+          [class]="'status-badge ' + getStatusClass(bookingDetails.status)"
+          class="mx-2"
+        >
+          {{ bookingDetails.status | translate }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-details-content">
+    <!-- Left Column - Main Content -->
+    <div class="main-content">
+      <!-- Flights Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('flight')"
+        [booking]="booking"
+        serviceType="flight"
+        [showCorporateTag]="true"
+      ></app-service-booking-card>
+
+
+      <!-- Rental Car Summary -->
+       <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('car_rental')"
+        [booking]="booking"
+        serviceType="car_rental"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+
+      <!-- Hotel Summary -->
+       <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('hotel')"
+        [booking]="booking"
+        serviceType="hotel"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- Train Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('train')"
+        [booking]="booking"
+        serviceType="train"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- Cruise Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('cruise')"
+        [booking]="booking"
+        serviceType="cruise"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- Insurance Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('insurance')"
+        [booking]="booking"
+        serviceType="insurance"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- Visa Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('visa')"
+        [booking]="booking"
+        serviceType="visa"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- eSIM Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('esim')"
+        [booking]="booking"
+        serviceType="esim"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- Excursion Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('excursion')"
+        [booking]="booking"
+        serviceType="excursion"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+
+
+      <!-- Package Summary -->
+      <app-service-booking-card
+        *ngFor="let booking of getBookingsByType('package')"
+        [booking]="booking"
+        serviceType="package"
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+
+      <!-- Traveler Details -->
+      <app-traveler-details-card
+        [primaryTraveler]="bookingDetails?.traveler"
+        [otherTravelers]="bookingDetails?.travelers"
+        titleKey="TRAVELER_DETAILS"
+      ></app-traveler-details-card>
+
+      <!-- Booking Details -->
+      <app-booking-details-card
+        [requestedBy]="bookingDetails?.requestedBy"
+        [requestedOn]="bookingDetails?.requestedOn"
+        [approvedOn]="bookingDetails?.approvedOn"
+        [cancelledOn]="bookingDetails?.cancelledOn"
+        [cancellationReason]="bookingDetails?.cancellationReason"
+        [refundAmount]="bookingDetails?.refundAmount"
+        [paymentMethod]="bookingDetails?.paymentMethod"
+        [approvalBy]="bookingDetails?.approvalBy"
+        [currency]="bookingDetails?.currency"
+        [formatCurrency]="formatCurrency.bind(this)"
+        titleKey="BOOKING_DETAILS"
+      ></app-booking-details-card>
+
+      <!-- Company & Billing Details -->
+      <app-company-details-card
+        *ngIf="bookingDetails.billingEntity || bookingDetails.costCenter || bookingDetails.traveler?.cost_center"
+        [billingEntity]="bookingDetails?.billingEntity"
+        [costCenter]="bookingDetails?.costCenter || bookingDetails?.traveler?.cost_center"
+        [reasonForTravel]="bookingDetails?.reasonForTravel"
+        [billToClient]="bookingDetails?.billToClient"
+        [travelRemark]="bookingDetails?.travelRemark"
+        titleKey="COMPANY_BILLING_DETAILS"
+      ></app-company-details-card>
+
+      <!-- Additional Information -->
+      <app-additional-info-details-card
+        *ngIf="bookingDetails?.additionalTRNumber"
+        [additionalTRNumber]="bookingDetails?.additionalTRNumber"
+        titleKey="ADDITIONAL_INFORMATION"
+      ></app-additional-info-details-card>
+    </div>
+
+    <!-- Right Column - Fare Summary & Actions -->
+    <div class="sidebar">
+      <!-- Fare Summary -->
+      <app-fars-card-details
+        [bookings]="bookingDetails?.bookings || []"
+        [baseFare]="bookingDetails?.fareSummary?.baseFare"
+        [otherServices]="bookingDetails?.fareSummary?.otherServices || []"
+        [totalTaxes]="bookingDetails?.fareSummary?.taxesAndFees || getTotalTaxes()"
+        [platformFees]="bookingDetails?.fareSummary?.platformFees || 0"
+        [discounts]="bookingDetails?.fareSummary?.discounts"
+        [totalCost]="bookingDetails?.fareSummary?.total || bookingDetails?.total_cost || 0"
+        [currency]="bookingDetails?.fareSummary?.currency || bookingDetails?.currency || 'SAR'"
+        [status]="bookingDetails?.status"
+        [formatCurrency]="formatCurrency.bind(this)"
+        [getBookingTypeLabel]="getBookingTypeLabel.bind(this)"
+        [showActionButtons]="true"
+        (acceptClick)="onAccept()"
+        (rejectClick)="onReject()"
+      ></app-fars-card-details>
+    </div>
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <div class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>{{ "LOADING_BOOKING_DETAILS" | translate }}</p>
+  </div>
+</div>

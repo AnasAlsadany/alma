@@ -1,0 +1,29 @@
+<div class="preferences-section">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.PREFERENCES' | translate }}</h3>
+
+  <form [formGroup]="preferencesForm" class="form-grid">
+    <!-- Seat Preferences -->
+    <div class="form-field">
+      <app-select-input
+        [options]="seatPreferencesOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="seatPreferences"
+        [label]="'MENU.CORPORATE.SEAT_PREFERENCES' | translate"
+      ></app-select-input>
+    </div>
+
+    <!-- Meal -->
+    <div class="form-field">
+      <app-select-input
+        [options]="mealOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="meal"
+        [label]="'MENU.CORPORATE.MEAL' | translate"
+      ></app-select-input>
+    </div>
+  </form>
+</div>

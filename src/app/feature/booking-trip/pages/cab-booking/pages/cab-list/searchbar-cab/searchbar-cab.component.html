@@ -1,0 +1,133 @@
+<div class="searchbar-container">
+  <form [formGroup]="cabSearchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-center gap-2">
+    <!-- Type -->
+    <div class="search-field type-field d-flex flex-column">
+      <label class="field-label">{{ 'CAB_BOOKING.TYPE' | translate }}</label>
+      <app-select-input
+        formControlName="type"
+        [options]="typeOptions"
+        [searchable]="false"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'CAB_BOOKING.SELECT_TYPE' | translate">
+      </app-select-input>
+      @if (cabSearchForm.get('type')?.value) {
+        <div class="value-overlay">
+          {{ 'CAB_BOOKING.' + cabSearchForm.get('type')?.value?.toUpperCase() | translate }}
+        </div>
+      }
+    </div>
+
+    <!-- Pick up / Drop off locations with swap button -->
+    <div class="d-flex position-relative gap-2 location-wrapper">
+      <div class="location-wrapper">
+        <div class="search-field location-field d-flex flex-column">
+          <label class="field-label">{{ 'CAB_BOOKING.PICK_UP' | translate }}</label>
+          <app-select-input
+            formControlName="pickUpLocation"
+            [options]="locationOptions"
+            [searchable]="true"
+            [clearable]="false"
+            [customStyle]="true"
+            [placeholder]="'CAB_BOOKING.SELECT_LOCATION' | translate">
+          </app-select-input>
+          @if (cabSearchForm.get('pickUpLocation')?.value) {
+            <div class="value-overlay">
+              {{ cabSearchForm.get('pickUpLocation')?.value === 'Same as pickup' ? ('CAB_BOOKING.SME_AS_PICKUP' | translate) : cabSearchForm.get('pickUpLocation')?.value }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="swap-wrapper position-relative flex-shrink-0">
+        <button type="button" class="swap-btn" (click)="swapLocations()" [attr.aria-label]="'HOME_SEARCH.SWAP' | translate">
+          <i class="fa-solid fa-right-left fa-6"></i>
+        </button>
+      </div>
+
+      <div class="location-wrapper">
+        <div class="search-field location-field d-flex flex-column">
+      <label class="field-label">{{ 'CAB_BOOKING.DROP_OFF' | translate }}</label>
+      <app-select-input
+        formControlName="dropOffLocation"
+        [options]="locationOptions"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'CAB_BOOKING.SELECT_LOCATION' | translate">
+      </app-select-input>
+      @if (cabSearchForm.get('dropOffLocation')?.value) {
+        <div class="value-overlay">
+              {{ cabSearchForm.get('dropOffLocation')?.value === 'Same as pickup' ? ('CAB_BOOKING.SME_AS_PICKUP' | translate) : cabSearchForm.get('dropOffLocation')?.value }}
+        </div>
+      }
+        </div>
+      </div>
+    </div>
+
+    <!-- Pick up date -->
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'CAB_BOOKING.PICK_UP_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="pickUpDate"
+        [placeholder]="'CAB_BOOKING.SELECT_DATE' | translate">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('pickUpDate') }}
+      </div>
+    </div>
+
+    <!-- Drop off date -->
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'CAB_BOOKING.DROP_OFF_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="dropOffDate"
+        [placeholder]="'CAB_BOOKING.SELECT_DATE' | translate">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('dropOffDate') }}
+      </div>
+    </div>
+
+    <!-- Pick up time -->
+    <div class="search-field time-field d-flex flex-column">
+      <label class="field-label">{{ 'CAB_BOOKING.PICK_UP_TIME' | translate }}</label>
+      <app-select-input
+        formControlName="pickUpTime"
+        [options]="timeOptions"
+        [searchable]="false"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'CAB_BOOKING.SELECT_TIME' | translate">
+      </app-select-input>
+      @if (cabSearchForm.get('pickUpTime')?.value) {
+        <div class="value-overlay">
+          {{ getTimeDisplay('pickUpTime') }}
+        </div>
+      }
+    </div>
+
+    <!-- Drop off time -->
+    <div class="search-field time-field d-flex flex-column">
+      <label class="field-label">{{ 'CAB_BOOKING.DROP_OFF_TIME' | translate }}</label>
+      <app-select-input
+        formControlName="dropOffTime"
+        [options]="timeOptions"
+        [searchable]="false"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'CAB_BOOKING.SELECT_TIME' | translate">
+      </app-select-input>
+      @if (cabSearchForm.get('dropOffTime')?.value) {
+        <div class="value-overlay">
+          {{ getTimeDisplay('dropOffTime') }}
+        </div>
+      }
+    </div>
+
+    <!-- Search Button -->
+    <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>

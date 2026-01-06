@@ -1,0 +1,118 @@
+.hotel-card-container {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px #0000000F;
+  border: 1px solid var(--main-border);
+}
+
+.hotel-image {
+  flex: 0 0 250px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px 0 0 12px;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block: 16px;
+}
+
+.head-theme {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.text-theme {
+  color: var(--user-theme-color);
+}
+
+.border-color {
+  border-top: 1px solid var(--border-color);
+  padding-bottom: 5px;
+}
+
+.location-text{
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--main-text);
+  line-height: 14px;
+}
+
+.room-type{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  padding-top: 5px;
+}
+
+.text-muted-theme {
+  color: var(--main-text);
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+}
+
+/* Rating Badges */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rating-badge-green {
+  background-color: #DFFFE6;
+  color: #00B652;
+}
+
+.rating-badge-gray {
+  background-color: var(--forth-bg);
+  color: var(--secoundary-text);
+}
+
+.rating-badge i {
+  font-size: 10px;
+}
+
+/* Room Features List */
+.room-features-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.room-features-list li {
+  margin-left: 2px;
+  line-height: 1.5;
+}
+
+/* Badge Styling */
+.badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+}
+
+@media (max-width: 768px) {
+  .hotel-card-container {
+    flex-direction: column;
+  }
+
+  .hotel-image {
+    flex: none;
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+  }
+}

@@ -1,0 +1,124 @@
+.staff-container {
+  border-radius: 8px;
+  border : none !important ;
+}
+
+
+
+.section-header {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0;
+  margin: 0;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group.two-columns {
+  grid-column: span 2;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-description {
+  margin-bottom: 8px;
+}
+
+.field-description p {
+  font-size: 12px;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.invitation-section {
+  padding-top: 20px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.checkbox-container {
+  margin-top: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .staff-container {
+    padding: 16px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Form validation styles */
+.form-group.has-error {
+  margin-bottom: 4px;
+}
+
+/* Custom select styling */
+:host ::ng-deep .custom-select {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+:host ::ng-deep .custom-select:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+:host ::ng-deep .custom-select.error {
+  border-color: #ef4444;
+}
+
+/* Checkbox styling */
+:host ::ng-deep .checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+:host ::ng-deep .checkbox-input {
+  margin-top: 2px;
+}
+
+:host ::ng-deep .checkbox-label {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+

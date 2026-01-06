@@ -1,0 +1,46 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>{{ 'REMOVE_USERS' | translate }}</h2>
+        <p class="modal-description">{{ 'REMOVE_USERS_DESCRIPTION' | translate }}</p>
+      </div>
+      <button class="close-btn" (click)="onClose()">
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form [formGroup]="removeForm" (ngSubmit)="onSubmit()">
+        <!-- User Multi-Select -->
+        <div class="form-group">
+          <app-select-input
+            [label]="'USERS_TO_REMOVE' | translate"
+            [placeholder]="'SELECT_USERS_TO_REMOVE' | translate"
+            [options]="userOptions"
+            [multiple]="true"
+            [customStyle]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('user_ids')"
+            [errorMessage]="'AT_LEAST_ONE_USER_REQUIRED' | translate"
+            formControlName="user_ids"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" (click)="onClose()" [disabled]="loading">
+            {{ 'CANCEL' | translate }}
+          </button>
+          <button type="submit" class="btn btn-remove" [disabled]="removeForm.invalid || loading">
+            <span *ngIf="loading">{{ 'REMOVING' | translate }}...</span>
+            <span *ngIf="!loading">{{ 'REMOVE_USERS' | translate }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

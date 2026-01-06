@@ -1,0 +1,37 @@
+<div class="billing-details-section">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.BILLING_DETAILS' | translate }}</h3>
+
+  <form [formGroup]="billingDetailsForm" class="form-grid">
+    <!-- Billing Entity -->
+    <div class="form-field">
+      <app-select-input
+        #billingEntitySelect
+        [options]="billingEntityOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="billingEntity"
+        [label]="'MENU.CORPORATE.BILLING_ENTITY' | translate"
+      ></app-select-input>
+      <div *ngIf="billingDetailsForm.get('billingEntity')?.invalid && billingDetailsForm.get('billingEntity')?.touched" class="field-error">
+        {{ 'MENU.CORPORATE.BILLING_ENTITY' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <!-- Cost Center -->
+    <div class="form-field">
+      <app-select-input
+        #costCenterSelect
+        [options]="costCenterOptions"
+        [label]="'MENU.CORPORATE.COST_CENTER' | translate"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="costCenter"
+      ></app-select-input>
+      <div *ngIf="billingDetailsForm.get('costCenter')?.invalid && billingDetailsForm.get('costCenter')?.touched" class="field-error">
+        {{ 'MENU.CORPORATE.COST_CENTER' | translate }} {{ 'IS_REQUIRED' | translate }}
+      </div>
+    </div>
+  </form>
+</div>

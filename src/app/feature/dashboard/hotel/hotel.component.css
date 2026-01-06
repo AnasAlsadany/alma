@@ -1,0 +1,84 @@
+.flight-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flight-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+
+
+.flight-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.top-airlines {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.top-airlines h3 {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.airlines-chart {
+  border-radius: 8px;
+  height: 300px;
+  position: relative;
+  display: flex;
+  gap: 24px;
+}
+
+.airlines-chart canvas {
+  max-height: 100%;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.top-routes {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 24px;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+h3 {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .flight-top {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .airlines-chart {
+    height: 250px;
+  }
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}

@@ -1,0 +1,78 @@
+<div class="flight-container">
+  <div class="flight-top">
+    <app-custom-card
+      [title]="'Total Bookings'"
+      [value]="data().bookings.totalBookings"
+      [trend]="data().bookings.growthRate"
+      [timePeriod]="'from last month'"
+      [trendType]="'positive'"
+      [icon]="'fas fa-plane'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'Total Spends'"
+      [value]="'SAR ' + data().bookings.totalSpends"
+      [trend]="data().bookings.growthRate"
+      [timePeriod]="'from last month'"
+      [trendType]="'positive'"
+      [icon]="'fas fa-wallet'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'Ave rate per Booking'"
+      [value]="'SAR ' + data().bookings.avgRatePerBooking"
+      [trend]="data().bookings.growthRate"
+      [timePeriod]="'from last month'"
+      [trendType]="'positive'"
+      [icon]="'fas fa-chart-line'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'Avg Adv book Shorthaul'"
+      [value]="data().bookings.avgAdvanceBookingShort + ' days'"
+      [trend]="data().bookings.growthRate"
+      [timePeriod]="'from last month'"
+      [trendType]="'positive'"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'Avg Adv book Longhaul'"
+      [value]="data().bookings.avgAdvanceBookingLong + ' days'"
+      [trend]="data().bookings.growthRate"
+      [timePeriod]="'from last month'"
+      [trendType]="'positive'"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+
+    <app-custom-card
+    [title]="'Total Out of Policy'"
+    [value]="data().bookings.totalOutOfPolicy"
+    [trend]="data().bookings.growthRate"
+    [timePeriod]="'from last month'"
+    [trendType]="'negative'"
+    [icon]="'fas fa-shield-alt'"
+  ></app-custom-card>
+  </div>
+
+  <div class="flight-content">
+
+    <div class="top-airlines">
+      <h3>Top Airlines</h3>
+      <div class="airlines-chart">
+        <canvas #airlinesChart></canvas>
+      </div>
+    </div>
+
+    <div class="top-routes">
+      <h3>Top Routes</h3>
+      <app-custom-table
+        [data]="data().topRoutes"
+        [columns]="routesColumns"
+        [config]="routesConfig"
+      ></app-custom-table>
+    </div>
+
+  </div>
+
+</div>

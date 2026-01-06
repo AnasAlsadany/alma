@@ -1,0 +1,201 @@
+<div class="approver-section">
+  <form [formGroup]="approverForm">
+    <!-- Toggle for Approver Required -->
+    <div class="form-field toggle-field">
+      <app-toggle-input
+        [label]="'MENU.CORPORATE.APPROVER' | translate"
+        formControlName="isApproverRequired"
+        (valueChange)="onToggleChange($event)"
+      ></app-toggle-input>
+    </div>
+
+    <!-- Add Approver Link -->
+    <div
+      class="add-approver-section"
+      *ngIf="approverForm.get('isApproverRequired')?.value"
+    >
+      <button class="add-more-btn add-approver-link" (click)="onAddApprover()">
+        {{ 'MENU.CORPORATE.ADD_APPROVER' | translate }}
+      </button>
+    </div>
+
+    <!-- Approvers List -->
+    <div formArrayName="approvers" *ngIf="approversArray.length > 0" class="approvers-list">
+      <div
+        *ngFor="let approver of approversArray.controls; let i = index"
+        [formGroupName]="i"
+        class="approver-card"
+      >
+        <div class="approver-card-content">
+          <div class="approver-info">
+            <div class="approver-level">{{ getApproverLevel(approver.get('level')?.value) }}</div>
+            <div class="approver-name">{{ getApproverName(approver.get('approver')?.value) }}</div>
+            <div class="approver-email">{{ approver.get('workEmail')?.value }}</div>
+          </div>
+          <div class="approver-actions">
+            <button
+              type="button"
+              class="action-btn edit-btn"
+              (click)="editApprover(i)"
+              [title]="'MENU.CORPORATE.EDIT_APPROVER' | translate"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="action-btn delete-btn"
+              (click)="removeApprover(i)"
+              [title]="'MENU.CORPORATE.DELETE_APPROVER' | translate"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path d="M19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Add Approver Modal -->
+  <div
+    class="modal-overlay"
+    *ngIf="showAddApproverModal"
+    (click)="onCloseModal()"
+  >
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">{{ 'MENU.CORPORATE.ADD_APPROVER' | translate }}</h3>
+        <button type="button" class="close-btn" (click)="onCloseModal()">
+          ×
+        </button>
+        <p class="modal-description">
+           {{ 'ADD_APPROVER_DESCRIPTION' | translate }}
+        </p>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="modalForm">
+          <div class="form-grid-approver">
+            <!-- Trip Type -->
+            <div class="form-field">
+              <app-select-input
+                [options]="tripTypeOptions"
+                [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                [searchable]="true"
+                [clearable]="true"
+                formControlName="tripType"
+                [label]="'MENU.CORPORATE.TRIP_TYPE' | translate"
+              ></app-select-input>
+              <div *ngIf="modalForm.get('tripType')?.invalid && modalForm.get('tripType')?.touched" class="field-error">
+                {{ 'MENU.CORPORATE.TRIP_TYPE' | translate }} {{ 'IS_REQUIRED' | translate }}
+              </div>
+            </div>
+
+            <!-- Approval For -->
+            <div class="form-field">
+              <app-select-input
+                [options]="approvalForOptions"
+                [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                [searchable]="true"
+                [clearable]="true"
+                formControlName="approvalFor"
+                [label]="'MENU.CORPORATE.APPROVAL_FOR' | translate"
+              ></app-select-input>
+              <div *ngIf="modalForm.get('approvalFor')?.invalid && modalForm.get('approvalFor')?.touched" class="field-error">
+                {{ 'MENU.CORPORATE.APPROVAL_FOR' | translate }} {{ 'IS_REQUIRED' | translate }}
+              </div>
+            </div>
+
+            <!-- Approver -->
+            <div class="form-field">
+              <app-select-input
+                [options]="approverOptions"
+                [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                [searchable]="true"
+                [clearable]="true"
+                formControlName="approver"
+                [label]="'MENU.CORPORATE.APPROVER' | translate"
+              ></app-select-input>
+              <div *ngIf="modalForm.get('approver')?.invalid && modalForm.get('approver')?.touched" class="field-error">
+                {{ 'MENU.CORPORATE.APPROVER' | translate }} {{ 'IS_REQUIRED' | translate }}
+              </div>
+            </div>
+
+            <!-- Delegate Approver -->
+            <div class="form-field">
+              <app-select-input
+                [options]="delegateApproverOptions"
+                [placeholder]="'MENU.CORPORATE.SELECT_DELEGATE_APPROVER' | translate"
+                [searchable]="true"
+                [clearable]="true"
+                formControlName="delegateApprover"
+                [label]="'MENU.CORPORATE.DELEGATE_APPROVER' | translate"
+              ></app-select-input>
+            </div>
+
+            <!-- Work Email -->
+            <div class="form-field">
+              <app-input-text
+                [placeholder]="'MENU.CORPORATE.ENTER_EMAIL_ADDRESS' | translate"
+                formControlName="workEmail"
+                [type]="'email'"
+                [required]="true"
+                [label]="'MENU.CORPORATE.WORK_EMAIL' | translate"
+              ></app-input-text>
+              <div *ngIf="modalForm.get('workEmail')?.invalid && modalForm.get('workEmail')?.touched" class="field-error">
+                <span *ngIf="modalForm.get('workEmail')?.errors?.['required']">{{ 'MENU.CORPORATE.WORK_EMAIL' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+                <span *ngIf="modalForm.get('workEmail')?.errors?.['email']">Please enter a valid email address</span>
+              </div>
+            </div>
+
+            <!-- Level -->
+            <div class="form-field">
+              <app-select-input
+                [options]="levelOptions"
+                [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                [searchable]="true"
+                [clearable]="true"
+                [label]="'MENU.CORPORATE.LEVEL' | translate"
+                formControlName="level"
+              ></app-select-input>
+              <div *ngIf="modalForm.get('level')?.invalid && modalForm.get('level')?.touched" class="field-error">
+                {{ 'MENU.CORPORATE.LEVEL' | translate }} {{ 'IS_REQUIRED' | translate }}
+              </div>
+            </div>
+
+            <!-- Applicable Flight Types -->
+            <div class="form-field flight-types-field">
+              <div class="flight-types-group" formGroupName="applicableFlightTypes">
+                <app-checkbox-input
+                  [label]="'MENU.CORPORATE.SHORT_HAUL' | translate"
+                  formControlName="shortHaul"
+                ></app-checkbox-input>
+
+                <app-checkbox-input
+                  [label]="'MENU.CORPORATE.LONG_HAUL' | translate"
+                  formControlName="longHaul"
+                ></app-checkbox-input>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" (click)="onCloseModal()">
+          {{ 'CANCEL' | translate }}
+        </button>
+        <button type="button" class="btn btn-save" (click)="onSaveApprover()">
+          {{ 'SAVE' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

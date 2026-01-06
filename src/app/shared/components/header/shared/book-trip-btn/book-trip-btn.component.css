@@ -1,0 +1,29 @@
+.book-trip-button {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--third-bg) 10%, white);
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--third-bg) 30%, transparent);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.book-trip-button:hover {
+  background: color-mix(in srgb, var(--third-bg) 15%, rgb(226, 225, 225));
+  border-color: color-mix(in srgb, var(--third-bg) 40%, transparent);
+}
+
+.calendar-icon {
+  color: #EF4137;
+  display: flex;
+  align-items: center;
+}
+
+.book-trip-text {
+  font-size: 14px;
+  color: #EF4137;
+  font-weight: 500;
+}

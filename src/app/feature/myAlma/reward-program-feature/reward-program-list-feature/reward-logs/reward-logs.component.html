@@ -1,0 +1,105 @@
+<section class="reward-logs-container">
+  <div class="filter-section">
+    <div class="show-items">
+      <span class="info">{{ "SHOW" | translate }} </span>
+      <app-select-input
+        [options]="showItemsOptions"
+        [customStyle]="true"
+        [(ngModel)]="selectedShowItems"
+        (valueChange)="onShowItemsChange($event)"
+      ></app-select-input>
+      <span class="info">{{ "ITEMS" | translate }}</span>
+    </div>
+    <div class="filter-container">
+      <!-- All Services Dropdown -->
+        <app-select-input
+          [placeholder]="'ALL_SERVICES' | translate"
+          [options]="serviceOptions"
+          [customStyle]="true"
+          [(ngModel)]="selectedService"
+          (valueChange)="onServiceChange($event)"
+        ></app-select-input>
+
+      <!-- Corporate Dropdown -->
+        <app-select-input
+          [placeholder]="'CORPORATE' | translate"
+          [options]="corporateOptions"
+          [customStyle]="true"
+          [(ngModel)]="selectedCorporate"
+          (valueChange)="onCorporateChange($event)"
+        ></app-select-input>
+
+      <!-- Date Range Dropdown -->
+        <app-select-input
+          [placeholder]="'DATE_RANGE' | translate"
+          [options]="dateRangeOptions"
+          [customStyle]="true"
+          [(ngModel)]="selectedDateRange"
+          (valueChange)="onDateRangeChange($event)"
+        ></app-select-input>
+
+      <!-- Search Input -->
+        <app-input-text
+          [placeholder]="'SEARCH' | translate"
+          [icon]="'fas fa-search'"
+          [iconPosition]="'right'"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+        ></app-input-text>
+    </div>
+  </div>
+  <div class="reward-logs-table">
+    <app-custom-table
+      [data]="rewardLogsData"
+      [columns]="rewardLogsColumns"
+      [actions]="rewardLogsActions"
+      [config]="rewardLogsConfig"
+      (rowClick)="onRewardLogsRowClick($event)"
+      (rowSelect)="onRewardLogsRowSelect($event)"
+      (sortChange)="onRewardLogsSortChange($event)"
+      (filterChange)="onRewardLogsFilterChange($event)"
+      (bulkAction)="onRewardLogsBulkAction($event)"
+    ></app-custom-table>
+  </div>
+
+  <!-- Custom Pagination -->
+  <div class="custom-pagination">
+    <div class="pagination-info">
+      <span class="info">{{ "SHOWING" | translate }} {{ getStartItem() }} {{ "to" | translate }} {{ getEndItem() }} {{ "OF" | translate }} {{ paginationInfo.totalItems }} {{ "ENTRIES" | translate }}</span>
+    </div>
+
+    <div class="pagination-controls">
+      <!-- Previous Button -->
+      <button
+        class="pagination-btn"
+        [disabled]="paginationInfo.currentPage === 1"
+        (click)="goToPreviousPage()"
+        [class.disabled]="paginationInfo.currentPage === 1"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <!-- Page Numbers -->
+      <div class="page-numbers">
+        <button
+          *ngFor="let page of getVisiblePages()"
+          class="page-number"
+          [class.active]="page === paginationInfo.currentPage"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      </div>
+
+      <!-- Next Button -->
+      <button
+        class="pagination-btn"
+        [disabled]="paginationInfo.currentPage === paginationInfo.totalPages"
+        (click)="goToNextPage()"
+        [class.disabled]="paginationInfo.currentPage === paginationInfo.totalPages"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section>

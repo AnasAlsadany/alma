@@ -1,0 +1,31 @@
+section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.content .title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--secoundary-text);
+  text-align: center;
+}
+.content .desc {
+  color: var(--therdy-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  MAX-WIDTH: 360PX;
+  text-align: center;
+}
+

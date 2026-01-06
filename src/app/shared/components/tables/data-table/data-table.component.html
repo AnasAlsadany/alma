@@ -1,0 +1,39 @@
+<div class="data-table-container">
+  <div class="table-header" *ngIf="title || subtitle">
+    <h3 class="table-title" *ngIf="title">{{ title }}</h3>
+    <p class="table-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  </div>
+
+  <div class="table-wrapper" [style.max-height]="maxHeight">
+    <table class="data-table" [class.striped]="striped" [class.hoverable]="hoverable">
+      <thead *ngIf="showHeader">
+        <tr>
+          <th *ngFor="let column of columns" [style.width]="column.width">
+            {{ column.label }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of data; let i = index" [class.even]="i % 2 === 0">
+          <td *ngFor="let column of columns">
+            <span *ngIf="column.type === 'badge'"
+                  class="badge"
+                  [class]="getBadgeClass(getColumnValue(row, column))">
+              {{ getColumnValue(row, column) }}
+            </span>
+            <span *ngIf="column.type !== 'badge'">
+              {{ formatValue(getColumnValue(row, column), column.type) }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-footer" *ngIf="data.length === 0">
+    <div class="no-data">
+      <i class="fas fa-inbox"></i>
+      <p>No data available</p>
+    </div>
+  </div>
+</div>

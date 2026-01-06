@@ -1,0 +1,138 @@
+.modify-booking-container {
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+
+.back-button i {
+  font-size: 12px;
+}
+
+/* Main Heading */
+
+
+.main-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--main-text);
+  margin: 0;
+}
+
+/* Main Content */
+.modify-content {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Left Column */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Right Column */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+/* Section Card */
+
+
+.section-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Form Section */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.section-description {
+  font-size: 14px;
+  color: var(--main-text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  display: block;
+}
+
+.form-label .required {
+  color: var(--third-bg);
+}
+
+/* Action Section */
+.action-section {
+}
+
+.modify-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .modify-content {
+    grid-template-columns: 1fr;
+  }
+
+  .right-column {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .modify-booking-container {
+    padding: 16px;
+  }
+
+  .main-title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+}

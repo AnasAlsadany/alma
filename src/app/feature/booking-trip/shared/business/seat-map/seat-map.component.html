@@ -1,0 +1,106 @@
+    <!-- Top Header -->
+    <div class="header-section">
+        <div class="route-info fw-medium fs-6">
+            <span>{{ from() }}</span>
+          <i class="fa-solid fa-arrow-right theme-text-primary"></i>
+
+            <span>{{ to() }}</span>
+        </div>
+        <div class="selection-summary">
+            {{ selectedSeats().length }} of 1 Seat(s) Selected
+        </div>
+    </div>
+
+    <div class="content-layout">
+        <!-- Legend (Left) -->
+        <div class="legend-container">
+            <div class="legend-row">
+                <div class="legend-box booked"></div>
+                <span>Booked</span>
+            </div>
+            <div class="legend-row">
+                <div class="legend-box free"></div>
+                <span>Free</span>
+            </div>
+            <div class="legend-row">
+                <div class="legend-box price1"></div>
+                <span>SAR 42 - SAR 61</span>
+            </div>
+            <div class="legend-row">
+                <div class="legend-box price2"></div>
+                <span>SAR 133 - SAR 183</span>
+            </div>
+            <div class="legend-row">
+                <div class="legend-box non-reclining"></div>
+                <span>Non Reclining</span>
+            </div>
+            <div class="legend-row">
+                <div class="legend-box exit"></div>
+                <span>Exit Row Seats</span>
+            </div>
+        </div>
+
+        <!-- Seat Map (Right) -->
+        <div class="grid-card">
+            <!-- Column Letters Row -->
+            <div class="col-header">
+                <!-- Group A-C -->
+                @for (letter of colLetters().slice(0, aisleIndex() - 1); track letter) {
+                    <div class="col-char">{{ letter }}</div>
+                }
+                <!-- Aisle Gap -->
+                <div class="aisle-gap"></div>
+                <!-- Group D-F -->
+                @for (letter of colLetters().slice(aisleIndex() - 1); track letter) {
+                    <div class="col-char">{{ letter }}</div>
+                }
+            </div>
+
+            <!-- Main Dynamic Rows -->
+            @for (rowNum of rowArray(); track rowNum) {
+                <div class="row-line">
+                    <!-- MIRRORED: Left Row Num -->
+                    <div class="row-label">{{ rowNum }}</div>
+
+                    <!-- Left Group -->
+                    <div class="group-seats">
+                        @for (letter of colLetters().slice(0, aisleIndex() - 1); track letter) {
+                            <div
+                                class="seat-unit"
+                                [class]="getSeatStatus(rowNum, letter)"
+                                [class.nonReclining]="isNonReclining(rowNum)"
+                                [class.selected]="isSelected(rowNum, letter)"
+                                (click)="toggleSeat(rowNum, letter)"
+                            >
+                                @if (getSeatStatus(rowNum, letter) === 'exit' || isExitRow(rowNum)) {
+                                    <div class="dot-marker"></div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Center Aisle -->
+                    <div class="aisle-gap"></div>
+
+                    <!-- Right Group -->
+                    <div class="group-seats">
+                        @for (letter of colLetters().slice(aisleIndex() - 1); track letter) {
+                            <div
+                                class="seat-unit"
+                                [class]="getSeatStatus(rowNum, letter)"
+                                [class.nonReclining]="isNonReclining(rowNum)"
+                                [class.selected]="isSelected(rowNum, letter)"
+                                (click)="toggleSeat(rowNum, letter)"
+                            >
+                                @if (getSeatStatus(rowNum, letter) === 'exit' || isExitRow(rowNum)) {
+                                    <div class="dot-marker"></div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- MIRRORED: Right Row Num -->
+                </div>
+            }
+        </div>
+    </div>

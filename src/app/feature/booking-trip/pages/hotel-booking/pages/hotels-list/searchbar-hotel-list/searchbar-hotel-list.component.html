@@ -1,0 +1,68 @@
+<div class="searchbar-container">
+  <form [formGroup]="hotelSearchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-center gap-2">
+    <!-- Location -->
+    <div class="search-field location-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.LOCATIONS' | translate }}</label>
+      <app-select-input
+        formControlName="location"
+        [options]="locationOptions"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        placeholder="Select Location">
+      </app-select-input>
+      @if (hotelSearchForm.get('location')?.value) {
+        <div class="value-overlay">
+          {{ hotelSearchForm.get('location')?.value }}
+        </div>
+      }
+    </div>
+
+    <!-- Check-in -->
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.CHECK_IN_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="checkInDate"
+        placeholder="Select Date">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('checkInDate') }}
+      </div>
+    </div>
+
+    <!-- Check-out -->
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.CHECK_OUT_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="checkOutDate"
+        placeholder="Select Date">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('checkOutDate') }}
+      </div>
+    </div>
+
+    <!-- Rooms & Guests -->
+    <div class="search-field rooms-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.ROOM_GUEST' | translate }}</label>
+      <app-select-input
+        formControlName="roomAndGuest"
+        [options]="roomAndGuestOptions"
+        [searchable]="false"
+        [clearable]="false"
+        [customStyle]="true"
+        placeholder="Select Rooms & Guests">
+      </app-select-input>
+      @if (hotelSearchForm.get('roomAndGuest')?.value) {
+        <div class="value-overlay">
+          {{ hotelSearchForm.get('roomAndGuest')?.value }}
+        </div>
+      }
+    </div>
+
+    <!-- Search Button -->
+    <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>

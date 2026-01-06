@@ -1,0 +1,84 @@
+.review-item {
+  padding: 16px 0;
+  /* border-bottom removed, handled by parent */
+  background: var(--main-bg);
+}
+
+.user-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px; /* Slight alignment adjustment */
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.separator {
+  color: #D6D6D6; /* Light gray separator */
+  font-size: 14px;
+}
+
+.rating-stars {
+  font-size: 14px;
+  display: flex;
+  gap: 4px;
+}
+
+.star-icon {
+  color: #E5E7EB;
+}
+
+.star-icon.active {
+  color: #FBBF24; /* Amber/Yellow color for active stars */
+}
+
+.review-date {
+  font-size: 12px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.review-content {
+  margin-top: 4px;
+}
+
+.comment {
+  font-size: 14px;
+  color: var(--main-text);
+  line-height: 24px;
+  margin: 0;
+  font-weight: 400;
+}

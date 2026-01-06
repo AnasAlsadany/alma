@@ -1,0 +1,44 @@
+<div class="guest-list">
+
+
+  <div class="guests-grid" *ngIf="!loading() && guests().length > 0">
+    <app-custom-table
+      [data]="guests()"
+      [columns]="columns"
+      [actions]="actions"
+      [config]="config"
+      [useExternalFilters]="useExternalFilters"
+      [externalFilters]="externalFilters"
+      [externalFilterValues]="externalFilterValues"
+      (rowClick)="onRowClick($event)"
+      (rowSelect)="onRowSelect($event)"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)"
+      (filterChange)="onFilterChange($event)"
+      (bulkAction)="onBulkAction($event)"
+    >
+    </app-custom-table>
+  </div>
+
+  <!-- Add Guest Modal -->
+  <app-add-guest
+    [isVisible]="showAddGuestModal()"
+    (close)="closeAddGuestModal()"
+    (save)="onGuestSave($event)"
+  ></app-add-guest>
+
+  <!-- Edit Guest Modal -->
+  <app-edit-guest
+    [isVisible]="showEditGuestModal()"
+    [guestData]="selectedGuestForEdit() || undefined"
+    (close)="closeEditGuestModal()"
+    (save)="onGuestUpdate($event)"
+  ></app-edit-guest>
+
+  <!-- Show Details Modal -->
+  <app-show-details-feature
+    [isVisible]="showDetailsModal()"
+    [guestData]="selectedGuestForDetails() || undefined"
+    (close)="closeDetailsModal()"
+  ></app-show-details-feature>
+</div>

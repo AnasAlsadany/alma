@@ -1,0 +1,95 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex/IBMPlexSans-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  /* يتيح كل الأوزان */
+  font-stretch: 75% 100%;
+  /* يتيح condensed/expanded */
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-style: italic;
+}
+
+
+
+html,
+body {
+  height: 100%;
+  user-select: none;
+}
+
+:root {
+  --user-theme-color: #FF0000;
+  /* Default red color */
+}
+
+body {
+  background-color: var(--main-bg);
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  overflow-x: hidden !important;
+
+}
+
+.empty-component {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  min-height: 70vh;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+
+/* Auth form error message styling */
+.error-message {
+  font-size: 12px;
+  color: red;
+  margin: 0;
+  padding: 0 5px;
+}
+
+.error-msg {
+  font-size: 12px;
+  color: red;
+  margin: 0;
+  padding: 0;
+}
+
+.inputError {
+  border: 1px solid #E33939 !important;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 5px !important;
+  }
+}
+
+.dowloud-app {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+
+.dowloud-app button {
+  padding: 10px;
+  background-color: var(--user-theme-color);
+  color: #fff;
+  border: none;
+}

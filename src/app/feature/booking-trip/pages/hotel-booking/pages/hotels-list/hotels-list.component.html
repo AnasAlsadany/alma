@@ -1,0 +1,62 @@
+<app-searchbar-hotel-list class="mb-4" />
+
+<div class="d-flex justify-content-between align-items-center complete">
+  <p class="mb-0">
+    {{ 'FLIGHT_BOOKING.COMPLETE_BOOKING_OFFLINE' | translate }}
+  </p>
+  <a class="text-theme cursor-pointer">
+    {{ 'FLIGHT_BOOKING.REQUEST_NOW' | translate }}
+  </a>
+</div>
+
+<section class="row">
+  <!-- Sidebar -->
+  <div class="col-md-3">
+    <app-filters-sidebar-list class="sidebar" />
+  </div>
+
+  <!-- Main Content -->
+  <div class="col-md-9">
+    @if (hotels().length > 0) {
+      <app-hotel-main-card-list
+        [hotels]="hotels()"
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        [itemsPerPage]="itemsPerPage"
+        [showPagination]="true"
+        (pageChange)="onPageChange($event)"
+        (bookNow)="onBookNow($event)"
+      />
+    } @else {
+      <div class="no-hotels-container">
+        <app-no-data
+          [title]="'HOTEL_LIST.NO_HOTELS_TITLE' | translate"
+          [desc]="'HOTEL_LIST.NO_HOTELS_DESC' | translate"
+          [isBtn]="true"
+          [isBtn2]="true"
+          [btnText]="'HOTEL_LIST.OFFLINE_REQUEST' | translate"
+          [btnText2]="'HOTEL_LIST.BACK_TO_SEARCH' | translate"
+          [btnPadding]="'12px 24px'"
+          [btnPadding2]="'12px 24px'"
+          [btnFontSize]="'14px'"
+          [btnFontSize2]="'14px'"
+          [btnBorderRadius]="'8px'"
+          [btnBorderRadius2]="'8px'"
+          [btnFontWeight]="'600'"
+          [btnFontWeight2]="'600'"
+          icon=""
+          icon2=""
+          [svgComponent]="NoDataHotelsComponent"
+          (buttonClick)="onOfflineRequest()"
+          (buttonClick2)="onBackToSearch()"
+        />
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Offline Request Drawer -->
+<app-offline-request-hotel-drawer
+  [visible]="isOfflineRequestDrawerOpen()"
+  (visibleChange)="onOfflineRequestDrawerClose($event)"
+/>

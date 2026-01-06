@@ -1,0 +1,62 @@
+
+  <div class="upload-container">
+    <label class="form-label">Background Image</label>
+
+    <div class="upload-area"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onDrop($event)"
+         [class.drag-over]="isDragOver"
+         (click)="fileInput.click()">
+
+      <!-- Upload Icon -->
+      <div class="upload-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 16L12 8M12 8L15 11M12 8L9 11" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 15V16C3 18.8284 3 20.2426 3.87868 21.1213C4.75736 22 6.17157 22 9 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V15" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Upload Text -->
+      <p class="upload-text">Drag & drop and upload your file</p>
+
+
+
+      <!-- Hidden File Input -->
+      <input
+        #fileInput
+        type="file"
+        class="file-input"
+        (change)="onFileSelected($event)"
+        accept=".pdf,.jpeg,.jpg,.png"
+        multiple="false">
+    </div>
+
+    <!-- File Info -->
+    <div class="file-info">
+      <div class="info-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.625 9.16602C10.625 8.82085 10.3452 8.54102 10 8.54102C9.65483 8.54102 9.375 8.82085 9.375 9.16602V14.166C9.375 14.5112 9.65483 14.791 10 14.791C10.3452 14.791 10.625 14.5112 10.625 14.166V9.16602Z" fill="#818181"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99996 1.04102C5.05241 1.04102 1.04163 5.0518 1.04163 9.99935C1.04163 14.9469 5.05241 18.9577 9.99996 18.9577C14.9475 18.9577 18.9583 14.9469 18.9583 9.99935C18.9583 5.0518 14.9475 1.04102 9.99996 1.04102ZM2.29163 9.99935C2.29163 5.74216 5.74277 2.29102 9.99996 2.29102C14.2571 2.29102 17.7083 5.74216 17.7083 9.99935C17.7083 14.2565 14.2571 17.7077 9.99996 17.7077C5.74277 17.7077 2.29163 14.2565 2.29163 9.99935Z" fill="#818181"/>
+          <path d="M10.8333 6.66536C10.8333 7.1256 10.4602 7.4987 9.99996 7.4987C9.53971 7.4987 9.16663 7.1256 9.16663 6.66536C9.16663 6.20513 9.53971 5.83203 9.99996 5.83203C10.4602 5.83203 10.8333 6.20513 10.8333 6.66536Z" fill="#818181"/>
+          </svg>
+
+      </div>
+      <span class="info-text">
+        Accepted file types are PDF, JPEG, and PNG. Maximum file size allowed is 2MB.
+      </span>
+    </div>
+
+    <!-- Selected File Display -->
+    <div *ngIf="selectedFile" class="selected-file">
+      <div class="file-details">
+        <span class="file-name">{{ selectedFile.name }}</span>
+        <span class="file-size">{{ formatFileSize(selectedFile.size) }}</span>
+      </div>
+      <button class="remove-file" (click)="removeFile()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 4L4 12M4 4L12 12" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>

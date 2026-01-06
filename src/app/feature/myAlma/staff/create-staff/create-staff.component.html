@@ -1,0 +1,43 @@
+  <div class="staff-create-container">
+    <!-- Success Message -->
+    <div *ngIf="success" class="success-message">
+      {{ isEditMode ? ('STAFF.SUCCESS_UPDATED' | translate) : ('STAFF.SUCCESS_CREATED' | translate) }}
+    </div>
+
+
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading">
+      {{ isEditMode ? ('STAFF.UPDATING' | translate) : ('STAFF.CREATING' | translate) }}
+    </div>
+
+    <!-- Staff Basic Details Component -->
+    <app-staff-basic-details-feature
+      [initialData]="basicDetailsData"
+      (dataChange)="onBasicDetailsChange($event)"
+      (formValid)="onBasicDetailsValid($event)"
+    ></app-staff-basic-details-feature>
+
+    <!-- Staff Identity Proof Component -->
+    <app-staff-indentity-prof-feature
+      [initialData]="identityData"
+      [nationality]="basicDetailsData.nationality || ''"
+      (dataChange)="onIdentityDataChange($event)"
+      (formValid)="onIdentityFormValid($event)"
+    ></app-staff-indentity-prof-feature>
+
+    <!-- Staff Management Component -->
+    <app-staff-manage-feature
+      [initialData]="managementData"
+      (dataChange)="onManagementDataChange($event)"
+      (formValid)="onManagementFormValid($event)"
+    ></app-staff-manage-feature>
+
+    <!-- Password Popup -->
+    <app-password-popup
+      *ngIf="showPasswordPopup"
+      (passwordSubmitted)="onPasswordSubmitted($event)"
+      (cancelled)="onPasswordCancelled()"
+    ></app-password-popup>
+
+  </div>

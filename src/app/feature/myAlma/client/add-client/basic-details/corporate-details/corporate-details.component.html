@@ -1,0 +1,272 @@
+<!-- CORPORATE DETAILS SECTION -->
+<!-- BRANCHES SECTION -->
+<div class="form-border-bottom">
+  <div class="form-section" [formGroup]="form">
+    <h3 class="section-title">{{ "CORPORATE_DETAILS" | translate }}</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <app-input-text
+          [label]="'CORPORATE_NAME' | translate"
+          [required]="true"
+          type="text"
+          formControlName="name"
+          [placeholder]="'ENTER_CORPORATE_NAME' | translate"
+          [errorMessage]="getFieldError('name') | translate"
+          [showError]="isFieldInvalid('name')"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'CORPORATE_EMAIL' | translate"
+          [required]="true"
+          type="email"
+          formControlName="email"
+          [placeholder]="'ENTER_EMAIL_ADDRESS' | translate"
+          [errorMessage]="getFieldError('email') | translate"
+          [showError]="isFieldInvalid('email')"
+        ></app-input-text>
+      </div>
+
+      <div class="form-group">
+        <app-input-text
+          [label]="'BUILDING_NUMBER' | translate"
+          [required]="true"
+          type="text"
+          formControlName="building_number"
+          [placeholder]="'ENTER_BUILDING_NUMBER' | translate"
+          [errorMessage]="getFieldError('building_number') | translate"
+          [showError]="isFieldInvalid('building_number')"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'STREET_NAME' | translate"
+          [required]="true"
+          type="text"
+          formControlName="street_name"
+          [placeholder]="'ENTER_STREET_NAME' | translate"
+          [errorMessage]="getFieldError('street_name') | translate"
+          [showError]="isFieldInvalid('street_name')"
+        ></app-input-text>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <app-input-text
+          [label]="'DISTRICT_NEIGHBORHOOD' | translate"
+          [required]="true"
+          type="text"
+          formControlName="district"
+          [placeholder]="'ENTER_DISTRICT_NEIGHBORHOOD' | translate"
+          [errorMessage]="getFieldError('district') | translate"
+          [showError]="isFieldInvalid('district')"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'CITY_NAME' | translate"
+          [required]="true"
+          type="text"
+          formControlName="city_name"
+          [placeholder]="'ENTER_CITY_NAME' | translate"
+          [errorMessage]="getFieldError('city_name') | translate"
+          [showError]="isFieldInvalid('city_name')"
+        ></app-input-text>
+      </div>
+
+      <div class="form-group">
+        <app-input-text
+          [label]="'POSTAL_CODE' | translate"
+          [required]="true"
+          type="text"
+          formControlName="postal_code"
+          [placeholder]="'ENTER_POSTAL_CODE' | translate"
+          [errorMessage]="getFieldError('postal_code') | translate"
+          [showError]="isFieldInvalid('postal_code')"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'UNIT_NUMBER' | translate"
+          type="text"
+          formControlName="unit_number"
+          [placeholder]="'ENTER_UNIT_NUMBER' | translate"
+        ></app-input-text>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <app-select-input
+          [label]="'COUNTRY' | translate"
+          [required]="true"
+          [options]="countryOptions()"
+          [placeholder]="'SELECT_COUNTRY' | translate"
+          [searchable]="true"
+          [clearable]="true"
+          [errorMessage]="getFieldError('country_id')"
+          [showError]="isFieldInvalid('country_id')"
+          formControlName="country_id"
+        ></app-select-input>
+      </div>
+      <div class="form-group">
+        <app-select-input
+          [label]="'CURRENCY' | translate"
+          [required]="true"
+          [options]="currencyOptions"
+          [placeholder]="'SELECT' | translate"
+          [searchable]="true"
+          [clearable]="true"
+          [errorMessage]="getFieldError('currency_id')"
+          [showError]="isFieldInvalid('currency_id')"
+          formControlName="currency_id"
+        ></app-select-input>
+      </div>
+      <div class="form-group two-columns">
+        <app-textarea-input
+          [label]="'REMARK' | translate"
+          formControlName="corporateRemark"
+          [placeholder]="'WRITE_HERE' | translate"
+          [rows]="1"
+        ></app-textarea-input>
+      </div>
+    </div>
+
+    <!-- ADD BRANCH BUTTON -->
+    <div class="form-row" *ngIf="branches().length === 0">
+      <div class="form-group">
+        <a class="add-link" (click)="onAddBranch()">{{
+          "ADD_BRANCH" | translate
+        }}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANCHES SECTION -->
+  <div *ngFor="let branch of branches(); trackBy: trackByBranch; let i = index" class="form-section">
+    <div class="branch-header">
+      <h3 class="section-title">{{ "BRANCH" | translate }} - {{ i + 1 }}</h3>
+      <button type="button" class="remove-branch-btn" (click)="removeBranch(i)">
+        <i class="fa-regular fa-trash-can"></i>
+      </button>
+    </div>
+
+    <!-- CORPORATE DETAILS FIELDS FOR BRANCH -->
+    <div class="form-row" [formGroup]="branch">
+      <div class="form-group">
+        <app-input-text
+          [label]="'CORPORATE_NAME' | translate"
+          [required]="true"
+          type="text"
+          formControlName="name"
+          [placeholder]="'ENTER_CORPORATE_NAME' | translate"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'CORPORATE_EMAIL' | translate"
+          [required]="true"
+          type="email"
+          formControlName="email"
+          [placeholder]="'ENTER_EMAIL_ADDRESS' | translate"
+        ></app-input-text>
+      </div>
+
+      <div class="form-group">
+        <app-input-text
+          [label]="'BUILDING_NUMBER' | translate"
+          [required]="true"
+          type="text"
+          formControlName="building_number"
+          [placeholder]="'ENTER_BUILDING_NUMBER' | translate"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'STREET_NAME' | translate"
+          [required]="true"
+          type="text"
+          formControlName="street_name"
+          [placeholder]="'ENTER_STREET_NAME' | translate"
+        ></app-input-text>
+      </div>
+    </div>
+    <div class="form-row" [formGroup]="branch">
+      <div class="form-group">
+        <app-input-text
+          [label]="'DISTRICT_NEIGHBORHOOD' | translate"
+          [required]="true"
+          type="text"
+          formControlName="district"
+          [placeholder]="'ENTER_DISTRICT_NEIGHBORHOOD' | translate"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'CITY_NAME' | translate"
+          [required]="true"
+          type="text"
+          formControlName="city_name"
+          [placeholder]="'ENTER_CITY_NAME' | translate"
+        ></app-input-text>
+      </div>
+
+      <div class="form-group">
+        <app-input-text
+          [label]="'POSTAL_CODE' | translate"
+          [required]="true"
+          type="text"
+          formControlName="postal_code"
+          [placeholder]="'ENTER_POSTAL_CODE' | translate"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-input-text
+          [label]="'UNIT_NUMBER' | translate"
+          type="text"
+          formControlName="unit_number"
+          [placeholder]="'ENTER_UNIT_NUMBER' | translate"
+        ></app-input-text>
+      </div>
+    </div>
+    <div class="form-row" [formGroup]="branch">
+      <div class="form-group">
+        <app-select-input
+          [label]="'COUNTRY' | translate"
+          [required]="true"
+          [options]="countryOptions()"
+          [placeholder]="'SELECT_COUNTRY' | translate"
+          [searchable]="true"
+          [clearable]="true"
+          formControlName="country_id"
+        ></app-select-input>
+      </div>
+      <div class="form-group">
+        <app-select-input
+          [label]="'CURRENCY' | translate"
+          [required]="true"
+          [options]="currencyOptions"
+          [placeholder]="'SELECT' | translate"
+          [searchable]="true"
+          [clearable]="true"
+          formControlName="currency_id"
+        ></app-select-input>
+      </div>
+      <div class="form-group two-columns">
+        <app-textarea-input
+          [label]="'REMARK' | translate"
+          formControlName="corporateRemark"
+          [placeholder]="'WRITE_HERE' | translate"
+          [rows]="1"
+        ></app-textarea-input>
+      </div>
+    </div>
+    <!-- ADD BRANCH BUTTON - Only show in last branch -->
+    <div class="form-row" *ngIf="i === branches().length - 1">
+      <div class="form-group">
+        <a class="add-link" (click)="onAddBranch()">{{
+          "ADD_BRANCH" | translate
+        }}</a>
+      </div>
+    </div>
+  </div>
+</div>

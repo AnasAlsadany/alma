@@ -1,0 +1,48 @@
+<section class="traveler-details mb-3" aria-label="Traveler Details">
+
+
+  <div class="td-card" role="group">
+    <div class="td-header-section">
+      <div class="td-header-icon" aria-hidden>
+        <img src="/assets/icons/ic_traveler.svg" alt="traveler" class="td-header-icon-img" />
+      </div>
+      <div class="td-header-content">
+        <h6 class="td-heading">{{ 'TRAVELER_DETAILSS.HEADER' | translate }}</h6>
+        <p class="td-subtitle">{{ 'TRAVELER_DETAILSS.SUB' | translate }}</p>
+      </div>
+    </div>
+
+    @for (traveler of travelers(); track traveler.id) {
+      <div class="td-traveler-section" [class.expanded]="isTravelerExpanded(traveler.id)">
+        <div class="td-traveler-header" (click)="toggleTraveler(traveler.id)">
+          <div class="w-100">
+          <label class="td-checkbox-wrapper">
+            <input
+              type="checkbox"
+              [checked]="isTravelerExpanded(traveler.id)"
+              (change)="toggleTraveler(traveler.id)"
+              (click)="$event.stopPropagation()"
+              class="td-checkbox-input"
+              [attr.aria-label]="getTravelerLabel(traveler.number)">
+            <span class="td-checkbox-custom" [class.checked]="isTravelerExpanded(traveler.id)"></span>
+            <span class="td-traveler-label">{{ getTravelerLabel(traveler.number) }}</span>
+          </label>
+        <div class="td-traveler-form-wrapper" [class.expanded]="isTravelerExpanded(traveler.id)" (click)="$event.stopPropagation()">
+          <div class="td-traveler-form-content td-card bg-theme-card border-0 p-0">
+            <app-traveler-details-form></app-traveler-details-form>
+          </div>
+        </div>
+        </div>
+        </div>
+
+
+      </div>
+    }
+
+    <div class="td-add">
+      <button class="td-add-btn" type="button" (click)="addTraveler()">
+        {{ 'TRAVELER_DETAILSS.ADD_BUTTON' | translate }}
+      </button>
+    </div>
+  </div>
+</section>

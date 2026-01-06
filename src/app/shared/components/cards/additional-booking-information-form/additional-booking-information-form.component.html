@@ -1,0 +1,21 @@
+<div class="form-container">
+  <form action="" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2 class="form-title">{{ "ADDITIONAL_INFORMATION" | translate }}</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <app-input-text
+          [label]="'ADDITIONAL_TR_NUMBER' | translate"
+          [placeholder]="'ENTER_ADDITIONAL_TR_NUMBER' | translate"
+          [required]="true"
+          [errorMessage]="'ADDITIONAL_TR_NUMBER_REQUIRED' | translate"
+          [showError]="
+            (form.get('additionalTrNumber')?.invalid &&
+              form.get('additionalTrNumber')?.touched) ||
+            false
+          "
+          formControlName="additionalTrNumber"
+        ></app-input-text>
+      </div>
+    </div>
+  </form>
+</div>

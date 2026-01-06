@@ -1,0 +1,82 @@
+<div class="reward-modal-overlay" *ngIf="isModalOpen">
+  <div class="reward-modal">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>
+          {{ "REWARDS" | translate }}: {{ "AVAILABLE_BALANCE" | translate }} SAR
+          {{ availableBalance }}
+        </h2>
+      </div>
+      <button class="close-btn" (click)="onCloseModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <div class="show-items">
+        <span>{{ "SHOW" | translate }}</span>
+        <app-select-input
+          [(ngModel)]="pageSize"
+          [options]="pageSizeOptions"
+          [customStyle]="true"
+          (valueChange)="onPageSizeChange($event)"
+        ></app-select-input>
+        <span>{{ "ENTRIES" | translate }}</span>
+      </div>
+
+      <div class="search-section">
+        <app-input-text
+          [(ngModel)]="searchTerm"
+          [placeholder]="'SEARCH' | translate"
+          (ngModelChange)="onSearchChange($event)"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+        ></app-input-text>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-section">
+      <app-custom-table
+        [columns]="columns"
+        [data]="pagedData"
+        [config]="config"
+      ></app-custom-table>
+    </div>
+
+    <!-- Pagination Section -->
+    <div class="pagination-section" *ngIf="filteredData.length > 0">
+      <div class="pagination-info">
+        {{ "SHOWING" | translate }} {{ startItemIndex }} {{ "TO" | translate }}
+        {{ endItemIndex }} {{ "OF" | translate }} {{ filteredData.length }}
+        {{ "ENTRIES" | translate }}
+      </div>
+      <div class="pagination-controls">
+        <button
+          class="page-btn"
+          (click)="onPrevPage()"
+          [disabled]="currentPage === 1"
+        >
+          ‹
+        </button>
+        <button
+          class="page-btn"
+          *ngFor="let page of [].constructor(totalPages); let i = index"
+          (click)="onPageChange(i + 1)"
+          [class.active]="currentPage === i + 1"
+        >
+          {{ i + 1 }}
+        </button>
+        <button
+          class="page-btn"
+          (click)="onNextPage()"
+          [disabled]="currentPage === totalPages"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,133 @@
+
+<section class="container">
+<div class="card-header">
+  <h3 class="header-title">{{ 'DEPARTURE_INFORMATION' | translate }}</h3>
+</div>
+
+<div class="departure-card ">
+  <!-- Header -->
+
+  <!-- Main Content -->
+  <div class="card-body">
+    <!-- Top Section: Flight Info -->
+    <div class="flight-section">
+      <div class="row g-0 align-items-center">
+        <!-- Airline Logo & Name -->
+        <div class="col-md-3">
+          <div class="airline-block">
+            <div class="airline-logo">
+              <img [src]="flightData?.airline?.logo || './assets/FakeImage/Logo_of_Saudia 1.png'"
+                   [alt]="flightData?.airline?.name || 'Airline'" />
+            </div>
+            <div class="airline-details">
+              <div class="airline-name">{{ flightData?.airline?.name || 'Saudia' }}</div>
+              <div class="flight-number">{{ flightData?.flightNumber || 'SV 1096' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flight Route -->
+        <div class="col-md-9">
+          <div class="row g-0 align-items-center route-block">
+            <!-- Departure -->
+            <div class="col-md-3">
+              <div class="location">
+                <div class="date-time">{{ getFormattedDate(flightData?.departure?.date) }}, {{ flightData?.departure?.time || '11:40' }}</div>
+                <div class="city-airport">{{ flightData?.departure?.city || 'Jeddah' }}, {{ flightData?.departure?.airportName || "King Abdulaziz Int'l" }}</div>
+                <div class="terminal">{{ flightData?.departure?.terminal || 'Terminal 1' }}</div>
+              </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="col-md-2">
+              <div class="arrow-block">
+                <div class="stop-badge">{{ flightData?.stops || 'Non Stop' }}</div>
+                <svg width="81" height="15" viewBox="0 0 81 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M80.7071 8.07039C81.0976 7.67986 81.0976 7.0467 80.7071 6.65617L74.3431 0.292213C73.9526 -0.0983109 73.3195 -0.0983109 72.9289 0.292213C72.5384 0.682738 72.5384 1.3159 72.9289 1.70643L78.5858 7.36328L72.9289 13.0201C72.5384 13.4107 72.5384 14.0438 72.9289 14.4343C73.3195 14.8249 73.9526 14.8249 74.3431 14.4343L80.7071 8.07039ZM0 7.36328V8.36328H80V7.36328V6.36328H0V7.36328Z" fill="#EF4137" />
+                </svg>
+                <div class="duration">{{ flightData?.duration || '2 h 45 m' }}</div>
+              </div>
+            </div>
+
+            <!-- Arrival -->
+            <div class="col-md-4">
+              <div class="location">
+                <div class="date-time">{{ getFormattedDate(flightData?.arrival?.date) }}, {{ flightData?.arrival?.time || '15:25' }}</div>
+                <div class="city-airport">{{ flightData?.arrival?.city || 'Dubai' }}, {{ flightData?.arrival?.airportName || "King Khaled Int'l" }}</div>
+                <div class="terminal">{{ flightData?.arrival?.terminal || 'Terminal 5' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section: Details Grid -->
+
+
+    <div class="details-grid d-flex align-items-stretch">
+      <!-- Class -->
+      <div class="detail-col-wrapper d-flex align-items-center justify-content-start">
+        <div class="detail-col">
+          <div class="detail-label">Class</div>
+          <div class="detail-value">{{ flightData?.class || 'Economy (Y)' }}</div>
+        </div>
+      </div>
+
+      <!-- Aircraft Type -->
+      <div class="detail-col-wrapper d-flex align-items-center justify-content-center">
+        <div class="detail-col">
+          <div class="detail-label">Aircraft Type</div>
+          <div class="detail-value">{{ flightData?.aircraftType || 'Boeing 737-800' }}</div>
+        </div>
+      </div>
+
+      <!-- Baggage & Status -->
+      <div class="detail-col-wrapper baggage-wrapper d-flex align-items-center justify-content-center">
+        <div class="detail-col baggage-status-col">
+          <!-- Baggage Info -->
+          @if (flightData?.baggage?.cabin) {
+            <div class="baggage-row">
+              <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.585938 3.58662H16.5849V12.6317C16.5849 13.711 15.71 14.5859 14.6307 14.5859H2.54017C1.46087 14.5859 0.585938 13.711 0.585938 12.6317V3.58662ZM0.585938 3.58662C0.585938 6.48204 3.32037 8.89764 6.95798 9.46159M10.2139 9.46159C13.8515 8.89764 16.5859 6.48152 16.5859 3.5861M11.5861 3.58575H5.58648V2.09844C5.58648 1.26311 6.26365 0.585938 7.09898 0.585938H10.0736C10.9089 0.585938 11.5861 1.26311 11.5861 2.09844V3.58575ZM10.2136 7.95891V9.58636C10.2136 10.4852 9.485 11.2138 8.58614 11.2138C7.68728 11.2138 6.95869 10.4852 6.95869 9.58636V7.95891H10.2136Z" stroke="#003049" stroke-width="1.17187" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="baggage-text">Cabin bag included</span>
+            </div>
+          }
+
+          @if (!flightData?.baggage?.checked) {
+            <div class="baggage-row">
+              <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.585938 3.58662H16.5849V12.6317C16.5849 13.711 15.71 14.5859 14.6307 14.5859H2.54017C1.46087 14.5859 0.585938 13.711 0.585938 12.6317V3.58662ZM0.585938 3.58662C0.585938 6.48204 3.32037 8.89764 6.95798 9.46159M10.2139 9.46159C13.8515 8.89764 16.5859 6.48152 16.5859 3.5861M11.5861 3.58575H5.58648V2.09844C5.58648 1.26311 6.26365 0.585938 7.09898 0.585938H10.0736C10.9089 0.585938 11.5861 1.26311 11.5861 2.09844V3.58575ZM10.2136 7.95891V9.58636C10.2136 10.4852 9.485 11.2138 8.58614 11.2138C7.68728 11.2138 6.95869 10.4852 6.95869 9.58636V7.95891H10.2136Z" stroke="#D32F2F" stroke-width="1.17187" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="baggage-text text-red">Check-in baggage not included</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Status Badges -->
+      <div class="detail-col-wrapper status-wrapper d-flex align-items-center justify-content-end pe-2">
+        <div class="status-badges">
+          <div class="status-badge" [class.refundable]="flightData?.isRefundable" [class.non-refundable]="!flightData?.isRefundable">
+            <i class="fas fa-circle"></i>
+            <span>{{ flightData?.isRefundable ? 'Refundable' : 'Non-Refundable' }}</span>
+          </div>
+          <div class="status-badge in-policy" [class.in-policy]="flightData?.inPolicy">
+            @if (flightData?.inPolicy) {
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="6" cy="6" r="6" fill="#00B652" />
+                <path d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z" fill="white" />
+              </svg>
+            }
+            <span>In Policy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+</section>
+

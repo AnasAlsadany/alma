@@ -1,0 +1,35 @@
+.employee-container {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  height: auto;
+  align-items: flex-start;
+}
+.employee-container > div {
+  width: 50%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  height: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .employee-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .employee-container > div {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .employee-container {
+    gap: 12px;
+  }
+}

@@ -1,0 +1,103 @@
+<div class="payment-card-container">
+  <!-- Card Type Selection -->
+  <div class="card-type-selection">
+    <label class="card-type-option" [class.selected]="selectedCardType === 'company'">
+      <input
+        type="radio"
+        name="cardType"
+        value="company"
+        [(ngModel)]="selectedCardType"
+      />
+      <div class="card-type-chip">
+        <span class="card-type-name">{{ 'COMPANY_CARD' | translate }}</span>
+        <small class="card-type-hint">{{ 'VISA_MASTERCARD' | translate }}</small>
+      </div>
+    </label>
+
+    <label class="card-type-option" [class.selected]="selectedCardType === 'cta'">
+      <input
+        type="radio"
+        name="cardType"
+        value="cta"
+        [(ngModel)]="selectedCardType"
+      />
+      <div class="card-type-chip">
+        <span class="card-type-name">{{ 'CTA_CARD' | translate }}</span>
+        <small class="card-type-hint">{{ 'VISA_MASTERCARD' | translate }}</small>
+      </div>
+    </label>
+
+    <label class="card-type-option" [class.selected]="selectedCardType === 'personal'">
+      <input
+        type="radio"
+        name="cardType"
+        value="personal"
+        [(ngModel)]="selectedCardType"
+      />
+      <div class="card-type-chip">
+        <span class="card-type-name">{{ 'CREDIT_DEBIT_CARD' | translate }}</span>
+        <small class="card-type-hint">{{ 'ADD_PERSONAL_CARD' | translate }}</small>
+      </div>
+    </label>
+  </div>
+
+  <!-- Card Details Form -->
+  <form [formGroup]="cardForm" class="card-form" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <app-input-text
+        [label]="'PROXY_NAME' | translate"
+        [placeholder]="'ENTER_NAME' | translate"
+        [required]="true"
+        [type]="'text'"
+        formControlName="proxyName"
+        [errorMessage]="getProxyNameError() | translate"
+        [showError]="shouldShowError(proxyName)"
+      ></app-input-text>
+
+      <app-input-text
+        [label]="'CARD_NUMBER' | translate"
+        [placeholder]="'ENTER_CARD_NUMBER' | translate"
+        [required]="true"
+        [type]="'text'"
+        [maxLength]="19"
+        formControlName="cardNumber"
+        [errorMessage]="getCardNumberError() | translate"
+        [showError]="shouldShowError(cardNumber)"
+      ></app-input-text>
+    </div>
+
+    <div class="form-row">
+      <app-input-text
+        [label]="'EXPIRY_MONTH' | translate"
+        placeholder="MM/YYYY"
+        [required]="true"
+        [type]="'text'"
+        [maxLength]="7"
+        formControlName="expiryMonth"
+        [errorMessage]="getExpiryMonthError() | translate"
+        [showError]="shouldShowError(expiryMonth)"
+      ></app-input-text>
+
+      <app-input-text
+        [label]="'CVV' | translate"
+        [placeholder]="'ENTER_CVV' | translate"
+        [required]="true"
+        [type]="'text'"
+        [maxLength]="4"
+        formControlName="cvv"
+        [errorMessage]="getCvvError() | translate"
+        [showError]="shouldShowError(cvv)"
+      ></app-input-text>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        {{ 'CANCEL' | translate }}
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="cardForm.invalid">
+        {{ 'TOP_UP_WALLET' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

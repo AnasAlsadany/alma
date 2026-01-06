@@ -1,0 +1,189 @@
+<div class="edit-cost-center-container">
+  <div class="edit-cost-center-header">
+    <app-page-head [title]="'EDIT_COST_CENTER' | translate"></app-page-head>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'Cancel' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (click)="onFormCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'Save' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onFormSubmit()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="edit-cost-center-body">
+    <form [formGroup]="editCostCenterForm" class="cost-center-form">
+      <!-- Cost Center Details Section -->
+      <div class="form-section">
+        <h3 class="section-title">{{ "COST_CENTER_DETAILS" | translate }}</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <app-input-text
+              [label]="'COST_CENTER_ID' | translate"
+              [placeholder]="'ENTER_CENTER_ID' | translate"
+              [required]="true"
+              formControlName="costCenterId"
+            >
+            </app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-input-text
+              [label]="'INVOICE_PROFILE' | translate"
+              [placeholder]="'ENTER_INVOICE_PROFILE' | translate"
+              [required]="true"
+              formControlName="invoiceProfile"
+            >
+            </app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-input-text
+              [label]="'COST_CENTER_NAME' | translate"
+              [placeholder]="'ENTER_COST_CENTER_NAME' | translate"
+              [required]="true"
+              formControlName="costCenterName"
+            >
+            </app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-input-text
+              [label]="'COST_CENTER_BUDGET' | translate"
+              [placeholder]="'ENTER_COST_CENTER_BUDGET' | translate"
+              [required]="true"
+              type="number"
+              formControlName="costCenterBudget"
+            >
+            </app-input-text>
+            <div class="form-hint">
+              {{ "COST_CENTER_BUDGET_HINT" | translate }}
+            </div>
+          </div>
+        </div>
+        <!-- Cost Center Heads -->
+        <div class="cost-center-heads-section" *ngIf="hasCostCenterHeads">
+          <ng-container
+            *ngFor="let head of costCenterHeadsArray; let i = index"
+          >
+            <div class="cost-center-head-item" [formGroup]="head">
+              <app-input-text
+                [label]="
+                  i === 0
+                    ? ('COST_CENTER_HEAD_1' | translate)
+                    : ('COST_CENTER_HEAD' | translate)
+                "
+                [placeholder]="'ENTER_COST_CENTER_HEAD' | translate"
+                [required]="i === 0"
+                formControlName="email"
+              >
+              </app-input-text>
+              <!-- <button
+                *ngIf="i > 0"
+                type="button"
+                class="remove-head-btn"
+                (click)="removeCostCenterHead(i)"
+                title="Remove cost center head"
+              >
+                <i class="fas fa-times"></i>
+              </button> -->
+            </div>
+          </ng-container>
+
+          <!-- <button
+            type="button"
+            class="add-more-btn"
+            (click)="addCostCenterHead()"
+          >
+            {{ "ADD_MORE" | translate }}
+          </button> -->
+        </div>
+      </div>
+
+      <!-- <hr class="section-divider" /> -->
+
+      <!-- Booking Details Section -->
+      <div class="form-section">
+        <h3 class="section-title">{{ "BOOKING_DETAILS" | translate }}</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <app-select-input
+              [label]="'ORIGIN' | translate"
+              [placeholder]="'SELECT' | translate"
+              [required]="true"
+              [options]="originOptions"
+              [customStyle]="true"
+              formControlName="origin"
+            >
+            </app-select-input>
+          </div>
+          <div class="form-group">
+            <app-select-input
+              [label]="'DESTINATION' | translate"
+              [placeholder]="'SELECT' | translate"
+              [required]="true"
+              [options]="destinationOptions"
+              [customStyle]="true"
+              formControlName="destination"
+            >
+            </app-select-input>
+          </div>
+       
+
+          <div class="form-group">
+            <app-select-input
+              [label]="'BOOKING_TYPE' | translate"
+              [placeholder]="'SELECT' | translate"
+              [required]="true"
+              [options]="bookingTypeOptions"
+              [customStyle]="true"
+              formControlName="bookingType"
+            >
+            </app-select-input>
+          </div>
+          <div class="form-group">
+            <app-input-text
+              [label]="'EMPLOYEE' | translate"
+              [placeholder]="'ENTER_NAME' | translate"
+              [required]="true"
+              formControlName="employee"
+            >
+            </app-input-text>
+          </div>
+
+
+
+          <div class="form-group">
+            <app-select-input
+              [label]="'BOOKED_BY' | translate"
+              [placeholder]="'SELECT' | translate"
+              [required]="true"
+              [options]="bookedByOptions"
+              [customStyle]="true"
+              formControlName="bookedBy"
+            >
+            </app-select-input>
+          </div>
+          <div class="form-group">
+            <app-input-text
+              [label]="'AMOUNT' | translate"
+              [placeholder]="'ENTER_AMOUNT' | translate"
+              [required]="true"
+              type="number"
+              formControlName="amount"
+            >
+            </app-input-text>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

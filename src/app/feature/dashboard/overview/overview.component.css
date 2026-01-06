@@ -1,0 +1,24 @@
+
+.overflow-section{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.section{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.chart{
+  height: 100%;
+  overflow: hidden;
+
+}
+app-chart-round{
+  overflow-y: none;
+  overflow-x: scroll;
+  scrollbar-width: small;
+  scrollbar-color: var(--border-color) transparent;
+  scrollbar-track-color: var(--border-color) transparent;
+}

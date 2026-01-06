@@ -1,0 +1,168 @@
+<div class="form-section">
+
+  <div class="form-group">
+    <label class="form-label">
+      Content title <span class="required">*</span>
+    </label>
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Enter Title"
+      [(ngModel)]="contentTitle">
+  </div>
+
+  <!-- Content Section -->
+  <div class="form-group">
+    <label class="form-label">Content</label>
+    <div class="rich-text-editor">
+      <!-- Toolbar -->
+      <div class="editor-toolbar">
+        <!-- Text Formatting -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="formatText('bold')" [class.active]="isFormatActive('bold')" title="Bold">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 2H9.5C10.8807 2 12 3.11929 12 4.5C12 5.88071 10.8807 7 9.5 7H4V2Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 7H10.5C11.8807 7 13 8.11929 13 9.5C13 10.8807 11.8807 12 10.5 12H4V7Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="formatText('italic')" [class.active]="isFormatActive('italic')" title="Italic">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 2H10M8 2V14M6 14H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Content Insertion -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="triggerImageUpload()" title="Insert Image">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 3C2 2.44772 2.44772 2 3 2H13C13.5523 2 14 2.44772 14 3V13C14 13.5523 13.5523 14 13 14H3C2.44772 14 2 13.5523 2 13V3Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M2 10L5 7L8 10L11 7L14 10V13H2V10Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="6" cy="5" r="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Lists -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="formatList('ordered')" [class.active]="isListActive('ordered')" title="Numbered List">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 4H5M3 8H5M3 12H5M7 4H13M7 8H13M7 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 4C5 3.44772 5.44772 3 6 3C6.55228 3 7 3.44772 7 4C7 4.55228 6.55228 5 6 5C5.44772 5 5 4.55228 5 4Z" fill="currentColor"/>
+              <path d="M5 8C5 7.44772 5.44772 7 6 7C6.55228 7 7 7.44772 7 8C7 8.55228 6.55228 9 6 9C5.44772 9 5 8.55228 5 8Z" fill="currentColor"/>
+              <path d="M5 12C5 11.4477 5.44772 11 6 11C6.55228 11 7 11.4477 7 12C7 12.5523 6.55228 13 6 13C5.44772 13 5 12.5523 5 12Z" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="formatList('unordered')" [class.active]="isListActive('unordered')" title="Bullet List">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 4H5M3 8H5M3 12H5M7 4H13M7 8H13M7 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="6" cy="4" r="1" fill="currentColor"/>
+              <circle cx="6" cy="8" r="1" fill="currentColor"/>
+              <circle cx="6" cy="12" r="1" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Text Direction -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="setTextDirection('ltr')" [class.active]="isDirectionActive('ltr')" title="Left to Right">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4H14M2 8H10M2 12H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6L14 8L12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="setTextDirection('rtl')" [class.active]="isDirectionActive('rtl')" title="Right to Left">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4H14M4 8H14M6 12H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 6L2 8L4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Text Alignment -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="alignText('left')" [class.active]="isAlignmentActive('left')" title="Left Align">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4H14M2 8H10M2 12H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="alignText('center')" [class.active]="isAlignmentActive('center')" title="Center Align">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4H14M4 8H12M6 12H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="alignText('right')" [class.active]="isAlignmentActive('right')" title="Right Align">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4H14M4 8H14M6 12H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="alignText('justify')" [class.active]="isAlignmentActive('justify')" title="Justify">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Indentation -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="decreaseIndent()" title="Decrease Indent">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 4H5M3 8H5M3 12H5M7 4H13M7 8H13M7 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 6L5 8L7 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="increaseIndent()" title="Increase Indent">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 4H5M3 8H5M3 12H5M7 4H13M7 8H13M7 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 6L11 8L9 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- History -->
+        <div class="toolbar-group">
+          <button type="button" class="toolbar-btn" (click)="undo()" [disabled]="!canUndo" title="Undo">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8C3 5.23858 5.23858 3 8 3C10.7614 3 13 5.23858 13 8C13 10.7614 10.7614 13 8 13C5.23858 13 3 10.7614 3 8Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 6L6 8L8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="toolbar-btn" (click)="redo()" [disabled]="!canRedo" title="Redo">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 8C13 5.23858 10.7614 3 8 3C5.23858 3 3 5.23858 3 8C3 10.7614 5.23858 13 8 13C10.7614 13 13 10.7614 13 8Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 6L10 8L8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Text Area -->
+      <div class="editor-content"
+           contenteditable="true"
+           (input)="onContentChange($event)"
+           (keydown)="onKeyDown($event)"
+           (focus)="onEditorFocus()"
+           (blur)="onEditorBlur()"
+           [innerHTML]="content"
+           [dir]="currentTextDirection">
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Image Upload -->
+  <input
+    #imageFileInput
+    type="file"
+    class="hidden-file-input"
+    (change)="onImageFileSelected($event)"
+    accept="image/*"
+    multiple="false">
+</div>

@@ -1,0 +1,68 @@
+.container-body {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+}
+.review-booking-container {
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-booking-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .container-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+::ng-deep .line-details-card-header h3{
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  }
+
+/* Booking Note Styling */
+.booking-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--main-bg);
+  border-radius: 8px;
+}
+
+.note-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.note-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.note-bold {
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.note-link {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.note-link:hover {
+  opacity: 0.8;
+}

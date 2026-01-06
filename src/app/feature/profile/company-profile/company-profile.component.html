@@ -1,0 +1,156 @@
+<div class="profile-container">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-content">
+      <h1 class="page-title">{{ "PROFILE" | translate }}</h1>
+      <p class="page-subtitle">
+        {{ "VIEW_AND_MANAGE_YOUR_COMPANY_PROFILE" | translate }}
+      </p>
+    </div>
+    <button class="edit-btn" (click)="isEditMode.set(true)">
+      <svg
+        class="edit-icon"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+        ></path>
+        <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      {{ "Edit" | translate }}
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Company Logo Section -->
+    <div class="logo-section">
+      <div class="logo-card">
+        <div class="company-logo">
+          <div class="logo"><img [src]="profileImageUrl()" alt="" /></div>
+        </div>
+      </div>
+      <div class="security-section">
+        <h3 class="security-title">
+          <i class="fa-solid fa-shield-halved"></i>
+          {{ "SECURITY" | translate }}
+        </h3>
+        <div class="security-item">
+          <div class="security-info">
+            <span class="security-label">{{ "TWO_FACTOR_AUTH" | translate }}</span>
+            <span class="security-status" [class.enabled]="totpEnabled()" [class.disabled]="!totpEnabled()">
+              {{ totpEnabled() ? ('ENABLED' | translate) : ('DISABLED' | translate) }}
+            </span>
+          </div>
+          <button
+            (click)="goToTOTPManagement()"
+          class="security-btn"
+            [class.btn-primary]="!totpEnabled()"
+            [class.btn-outline]="totpEnabled()">
+            {{ totpEnabled() ? ('MANAGE' | translate) : ('ENABLE' | translate) }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div class="rigt">
+      <div class="details-section">
+        <div class="details-card">
+          <h2 class="section-title">{{ "BASIC_DETAILS" | translate }}</h2>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">{{
+                "CORPORATE_NAME" | translate
+              }}</span>
+              <span class="detail-value">{{
+                companyDetails()?.profile?.name || "N/A"
+              }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">{{
+                "COMPANY_ADDRESS" | translate
+              }}</span>
+              <span class="detail-value">{{
+                  (companyDetails()?.profile?.street_name || "") +
+                  (companyDetails()?.profile?.district
+                    ? "," + companyDetails().profile.district
+                    : "") +
+                  (companyDetails()?.profile?.city_name
+                    ? "," + companyDetails().profile.city_name
+                    : "") || "N/A"
+              }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">{{ "COUNTRY" | translate }}</span>
+              <span class="detail-value">{{
+                countryName()
+              }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">{{ "CURRENCY" | translate }}</span>
+              <span class="detail-value">{{
+                currencyName()
+              }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">{{ "TIME_ZONE" | translate }}</span>
+              <span class="detail-value">{{
+                timezoneName()
+              }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exclusions Section -->
+      <div class="exclusions-section" *ngIf="companyDetails()?.user?.role === 'super_admin'">
+        <div class="exclusions-card">
+          <h2 class="section-title">{{ "EXCLUSIONS" | translate }}</h2>
+          <p class="exclusions-description">
+            {{ "EXCLUSIONS_DESCRIPTION" | translate }}
+          </p>
+          <div class="form-group">
+            <app-select-input
+              [label]="'SELECT_CORPORATES' | translate"
+              [placeholder]="'SELECT_CORPORATES' | translate"
+              [options]="corporateSelectOptions()"
+              [multiple]="true"
+              [searchable]="true"
+              [clearable]="false"
+              [customStyle]="true"
+              [ngModel]="selectedCorporates()"
+              (ngModelChange)="onCorporateSelectionChange($event)"
+            ></app-select-input>
+          </div>
+          <button
+            class="save-btn"
+            [style.background-color]="
+              selectedCorporates().length > 0 ? '#EF4137' : '#6c757d'
+            "
+            (click)="saveExclusions()"
+          >
+            {{ "Save" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Basic Details Section -->
+  </div>
+  <div class="edit" [style.right]="isEditMode() ? '0' : '-100%'">
+    <app-edit-company-profile
+      [companyDetails]="companyDetails()"
+      (dataToParent)="receiveData($event)"
+    ></app-edit-company-profile>
+    <div class="close" (click)="isEditMode.set(false)">
+      <span><i class="fa-solid fa-x"></i></span>
+    </div>
+  </div>
+  <!-- @if (isEditMode) { -->
+
+  <div class="back" [style.display]="isEditMode() ? 'block' : 'none'"></div>
+</div>

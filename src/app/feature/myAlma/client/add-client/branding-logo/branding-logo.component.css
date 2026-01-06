@@ -1,0 +1,357 @@
+.form-upload-section {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.required-asterisk {
+  color: var(--user-theme-color);
+  font-weight: bold;
+  margin-left: 4px;
+}
+.logo-upload-container {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logo-upload-area {
+  width: 230px ;
+  height: 150px;
+  border: 2px dashed var(--secondary-border-color);
+  border-radius: 12px;
+  background-color: var(--forth-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+
+
+.logo-upload-area.drag-over {
+  border-color: var(--user-theme-color);
+  background-color: var(--main-bg);
+  transform: scale(1.02);
+}
+
+.upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--secondary-border-color);
+  background-color: transparent;
+}
+
+
+
+.upload-icon svg {
+  color: var(--svg-color);
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.info-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* File Info */
+.file-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  display: flex;
+  align-items: center;
+}
+
+
+
+.info-text {
+  font-size: 12px;
+  color: var(--main-text);
+  line-height: 1.4;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Selected Logo Display */
+.selected-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+}
+
+
+
+.logo-preview {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--secondary-border-color);
+}
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--secoundary-text);
+}
+
+.logo-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logo-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.logo-size {
+  font-size: 12px;
+  color: var(--secoundary-text);
+}
+
+.remove-logo {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+.remove-logo:hover svg path {
+  stroke: var(--main-text);
+}
+
+
+.checkbox-container {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+.setting-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.company-title-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  height: 16px;
+  width: 16px;
+  background-color: white;
+  border: 2px solid #e9ecef;
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.company-title-checkbox:checked ~ .checkmark {
+  background-color: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+}
+
+.company-title-checkbox:not(:checked) ~ .checkmark {
+  background-color: white;
+  border-color: #e9ecef;
+}
+
+.company-title-checkbox:checked ~ .checkmark:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 5px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.checkbox-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.description-text {
+  font-size: 14px;
+  color: var(--main-text);
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  padding-left: 32px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-bottom: 8px;
+}
+
+.required {
+  color: #EF4444;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.form-input:disabled {
+  background-color: #F3F4F6;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  border-color: #E5E7EB;
+}
+
+.form-input:disabled::placeholder {
+  color: #D1D5DB;
+}
+
+.form-input::placeholder {
+  color: #9CA3AF;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo-upload-area {
+    height: 160px;
+  }
+
+  .upload-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .selected-logo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .logo-preview {
+    align-self: center;
+  }
+
+  .remove-logo {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-upload-area {
+    height: 140px;
+  }
+
+  .upload-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .upload-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .file-info {
+    padding: 10px 12px;
+  }
+
+  .info-text {
+    font-size: 12px;
+  }
+
+  .selected-logo {
+    padding: 12px;
+  }
+
+  .logo-preview {
+    width: 50px;
+    height: 50px;
+  }
+}

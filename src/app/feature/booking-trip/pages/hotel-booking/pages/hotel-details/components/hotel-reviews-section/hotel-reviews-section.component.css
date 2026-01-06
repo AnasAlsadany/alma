@@ -1,0 +1,74 @@
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--secoundary-text);
+}
+
+.reviews-card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 24px;
+  background-color: var(--main-bg);
+  box-shadow: 0px 4px 12px #0000000F;
+}
+
+.rating-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.score-box {
+  background: #00B652;
+  color: white;
+  font-size: 28px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.score-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.verdict {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.count {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Apply border between review items */
+.reviews-list app-review-item {
+  display: block;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.reviews-list app-review-item:last-child {
+  border-bottom: none;
+}
+
+.view-more {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-block;
+  margin-top: 16px;
+}

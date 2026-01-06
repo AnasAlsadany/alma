@@ -1,0 +1,98 @@
+<div class="cost-center-details-container">
+  <div class="cost-center-details-header">
+    <div class="breadcrumb-section">
+      <app-page-head
+        [title]="getBreadcrumbTitle()"
+        [subTitle]="getBreadcrumbPath() | translate"
+      ></app-page-head>
+    </div>
+    <app-custom-btn
+      [text]="'EDIT_DETAILS' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (click)="onEdit()"
+      [icon]="'fas fa-edit'"
+    ></app-custom-btn>
+  </div>
+
+  <div class="cost-center-details-body">
+    <div class="details-card">
+
+      <!-- Cost Center Details Section -->
+      <div class="details-section">
+        <h3 class="section-title">{{ "COST_CENTER_DETAILS" | translate }}</h3>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">{{ "COST_CENTER_ID" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.costCenterId }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "INVOICE_PROFILE" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.invoiceProfile }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "COST_CENTER_NAME" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.costCenterName }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "COST_CENTER_BUDGET" | translate }}:</span>
+            <span class="detail-value amount-value">{{ formatCurrency(costCenterDetails.costCenterBudget) }}</span>
+          </div>
+
+          <div class="detail-item cost-center-heads">
+            <span class="detail-label">{{ "COST_CENTER_HEAD_1" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.costCenterHeads[0] }}</span>
+          </div>
+
+          <div class="detail-item cost-center-heads" *ngIf="costCenterDetails.costCenterHeads[1]">
+            <span class="detail-label">{{ "COST_CENTER_HEAD" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.costCenterHeads[1] }}</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Booking Details Section -->
+      <div class="details-section">
+        <h3 class="section-title">{{ "BOOKING_DETAILS" | translate }}</h3>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">{{ "ORIGIN" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.origin }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "DESTINATION" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.destination }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "BOOKING_TYPE" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.bookingType }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "EMPLOYEE" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.employee }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "BOOKED_BY" | translate }}:</span>
+            <span class="detail-value">{{ costCenterDetails.bookedBy }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">{{ "AMOUNT" | translate }}:</span>
+            <span class="detail-value amount-value">{{ formatCurrency(costCenterDetails.amount) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

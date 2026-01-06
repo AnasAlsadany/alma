@@ -1,0 +1,81 @@
+<div class="sos-detail-container">
+  <!-- Breadcrumb and Title Section -->
+  <div class="sos-detail-header">
+    <div class="breadcrumb-section">
+      <span class="breadcrumb-text"
+        >{{ "SOS_REQUEST" | translate }} > #{{ sosId }}</span
+      >
+    </div>
+    <div class="title-section">
+      <h1 class="sos-title">#{{ sosId }}</h1>
+      <span
+        class="status-badge"
+        *ngIf="sosDetail"
+        [ngClass]="getStatusClass(sosDetail.status)"
+      >
+        {{ getStatusLabel(sosDetail.status) }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Request Details Card -->
+  <div class="request-details-card" *ngIf="sosDetail">
+    <h2 class="section-title">{{ "REQUEST_DETAILS" | translate }}</h2>
+
+    <div class="details-grid">
+      <!-- Column 1 -->
+      <div class="detail-row">
+        <div class="detail-item">
+          <label class="detail-label">{{ "SOS_ID" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.sosId }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "COUNTRY" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.country }}</span>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="detail-item">
+          <label class="detail-label">{{ "CORPORATE_NAME" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.corporateName }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "INCIDENT" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.incident }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+
+
+        <div class="detail-item">
+          <label class="detail-label">{{ "TRAVELER_NAME" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.travelerName }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "DATE" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.date }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "MOBILE_NUMBER" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.mobileNumber }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "CORPORATE" | translate }}</label>
+          <span class="detail-value">{{ sosDetail.corporate }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>{{ "LOADING" | translate }}...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!sosDetail && !loading">
+    <p>{{ "NO_SOS_DETAIL_FOUND" | translate }}</p>
+  </div>
+</div>

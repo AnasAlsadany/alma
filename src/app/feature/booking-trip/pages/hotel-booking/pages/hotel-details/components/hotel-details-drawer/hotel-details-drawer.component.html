@@ -1,0 +1,180 @@
+<app-drawer
+  [visible]="internalVisible()"
+  (visibleChange)="onDrawerVisibleChange($event)"
+  header="Room Details"
+  width=" 455px">
+
+  <div class="room-details-drawer-content">
+    <!-- Image Carousel -->
+    <div class="room-image-carousel">
+      <swiper-container
+        id="room-details-swiper"
+        slides-per-view="1"
+        space-between="0"
+        navigation="true"
+        loop="false"
+        class="room-swiper">
+        @for (image of roomImages(); track $index) {
+          <swiper-slide>
+            <div class="slide-image-wrapper">
+              <img [src]="image" [alt]="room().name + ' image ' + ($index + 1)" class="room-slide-image">
+            </div>
+          </swiper-slide>
+        }
+      </swiper-container>
+    </div>
+
+    <!-- Room Info and Features Container -->
+    <div class="room-info-features-container">
+      <!-- Room Type and Description -->
+      <div class="room-info-section">
+        <h3 class="room-type-title">{{ room().name }}</h3>
+        <p class="room-description">{{ roomDetails().description }}</p>
+      </div>
+
+      <!-- Room Features -->
+      <div class="room-features-section">
+      <div class="feature-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+          <path d="M6.6875 2V17.3125H12.5469V14.9688H9.03125V4.34375H19.6562V14.9688H16.1406V17.3125H22V2H6.6875Z" fill="#818181"/>
+          <path d="M14.3438 5.51562H18.4844V9.65625H14.3438V5.51562Z" fill="#818181"/>
+          <path d="M20.8281 19.6562H7.85938V18.4844H6.6875V22H7.85938V20.8281H20.8281V22H22V18.4844H20.8281V19.6562Z" fill="#818181"/>
+          <path d="M2 3.17188H3.17188V16.1406H2V17.3125H5.51562V16.1406H4.34375V3.17188H5.51562V2H2V3.17188Z" fill="#818181"/>
+        </svg>
+        <span class="feature-text">{{ roomDetails().size }}</span>
+      </div>
+      <div class="feature-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+          <path d="M11.6553 3.37939H12.3449V17.8622H11.6553V3.37939Z" fill="#818181"/>
+          <path d="M4.41406 17.8622H10.9658V3.37939H4.41406V17.8622ZM5.68268 15.3566L5.21441 14.8504L9.69717 10.7125L10.1654 11.2187L5.68268 15.3566ZM9.68751 5.89422L10.1751 6.38181L5.69234 10.8646L5.20475 10.377L9.68751 5.89422Z" fill="#818181"/>
+          <path d="M13.0342 17.8622H19.5859V3.37939H13.0342V17.8622ZM14.3028 15.3566L13.8345 14.8504L18.3173 10.7125L18.7856 11.2187L14.3028 15.3566ZM18.3076 5.89422L18.7952 6.38181L14.3125 10.8646L13.8249 10.377L18.3076 5.89422Z" fill="#818181"/>
+          <path d="M20.9652 2H3.03418V19.2414H20.9652V2ZM20.2756 18.2069C20.2756 18.2983 20.2392 18.3861 20.1746 18.4507C20.1099 18.5154 20.0222 18.5517 19.9307 18.5517H4.06866C3.97721 18.5517 3.8895 18.5154 3.82483 18.4507C3.76016 18.3861 3.72383 18.2983 3.72383 18.2069V3.03448C3.72383 2.94303 3.76016 2.85532 3.82483 2.79065C3.8895 2.72599 3.97721 2.68966 4.06866 2.68966H19.9307C20.0222 2.68966 20.1099 2.72599 20.1746 2.79065C20.2392 2.85532 20.2756 2.94303 20.2756 3.03448V18.2069Z" fill="#818181"/>
+          <path d="M2 21.3103H22V22H2V21.3103Z" fill="#818181"/>
+        </svg>
+        <span class="feature-text">{{ roomDetails().view }}</span>
+      </div>
+      <div class="feature-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+          <path d="M17.2734 11.5703C17.2734 10.9241 16.7477 10.3984 16.1016 10.3984H14.9297C14.2835 10.3984 13.7578 10.9241 13.7578 11.5703V15.6719H17.2734V11.5703Z" fill="#818181"/>
+          <path d="M4.38281 4.92969C4.38281 3.96055 5.17148 3.17188 6.14062 3.17188H7.3125C8.10445 3.17188 8.77562 3.69859 8.99469 4.42C7.69695 4.72086 6.72656 5.88555 6.72656 7.27344V7.85938H12.5859V7.27344C12.5859 5.84109 11.5525 4.64637 10.1922 4.39375C9.93957 3.03336 8.74469 2 7.3125 2H6.14062C4.52539 2 3.21094 3.31406 3.21094 4.92969V10.3984H4.38281V4.92969Z" fill="#818181"/>
+          <path d="M18.4453 16.8438H12.5859V15.0859H3.21094V16.8438C3.21094 18.377 4.05664 19.7161 5.30594 20.4198L4.55445 21.1713L5.38305 22L6.51566 20.8674C6.77352 20.9183 7.03992 20.9453 7.3125 20.9453H16.6875C16.9601 20.9453 17.2265 20.9183 17.4843 20.8674L18.617 22L19.4456 21.1714L18.6941 20.4199C19.9434 19.7161 20.7891 18.377 20.7891 16.8438V15.0859H18.4453V16.8438Z" fill="#818181"/>
+          <path d="M20.8281 11.5703H18.4453V13.9141H20.8281C21.4742 13.9141 22 13.3883 22 12.7422C22 12.0961 21.4742 11.5703 20.8281 11.5703Z" fill="#818181"/>
+          <path d="M12.5859 11.5703H3.17188C2.52578 11.5703 2 12.0961 2 12.7422C2 13.3883 2.52578 13.9141 3.17188 13.9141H12.5859V11.5703Z" fill="#818181"/>
+        </svg>
+        <span class="feature-text">{{ roomDetails().bathroom }}</span>
+      </div>
+      <div class="feature-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+          <path d="M4.08363 9.99999H6.16695C6.03863 9.99999 5.91777 9.94081 5.83863 9.83999C5.75945 9.73917 5.73195 9.60749 5.76281 9.48249L6.02199 8.44667C6.16117 7.88917 6.66031 7.5 7.23449 7.5H9.91698C10.6062 7.5 11.167 8.06081 11.167 8.74999V9.58331C11.167 9.81331 10.9803 9.99999 10.7503 9.99999H13.2503C13.0203 9.99999 12.8336 9.81331 12.8336 9.58331V8.74999C12.8336 8.06081 13.3944 7.5 14.0836 7.5H16.7661C17.3403 7.5 17.8394 7.88917 17.9786 8.44667L18.2378 9.48249C18.2695 9.60667 18.2411 9.73917 18.162 9.83999C18.0828 9.94081 17.962 9.99999 17.8336 9.99999H19.917C20.147 9.99999 20.3336 9.81331 20.3336 9.58331V7.08332C20.3336 5.935 19.3986 5 18.2503 5H5.75031C4.60199 5 3.66699 5.935 3.66699 7.08332V9.58331C3.66699 9.81331 3.85363 9.99999 4.08363 9.99999Z" fill="#818181"/>
+          <path d="M19.9166 10.8333H4.08332C2.935 10.8333 2 11.7683 2 12.9166V18.7499C2 18.9799 2.18668 19.1666 2.41668 19.1666C2.64668 19.1666 2.83336 18.9799 2.83336 18.7499V17.4999H21.1666V18.7499C21.1666 18.9799 21.3533 19.1666 21.5833 19.1666C21.8133 19.1666 22 18.9799 22 18.7499V12.9166C22 11.7683 21.065 10.8333 19.9166 10.8333ZM21.1666 16.6666H2.83332V15.8332H21.1666V16.6666H21.1666Z" fill="#818181"/>
+        </svg>
+        <span class="feature-text">{{ roomDetails().beds }}</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- Amenities Section -->
+    <div class="amenities-section">
+      <h4 class="amenities-title">Amenities</h4>
+
+      <!-- Popular Amenities -->
+      <div class="amenity-category">
+        <h5 class="category-title">POPULAR AMENITIES</h5>
+        <ul class="amenity-list">
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Jacuzzi</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Spa</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Swimming Pool</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Gym</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Basic Facilities -->
+      <div class="amenity-category">
+        <h5 class="category-title">BASIC FACILITIES</h5>
+        <ul class="amenity-list">
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Housekeeping</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Express check-in/check-out</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Free Wi-Fi</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Smoking Rooms</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- General Services -->
+      <div class="amenity-category">
+        <h5 class="category-title">GENERAL SERVICES</h5>
+        <ul class="amenity-list">
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Ticket/Tour Assistance</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Wake-up Call</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Multilingual Staff</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Concierge</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Transfer -->
+      <div class="amenity-category">
+        <h5 class="category-title">TRANSFER</h5>
+        <ul class="amenity-list">
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Paid Railway Transfer</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Paid Airport Transfer</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Food and Drinks -->
+      <div class="amenity-category">
+        <h5 class="category-title">FOOD AND DRINKS</h5>
+        <ul class="amenity-list">
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Dining Area</span>
+          </li>
+          <li class="amenity-item">
+            <span class="bullet">•</span>
+            <span>Restaurant</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</app-drawer>

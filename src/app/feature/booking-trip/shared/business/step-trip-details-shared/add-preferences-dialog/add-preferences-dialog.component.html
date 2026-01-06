@@ -1,0 +1,55 @@
+<div class>
+  <h5 class="mb-3 text-mid head-theme">{{ 'FLIGHT_BOOKING.ADD_PREFERENCES' |
+    translate }}</h5>
+
+  <p class="theme-text-main mb-4 small-text">
+    {{ 'FLIGHT_BOOKING.ADD_PREFERENCES_DESC' | translate }}
+  </p>
+
+  <form [formGroup]="preferencesForm" (ngSubmit)="onSavePreferences()">
+    <div class="mb-4">
+
+      <!-- Seat Preference Select -->
+      <app-select-input
+        [label]="'SEAT_PREFERENCES' | translate"
+        [placeholder]="'FLIGHT_BOOKING.SELECT_SEAT_PREFERENCE' | translate"
+        [options]="seatPreferenceOptions"
+        [errorMessage]="'FIELD_REQUIRED' | translate"
+        [showError]="preferencesForm.get('seatPreference')?.invalid && preferencesForm.get('seatPreference')?.touched || false"
+        formControlName="seatPreference"
+        [searchable]="true"
+        class="mb-2"></app-select-input>
+
+      <!-- Meal Preference Select -->
+      <app-select-input
+        [label]="'MEAL' | translate"
+        [placeholder]="'FLIGHT_BOOKING.SELECT_MEAL_PREFERENCE' | translate"
+        [options]="mealPreferenceOptions"
+        [errorMessage]="'FIELD_REQUIRED' | translate"
+        [showError]="preferencesForm.get('mealPreference')?.invalid && preferencesForm.get('mealPreference')?.touched || false"
+        formControlName="mealPreference"
+        [searchable]="true"></app-select-input>
+
+    </div>
+
+    <div class="d-flex gap-2 justify-content-center">
+      <div class="flex-fill">
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.CANCEL' | translate"
+          [variant]="'secondary'"
+          [customClass]="'w-100'"
+          (buttonClick)="onCancel()"
+          type="button"></app-custom-btn>
+      </div>
+
+      <div class="flex-fill">
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.SAVE' | translate"
+          [variant]="'primary'"
+          [customClass]="'w-100'"
+          (buttonClick)="onSavePreferences()"
+          [disabled]="preferencesForm.invalid"></app-custom-btn>
+      </div>
+    </div>
+  </form>
+</div>

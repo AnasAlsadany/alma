@@ -1,0 +1,97 @@
+<div class="add-employee-container mt-4">
+  <div class="form-sections">
+    <!-- Basic Details Section -->
+    <app-basic-details
+      #basicDetailsComponent
+      [initialData]="formData.basicDetails"
+      [isEditMode]="isEditMode"
+      (dataChange)="onBasicDetailsChange($event)"
+      (validityChange)="onSectionValidityChange('basicDetails', $event)"
+    ></app-basic-details>
+
+    <hr />
+    <!-- Identity Proof Section -->
+    <app-identity-proof
+      #identityProofComponent
+      [initialData]="formData.identityProof"
+      [isEditMode]="isEditMode"
+      [nationality]="formData.basicDetails.nationality"
+      (dataChange)="onIdentityProofChange($event)"
+      (validityChange)="onSectionValidityChange('identityProof', $event)"
+    ></app-identity-proof>
+
+    <hr />
+
+    <!-- Billing Details Section -->
+    <app-billing-details
+      #billingDetailsComponent
+      [initialData]="formData.billingDetails"
+      [isEditMode]="isEditMode"
+      (dataChange)="onBillingDetailsChange($event)"
+      (validityChange)="onSectionValidityChange('billingDetails', $event)"
+    ></app-billing-details>
+
+    <hr />
+
+    <!-- Policy Section -->
+    <app-policy
+      #policyComponent
+      [initialData]="formData.policy"
+      [isEditMode]="isEditMode"
+      (dataChange)="onPolicyChange($event)"
+      (validityChange)="onSectionValidityChange('policy', $event)"
+    ></app-policy>
+
+    <hr />
+
+    <!-- Approver Section -->
+    <app-approver
+      #approverComponent
+      [initialData]="formData.approver"
+      [isEditMode]="isEditMode"
+      (dataChange)="onApproverChange($event)"
+      (validityChange)="onSectionValidityChange('approver', $event)"
+    ></app-approver>
+
+    <hr />
+
+    <!-- Preferences Section -->
+    <app-preferences
+      #preferencesComponent
+      [initialData]="formData.preferences"
+      [isEditMode]="isEditMode"
+      (dataChange)="onPreferencesChange($event)"
+      (validityChange)="onSectionValidityChange('preferences', $event)"
+    ></app-preferences>
+
+    <hr />
+
+    <!-- Frequent Flyer Details Section -->
+    <app-frequent-flyer
+      #frequentFlyerComponent
+      [initialData]="formData.frequentFlyer"
+      [isEditMode]="isEditMode"
+      (dataChange)="onFrequentFlyerChange($event)"
+      (validityChange)="onSectionValidityChange('frequentFlyer', $event)"
+    ></app-frequent-flyer>
+
+    <hr />
+
+    <!-- Active Travel Visas Section -->
+    <app-visa
+      #visaComponent
+      [initialData]="formData.visa"
+      [isEditMode]="isEditMode"
+      (dataChange)="onVisaChange($event)"
+      (validityChange)="onSectionValidityChange('visa', $event)"
+    ></app-visa>
+  </div>
+
+  <!-- Password Popup -->
+  <app-password-popup
+    *ngIf="showPasswordPopup()"
+    (passwordSubmitted)="onPasswordSubmitted($event)"
+    (cancelled)="onPasswordCancelled()"
+  ></app-password-popup>
+
+</div>

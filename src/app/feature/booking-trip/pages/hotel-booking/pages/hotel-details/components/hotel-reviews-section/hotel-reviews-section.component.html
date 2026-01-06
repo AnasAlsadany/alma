@@ -1,0 +1,23 @@
+<h3 class="section-title">{{ 'HOTEL_DETAILS.RATING_AND_REVIEWS' | translate }}</h3>
+
+<div class="reviews-card">
+  <!-- Rating Header Box -->
+  <div class="rating-box">
+    <div class="score-box">{{ reviewsData().rating }}</div>
+    <div class="score-text">
+      <div class="verdict">{{ reviewsData().verdict }}</div>
+      <div class="count">{{ reviewsData().count }} verified reviews</div>
+    </div>
+  </div>
+
+  <!-- Review Items -->
+  <div class="reviews-list">
+    @for (review of reviewsData().items; track $index) {
+      <app-review-item [review]="review"></app-review-item>
+    }
+  </div>
+
+  <div class="text-center">
+    <a href="#" class="view-more">{{ 'HOTEL_DETAILS.VIEW_MORE' | translate }}</a>
+  </div>
+</div>

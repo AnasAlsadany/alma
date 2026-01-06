@@ -1,0 +1,141 @@
+/* Fare Summary Card */
+.fare-summary-container {
+  position: sticky;
+  top: 24px;
+}
+.approved-hint {
+  background: #E8F5E9;
+  color: #388E3C;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.action-buttons {
+  width: 100%;
+}
+app-custom-btn ::ng-deep .custom-btn {
+  width: 100%;
+}
+.fare-summary-card {
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--secondary-border-color);
+}
+
+.fare-summary-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  /* margin: 0 0 20px 0; */
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.fare-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fare-section {
+  display: flex;
+  flex-direction: column;
+  /* gap: 8px; */
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.fare-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.fare-item.discount {
+  color: #388E3C;
+}
+
+.fare-item.discount .item-name,
+.fare-item.discount .item-amount {
+  color: #388E3C;
+}
+
+.item-name {
+  color: var(--main-text);
+}
+
+.item-amount {
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.fare-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.total-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.total-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.accept-btn {
+  width: 100%;
+}
+
+.reject-btn {
+  width: 100%;
+  border: 1px solid var(--error-color);
+  color: #E33939;
+  background: transparent;
+}
+
+.reject-btn:hover {
+  background: #FFEBEE;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .fare-summary-card {
+    position: relative;
+    top: 0;
+  }
+}
+

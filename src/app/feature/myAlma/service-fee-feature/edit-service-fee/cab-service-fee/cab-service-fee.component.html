@@ -1,0 +1,385 @@
+<div class="flight-service-fee-container">
+  <!-- Page Header -->
+  <div class="haeder-content">
+    <app-page-head
+      [title]="
+        isEditMode
+          ? ('EDIT_CAB_SERVICE_FEE' | translate)
+          : ('CREATE_CAB_SERVICE_FEE' | translate)
+      "
+      [description]="'SET_UP_CAB_SERVICE_FEES_DESCRIPTION' | translate"
+    >
+    </app-page-head>
+    <div class="header-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [type]="'button'"
+        [variant]="'secondary'"
+        (click)="onCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="isEditMode ? ('UPDATE' | translate) : ('CREATE' | translate)"
+        [type]="'button'"
+        (click)="onSave()"
+        [variant]="'primary'"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <!-- Main Form -->
+  <form [formGroup]="cabServiceFeeForm" class="service-fee-form">
+    <!-- Display Service Fee Section -->
+    <div class="form-section">
+      <h3 class="section-title">{{ "DISPLAY_SERVICE_FEE" | translate }}</h3>
+      <div class="radio-group">
+        <label class="radio-option" *ngFor="let option of displayOptions">
+          <input
+            type="radio"
+            [value]="option.value"
+            formControlName="displayServiceFee"
+            [checked]="
+              cabServiceFeeForm.get('displayServiceFee')?.value ===
+              option.value
+            "
+          />
+          <span class="radio-label">{{ option.label | translate }}</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Cab Basic Details Section -->
+    <div class="form-section">
+      <h3 class="section-title">{{ "CAB_BASIC_DETAILS" | translate }}</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <app-select-input
+            [label]="'CITIES' | translate"
+            [options]="citiesOptions"
+            [required]="true"
+            formControlName="cities"
+            [showError]="isFieldInvalid('cities')"
+            [errorMessage]="getFieldError('cities')"
+            [customStyle]="true"
+          ></app-select-input>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+    <!-- Service Fee Section -->
+    <div class="form-section">
+      <h3 class="section-title">{{ "SERVICE_FEE" | translate }}</h3>
+
+      <!-- Fee Type Radio Buttons -->
+      <div class="radio-group">
+        <label class="radio-option">
+          <input
+            type="radio"
+            value="flat"
+            formControlName="feeType"
+            (change)="toggleFeeType('flat')"
+          />
+          <span class="radio-label">{{ "FLAT" | translate }}</span>
+        </label>
+        <label class="radio-option">
+          <input
+            type="radio"
+            value="range"
+            formControlName="feeType"
+            (change)="toggleFeeType('range')"
+          />
+          <span class="radio-label">{{ "RANGE" | translate }}</span>
+        </label>
+      </div>
+
+      <!-- Flat Fee -->
+      <div *ngIf="cabServiceFeeForm.get('feeType')?.value === 'flat'">
+        <div class="form-field-currency col-lg-3">
+          <app-input-text
+            [label]="'AMOUNT' | translate"
+            [type]="'text'"
+            [required]="true"
+            formControlName="serviceFeeAmount"
+            [showError]="isFieldInvalid('serviceFeeAmount')"
+            [errorMessage]="getFieldError('serviceFeeAmount')"
+          ></app-input-text>
+          <div class="currency-toggle">
+            <button
+              type="button"
+              class="currency-btn"
+              [class.active]="
+                cabServiceFeeForm.get('serviceFeeCurrency')?.value === 'SAR'
+              "
+              (click)="toggleCurrencyType('serviceFeeCurrency', 'SAR')"
+            >
+              SAR
+            </button>
+            <button
+              type="button"
+              class="currency-btn"
+              [class.active]="
+                cabServiceFeeForm.get('serviceFeeCurrency')?.value === '%'
+              "
+              (click)="toggleCurrencyType('serviceFeeCurrency', '%')"
+            >
+              %
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Range Fee -->
+      <div
+        *ngIf="cabServiceFeeForm.get('feeType')?.value === 'range'"
+        class="range-fee-section"
+      >
+        <div formArrayName="serviceFeeRanges" class="range-list">
+          <div
+            *ngFor="let range of serviceFeeRanges.controls; let i = index"
+            [formGroupName]="i"
+            class="range-item"
+          >
+            <div class="form-field">
+              <app-input-text
+                [label]="'RANGE' | translate"
+                [type]="'text'"
+                [required]="true"
+                formControlName="range"
+                [showError]="isFieldInvalid('range')"
+                [errorMessage]="getFieldError('range')"
+              ></app-input-text>
+            </div>
+            <div class="form-field-currency">
+              <app-input-text
+                [label]="'AMOUNT' | translate"
+                [type]="'text'"
+                [required]="true"
+                formControlName="amount"
+                [showError]="isFieldInvalid('amount')"
+                [errorMessage]="getFieldError('amount')"
+              ></app-input-text>
+              <div class="currency-toggle">
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="range.get('currency')?.value === 'SAR'"
+                  (click)="range.patchValue({ currency: 'SAR' })"
+                >
+                  SAR
+                </button>
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="range.get('currency')?.value === '%'"
+                  (click)="range.patchValue({ currency: '%' })"
+                >
+                  %
+                </button>
+              </div>
+            </div>
+
+            <div class="range-actions">
+              <button
+                type="button"
+                class="action-btn delete-btn"
+                (click)="removeServiceFeeRange(i)"
+                *ngIf="serviceFeeRanges.length > 1"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+              <button
+                type="button"
+                class="action-btn add-btn"
+                (click)="addServiceFeeRange()"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+    <!-- Booking Fee Section -->
+    <div class="form-row">
+      <div class="form-field">
+        <h3 class="section-title">{{ "BOOKING_FEE" | translate }}</h3>
+        <div>
+          <div class="form-field-currency">
+            <app-input-text
+              [label]="'AMOUNT' | translate"
+              [type]="'text'"
+              [required]="true"
+              formControlName="bookingFeeAmount"
+              [showError]="isFieldInvalid('bookingFeeAmount')"
+              [errorMessage]="getFieldError('bookingFeeAmount')"
+            ></app-input-text>
+            <div class="currency-toggle">
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  cabServiceFeeForm.get('bookingFeeCurrency')?.value ===
+                  'SAR'
+                "
+                (click)="toggleCurrencyType('bookingFeeCurrency', 'SAR')"
+              >
+                SAR
+              </button>
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  cabServiceFeeForm.get('bookingFeeCurrency')?.value === '%'
+                "
+                (click)="toggleCurrencyType('bookingFeeCurrency', '%')"
+              >
+                %
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-field">
+        <h3 class="section-title">{{ "CANCELLATION_FEE" | translate }}</h3>
+        <div>
+          <div class="form-field-currency">
+            <app-input-text
+              [label]="'AMOUNT' | translate"
+              [type]="'text'"
+              [required]="true"
+              formControlName="cancellationFeeAmount"
+              [showError]="isFieldInvalid('cancellationFeeAmount')"
+              [errorMessage]="getFieldError('cancellationFeeAmount')"
+            ></app-input-text>
+            <div class="currency-toggle">
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  cabServiceFeeForm.get('cancellationFeeCurrency')?.value ===
+                  'SAR'
+                "
+                (click)="toggleCurrencyType('cancellationFeeCurrency', 'SAR')"
+              >
+                SAR
+              </button>
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  cabServiceFeeForm.get('cancellationFeeCurrency')?.value ===
+                  '%'
+                "
+                (click)="toggleCurrencyType('cancellationFeeCurrency', '%')"
+              >
+                %
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Add Exception Button - Show when no exceptions exist -->
+    <div class="form-section" *ngIf="exceptions.length === 0">
+      <div class="add-exception-link">
+        <a href="#" (click)="addException(); $event.preventDefault()">
+          {{ "ADD_EXCEPTION" | translate }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Exception Rules Section -->
+    <div
+      formArrayName="exceptions"
+      class="exceptions-section"
+      *ngIf="exceptions && exceptions.length > 0">
+      <div
+        *ngFor="let exception of exceptions.controls; let i = index"
+        [formGroupName]="i"
+        class="exception-item"
+      >
+        <h4 class="exception-title">
+          {{ "EXCEPTION_RULE" | translate }} {{ i + 1 }}
+        </h4>
+
+        <!-- Exception Basic Details -->
+        <div class="form-section">
+          <h3 class="section-title">
+            {{ "CAB_BASIC_DETAILS" | translate }}
+          </h3>
+          <div class="form-row">
+            <div class="form-field">
+              <app-select-input
+                [label]="'CITIES' | translate"
+                [options]="citiesOptions"
+                [required]="true"
+                formControlName="cities"
+                [customStyle]="true"
+              ></app-select-input>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exception Service Fee -->
+        <div class="form-section">
+          <h3 class="section-title">{{ "SERVICE_FEE" | translate }}</h3>
+          <div class="form-row">
+            <div class="form-field-currency ">
+              <app-input-text
+                [label]="'AMOUNT' | translate"
+                [type]="'text'"
+                [required]="true"
+                formControlName="serviceFeeAmount"
+              ></app-input-text>
+              <div class="currency-toggle">
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="
+                    exception.get('serviceFeeCurrency')?.value === 'SAR'
+                  "
+                  (click)="exception.patchValue({ serviceFeeCurrency: 'SAR' })"
+                >
+                  SAR
+                </button>
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="
+                    exception.get('serviceFeeCurrency')?.value === '%'
+                  "
+                  (click)="exception.patchValue({ serviceFeeCurrency: '%' })"
+                >
+                  %
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Remove Exception Button -->
+        <div class="exception-actions">
+          <button
+            type="button"
+            class="remove-exception-btn"
+            (click)="removeException(i)"
+          >
+            {{ "REMOVE_EXCEPTION" | translate }}
+          </button>
+        </div>
+
+        <!-- Add Exception Button - Show only on last item -->
+        <div class="add-exception-link" *ngIf="i === exceptions.length - 1">
+          <a href="#" (click)="addException(); $event.preventDefault()">
+            {{ "ADD_EXCEPTION" | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

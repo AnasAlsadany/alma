@@ -1,0 +1,21 @@
+.app-banner {
+  background-color: #f1f6fd;
+}
+
+.icon-wrapper {
+  width: 88px;
+  height: 88px;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.app-icon {
+  width: 100px;;
+  height: auto;
+}
+
+.store-btn {
+  width: 140px;
+  height: auto;
+  cursor: pointer;
+}

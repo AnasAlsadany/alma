@@ -1,0 +1,122 @@
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-label {
+  font-size: 14px;
+  color: var(--main-text, #111827);
+  font-weight: 400;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.toggle-switch {
+  position: relative;
+  background-color: var(--secondary-border-color, #d1d5db);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.toggle-switch.checked {
+  background-color: var(--user-theme-color, #e96608);
+}
+
+.toggle-switch.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-slider {
+  background-color: var(--primary-bg, #ffffff);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Size variations */
+.toggle-switch.toggle-small {
+  width: 32px;
+  height: 18px;
+}
+
+.toggle-switch.toggle-small .toggle-slider {
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+}
+
+.toggle-switch.toggle-small.checked .toggle-slider {
+  transform: translateX(14px);
+}
+
+.toggle-switch.toggle-medium {
+  width: 44px;
+  height: 24px;
+}
+
+.toggle-switch.toggle-medium .toggle-slider {
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+}
+
+.toggle-switch.toggle-medium.checked .toggle-slider {
+  transform: translateX(20px);
+}
+
+.toggle-switch.toggle-large {
+  width: 56px;
+  height: 30px;
+}
+
+.toggle-switch.toggle-large .toggle-slider {
+  width: 26px;
+  height: 26px;
+  margin: 2px;
+}
+
+.toggle-switch.toggle-large.checked .toggle-slider {
+  transform: translateX(26px);
+}
+
+/* Focus styles */
+.toggle-input:focus + .toggle-switch {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Hover effects */
+.toggle-wrapper:hover:not(.disabled) .toggle-switch:not(.checked) {
+  background-color: var(--secondary-hover-bg, #cbd5e1);
+}
+
+/* .toggle-wrapper:hover:not(.disabled) .toggle-switch.checked {
+  background-color: var(--user-theme-hover, #2563eb);
+} */
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .toggle-container {
+    gap: 8px;
+  }
+
+  .toggle-label {
+    font-size: 13px;
+  }
+}

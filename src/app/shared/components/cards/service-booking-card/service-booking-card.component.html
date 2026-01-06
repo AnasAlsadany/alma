@@ -1,0 +1,1301 @@
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass" *ngIf="getTitleKey()">
+    <h3>{{ getTitleKey() | translate }}</h3>
+  </div>
+
+  <!-- Flight Booking -->
+  <div class="flight-details" *ngIf="serviceType === 'flight'">
+    <span class="corporate-tag" *ngIf="showCorporateTag"> corporate </span>
+
+    <div class="sec-section">
+      <div class="airline-info">
+
+        @if (tripimage) {
+        <div class="airline-logo">
+          <img [src]="tripimage" alt="Airline Logo" />
+        </div>
+
+        }@else {
+        <div class="airline-logo">
+          <i class="fas fa-plane"></i>
+        </div>
+        }
+
+        <div class="d-flex flex-column">
+          <span class="airline-name">{{
+            booking.details?.airline || booking.supplier_name
+            }}</span>
+          <span class="flight-number">{{
+            booking.details?.flight_number
+            }}</span>
+        </div>
+      </div>
+      <div class="flight-route">
+        <div class="departure-info">
+          <div class="date-time">
+            {{ booking.details?.departure_date }}
+          </div>
+          <div class="airport-code">
+            {{ booking.details?.from }}
+          </div>
+        </div>
+
+        <div class="flight-arrow">
+          <span class="stops">{{ booking.details?.stops }}</span>
+
+          <svg
+            width="81"
+            height="15"
+            viewBox="0 0 81 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M80.7071 8.07039C81.0976 7.67986 81.0976 7.0467 80.7071 6.65617L74.3431 0.292213C73.9526 -0.0983109 73.3195 -0.0983109 72.9289 0.292213C72.5384 0.682738 72.5384 1.3159 72.9289 1.70643L78.5858 7.36328L72.9289 13.0201C72.5384 13.4107 72.5384 14.0438 72.9289 14.4343C73.3195 14.8249 73.9526 14.8249 74.3431 14.4343L80.7071 8.07039ZM0 7.36328V8.36328H80V7.36328V6.36328H0V7.36328Z"
+              fill="#EF4137" />
+          </svg>
+
+          <span class="duration">{{ booking.details?.duration }}</span>
+        </div>
+
+        <div class="arrival-info">
+          <div class="date-time">
+            {{ booking.details?.direction === 'return' ?
+            booking.details?.departure_date : booking.details?.return_date }}
+          </div>
+          <div class="airport-code">
+            {{ booking.details?.to }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flight-info-grid mt-3">
+      <div
+        class="info-item"
+        *ngIf="booking.service_reference">
+        <span class="label">{{ "PNR_NUMBER" | translate }}:</span>
+        <span class="value">{{ booking.service_reference }}</span>
+      </div>
+      <div class="info-item" *ngIf="booking.details?.aircraft_type">
+        <span class="label">{{ "AIRCRAFT_TYPE" | translate }}:</span>
+        <span class="value">{{ booking.details?.aircraft_type }}</span>
+      </div>
+      <div class="info-item" *ngIf="booking.details?.fare_class">
+        <span class="label">{{ "CLASS" | translate }}:</span>
+        <span class="value">{{ booking.details?.fare_class }}</span>
+      </div>
+      <div class="info-item" *ngIf="booking.details?.cabin_class">
+        <span class="label d-flex flex-row gap-1 align-items-center">
+          <span><svg
+              width="18"
+              height="16"
+              viewBox="0 0 18 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M0.585938 3.58662H16.5849V12.6317C16.5849 13.711 15.71 14.5859 14.6307 14.5859H2.54017C1.46087 14.5859 0.585938 13.711 0.585938 12.6317V3.58662ZM0.585938 3.58662C0.585938 6.48204 3.32037 8.89764 6.95798 9.46159M10.2139 9.46159C13.8515 8.89764 16.5859 6.48152 16.5859 3.5861M11.5861 3.58575H5.58648V2.09844C5.58648 1.26311 6.26365 0.585938 7.09898 0.585938H10.0736C10.9089 0.585938 11.5861 1.26311 11.5861 2.09844V3.58575ZM10.2136 7.95891V9.58636C10.2136 10.4852 9.485 11.2138 8.58614 11.2138C7.68728 11.2138 6.95869 10.4852 6.95869 9.58636V7.95891H10.2136Z"
+                stroke="#003049"
+                stroke-width="1.17187"
+                stroke-miterlimit="10"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+          {{ "CABINBAG_INCLUDED" | translate }}:</span>
+        <span class="value">
+          {{
+          booking.details?.baggage
+          ? ("CHECK_IN_BAGGAGE_INCLUDED" | translate)
+          : ("CHECK_IN_BAGGAGE_NOT_INCLUDED" | translate)
+          }}</span>
+      </div>
+
+      <div class="info-item" *ngIf="booking.details?.last_ticket_date">
+        <span class="label">{{ "LAST_TICKET_DATE_UTC" | translate }}:</span>
+        <span class="value">{{ booking.details?.last_ticket_date }}</span>
+      </div>
+
+      <div class="info-item d-flex flex-column gap-1 align-items-center">
+        <span
+          class="policy-badge"
+          [class.refundable]="booking.is_refundable"
+          [class.non-refundable]="!booking.is_refundable">
+          <i class="fas fa-circle"></i>
+          {{
+          booking.is_refundable
+          ? ("REFUNDABLE" | translate)
+          : ("NON_REFUNDABLE" | translate)
+          }}
+        </span>
+        <span
+          class="policy-badge d-flex flex-row gap-1 align-items-center"
+          [class.in-policy]="booking.details?.policy_status?.in_policy">
+          <span *ngIf="booking.details?.policy_status?.in_policy">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6" cy="6" r="6" fill="#00B652" />
+              <g clip-path="url(#clip0_18565_215296)">
+                <path
+                  d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                  fill="white" />
+              </g>
+              <defs>
+                <clippath id="clip0_18565_215296">
+                  <rect
+                    width="7.2"
+                    height="7.2"
+                    fill="white"
+                    transform="translate(2.40039 2.39844)" />
+                </clippath>
+              </defs>
+            </svg>
+          </span>
+          <span *ngIf="!booking.details?.policy_status?.in_policy">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+              <g clip-path="url(#clip0_18565_215296)">
+                <path
+                  d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                  fill="white" />
+              </g>
+              <defs>
+                <clippath id="clip0_18565_215296">
+                  <rect
+                    width="7.2"
+                    height="7.2"
+                    fill="white"
+                    transform="translate(2.40039 2.39844)" />
+                </clippath>
+              </defs>
+            </svg>
+          </span>
+          {{
+          booking.details?.policy_status?.in_policy
+          ? ("IN_POLICY" | translate)
+          : ("NOT_IN_POLICY" | translate)
+          }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hotel Booking -->
+  <div class="hotel-details" *ngIf="serviceType === 'hotel'">
+    <div class="hotel-info">
+      <div class="hotel-image-placeholder">
+        <i class="fas fa-hotel"></i>
+      </div>
+      <div class="d-flex flex-column gap-0">
+        <div class="hotel-name">{{ booking.details?.hotel_name }}</div>
+        <div class="hotel-location d-flex flex-row gap-1 align-items-center">
+          <span><svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.3441 3.90052C12.3591 1.83552 10.3291 0.530524 8.04406 0.500524C5.75406 0.470524 3.72406 1.73052 2.70406 3.80052C1.64406 5.94552 1.89406 8.43052 3.36406 10.2955L7.15906 15.1155C7.35406 15.3605 7.64406 15.5005 7.95406 15.5005C8.26406 15.5005 8.55406 15.3605 8.74906 15.1155L12.6441 10.1655C14.0591 8.36552 14.3241 5.97052 13.3441 3.90552V3.90052ZM11.8641 9.54552L7.94906 14.4955L4.15406 9.67552C2.92906 8.12052 2.71906 6.03552 3.60406 4.24552C4.45406 2.52552 6.07906 1.50552 7.95906 1.50552H8.03406C9.96406 1.53552 11.6141 2.59052 12.4441 4.33552C13.2741 6.08052 13.0591 8.02552 11.8641 9.54552Z"
+                fill="#EF4137" />
+              <path
+                d="M7.95461 3.57812C6.44961 3.57812 5.22461 4.80313 5.22461 6.30813C5.22461 7.81313 6.44961 9.03813 7.95461 9.03813C9.45961 9.03813 10.6846 7.81313 10.6846 6.30813C10.6846 4.80313 9.45961 3.57812 7.95461 3.57812ZM7.95461 8.03313C6.99961 8.03313 6.22461 7.25813 6.22461 6.30313C6.22461 5.34813 6.99961 4.57313 7.95461 4.57313C8.90961 4.57313 9.68461 5.34813 9.68461 6.30313C9.68461 7.25813 8.90961 8.03313 7.95461 8.03313Z"
+                fill="#EF4137" />
+            </svg>
+          </span>
+          {{ booking.details?.location }}
+        </div>
+      </div>
+    </div>
+    <div class="hotel-details-content">
+      <div class="flight-info-grid mt-3">
+        <div
+          class="info-item"
+          *ngIf="booking.details?.bed_type"
+          style="border-left: none">
+          <span class="label">{{ "bed_type" | translate }}:</span>
+          <span class="value">{{ booking.details?.bed_type }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.room_type">
+          <span class="label">{{ "ROOM_TYPE" | translate }}:</span>
+          <span class="value">{{ booking.details?.room_type }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.check_in">
+          <span class="label">{{ "CHECK_IN" | translate }}:</span>
+          <span class="value">{{ booking.details?.check_in }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.check_out">
+          <span class="label">{{ "CHECK_OUT" | translate }}:</span>
+          <span class="value">{{ booking.details?.check_out }}</span>
+        </div>
+
+        <div class="info-item d-flex flex-column gap-1 align-items-center">
+          <span
+            class="policy-badge"
+            [class.refundable]="booking.is_refundable"
+            [class.non-refundable]="!booking.is_refundable">
+            <i class="fas fa-circle"></i>
+            {{
+            booking.is_refundable
+            ? ("REFUNDABLE" | translate)
+            : ("NON_REFUNDABLE" | translate)
+            }}
+          </span>
+          <span
+            class="policy-badge d-flex flex-row gap-1 align-items-center"
+            [class.in-policy]="booking.details?.policy_status?.in_policy">
+            <span *ngIf="booking.details?.policy_status?.in_policy">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="6" cy="6" r="6" fill="#00B652" />
+                <g clip-path="url(#clip0_18565_215296)">
+                  <path
+                    d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                    fill="white" />
+                </g>
+                <defs>
+                  <clippath id="clip0_18565_215296">
+                    <rect
+                      width="7.2"
+                      height="7.2"
+                      fill="white"
+                      transform="translate(2.40039 2.39844)" />
+                  </clippath>
+                </defs>
+              </svg>
+            </span>
+            <span *ngIf="!booking.details?.policy_status?.in_policy">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+                <g clip-path="url(#clip0_18565_215296)">
+                  <path
+                    d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                    fill="white" />
+                </g>
+                <defs>
+                  <clippath id="clip0_18565_215296">
+                    <rect
+                      width="7.2"
+                      height="7.2"
+                      fill="white"
+                      transform="translate(2.40039 2.39844)" />
+                  </clippath>
+                </defs>
+              </svg>
+            </span>
+            {{
+            booking.details?.policy_status?.in_policy
+            ? ("IN_POLICY" | translate)
+            : ("NOT_IN_POLICY" | translate)
+            }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Car Rental Booking -->
+  <div class="rental-car-details" *ngIf="serviceType === 'car_rental'">
+    <div class="car-info">
+      <div class="car-image-placeholder">
+        <i class="fas fa-car"></i>
+      </div>
+      <div class="car-details">
+        <div class="car-type">{{ booking.details?.car_model }}</div>
+        <div class="car-route d-flex flex-row gap-1 align-items-center">
+          {{ booking.details?.pickup_location }}
+          <span> <i class="fas fa-arrow-right"></i></span>
+          <span *ngIf="booking.details?.dropoff_location">
+            {{ booking.details?.dropoff_location }}
+          </span>
+        </div>
+        <div class="car-date d-flex flex-row gap-4 align-items-center">
+          <div class="date d-flex flex-row gap-1 align-items-center">
+            <div class="car-date-icon">
+              <i class="fas fa-calendar"></i>
+            </div>
+            <span class="car-date">
+              {{ booking.details?.pickup_date }}
+            </span>
+          </div>
+          <div class="time d-flex flex-row gap-1 align-items-center">
+            <div class="car-time-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <span class="car-time">
+              {{ booking.details?.pickup_time }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="info-item d-flex flex-column gap-1 align-items-center p-0"
+      style="border-left: none">
+      <span
+        class="policy-badge p-0"
+        [class.refundable]="booking.is_refundable"
+        [class.non-refundable]="!booking.is_refundable">
+        <i class="fas fa-circle"></i>
+        {{
+        booking.is_refundable
+        ? ("REFUNDABLE" | translate)
+        : ("NON_REFUNDABLE" | translate)
+        }}
+      </span>
+      <span
+        class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+        [class.in-policy]="booking.details?.policy_status?.in_policy"
+        [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+        <span *ngIf="booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#00B652" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        <span *ngIf="!booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        {{
+        booking.details?.policy_status?.in_policy
+        ? ("IN_POLICY" | translate)
+        : ("NOT_IN_POLICY" | translate)
+        }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Train Booking -->
+  <div class="hotel-details" *ngIf="serviceType === 'train'">
+    <div class="hotel-info">
+      <div class="hotel-image-placeholder">
+        <i class="fas fa-train"></i>
+      </div>
+      <div class="d-flex flex-column gap-0">
+        <div class="hotel-name">{{ booking.details?.train_model }}</div>
+        <div class="car-route d-flex flex-row gap-1 align-items-center">
+          {{ booking.details?.pickup_location }}
+          <span> <i class="fas fa-arrow-right"></i></span>
+          <span *ngIf="booking.details?.dropoff_location">
+            {{ booking.details?.dropoff_location }}
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="hotel-details-content">
+      <div class="flight-info-grid mt-3">
+        <div
+          class="info-item"
+          *ngIf="booking.details?.class"
+          style="border-left: none">
+          <span class="label">{{ "class" | translate }}:</span>
+          <span class="value">{{ booking.details?.class }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.cabin_class">
+          <span class="label d-flex flex-row gap-1 align-items-center">
+            <span><svg
+                width="18"
+                height="16"
+                viewBox="0 0 18 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0.585938 3.58662H16.5849V12.6317C16.5849 13.711 15.71 14.5859 14.6307 14.5859H2.54017C1.46087 14.5859 0.585938 13.711 0.585938 12.6317V3.58662ZM0.585938 3.58662C0.585938 6.48204 3.32037 8.89764 6.95798 9.46159M10.2139 9.46159C13.8515 8.89764 16.5859 6.48152 16.5859 3.5861M11.5861 3.58575H5.58648V2.09844C5.58648 1.26311 6.26365 0.585938 7.09898 0.585938H10.0736C10.9089 0.585938 11.5861 1.26311 11.5861 2.09844V3.58575ZM10.2136 7.95891V9.58636C10.2136 10.4852 9.485 11.2138 8.58614 11.2138C7.68728 11.2138 6.95869 10.4852 6.95869 9.58636V7.95891H10.2136Z"
+                  stroke="#003049"
+                  stroke-width="1.17187"
+                  stroke-miterlimit="10"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            {{ "CABINBAG_INCLUDED" | translate }}:</span>
+          <span class="value">
+            {{
+            booking.details?.baggage
+            ? ("CHECK_IN_BAGGAGE_INCLUDED" | translate)
+            : ("CHECK_IN_BAGGAGE_NOT_INCLUDED" | translate)
+            }}</span>
+        </div>
+
+        <div class="info-item" *ngIf="booking.details?.passengers">
+          <span class="label">{{ "LAST_TICKET_DATE_UTC" | translate }}:</span>
+          <span class="value">{{ booking.details?.last_ticket_date }}</span>
+        </div>
+
+        <div class="info-item d-flex flex-column gap-1 align-items-center">
+          <span
+            class="policy-badge"
+            [class.refundable]="booking.is_refundable"
+            [class.non-refundable]="!booking.is_refundable">
+            <i class="fas fa-circle"></i>
+            {{
+            booking.is_refundable
+            ? ("REFUNDABLE" | translate)
+            : ("NON_REFUNDABLE" | translate)
+            }}
+          </span>
+          <span
+            class="policy-badge d-flex flex-row gap-1 align-items-center"
+            [class.in-policy]="booking.details?.policy_status?.in_policy">
+            <span *ngIf="booking.details?.policy_status?.in_policy">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="6" cy="6" r="6" fill="#00B652" />
+                <g clip-path="url(#clip0_18565_215296)">
+                  <path
+                    d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                    fill="white" />
+                </g>
+                <defs>
+                  <clippath id="clip0_18565_215296">
+                    <rect
+                      width="7.2"
+                      height="7.2"
+                      fill="white"
+                      transform="translate(2.40039 2.39844)" />
+                  </clippath>
+                </defs>
+              </svg>
+            </span>
+            <span *ngIf="!booking.details?.policy_status?.in_policy">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+                <g clip-path="url(#clip0_18565_215296)">
+                  <path
+                    d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                    fill="white" />
+                </g>
+                <defs>
+                  <clippath id="clip0_18565_215296">
+                    <rect
+                      width="7.2"
+                      height="7.2"
+                      fill="white"
+                      transform="translate(2.40039 2.39844)" />
+                  </clippath>
+                </defs>
+              </svg>
+            </span>
+            {{
+            booking.details?.policy_status?.in_policy
+            ? ("IN_POLICY" | translate)
+            : ("NOT_IN_POLICY" | translate)
+            }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cruise Booking -->
+  <div
+    class="rental-car-details d-flex flex-column"
+    *ngIf="serviceType === 'cruise'">
+    <div class="d-flex flex-row justify-content-between">
+      <div class="car-info">
+        <div class="car-image-placeholder">
+          <i class="fas fa-ship"></i>
+        </div>
+        <div class="car-details gap-1">
+          <div class="car-type">{{ booking.details?.ship_name }}</div>
+          <div class="car-route d-flex flex-row gap-0 align-items-center">
+            <span>
+              <svg
+                width="18"
+                height="17"
+                viewBox="0 0 18 17"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7.89975 6.46875L2.08203 9.03299L3.65722 16.2129L5.1118 14.8608L8.2937 15.7L10.021 16.2129L11.4756 15.327L13.8393 14.6743L15.5666 9.73233L14.6575 8.79988L11.2938 7.49445L7.89975 6.46875Z"
+                  fill="#E9ECEE" />
+                <rect
+                  x="6.92969"
+                  y="0.875"
+                  width="3.63646"
+                  height="1.8649"
+                  fill="#EF4137" />
+                <path
+                  d="M17.3695 15.0784C17.2684 14.9437 17.1194 14.8556 16.955 14.8336C16.7907 14.8116 16.6246 14.8575 16.4932 14.961C15.9119 15.4194 15.1232 15.5015 14.4607 15.222C15.3213 13.5994 15.9238 11.8602 16.2213 10.0319C16.2978 9.57572 16.2152 9.10643 15.9878 8.70653C15.7605 8.30663 15.403 8.00169 14.9782 7.84529L13.7494 7.3959V4.97014C13.7476 4.53044 13.5998 4.1045 13.3303 3.76257C13.0608 3.42064 12.6857 3.18315 12.2669 3.08927L11.2493 2.86618V1.92318C11.2493 0.862866 10.4081 0 9.37428 0H8.12425C7.09048 0 6.2492 0.862866 6.2492 1.92318V2.86618L5.23105 3.08991C4.81231 3.18381 4.43729 3.42133 4.16788 3.76327C3.89847 4.10521 3.75076 4.53114 3.74914 4.97078V7.39655L2.51786 7.84721C2.09407 8.00375 1.73748 8.30822 1.51054 8.70729C1.2836 9.10637 1.20078 9.57461 1.27658 10.03C1.57471 11.8609 2.1766 13.6001 3.03787 15.2232C2.37473 15.5034 1.58596 15.42 1.00532 14.9623C0.940274 14.9111 0.866018 14.8734 0.786794 14.8516C0.70757 14.8298 0.624928 14.8242 0.543588 14.8351C0.462247 14.846 0.383801 14.8732 0.312728 14.9153C0.241655 14.9573 0.179347 15.0132 0.129361 15.08C0.0284104 15.2147 -0.0162196 15.3851 0.00528903 15.5536C0.0267977 15.722 0.112683 15.8749 0.244051 15.9784C0.825316 16.4374 1.53721 16.6663 2.25035 16.6663C2.9635 16.6663 3.67476 16.4374 4.25603 15.9784C4.61463 15.7016 5.05129 15.5519 5.50012 15.5519C5.94895 15.5519 6.38561 15.7016 6.74422 15.9784C7.90612 16.8964 9.59366 16.8958 10.7556 15.9784C11.4768 15.4091 12.5225 15.4098 13.2438 15.9784C14.4044 16.8951 16.0926 16.8964 17.2557 15.9784C17.3872 15.8749 17.4731 15.722 17.4947 15.5535C17.5162 15.3849 17.4717 15.2145 17.3707 15.0796L17.3695 15.0784ZM8.12363 1.28212H9.37366C9.71867 1.28212 9.99867 1.56995 9.99867 1.92318V2.64565C9.16828 2.54372 8.329 2.54372 7.49861 2.64565V1.92318C7.49861 1.56995 7.77862 1.28212 8.12363 1.28212ZM4.99855 4.97014C4.99855 4.66948 5.20668 4.406 5.49231 4.34318L6.78547 4.05919C8.0792 3.77328 9.41746 3.77328 10.7112 4.05919L12.0037 4.34254C12.29 4.406 12.4981 4.66948 12.4981 4.97014V6.93819L9.82679 5.96057C9.12913 5.70667 8.36753 5.70667 7.66987 5.96057L4.99855 6.93819V4.97014ZM4.12165 14.586C3.3294 13.0984 2.78402 11.4859 2.50786 9.81462C2.48116 9.65595 2.50974 9.4927 2.58858 9.35347C2.66743 9.21423 2.79152 9.10788 2.93912 9.05304L8.08925 7.16833C8.1005 7.16448 8.11175 7.1632 8.123 7.15935V15.288C7.89966 15.217 7.69022 15.1064 7.50424 14.961C6.53734 14.1988 5.21043 14.0796 4.12102 14.5867L4.12165 14.586ZM9.99242 14.961C9.80656 15.1064 9.59707 15.2169 9.37366 15.2873V7.15935C9.38491 7.1632 9.39616 7.16448 9.40741 7.16833L14.555 9.05176C14.8613 9.16523 15.0438 9.4864 14.9882 9.81783C14.7124 11.4881 14.1672 13.0996 13.375 14.586C12.2862 14.0796 10.9593 14.1982 9.99242 14.961Z"
+                  fill="#818181" />
+              </svg>
+            </span>
+            {{ booking.details?.trip_type }}
+          </div>
+          <div class="car-date d-flex flex-row gap-1 align-items-center">
+            <div class="date d-flex flex-row gap-1 align-items-center">
+              <span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M13.3441 3.90052C12.3591 1.83552 10.3291 0.530524 8.04406 0.500524C5.75406 0.470524 3.72406 1.73052 2.70406 3.80052C1.64406 5.94552 1.89406 8.43052 3.36406 10.2955L7.15906 15.1155C7.35406 15.3605 7.64406 15.5005 7.95406 15.5005C8.26406 15.5005 8.55406 15.3605 8.74906 15.1155L12.6441 10.1655C14.0591 8.36552 14.3241 5.97052 13.3441 3.90552V3.90052ZM11.8641 9.54552L7.94906 14.4955L4.15406 9.67552C2.92906 8.12052 2.71906 6.03552 3.60406 4.24552C4.45406 2.52552 6.07906 1.50552 7.95906 1.50552H8.03406C9.96406 1.53552 11.6141 2.59052 12.4441 4.33552C13.2741 6.08052 13.0591 8.02552 11.8641 9.54552Z"
+                    fill="#EF4137" />
+                  <path
+                    d="M7.95461 3.57812C6.44961 3.57812 5.22461 4.80313 5.22461 6.30813C5.22461 7.81313 6.44961 9.03813 7.95461 9.03813C9.45961 9.03813 10.6846 7.81313 10.6846 6.30813C10.6846 4.80313 9.45961 3.57812 7.95461 3.57812ZM7.95461 8.03313C6.99961 8.03313 6.22461 7.25813 6.22461 6.30313C6.22461 5.34813 6.99961 4.57313 7.95461 4.57313C8.90961 4.57313 9.68461 5.34813 9.68461 6.30313C9.68461 7.25813 8.90961 8.03313 7.95461 8.03313Z"
+                    fill="#EF4137" />
+                </svg>
+              </span>
+              <span class="car-date">
+                {{ booking.details?.to }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="info-item d-flex flex-column gap-1 align-items-center p-0"
+        style="border-left: none">
+        <span
+          class="policy-badge p-0"
+          [class.refundable]="booking.is_refundable"
+          [class.non-refundable]="!booking.is_refundable">
+          <i class="fas fa-circle"></i>
+          {{
+          booking.is_refundable
+          ? ("REFUNDABLE" | translate)
+          : ("NON_REFUNDABLE" | translate)
+          }}
+        </span>
+        <span
+          class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+          [class.in-policy]="booking.details?.policy_status?.in_policy"
+          [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+          <span *ngIf="booking.details?.policy_status?.in_policy">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6" cy="6" r="6" fill="#00B652" />
+              <g clip-path="url(#clip0_18565_215296)">
+                <path
+                  d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                  fill="white" />
+              </g>
+              <defs>
+                <clippath id="clip0_18565_215296">
+                  <rect
+                    width="7.2"
+                    height="7.2"
+                    fill="white"
+                    transform="translate(2.40039 2.39844)" />
+                </clippath>
+              </defs>
+            </svg>
+          </span>
+          <span *ngIf="!booking.details?.policy_status?.in_policy">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+              <g clip-path="url(#clip0_18565_215296)">
+                <path
+                  d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                  fill="white" />
+              </g>
+              <defs>
+                <clippath id="clip0_18565_215296">
+                  <rect
+                    width="7.2"
+                    height="7.2"
+                    fill="white"
+                    transform="translate(2.40039 2.39844)" />
+                </clippath>
+              </defs>
+            </svg>
+          </span>
+          {{
+          booking.details?.policy_status?.in_policy
+          ? ("IN_POLICY" | translate)
+          : ("NOT_IN_POLICY" | translate)
+          }}
+        </span>
+      </div>
+    </div>
+
+    <div class="hotel-details-content">
+      <div class="flight-info-grid mt-3">
+        <div
+          class="info-item"
+          *ngIf="booking.details?.deck"
+          style="border-left: none">
+          <span class="label">{{ "DECK" | translate }}:</span>
+          <span class="value">{{ booking.details?.deck }}</span>
+        </div>
+
+        <div class="info-item" *ngIf="booking.details?.room_type">
+          <span class="label">{{ "ROOM_TYPE" | translate }}:</span>
+          <span class="value">{{ booking.details?.room_type }}</span>
+        </div>
+
+        <div class="info-item" *ngIf="booking.details?.bed_type">
+          <span class="label">{{ "BED_TYPE" | translate }}:</span>
+          <span class="value">{{ booking.details?.bed_type }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.meal_plan">
+          <span class="label">{{ "MEAL_PLAN" | translate }}:</span>
+          <span class="value">{{ booking.details?.meal_plan }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.departure_date">
+          <span class="label">{{ "DEPARTURE_DATE" | translate }}:</span>
+          <span class="value">{{ booking.details?.departure_date }}</span>
+        </div>
+        <div class="info-item" *ngIf="booking.details?.arrival_date">
+          <span class="label">{{ "ARRIVAL_DATE" | translate }}:</span>
+          <span class="value">{{ booking.details?.arrival_date }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insurance Booking -->
+  <div class="rental-car-details" *ngIf="serviceType === 'insurance'">
+    <div class="car-info">
+      <div class="car-image-placeholder">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <div class="car-details">
+        <div class="car-type">{{ booking.details?.provider }}</div>
+        <div class="car-date d-flex flex-row gap-4 align-items-center">
+          <div class="date d-flex flex-row gap-1 align-items-center">
+            <i class="fas fa-calendar"></i>
+            {{ booking.details?.start_date }}
+          </div>
+          <div class="date d-flex flex-row gap-1 align-items-center">
+            {{ "TO" | translate }}
+          </div>
+          <div class="time d-flex flex-row gap-1 align-items-center">
+            <i class="fas fa-calendar"></i>
+            {{ booking.details?.end_date }}
+          </div>
+        </div>
+        <a href class="label-link"> {{ "VIEW_DETAILS" | translate }} </a>
+      </div>
+    </div>
+
+    <div
+      class="info-item d-flex flex-column gap-1 align-items-center p-0"
+      style="border-left: none">
+      <span
+        class="policy-badge p-0"
+        [class.refundable]="booking.is_refundable"
+        [class.non-refundable]="!booking.is_refundable">
+        <i class="fas fa-circle"></i>
+        {{
+        booking.is_refundable
+        ? ("REFUNDABLE" | translate)
+        : ("NON_REFUNDABLE" | translate)
+        }}
+      </span>
+      <span
+        class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+        [class.in-policy]="booking.details?.policy_status?.in_policy"
+        [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+        <span *ngIf="booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#00B652" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        <span *ngIf="!booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        {{
+        booking.details?.policy_status?.in_policy
+        ? ("IN_POLICY" | translate)
+        : ("NOT_IN_POLICY" | translate)
+        }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Visa Booking -->
+  <div class="rental-car-details" *ngIf="serviceType === 'visa'">
+    <div class="car-info">
+      <div class="car-image-placeholder">
+        <i class="fas fa-passport"></i>
+      </div>
+      <div class="car-details">
+        <div class="car-type">
+          {{ booking.details?.visa_type }} | {{ booking.details?.provider }}
+        </div>
+        <div class="car-date d-flex flex-row gap-4 align-items-center">
+          <div class="date d-flex flex-row gap-1 align-items-center">
+            <i class="fas fa-calendar"></i>
+            {{ booking.details?.Valid_From }}
+          </div>
+          <div class="date d-flex flex-row gap-1 align-items-center">
+            {{ "TO" | translate }}
+          </div>
+          <div class="date d-flex flex-row gap-1 align-items-center">
+            <i class="fas fa-calendar"></i>
+            {{ booking.details?.Valid_To }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="info-item d-flex flex-column gap-1 align-items-center p-0"
+      style="border-left: none">
+      <span
+        class="policy-badge p-0"
+        [class.refundable]="booking.is_refundable"
+        [class.non-refundable]="!booking.is_refundable">
+        <i class="fas fa-circle"></i>
+        {{
+        booking.is_refundable
+        ? ("REFUNDABLE" | translate)
+        : ("NON_REFUNDABLE" | translate)
+        }}
+      </span>
+      <span
+        class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+        [class.in-policy]="booking.details?.policy_status?.in_policy"
+        [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+        <span *ngIf="booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#00B652" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        <span *ngIf="!booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        {{
+        booking.details?.policy_status?.in_policy
+        ? ("IN_POLICY" | translate)
+        : ("NOT_IN_POLICY" | translate)
+        }}
+      </span>
+    </div>
+  </div>
+
+  <!-- eSIM Booking -->
+  <div class="rental-car-details" *ngIf="serviceType === 'esim'">
+    <div class="car-info">
+      <div class="car-image-placeholder">
+        <i class="fas fa-sim-card"></i>
+      </div>
+    </div>
+    <div class="car-details">
+      <div class="car-type">{{ booking.details?.location }}</div>
+      <div class="car-date d-flex flex-row gap-2 align-items-center">
+        <span class="visa-item-value">
+          {{ booking.details?.validity_days }} {{ "DAYS" | translate }}</span>
+        <span> | </span>
+        <span class="visa-item-value"> {{ booking.details?.data_type }}</span>
+
+        <span> | </span>
+        <a class="visa-item-value text-danger">
+          {{ booking.details?.plan_type }}</a>
+      </div>
+      <a href class="label-link"> {{ "VIEW_DETAILS" | translate }} </a>
+    </div>
+    <div
+      class="info-item d-flex flex-column gap-1 align-items-center p-0"
+      style="border-left: none">
+      <span
+        class="policy-badge p-0"
+        [class.refundable]="booking.is_refundable"
+        [class.non-refundable]="!booking.is_refundable">
+        <i class="fas fa-circle"></i>
+        {{
+        booking.is_refundable
+        ? ("REFUNDABLE" | translate)
+        : ("NON_REFUNDABLE" | translate)
+        }}
+      </span>
+      <span
+        class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+        [class.in-policy]="booking.details?.policy_status?.in_policy"
+        [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+        <span *ngIf="booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#00B652" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        <span *ngIf="!booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        {{
+        booking.details?.policy_status?.in_policy
+        ? ("IN_POLICY" | translate)
+        : ("NOT_IN_POLICY" | translate)
+        }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Excursion Booking -->
+  <div class="rental-car-details" *ngIf="serviceType === 'excursion'">
+    <div class="car-info">
+      <div class="car-image-placeholder">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+    </div>
+    <div class="car-details">
+      <div class="car-title">
+        <div class="car-type">
+          {{ booking.details?.location }} : {{ booking.details?.title }}
+        </div>
+        <div class="car-address">
+          <span><svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.3441 3.90052C12.3591 1.83552 10.3291 0.530524 8.04406 0.500524C5.75406 0.470524 3.72406 1.73052 2.70406 3.80052C1.64406 5.94552 1.89406 8.43052 3.36406 10.2955L7.15906 15.1155C7.35406 15.3605 7.64406 15.5005 7.95406 15.5005C8.26406 15.5005 8.55406 15.3605 8.74906 15.1155L12.6441 10.1655C14.0591 8.36552 14.3241 5.97052 13.3441 3.90552V3.90052ZM11.8641 9.54552L7.94906 14.4955L4.15406 9.67552C2.92906 8.12052 2.71906 6.03552 3.60406 4.24552C4.45406 2.52552 6.07906 1.50552 7.95906 1.50552H8.03406C9.96406 1.53552 11.6141 2.59052 12.4441 4.33552C13.2741 6.08052 13.0591 8.02552 11.8641 9.54552Z"
+                fill="#EF4137" />
+              <path
+                d="M7.95461 3.57812C6.44961 3.57812 5.22461 4.80313 5.22461 6.30813C5.22461 7.81313 6.44961 9.03813 7.95461 9.03813C9.45961 9.03813 10.6846 7.81313 10.6846 6.30813C10.6846 4.80313 9.45961 3.57812 7.95461 3.57812ZM7.95461 8.03313C6.99961 8.03313 6.22461 7.25813 6.22461 6.30313C6.22461 5.34813 6.99961 4.57313 7.95461 4.57313C8.90961 4.57313 9.68461 5.34813 9.68461 6.30313C9.68461 7.25813 8.90961 8.03313 7.95461 8.03313Z"
+                fill="#EF4137" />
+            </svg>
+          </span>
+          {{ booking.details?.address }}
+        </div>
+      </div>
+      <div class="car-date d-flex flex-row gap-3 align-items-center">
+        <span class="visa-item-value d-flex flex-row gap-1 align-items-center">
+          <span>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z"
+                fill="#818181" />
+            </svg>
+          </span>
+          {{ booking.details?.departure_date }}
+        </span>
+        <span class="visa-item-value d-flex flex-row gap-1 align-items-center">
+          <span>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M10.9992 19.7992C15.8509 19.7992 19.7992 15.8509 19.7992 10.9992C19.7992 6.14749 15.851 2.19922 10.9992 2.19922C6.14744 2.19922 2.19922 6.14749 2.19922 10.9992C2.19922 15.8509 6.14749 19.7992 10.9992 19.7992ZM10.9992 3.37253C15.2056 3.37253 18.6259 6.79279 18.6259 10.9992C18.6259 15.2056 15.2056 18.6259 10.9992 18.6259C6.79279 18.6259 3.37253 15.2056 3.37253 10.9992C3.37253 6.79279 6.79284 3.37253 10.9992 3.37253Z"
+                fill="#818181" />
+              <path
+                d="M13.5654 13.803C13.674 13.891 13.803 13.9321 13.9321 13.9321C14.1052 13.9321 14.2753 13.8558 14.3897 13.7121C14.5921 13.4598 14.551 13.0902 14.2988 12.8878L11.5854 10.7171V6.30541C11.5854 5.98274 11.3214 5.71875 10.9988 5.71875C10.6761 5.71875 10.4121 5.98274 10.4121 6.30541V10.9988C10.4121 11.1777 10.4943 11.3449 10.6321 11.4563L13.5654 13.803Z"
+                fill="#818181" />
+            </svg>
+          </span>
+          {{ booking.details?.start_time }}</span>
+      </div>
+      <a href class="label-link"> {{ "VIEW_DETAILS" | translate }} </a>
+    </div>
+    <div
+      class="info-item d-flex flex-column gap-1 align-items-center p-0"
+      style="border-left: none">
+      <span
+        class="policy-badge p-0"
+        [class.refundable]="booking.is_refundable"
+        [class.non-refundable]="!booking.is_refundable">
+        <i class="fas fa-circle"></i>
+        {{
+        booking.is_refundable
+        ? ("REFUNDABLE" | translate)
+        : ("NON_REFUNDABLE" | translate)
+        }}
+      </span>
+      <span
+        class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+        [class.in-policy]="booking.details?.policy_status?.in_policy"
+        [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+        <span *ngIf="booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#00B652" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        <span *ngIf="!booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        {{
+        booking.details?.policy_status?.in_policy
+        ? ("IN_POLICY" | translate)
+        : ("NOT_IN_POLICY" | translate)
+        }}
+      </span>
+    </div>
+  </div>
+
+  <!-- package Booking -->
+  <div class="rental-car-details" *ngIf="serviceType === 'package'">
+    <div class="car-info">
+      <div class="car-image-placeholder">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+    </div>
+    <div class="car-details">
+      <div class="car-title">
+        <div class="car-type">
+          {{ booking.details?.package_name }}
+        </div>
+        <div class="car-address">
+          <span><svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.3441 3.90052C12.3591 1.83552 10.3291 0.530524 8.04406 0.500524C5.75406 0.470524 3.72406 1.73052 2.70406 3.80052C1.64406 5.94552 1.89406 8.43052 3.36406 10.2955L7.15906 15.1155C7.35406 15.3605 7.64406 15.5005 7.95406 15.5005C8.26406 15.5005 8.55406 15.3605 8.74906 15.1155L12.6441 10.1655C14.0591 8.36552 14.3241 5.97052 13.3441 3.90552V3.90052ZM11.8641 9.54552L7.94906 14.4955L4.15406 9.67552C2.92906 8.12052 2.71906 6.03552 3.60406 4.24552C4.45406 2.52552 6.07906 1.50552 7.95906 1.50552H8.03406C9.96406 1.53552 11.6141 2.59052 12.4441 4.33552C13.2741 6.08052 13.0591 8.02552 11.8641 9.54552Z"
+                fill="#EF4137" />
+              <path
+                d="M7.95461 3.57812C6.44961 3.57812 5.22461 4.80313 5.22461 6.30813C5.22461 7.81313 6.44961 9.03813 7.95461 9.03813C9.45961 9.03813 10.6846 7.81313 10.6846 6.30813C10.6846 4.80313 9.45961 3.57812 7.95461 3.57812ZM7.95461 8.03313C6.99961 8.03313 6.22461 7.25813 6.22461 6.30313C6.22461 5.34813 6.99961 4.57313 7.95461 4.57313C8.90961 4.57313 9.68461 5.34813 9.68461 6.30313C9.68461 7.25813 8.90961 8.03313 7.95461 8.03313Z"
+                fill="#EF4137" />
+            </svg>
+          </span>
+          {{ booking.details?.location }}
+        </div>
+      </div>
+      <div class="car-date d-flex flex-row gap-3 align-items-center">
+        <span class="visa-item-value d-flex flex-row gap-1 align-items-center">
+          <span>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z"
+                fill="#818181" />
+            </svg>
+          </span>
+          {{ booking.details?.start_date }}
+        </span>
+        <span> {{ "TO" | translate }} </span>
+        <span class="visa-item-value d-flex flex-row gap-1 align-items-center">
+          <span>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z"
+                fill="#818181" />
+            </svg>
+          </span>
+          {{ booking.details?.end_date }}</span>
+      </div>
+      <a href class="label-link"> {{ "VIEW_DETAILS" | translate }} </a>
+    </div>
+    <div
+      class="info-item d-flex flex-column gap-1 align-items-center p-0"
+      style="border-left: none">
+      <span
+        class="policy-badge p-0"
+        [class.refundable]="booking.is_refundable"
+        [class.non-refundable]="!booking.is_refundable">
+        <i class="fas fa-circle"></i>
+        {{
+        booking.is_refundable
+        ? ("REFUNDABLE" | translate)
+        : ("NON_REFUNDABLE" | translate)
+        }}
+      </span>
+      <span
+        class="policy-badge d-flex flex-row gap-1 align-items-center p-0"
+        [class.in-policy]="booking.details?.policy_status?.in_policy"
+        [class.not-in-policy]="!booking.details?.policy_status?.in_policy">
+        <span *ngIf="booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#00B652" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        <span *ngIf="!booking.details?.policy_status?.in_policy">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="6" fill="#D32F2F" />
+            <g clip-path="url(#clip0_18565_215296)">
+              <path
+                d="M8.94209 3.83301C8.75115 3.63373 8.44108 3.63385 8.24988 3.83301L5.13446 7.08032L3.74979 5.6371C3.55859 5.43781 3.24866 5.43781 3.05746 5.6371C2.86626 5.83638 2.86626 6.15942 3.05746 6.35871L4.78822 8.16267C4.88376 8.26225 5.00904 8.31217 5.13433 8.31217C5.25962 8.31217 5.38501 8.26237 5.48055 8.16267L8.94209 4.55461C9.13329 4.35546 9.13329 4.03228 8.94209 3.83301Z"
+                fill="white" />
+            </g>
+            <defs>
+              <clippath id="clip0_18565_215296">
+                <rect
+                  width="7.2"
+                  height="7.2"
+                  fill="white"
+                  transform="translate(2.40039 2.39844)" />
+              </clippath>
+            </defs>
+          </svg>
+        </span>
+        {{
+        booking.details?.policy_status?.in_policy
+        ? ("IN_POLICY" | translate)
+        : ("NOT_IN_POLICY" | translate)
+        }}
+      </span>
+    </div>
+  </div>
+</div>

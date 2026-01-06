@@ -1,0 +1,100 @@
+<div class="share-dialog ">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <h4 class="mb-0 theme-text-main d-flex align-items-center gap-2">
+      {{ 'SHARE_DIALOG.YOUR_WISH_LIST' | translate }}
+      <img src="assets/icons/ic_document.svg" alt="Document" width="20" height="20" />
+    </h4>
+  </div>
+
+  <hr class="my-3" />
+
+
+  <div class="d-flex justify-content-between align-items-center">
+
+
+ <div>
+  <h6 class="mb-3 theme-text-main"><i
+    class="fa-solid fa-plane me-2 main-text"></i>
+  Itinerary
+  <span class="small text-theme">(Sunday , 22 June 2025)</span></h6>
+
+ </div>
+ <div>
+  <i class="fa-regular fa-copy fs-5 text-theme"></i>
+  <i class="fa-regular fa-trash-can fs-5 text-theme"></i>
+
+ </div>
+</div>
+
+
+  <div
+    class="card d-flex flex-row  itinerary-card  rounded-3 mb-3  justifiy-content-between align-items-center gap-3">
+
+    <div class="col-md-1 ">
+      <img
+        [src]="flight?.airline?.logo || './assets/FakeImage/Logo_of_Saudia 1.png'"
+        [alt]="flight?.airline?.name || 'airline'"
+        style="width:48px; height:48px; object-fit:contain" />
+
+    </div>
+    <div class="d-flex flex-column align-items-center col-md-4">
+
+      <div class="d-flex align-items-center justify-content-between mb-1">
+
+        <span class="time me-3 theme-text-main">11:5 </span>
+        <div class="progress-main d-flex align-items-center ">
+
+          <span class="bar bg-success"></span>
+
+        </div>
+
+        <span class="time ms-3 theme-text-main">
+          5:20
+          @if (false) {
+          <sup class="plus">+1</sup>
+          }
+        </span>
+      </div>
+
+      <div class="route  text-theme">
+        Jaddah (JED) - Riyadh (RUH)
+      </div>
+
+    </div>
+    <div class="col-md-2 ">
+      <div class="text-center d-flex flex-column align-items-center">
+        <div class="duration fw-semibold">2 h 45 m</div>
+        <div class="stops">Non Stop</div>
+      </div>
+    </div>
+    <div class="col-md-1 ">
+      <div class="text-center d-flex flex-column align-items-center">
+        <div class="duration fw-semibold">Baggage</div>
+        <div class="font-sm text-theme">No Included</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="fw-medium duration ">{{ flight?.currency || 'SAR' }}
+        {{ flight?.price ?? '602' }}</div>
+      <div class="text-danger font-sm mt-1 "><i
+          class="fa-solid fa-circle me-1"></i> Non-Refundable</div>
+    </div>
+
+  </div>
+
+  <div class="d-flex gap-3">
+    <app-custom-btn
+      [text]="('SHARE_DIALOG.COPY_ITINERARY' | translate)"
+      [variant]="'secondary'"
+      [customClass]="'w-100 d-flex align-items-center justify-content-center gap-2'"
+      [icon]="'fa-regular fa-copy'"
+      (buttonClick)="copyItinerary()"></app-custom-btn>
+
+    <app-custom-btn
+      [text]="('SHARE_DIALOG.SHARE_ITINERARY' | translate)"
+      [variant]="'primary'"
+      [customClass]="'w-100 d-flex align-items-center justify-content-center gap-2'"
+      [svgIcon]="'assets/icons/ic_share.svg'"
+      (buttonClick)="shareItinerary()"></app-custom-btn>
+  </div>
+</div>

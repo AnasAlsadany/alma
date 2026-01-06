@@ -1,0 +1,490 @@
+<div class="custom-table-container">
+  <!-- Table Controls -->
+  <div class="table-controls">
+    <!-- Left Controls -->
+    <div class="controls-left">
+      <!-- Page Size Selector -->
+      <div class="page-size-selector" *ngIf="config.showPageSizeSelector">
+        <label for="pageSize">{{ "TABLE.SHOW" | translate }}</label>
+        <app-select-input
+          [options]="pageSizeOptions"
+          [placeholder]="'TABLE.SELECT_ENTRIES' | translate"
+          [customStyle]="true"
+          [clearable]="false"
+          [ngModel]="pagination.pageSize"
+          (ngModelChange)="onPageSizeChange($event)"
+          class="page-size-select"
+        >
+        </app-select-input>
+      </div>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="controls-right">
+      <!-- Bulk Actions -->
+      <div class="bulk-actions" *ngIf="config.showBulkActions">
+        <!-- Custom Select Input -->
+        <app-select-input
+          [options]="bulkActionOptions"
+          [placeholder]="'TABLE.BULK_ACTION' | translate"
+          [customStyle]="true"
+          [clearable]="false"
+          (ngModelChange)="onBulkActionSelect($event)"
+          (valueChange)="onBulkActionSelect($event)"
+          class="bulk-action-select"
+        >
+        </app-select-input>
+
+        <!-- Fallback Native Select for Testing -->
+        <select
+          *ngIf="false"
+          class="fallback-select"
+          (change)="onBulkActionSelect($any($event.target).value)"
+        >
+          <option value="">Bulk action</option>
+          <option
+            *ngFor="let action of config.bulkActions"
+            [value]="action.value"
+          >
+            {{ action.label }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Custom Filters -->
+      <div class="custom-filters" *ngIf="config.customFilters">
+        <app-select-input
+          *ngFor="let filter of getActiveFilters()"
+          [options]="getFilterOptions(filter)"
+          [placeholder]="filter.label"
+          [customStyle]="true"
+          [clearable]="true"
+          [ngModel]="getFilterValue(filter.key)"
+          (ngModelChange)="onFilterSelectChange(filter.key, $event)"
+          class="filter-select"
+        >
+        </app-select-input>
+      </div>
+      <!-- Search -->
+      <div class="search-container" *ngIf="config.showSearch">
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+          [placeholder]="'TABLE.SEARCH' | translate"
+          class="search-input"
+        />
+        <svg
+          class="search-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper" *ngIf="!loading">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <!-- Row Selection Checkbox -->
+          <th class="selection-header" *ngIf="config.showRowSelection">
+            <input
+              type="checkbox"
+              [checked]="isAllSelected()"
+              [indeterminate]="isIndeterminate()"
+              (change)="onSelectAll($event)"
+              class="row-checkbox"
+            />
+          </th>
+
+          <!-- Column Headers -->
+          <th
+            *ngFor="let column of columns"
+            class="table-header-cell"
+            [class.sortable]="column.sortable"
+            [class.sorted]="sortColumn === column.key"
+            [style.width]="column.width"
+            [style.text-align]="column.align || tableAlign"
+            (click)="onSort(column)"
+          >
+            <div class="header-content">
+              <span class="header-label">{{
+                translateLabel(column.label)
+              }}</span>
+
+              <!-- Sort Icon -->
+              <div class="sort-icon" *ngIf="column.sortable">
+                <svg
+                  *ngIf="getSortIcon(column) === 'sort'"
+                  width="8"
+                  height="12"
+                  viewBox="0 0 8 12"
+                  fill="none"
+                >
+                  <path
+                    d="M7.5 4.79844H0.5C0.2 4.79844 0 4.49844 0 4.19844C0 4.09844 0.1 3.89844 0.2 3.79844L3.7 0.298438C3.9 0.0984375 4.3 0.0984375 4.5 0.298438L8 3.79844C8.2 3.99844 8.2 4.39844 8 4.59844C7.8 4.69844 7.6 4.79844 7.5 4.79844Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M7.5 7.19922H0.5C0.2 7.19922 0 7.39922 0 7.69922C0 7.79922 0.1 7.99922 0.2 8.09922L3.7 11.5992C3.9 11.7992 4.3 11.7992 4.5 11.5992L8 8.09922C8.2 7.89922 8.2 7.49922 8 7.29922C7.8 7.29922 7.6 7.19922 7.5 7.19922Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <svg
+                  *ngIf="getSortIcon(column) === 'sort-up'"
+                  width="8"
+                  height="12"
+                  viewBox="0 0 8 12"
+                  fill="none"
+                >
+                  <path
+                    d="M7.5 4.79844H0.5C0.2 4.79844 0 4.49844 0 4.19844C0 4.09844 0.1 3.89844 0.2 3.79844L3.7 0.298438C3.9 0.0984375 4.3 0.0984375 4.5 0.298438L8 3.79844C8.2 3.99844 8.2 4.39844 8 4.59844C7.8 4.69844 7.6 4.79844 7.5 4.79844Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <svg
+                  *ngIf="getSortIcon(column) === 'sort-down'"
+                  width="8"
+                  height="12"
+                  viewBox="0 0 8 12"
+                  fill="none"
+                >
+                  <path
+                    d="M7.5 7.19922H0.5C0.2 7.19922 0 7.39922 0 7.69922C0 7.79922 0.1 7.99922 0.2 8.09922L3.7 11.5992C3.9 11.7992 4.3 11.7992 4.5 11.5992L8 8.09922C8.2 7.89922 8.2 7.49922 8 7.29922C7.8 7.29922 7.6 7.19922 7.5 7.19922Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+            </div>
+          </th>
+
+          <!-- Actions Header -->
+          <th class="actions-header" *ngIf="actions.length > 0">{{"Actions" | translate}}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- Empty State -->
+        <tr *ngIf="paginatedData.length === 0" class="empty-row">
+          <td
+            [attr.colspan]="
+              columns.length +
+              (config.showRowSelection ? 1 : 0) +
+              (actions.length > 0 ? 1 : 0)
+            "
+            class="empty-cell"
+          >
+            <div class="empty-state">
+              <p>{{ emptyMessage }}</p>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Data Rows -->
+        <tr
+          *ngFor="let row of paginatedData; let i = index"
+          class="table-row"
+          [class.selected]="isRowSelected(row)"
+          (click)="onRowClick(row)"
+        >
+          <!-- Row Selection Checkbox -->
+          <td
+            class="selection-cell"
+            *ngIf="config.showRowSelection"
+            (click)="$event.stopPropagation()"
+          >
+            <input
+              type="checkbox"
+              [checked]="isRowSelected(row)"
+              (change)="onRowSelect(row, $event)"
+              class="row-checkbox"
+            />
+          </td>
+
+          <!-- Data Cells -->
+          <td
+            *ngFor="let column of columns"
+            class="table-cell"
+            [style.text-align]="column.align || tableAlign"
+          >
+            <!-- Custom Template -->
+            <ng-container *ngIf="column.customTemplate; else defaultCell">
+              <ng-container
+                *ngTemplateOutlet="
+                  column.customTemplate;
+                  context: { $implicit: row, column: column }
+                "
+              ></ng-container>
+            </ng-container>
+
+            <!-- Default Cell Content -->
+            <ng-template #defaultCell>
+              <span class="cell-content">
+                {{ getCellValue(row, column.key, column) }}
+              </span>
+            </ng-template>
+          </td>
+
+          <!-- Actions Cell -->
+          <td
+            class="actions-cell"
+            *ngIf="actions.length > 0"
+            (click)="$event.stopPropagation()"
+          >
+            <div class="action-buttons">
+              <button
+                *ngFor="let action of actions"
+                class="action-btn"
+                [class]="action.class || 'btn-secondary'"
+                [disabled]="action.condition && !action.condition(row)"
+                (click)="onActionClick(action, row)"
+                (mouseenter)="showTooltip($event, getActionTooltip(action))"
+                (mouseleave)="hideTooltip()"
+              >
+                <!-- Action Icon -->
+                <svg
+                  *ngIf="action.icon"
+                  class="action-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                >
+                  <!-- Edit Icon -->
+                  <g *ngIf="action.icon === 'edit'">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12.2289 8.3569L13.2054 7.05602C13.6892 6.4115 13.8929 5.61738 13.7791 4.81928C13.6653 4.02118 13.2484 3.31618 12.6039 2.83239C11.2742 1.83457 9.37886 2.10272 8.38024 3.43395L3.00759 10.5913C1.40662 12.7262 2.83095 15.2693 2.89222 15.3767C2.97497 15.5208 3.11422 15.6234 3.27654 15.6608C3.3227 15.672 3.76829 15.7706 4.38974 15.7706C5.39473 15.7706 6.85724 15.5136 7.83279 14.2134L12.1046 8.52249C12.1295 8.49918 12.1526 8.47332 12.1738 8.44515C12.195 8.4169 12.2134 8.38738 12.2289 8.3569ZM3.80967 14.5397C4.43112 14.6152 5.99867 14.6686 6.87793 13.4965L10.8534 8.20039L7.93735 6.01104L3.96165 11.3075C3.06488 12.5042 3.55823 13.9691 3.80967 14.5397ZM8.65365 5.05688L11.5701 7.2456L12.2506 6.33909C12.8545 5.53542 12.6914 4.39039 11.8877 3.78645C11.0833 3.18409 9.93744 3.34721 9.3343 4.15009L8.65365 5.05688Z"
+                      fill="currentColor"
+                    />
+                    <path
+                      d="M15.1515 15.5625H10.0773C9.74783 15.5625 9.48047 15.2951 9.48047 14.9657C9.48047 14.6363 9.74783 14.3689 10.0773 14.3689H15.1515C15.4809 14.3689 15.7483 14.6363 15.7483 14.9657C15.7483 15.2951 15.4809 15.5625 15.1515 15.5625Z"
+                      fill="currentColor"
+                    />
+                  </g>
+
+                  <!-- View Icon -->
+                  <g *ngIf="action.icon === 'view'">
+                    <path
+                      d="M11.25 9C11.25 9.59674 11.0129 10.169 10.591 10.591C10.169 11.0129 9.59674 11.25 9 11.25C8.40326 11.25 7.83097 11.0129 7.40901 10.591C6.98705 10.169 6.75 9.59674 6.75 9C6.75 8.40326 6.98705 7.83097 7.40901 7.40901C7.83097 6.98705 8.40326 6.75 9 6.75C9.59674 6.75 10.169 6.98705 10.591 7.40901C11.0129 7.83097 11.25 8.40326 11.25 9Z"
+                      fill="currentColor"
+                    />
+                    <path
+                      d="M16.4201 8.66475C14.8016 5.427 11.9276 3.75 8.9996 3.75C6.0716 3.75 3.1976 5.427 1.5791 8.66475C1.52708 8.76885 1.5 8.88363 1.5 9C1.5 9.11637 1.52708 9.23115 1.5791 9.33525C3.1976 12.573 6.0716 14.25 8.9996 14.25C11.9276 14.25 14.8016 12.573 16.4201 9.33525C16.4721 9.23115 16.4992 9.11637 16.4992 9C16.4992 8.88363 16.4721 8.76885 16.4201 8.66475ZM8.9996 12.75C6.77285 12.75 4.4981 11.535 3.0971 9C4.4981 6.465 6.7721 5.25 8.9996 5.25C11.2271 5.25 13.5011 6.465 14.9021 9C13.5011 11.535 11.2263 12.75 8.9996 12.75Z"
+                      fill="currentColor"
+                    />
+                  </g>
+
+                  <!-- Delete Icon -->
+                  <g *ngIf="action.icon === 'delete'">
+                    <mask
+                      id="mask0_19110_8599"
+                      style="mask-type: luminance"
+                      maskUnits="userSpaceOnUse"
+                      x="1"
+                      y="1"
+                      width="15"
+                      height="15"
+                    >
+                      <path d="M16 1H1V16H16V1Z" fill="white" />
+                    </mask>
+                    <g mask="url(#mask0_19110_8599)">
+                      <mask
+                        id="mask1_19110_8599"
+                        style="mask-type: luminance"
+                        maskUnits="userSpaceOnUse"
+                        x="1"
+                        y="1"
+                        width="15"
+                        height="15"
+                      >
+                        <path d="M1 1H16V16H1V1Z" fill="white" />
+                      </mask>
+                      <g mask="url(#mask1_19110_8599)">
+                        <path
+                          d="M6.00781 4.51563V3.34375C6.00781 2.37294 6.79481 1.58594 7.76562 1.58594H13.6543C14.6251 1.58594 15.4121 2.37294 15.4121 3.34375V13.6563C15.4121 14.6271 14.6251 15.4141 13.6543 15.4141H7.76562C6.79481 15.4141 6.00781 14.6271 6.00781 13.6563V12.4844"
+                          stroke="currentColor"
+                          stroke-width="1.45"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M9.52539 8.5H1.58594"
+                          stroke="currentColor"
+                          stroke-width="1.45"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M8.03125 10.4336L9.3538 9.12147C9.69977 8.77826 9.69977 8.22174 9.3538 7.87853L8.03125 6.56641"
+                          stroke="currentColor"
+                          stroke-width="1.45"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- Accept Icon -->
+                  <g *ngIf="action.icon === 'accept'">
+                  <path
+                      d="M15 4.5L6.75 12.75L3 9"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  </g>
+
+                  <!-- Reject Icon -->
+                  <g *ngIf="action.icon === 'reject'">
+                  <line
+                      x1="4.5"
+                      y1="4.5"
+                      x2="13.5"
+                      y2="13.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                      x1="13.5"
+                      y1="4.5"
+                      x2="4.5"
+                      y2="13.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  </g>
+                </svg>
+
+                <!-- Action Label -->
+                <span class="action-label" *ngIf="action.label">{{ action.label | translate }}</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div
+    class="pagination-container"
+    *ngIf="config.showPagination && pagination.totalPages > 1"
+  >
+    <div class="pagination-info">
+      <span>
+        Showing {{ (pagination.currentPage - 1) * pagination.pageSize + 1 }} to
+        {{
+          getMin(
+            pagination.currentPage * pagination.pageSize,
+            pagination.totalItems
+          )
+        }}
+        of {{ pagination.totalItems }} entries
+      </span>
+    </div>
+
+    <div class="pagination-controls">
+      <!-- Previous Button -->
+      <button
+        class="pagination-btn"
+        [disabled]="pagination.currentPage === 1"
+        (click)="onPageChange(pagination.currentPage - 1)"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <polyline
+            points="15,18 9,12 15,6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <!-- Page Numbers -->
+      <button
+        *ngFor="let page of getPageNumbers()"
+        class="pagination-btn page-number"
+        [class.active]="page === pagination.currentPage"
+        [disabled]="page === -1"
+        (click)="page !== -1 && onPageChange(page)"
+      >
+        {{ page === -1 ? "..." : page }}
+      </button>
+
+      <!-- Next Button -->
+      <button
+        class="pagination-btn"
+        [disabled]="pagination.currentPage === pagination.totalPages"
+        (click)="onPageChange(pagination.currentPage + 1)"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <polyline
+            points="9,18 15,12 9,6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<app-confirm-card
+  *ngIf="showDeleteConfirm"
+  [showBackdrop]="true"
+  [backdropOpacity]="20"
+  icon="fas fa-trash"
+  [title]="'TABLE.DELETE_CONFIRMATION_TITLE' | translate"
+  [description]="'TABLE.DELETE_CONFIRMATION_DESCRIPTION' | translate"
+  [confirmText]="'TABLE.YES,DELETE' | translate"
+  [cancelText]="'TABLE.CANCEL' | translate"
+  confirmClass="btn-danger"
+  cancelClass="btn-secondary"
+  (backdropClick)="cancelDelete()"
+  (confirmClick)="confirmDelete()"
+  (cancelClick)="cancelDelete()"
+>
+</app-confirm-card>
+
+<!-- Custom Tooltip -->
+<div
+  class="custom-tooltip"
+  *ngIf="tooltipVisible"
+  [style.left.px]="tooltipX"
+  [style.top.px]="tooltipY"
+>
+  {{ tooltipText }}
+</div>

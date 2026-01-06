@@ -1,0 +1,102 @@
+section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.details {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.details-item {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.details-separator {
+  color: var(--main-text);
+}
+
+.details-value {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detail-item {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.page-trip-name {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+}
+
+.page-trip-name-text {
+  color: var(--main-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.page-trip-name-value {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.status-badge {
+  padding: 2px 4px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-block;
+}
+
+.draft {
+  background-color: #E3F2FD;
+  color: #1976D2;
+}
+
+.in-progress {
+  background-color: #FFF3E0;
+  color: #F57C00;
+}
+
+.cancelled {
+  background-color: #F5F5F5;
+  color: #616161;
+}
+
+.declined {
+  background-color: #FFEBEE;
+  color: #D32F2F;
+}
+
+.booked {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+.action_btn .btn{
+  text-decoration: underline;
+  color: var(--user-theme-color);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline;
+}

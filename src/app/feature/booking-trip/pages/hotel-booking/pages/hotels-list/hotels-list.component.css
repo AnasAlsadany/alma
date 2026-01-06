@@ -1,0 +1,172 @@
+/* Pagination styles (shared) - centered design */
+.pagination-container {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.pagination-info {
+  display: none;
+  color: var(--secoundary-text);
+  font-size: 14px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn.active {
+  background-color: transparent;
+}
+
+.page-number {
+  font-weight: 500;
+}
+
+/* Arrows as rounded square buttons (left/right) */
+.pagination-btn:not(.page-number) {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+.pagination-btn:not(.page-number) i {
+  color: #6b7280;
+  font-size: 18px;
+}
+
+/* Page numbers: stand-alone, spaced, active highlighted */
+.pagination-btn.page-number {
+  background: transparent;
+  border: none;
+  min-width: auto;
+  padding: 0;
+  font-size: 22px;
+  color: #4a5568;
+}
+
+.pagination-btn.page-number.active {
+  color: var(--user-theme-color);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .pagination-container {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination-btn:not(.page-number) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pagination-btn.page-number {
+    font-size: 18px;
+  }
+}
+
+/* Complete Booking Offline Alert */
+.complete {
+  background-color: #F9F2E5;
+  color: black;
+  border: 1px solid #FFC398;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.complete a {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* No Hotels Container */
+.no-hotels-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  padding: 40px 20px;
+}
+
+/* Custom button styles for no-data component */
+/* First button (BACK TO SEARCH) - white with red border */
+::ng-deep .no-hotels-container .content app-custom-btn:first-of-type .custom-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid var(--main-text) !important;
+  margin-top: 10px !important;
+}
+
+/* Second button (OFFLINE REQUEST) - red background */
+::ng-deep .no-hotels-container .content app-custom-btn:last-of-type .custom-btn {
+  background: var(--user-theme-color) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--user-theme-color) !important;
+  margin-top: 10px !important;
+
+}
+
+/* No Hotels Container */
+.no-hotels-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+  padding: 40px 20px;
+}
+
+/* Custom button styles for no-data component */
+::ng-deep .no-hotels-container app-custom-btn:first-of-type .custom-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid var(--user-theme-color) !important;
+}
+
+::ng-deep .no-hotels-container app-custom-btn:last-of-type .custom-btn {
+  background: var(--user-theme-color) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--user-theme-color) !important;
+}

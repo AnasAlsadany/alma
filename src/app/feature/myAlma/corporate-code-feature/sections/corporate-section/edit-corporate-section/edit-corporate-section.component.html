@@ -1,0 +1,237 @@
+<div class="add-corporate-container">
+  <div class="form-card">
+    <!-- Header -->
+    <div class="form-header">
+      <div class="header-content">
+        <app-page-head
+          [title]="'EDIT_CORPORATE_CODE' | translate"
+          [description]="'EDIT_CORPORATE_CODE_DESCRIPTION' | translate"
+        ></app-page-head>
+      </div>
+      <div class="header-actions">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          [customClass]="'cancel-btn'"
+          (click)="onCancel()"
+        ></app-custom-btn>
+        <app-custom-btn
+          [text]="'SAVE' | translate"
+          [variant]="'primary'"
+          [customClass]="'save-btn'"
+          (click)="onSave()"
+        ></app-custom-btn>
+      </div>
+    </div>
+
+    <!-- Form Content -->
+    <form [formGroup]="corporateForm" class="form-content">
+      <!-- Corporate Section -->
+      <div class="form-section col-lg-6">
+        <h2 class="section-title">{{ "CORPORATE" | translate }}</h2>
+        <div class="form-group">
+          <label class="form-label">{{ "CORPORATE" | translate }}<span class="required">*</span></label>
+          <app-select-input
+            [options]="corporateOptions"
+            [placeholder]="'SELECT_CORPORATE' | translate"
+            formControlName="corporate"
+            [required]="true"
+            [customStyle]="true"
+            [showError]="isFieldInvalid('corporate')"
+            [errorMessage]="getFieldError('corporate')"
+          ></app-select-input>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Airline & Corporate Code Section -->
+      <div class="form-section">
+        <h2 class="section-title">
+          {{ "AIRLINE_CORPORATE_CODE" | translate }}
+        </h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "AIRLINE_NAME" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-select-input
+              [options]="categoryOptions"
+              [placeholder]="'SELECT' | translate"
+              formControlName="code_category_id"
+              [required]="true"
+              [customStyle]="true"
+              [showError]="isFieldInvalid('code_category_id')"
+              [errorMessage]="getFieldError('code_category_id')"
+            ></app-select-input>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "CORPORATE_CODE" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-input-text
+              [placeholder]="'ENTER_CORPORATE_CODE' | translate"
+              formControlName="corporateCode"
+              [required]="true"
+              [showError]="isFieldInvalid('corporateCode')"
+              [errorMessage]="getFieldError('corporateCode')"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker
+              [label]="'VALID_FROM' | translate"
+              [placeholder]="'DD/MM/YY'"
+              formControlName="validFrom"
+              [required]="true"
+              [showError]="isFieldInvalid('validFrom')"
+              [errorMessage]="getFieldError('validFrom')"
+            ></app-custom-date-picker>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker
+              [label]="'EXPIRES_ON' | translate"
+              [placeholder]="'DD/MM/YY'"
+              formControlName="expiresOn"
+              [required]="true"
+              [showError]="isFieldInvalid('expiresOn')"
+              [errorMessage]="getFieldError('expiresOn')"
+            ></app-custom-date-picker>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Contracted Travel Partner Section -->
+      <div class="form-section">
+        <h2 class="section-title">
+          {{ "CONTRACTED_TRAVEL_PARTNER" | translate }}
+        </h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "PROVIDER" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-select-input
+              [options]="providerOptions"
+              [placeholder]="'SELECT' | translate"
+              formControlName="provider"
+              [required]="true"
+              [customStyle]="true"
+              [showError]="isFieldInvalid('provider')"
+              [errorMessage]="getFieldError('provider')"
+            ></app-select-input>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "PPC" | translate }}<span class="required">*</span></label
+            >
+            <app-input-text
+              [placeholder]="'ENTER_CORPORATE_CODE' | translate"
+              formControlName="ppc"
+              [required]="true"
+              [showError]="isFieldInvalid('ppc')"
+              [errorMessage]="getFieldError('ppc')"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "TRAVEL_TYPE" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-select-input
+              [options]="travelTypeOptions"
+              [placeholder]="'SELECT' | translate"
+              formControlName="travelType"
+              [required]="true"
+              [customStyle]="true"
+              [showError]="isFieldInvalid('travelType')"
+              [errorMessage]="getFieldError('travelType')"
+            ></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- OSI Remark Section -->
+      <div class="form-section">
+        <h2 class="section-title">{{ "OSI_REMARK" | translate }}</h2>
+        <div class="form-group col-lg-6">
+          <app-textarea-input
+            [label]="'REMARK' | translate"
+            [placeholder]="'WRITE_HERE' | translate"
+            formControlName="osiRemark"
+            [rows]="1"
+            [required]="true"
+            [showError]="isFieldInvalid('osiRemark')"
+            [errorMessage]="getFieldError('osiRemark')"
+          ></app-textarea-input>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Promotional Text Section -->
+      <div class="form-section col-lg-6">
+        <h2 class="section-title">{{ "PROMOTIONAL_TEXT" | translate }}</h2>
+        <div class="promotional-section">
+          <div class="promotional-input-group">
+            <app-input-text
+              [placeholder]="'EXAMPLE_FREE_SEAT_SELECTION' | translate"
+              [(ngModel)]="newPromotionalText"
+              [ngModelOptions]="{ standalone: true }"
+            ></app-input-text>
+            <app-custom-btn
+              [text]="'ADD' | translate"
+              [variant]="'secondary'"
+              [customClass]="'add-promo-btn'"
+              (click)="addPromotionalText()"
+            ></app-custom-btn>
+          </div>
+          <div class="promotional-texts" *ngIf="promotionalTexts.length > 0">
+            <div
+              class="promotional-item"
+              *ngFor="let text of promotionalTexts; let i = index"
+            >
+              <span class="promotional-text">{{ text }}</span>
+              <button
+                class="remove-promo-btn"
+                (click)="removePromotionalText(i)"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Deactivate Section -->
+      <div class="form-section">
+        <h2 class="section-title">{{ "DEACTIVATE" | translate }}</h2>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              formControlName="isDeactivated"
+              class="checkbox-input"
+            />
+            <span class="checkbox-text">{{
+              "CHECK_BOX_TO_REMOVE_APPLICABILITY" | translate
+            }}</span>
+          </label>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
