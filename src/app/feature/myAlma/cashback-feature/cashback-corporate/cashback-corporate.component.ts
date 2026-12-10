@@ -3,14 +3,44 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
-import { CustomTableComponent } from '../../../../shared/components/tables/custom-table/custom-table.component';
+import {
+  CustomTableComponent,
+  TableAction,
+  TableColumn,
+  TableConfig,
+} from '../../../../shared/components/tables/custom-table/custom-table.component';
 import {
   SelectInputComponent,
   SelectOption,
 } from '../../../../shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from '../../../../shared/components/inputs/input-text/input-text.component';
 import { CustomDatePickerComponent } from '../../../../shared/components/inputs/custom-date-picker/custom-date-picker.component';
+import { SnackbarService } from '../../../../shared/components/snackbar/snackbar.service';
+import { CashbackService } from '../cashback.service';
+import {
+  CashbackAchievement,
+  CashbackAchievementFilters,
+} from '../models/cashback.model';
+import { CashbackFiltersState } from '../state/cashback-filters.state';
+import { cashbackErrorMessage } from '../utils/cashback-error.util';
+import {
+  formatDateTime,
+  formatMoney,
+  toApiDate,
+} from '../utils/cashback-format.util';
+
+interface AchievementRow {
+  id: number;
+  corporateName: string;
+  achievedAt: string;
+  totalAchievedAmount: string;
+  tierLevel: string;
+  cashbackEarned: string;
+  status: string;
+}
 
 @Component({
   selector: 'app-cashback-corporate',
@@ -29,6 +59,11 @@ export class CashbackCorporateComponent implements OnInit {
   private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly cashbackService = inject(CashbackService);
+  private readonly snackbar = inject(SnackbarService);
+  private readonly filtersState = inject(CashbackFiltersState);
+
+  private readonly searchSubject = new Subject<string>();
 
   pageSize: string | number = 10;
   selectedTier: string | number = '';
@@ -39,38 +74,37 @@ export class CashbackCorporateComponent implements OnInit {
   selectedStatus: string | number = '';
   searchTerm = '';
 
-  filteredData: any[] = [];
+  rows: AchievementRow[] = [];
+  pageRows: AchievementRow[] = [];
+  loading = false;
   currentPage = 1;
   totalPages = 1;
-  startItemIndex = 1;
-  endItemIndex = 1;
+  startItemIndex = 0;
+  endItemIndex = 0;
 
-  data = [
-    {
-      corporateName: 'Corporate 1',
-      archivedDate: 'Archived date 1',
-      totalAchievedAmount: 'Total Achieved Amount 1',
-      tierLevel: 'Tier Level 1',
-      cashbackEarned: 'Cashback Earned 1',
-      status: 'Status 1',
-    },
+  columns: TableColumn[] = [
+    { key: 'corporateName', label: 'CORPORATE_NAME', sortable: true },
+    { key: 'achievedAt', label: 'ACHIEVED_DATE', sortable: true },
+    { key: 'totalAchievedAmount', label: 'TOTAL_ACHIEVED_AMOUNT', sortable: true },
+    { key: 'tierLevel', label: 'TIER_LEVEL', sortable: true },
+    { key: 'cashbackEarned', label: 'CASHBACK_EARNED', sortable: true },
+    { key: 'status', label: 'STATUS', sortable: true },
   ];
 
-  columns: any[] = [];
-  actions = [
+  actions: TableAction[] = [
     {
-      label: '',
+      label: 'VIEW',
       icon: 'view',
       class: 'btn-secondary',
-      action: (row: any) => this.viewRow(row),
+      action: (row: AchievementRow) => this.viewRow(row),
     },
   ];
 
-  config = {
+  config: TableConfig = {
     showSearch: false,
     showPagination: false,
     showPageSizeSelector: false,
-    sortable: true,
+    showBulkActions: false,
   };
 
   pageSizeOptions: SelectOption[] = [
@@ -87,30 +121,43 @@ export class CashbackCorporateComponent implements OnInit {
     return Array.from({ length: this.totalPages }, (_, i) => i + 1);
   }
 
-  constructor() {
-    this.filteredData = [...this.data];
+  get dateRangePlaceholder(): string {
+    return this.translate.instant('DATE_RANGE');
+  }
+
+  get emptyMessage(): string {
+    return this.translate.instant('NO_DATA');
+  }
+
+  ngOnInit(): void {
     this.initTranslations();
+    this.loadTierOptions();
+    this.fetchAchievements();
+
+    this.searchSubject
+      .pipe(
+        debounceTime(400),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((term) => {
+        this.searchTerm = term;
+        this.currentPage = 1;
+        this.fetchAchievements();
+      });
 
     this.translate.onLangChange
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.initTranslations();
-        this.setupColumns();
+        this.rows = this.rows.map((row) => ({
+          ...row,
+          status: this.statusLabel(row.status),
+        }));
       });
   }
 
-  ngOnInit(): void {
-    this.setupColumns();
-  }
-
-  initTranslations(): void {
-    this.tierOptions = [
-      { label: this.translate.instant('ALL'), value: 'all' },
-      { label: this.translate.instant('LEVEL_1'), value: 'level1' },
-      { label: this.translate.instant('LEVEL_2'), value: 'level2' },
-      { label: this.translate.instant('LEVEL_3'), value: 'level3' },
-    ];
-
+  private initTranslations(): void {
     this.dateRangeOptions = [
       { label: this.translate.instant('ALL'), value: 'all' },
       { label: this.translate.instant('LAST_7_DAYS'), value: 7 },
@@ -125,45 +172,128 @@ export class CashbackCorporateComponent implements OnInit {
       { label: this.translate.instant('ISSUED'), value: 'issued' },
       { label: this.translate.instant('PENDING'), value: 'pending' },
     ];
-  }
 
-  get dateRangePlaceholder(): string {
-    return this.translate.instant('DATE_RANGE');
-  }
-
-  setupColumns(): void {
-    this.columns = [
-      {
-        key: 'corporateName',
-        label: this.translate.instant('CORPORATE_NAME'),
-        sortable: true,
-      },
-      {
-        key: 'archivedDate',
-        label: this.translate.instant('ARCHIVED_DATE'),
-        sortable: true,
-      },
-      {
-        key: 'totalAchievedAmount',
-        label: this.translate.instant('TOTAL_ACHIEVED_AMOUNT'),
-        sortable: true,
-      },
-      {
-        key: 'tierLevel',
-        label: this.translate.instant('TIER_LEVEL'),
-        sortable: true,
-      },
-      {
-        key: 'cashbackEarned',
-        label: this.translate.instant('CASHBACK_EARNED'),
-        sortable: true,
-      },
-      {
-        key: 'status',
-        label: this.translate.instant('STATUS'),
-        sortable: true,
-      },
+    this.tierOptions = [
+      { label: this.translate.instant('ALL'), value: 'all' },
+      ...this.tierOptions.filter((option) => option.value !== 'all'),
     ];
+  }
+
+  /** Tiers are not exposed by their own endpoint; they come from the schemes. */
+  private loadTierOptions(): void {
+    this.cashbackService
+      .getSchemes()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          const tiers = Array.from(
+            new Set(
+              (response.data ?? [])
+                .map((scheme) => scheme.tier_level)
+                .filter((tier): tier is string => !!tier),
+            ),
+          ).sort((a, b) => a.localeCompare(b));
+
+          this.tierOptions = [
+            { label: this.translate.instant('ALL'), value: 'all' },
+            ...tiers.map((tier) => ({ label: tier, value: tier })),
+          ];
+        },
+        error: () => {
+          // The list still works without the tier dropdown being populated.
+        },
+      });
+  }
+
+  private buildFilters(): CashbackAchievementFilters {
+    const filters: CashbackAchievementFilters = {};
+
+    if (this.selectedTier && this.selectedTier !== 'all') {
+      filters.tier = String(this.selectedTier);
+    }
+
+    if (this.selectedStatus && this.selectedStatus !== 'all') {
+      filters.status = String(this.selectedStatus);
+    }
+
+    const range = this.selectedDateRange();
+    if (range === 'custom') {
+      const from = toApiDate(this.dateFrom());
+      const to = toApiDate(this.dateTo());
+      if (from) filters.date_from = from;
+      if (to) filters.date_to = to;
+    } else if (range !== '' && range !== 'all') {
+      const days = Number(range);
+      if (Number.isFinite(days) && days > 0) {
+        const to = new Date();
+        const from = new Date();
+        from.setDate(from.getDate() - (days - 1));
+        filters.date_from = toApiDate(from);
+        filters.date_to = toApiDate(to);
+      }
+    }
+
+    const search = this.searchTerm.trim();
+    if (search) {
+      filters.search = search;
+    }
+
+    return filters;
+  }
+
+  private fetchAchievements(): void {
+    const filters = this.buildFilters();
+    this.filtersState.setAchievementFilters(filters);
+
+    this.loading = true;
+    this.cashbackService
+      .getAchievements(filters)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.rows = (response.data ?? []).map((achievement) =>
+            this.toRow(achievement),
+          );
+          this.loading = false;
+          this.updatePagination();
+        },
+        error: (error) => {
+          this.rows = [];
+          this.loading = false;
+          this.updatePagination();
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
+  }
+
+  private toRow(achievement: CashbackAchievement): AchievementRow {
+    return {
+      id: achievement.id,
+      corporateName: achievement.corporate_name || '-',
+      achievedAt: formatDateTime(achievement.achieved_at),
+      totalAchievedAmount: formatMoney(achievement.total_achieved_amount),
+      tierLevel: achievement.tier_level || '-',
+      cashbackEarned: formatMoney(achievement.cashback_earned),
+      status: this.statusLabel(achievement.status),
+    };
+  }
+
+  private statusLabel(status: string): string {
+    return status ? this.translate.instant(status.toUpperCase()) : '-';
+  }
+
+  private updatePagination(): void {
+    const pageSize = Number(this.pageSize) || 10;
+    this.totalPages = Math.max(1, Math.ceil(this.rows.length / pageSize));
+
+    if (this.currentPage > this.totalPages) {
+      this.currentPage = this.totalPages;
+    }
+
+    const start = (this.currentPage - 1) * pageSize;
+    this.pageRows = this.rows.slice(start, start + pageSize);
+    this.startItemIndex = this.rows.length === 0 ? 0 : start + 1;
+    this.endItemIndex = Math.min(start + pageSize, this.rows.length);
   }
 
   onPageSizeChange(value: string | number | (string | number)[]): void {
@@ -174,6 +304,8 @@ export class CashbackCorporateComponent implements OnInit {
 
   onTierChange(value: string | number | (string | number)[]): void {
     this.selectedTier = Array.isArray(value) ? value[0] : value;
+    this.currentPage = 1;
+    this.fetchAchievements();
   }
 
   onDateRangeChange(
@@ -193,43 +325,37 @@ export class CashbackCorporateComponent implements OnInit {
       this.dateFrom.set(null);
       this.dateTo.set(null);
     }
+    this.currentPage = 1;
+    this.fetchAchievements();
   }
 
   onDateFromChange(date: Date | string | null): void {
-    if (date == null || date === '') {
-      this.dateFrom.set(null);
-    } else {
-      this.dateFrom.set(date instanceof Date ? date : new Date(date));
-    }
+    this.dateFrom.set(this.toDate(date));
+    this.currentPage = 1;
+    this.fetchAchievements();
   }
 
   onDateToChange(date: Date | string | null): void {
+    this.dateTo.set(this.toDate(date));
+    this.currentPage = 1;
+    this.fetchAchievements();
+  }
+
+  private toDate(date: Date | string | null): Date | null {
     if (date == null || date === '') {
-      this.dateTo.set(null);
-    } else {
-      this.dateTo.set(date instanceof Date ? date : new Date(date));
+      return null;
     }
+    return date instanceof Date ? date : new Date(date);
   }
 
   onStatusChange(value: string | number | (string | number)[]): void {
     this.selectedStatus = Array.isArray(value) ? value[0] : value;
+    this.currentPage = 1;
+    this.fetchAchievements();
   }
 
   onSearchChange(value: string): void {
-    this.searchTerm = value;
-  }
-
-  updatePagination(): void {
-    const pageSizeNum = Number(this.pageSize) || 10;
-    this.totalPages = Math.ceil(this.filteredData.length / pageSizeNum);
-    this.startItemIndex =
-      this.filteredData.length === 0
-        ? 0
-        : (this.currentPage - 1) * pageSizeNum + 1;
-    this.endItemIndex = Math.min(
-      this.currentPage * pageSizeNum,
-      this.filteredData.length,
-    );
+    this.searchSubject.next(value ?? '');
   }
 
   onPageChange(page: number): void {
@@ -251,8 +377,7 @@ export class CashbackCorporateComponent implements OnInit {
     }
   }
 
-  viewRow(row: any): void {
-    const id = row.id || row.corporateName || '1';
-    this.router.navigate(['/alma/cashback/corporate-details', id]);
+  viewRow(row: AchievementRow): void {
+    this.router.navigate(['/alma/cashback/corporate-details', row.id]);
   }
 }

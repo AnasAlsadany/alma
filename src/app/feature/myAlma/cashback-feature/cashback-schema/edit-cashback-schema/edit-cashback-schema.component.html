@@ -14,14 +14,16 @@
         text="{{ 'UPDATE' | translate }}"
         (buttonClick)="onUpdate()"
         variant="primary"
+        [disabled]="saving || loading"
       ></app-custom-btn>
     </div>
   </div>
+
   <form [formGroup]="cashbackSchemaForm" class="create-cashback-schema-body">
-        <div class="form-section">
+    <div class="form-section">
       <h3 class="section-title">{{ 'SCHEME_DETAILS' | translate | uppercase }}</h3>
 
-            <div class="form-row">
+      <div class="form-row">
         <div class="form-field">
           <app-input-text
             [label]="'TIER_LEVEL' | translate"
@@ -30,7 +32,6 @@
             [errorMessage]="getFieldError('tierLevel')"
             [showError]="isFieldInvalid('tierLevel')"
             formControlName="tierLevel"
-
           ></app-input-text>
         </div>
 
@@ -40,11 +41,12 @@
             [placeholder]="'SELECT_SERVICES' | translate"
             [options]="serviceOptions"
             [required]="true"
+            [multiple]="true"
+            [searchable]="true"
+            [checkboxOptions]="true"
             [errorMessage]="getFieldError('services')"
             [showError]="isFieldInvalid('services')"
             formControlName="services"
-            [multiple]="true"
-            [searchable]="true"
           ></app-select-input>
         </div>
 
@@ -54,10 +56,7 @@
             [placeholder]="'SELECT_PERIOD' | translate"
             [options]="periodOptions"
             [required]="true"
-            [errorMessage]="getFieldError('period')"
-            [showError]="isFieldInvalid('period')"
             formControlName="period"
-            [searchable]="true"
           ></app-select-input>
         </div>
 
@@ -73,7 +72,7 @@
         </div>
       </div>
 
-            <div class="form-row">
+      <div class="form-row">
         <div class="form-field">
           <div class="form-field-currency">
             <app-input-text
@@ -114,41 +113,89 @@
             [placeholder]="'ENTER_INCENTIVE_PERCENTAGE' | translate"
             [type]="'number'"
             [required]="true"
-            [errorMessage]="getFieldError('incentivePercentage')"
-            [showError]="isFieldInvalid('incentivePercentage')"
-            formControlName="incentivePercentage"
+            [errorMessage]="getFieldError('percentage')"
+            [showError]="isFieldInvalid('percentage')"
+            formControlName="percentage"
           ></app-input-text>
         </div>
       </div>
     </div>
 
     <hr class="section-divider" />
-        <div class="form-section">
-      <h3 class="section-title">{{ 'SCHEME_RULE' | translate  | uppercase}}</h3>
+
+    <div class="form-section">
+      <h3 class="section-title">{{ 'SCHEME_RULE' | translate | uppercase }}</h3>
 
       <div class="form-row-full">
         <div class="form-field">
-          <app-textarea-input
+          <app-select-input
             [label]="'APPLICABLE_RULES' | translate"
-            [placeholder]="'ENTER_APPLICABLE_RULES' | translate"
+            [placeholder]="'SELECT_APPLICABLE_RULES' | translate"
+            [options]="applicableRuleOptions"
             [required]="true"
-            [rows]="4"
+            [multiple]="true"
+            [searchable]="true"
+            [checkboxOptions]="true"
             [errorMessage]="getFieldError('applicableRules')"
             [showError]="isFieldInvalid('applicableRules')"
             formControlName="applicableRules"
-          ></app-textarea-input>
+          ></app-select-input>
         </div>
 
         <div class="form-field">
-          <app-textarea-input
+          <app-select-input
             [label]="'EXCLUSION_RULES' | translate"
-            [placeholder]="'ENTER_EXCLUSION_RULES' | translate"
-            [required]="false"
-            [rows]="4"
+            [placeholder]="'SELECT_EXCLUSION_RULES' | translate"
+            [options]="exclusionRuleOptions"
+            [multiple]="true"
+            [searchable]="true"
+            [checkboxOptions]="true"
             formControlName="exclusionRules"
-          ></app-textarea-input>
+          ></app-select-input>
         </div>
       </div>
+
+      @if (showApplicableAmount || showExclusionAmount) {
+        <div class="form-row">
+          @if (showApplicableAmount) {
+            <div class="form-field">
+              <div class="form-field-currency">
+                <app-input-text
+                  [label]="applicableAmountLabel"
+                  [type]="'number'"
+                  [placeholder]="'0'"
+                  [required]="true"
+                  [errorMessage]="getFieldError('applicableAmount')"
+                  [showError]="isFieldInvalid('applicableAmount')"
+                  formControlName="applicableAmount"
+                ></app-input-text>
+                <button type="button" class="currency-btn" disabled>
+                  {{ 'SAR' | translate }}
+                </button>
+              </div>
+            </div>
+          }
+
+          @if (showExclusionAmount) {
+            <div class="form-field">
+              <div class="form-field-currency">
+                <app-input-text
+                  [label]="exclusionAmountLabel"
+                  [type]="'number'"
+                  [placeholder]="'0'"
+                  [required]="true"
+                  [errorMessage]="getFieldError('exclusionAmount')"
+                  [showError]="isFieldInvalid('exclusionAmount')"
+                  formControlName="exclusionAmount"
+                ></app-input-text>
+                <button type="button" class="currency-btn" disabled>
+                  {{ 'SAR' | translate }}
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
     </div>
   </form>
 </div>

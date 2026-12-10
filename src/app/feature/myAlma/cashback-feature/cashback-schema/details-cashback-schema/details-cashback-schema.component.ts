@@ -1,21 +1,22 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { CustomBtnComponent } from '../../../../../shared/components/button/custom-btn/custom-btn.component';
+import { SnackbarService } from '../../../../../shared/components/snackbar/snackbar.service';
+import { CashbackService } from '../../cashback.service';
+import { CashbackOption } from '../../models/cashback.model';
+import { cashbackErrorMessage } from '../../utils/cashback-error.util';
+import {
+  formatDate,
+  formatMoney,
+  formatPercentage,
+} from '../../utils/cashback-format.util';
 
-interface CashbackSchemaDetails {
-  id: string;
-  tierLevel: string;
-  services: string;
-  period: string;
-  startDate: Date | string;
-  minimumAmount: number;
-  maximumAmount: number;
-  incentivePercentage: number;
-  applicableRules: string[];
-  exclusionRules: string[];
+interface RuleView {
+  label: string;
+  amount: string | null;
 }
 
 @Component({
@@ -28,95 +29,124 @@ export class DetailsCashbackSchemaComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly translate = inject(TranslateService);
+  private readonly cashbackService = inject(CashbackService);
+  private readonly snackbar = inject(SnackbarService);
 
   readonly schemaListPath = '/alma/cashback/list/cashback';
 
-  schemaDetails: CashbackSchemaDetails = {
-    id: '1',
-    tierLevel: 'Tier 1',
-    services: 'Flight',
-    period: 'Yearly',
-    startDate: new Date('2025-05-14'),
-    minimumAmount: 50000,
-    maximumAmount: 99999,
-    incentivePercentage: 0.5,
-    applicableRules: [
-      'Booked via platform',
-      'Min SAR 500 per booking',
-      'Must be company-paid',
-      'Only round-trip bookings are valid',
-    ],
-    exclusionRules: [
-      'Bookings entered manually',
-      'Out of policy',
-      'Refunded trips',
-      'Bookings below SAR 100',
-      'Paid with personal card',
-    ],
-  };
+  loading = true;
+  notFound = false;
+
+  schemaId: string | null = null;
+  tierLevel = '';
+  servicesLabel = '-';
+  startDateLabel = '-';
+  minimumAmountLabel = '-';
+  maximumAmountLabel = '-';
+  percentageLabel = '-';
+  applicableRules: RuleView[] = [];
+  exclusionRules: RuleView[] = [];
+
+  private serviceLabels: Record<string, string> = {};
+  private ruleLabels: Record<string, string> = {};
+
+  get periodLabel(): string {
+    return this.translate.instant('YEARLY');
+  }
 
   ngOnInit(): void {
+    this.loadOptions();
+
     this.route.params
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((params) => {
-        const id = params['id'];
-        if (id) {
-          this.loadSchemaDetails(id);
+        this.schemaId = params['id'] ?? null;
+        if (this.schemaId) {
+          this.loadScheme(this.schemaId);
+        } else {
+          this.loading = false;
+          this.router.navigate([this.schemaListPath]);
         }
       });
   }
 
-  private loadSchemaDetails(id: string): void {
-    if (id !== this.schemaDetails.id) {
-      this.schemaDetails = {
-        ...this.schemaDetails,
-        id,
-        tierLevel: `Tier ${id}`,
-      };
+  private loadOptions(): void {
+    this.cashbackService
+      .getSchemeOptions()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          const options = response.data;
+          this.serviceLabels = this.toLabelMap(options?.services ?? []);
+          this.ruleLabels = {
+            ...this.toLabelMap(options?.applicable_rules ?? []),
+            ...this.toLabelMap(options?.exclusion_rules ?? []),
+          };
+          // Labels arrived after the scheme may have rendered.
+          if (this.schemaId && !this.loading) {
+            this.loadScheme(this.schemaId);
+          }
+        },
+        error: () => {
+          // Keys are shown when the catalog is unavailable.
+        },
+      });
+  }
+
+  private toLabelMap(options: CashbackOption[]): Record<string, string> {
+    const map: Record<string, string> = {};
+    for (const option of options) {
+      map[option.key] = option.label;
     }
+    return map;
   }
 
-  formatCurrency(amount: number): string {
-    return `SAR ${amount.toLocaleString()}`;
+  private loadScheme(id: string): void {
+    this.loading = true;
+    this.cashbackService
+      .getScheme(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          const scheme = response.data;
+          this.notFound = false;
+          this.tierLevel = scheme.tier_level || '-';
+          this.servicesLabel =
+            (scheme.services ?? [])
+              .map((key) => this.serviceLabels[key] ?? key)
+              .join(', ') || '-';
+          this.startDateLabel = formatDate(scheme.start_date);
+          this.minimumAmountLabel = formatMoney(scheme.minimum_amount);
+          this.maximumAmountLabel = formatMoney(scheme.maximum_amount);
+          this.percentageLabel = formatPercentage(scheme.percentage);
+          this.applicableRules = (scheme.applicable_rules ?? []).map((rule) =>
+            this.toRuleView(rule.key, rule.amount),
+          );
+          this.exclusionRules = (scheme.exclusion_rules ?? []).map((rule) =>
+            this.toRuleView(rule.key, rule.amount),
+          );
+          this.loading = false;
+        },
+        error: (error) => {
+          this.loading = false;
+          this.notFound = true;
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
   }
 
-  formatDate(date: Date | string): string {
-    const dateObj = typeof date === 'string' ? new Date(date) : date;
-    return dateObj.toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-  }
-
-  formatPercentage(percentage: number): string {
-    return `${percentage}%`;
-  }
-
-  getServiceLabel(value: string): string {
-    const serviceMap: { [key: string]: string } = {
-      flight: 'Flight',
-      hotel: 'Hotel',
-      car_rental: 'Car Rental',
-      train: 'Train',
-      insurance: 'Insurance',
+  private toRuleView(key: string, amount: string | null): RuleView {
+    return {
+      label: this.ruleLabels[key] ?? key,
+      amount: amount ? formatMoney(amount) : null,
     };
-    return serviceMap[value] || value;
-  }
-
-  getPeriodLabel(value: string): string {
-    const periodMap: { [key: string]: string } = {
-      monthly: 'Monthly',
-      quarterly: 'Quarterly',
-      yearly: 'Yearly',
-    };
-    return periodMap[value] || value;
   }
 
   onEdit(): void {
-    this.router.navigate([
-      '/alma/cashback/edit-cashback-schema',
-      this.schemaDetails.id,
-    ]);
+    if (!this.schemaId) {
+      return;
+    }
+    this.router.navigate(['/alma/cashback/edit-cashback-schema', this.schemaId]);
   }
 }

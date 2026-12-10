@@ -8,11 +8,9 @@
         <span class="schema-details-bc-sep" aria-hidden="true">
           <i class="fa-solid fa-chevron-right"></i>
         </span>
-        <span class="schema-details-bc-current">{{
-          schemaDetails.tierLevel
-        }}</span>
+        <span class="schema-details-bc-current">{{ tierLevel || '-' }}</span>
       </nav>
-      <h1 class="schema-details-title">{{ schemaDetails.tierLevel }}</h1>
+      <h1 class="schema-details-title">{{ tierLevel || '-' }}</h1>
     </div>
     <div class="header-actions">
       <app-custom-btn
@@ -20,70 +18,91 @@
         [variant]="'primary'"
         [customClass]="'edit-btn'"
         [icon]="'fas fa-edit'"
+        [disabled]="loading || notFound"
         (buttonClick)="onEdit()"
       ></app-custom-btn>
     </div>
   </div>
 
   <div class="details-content">
-    <div class="details-section">
-      <h3 class="section-title">{{ 'SCHEME_DETAILS' | translate }}</h3>
-      <div class="details-grid">
-        <div class="detail-item">
-          <label class="detail-label">{{ 'TIER_LEVEL' | translate }}</label>
-          <span class="detail-value">{{ schemaDetails.tierLevel }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'SERVICES' | translate }}</label>
-          <span class="detail-value">{{ getServiceLabel(schemaDetails.services) }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'PERIOD' | translate }}</label>
-          <span class="detail-value">{{ getPeriodLabel(schemaDetails.period) }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'START_DATE' | translate }}</label>
-          <span class="detail-value">{{ formatDate(schemaDetails.startDate) }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'MINIMUM_AMOUNT' | translate }}</label>
-          <span class="detail-value amount-value">{{ formatCurrency(schemaDetails.minimumAmount) }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'MAXIMUM_AMOUNT' | translate }}</label>
-          <span class="detail-value amount-value">{{ formatCurrency(schemaDetails.maximumAmount) }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'INCENTIVE_PERCENTAGE' | translate }}</label>
-          <span class="detail-value">{{ formatPercentage(schemaDetails.incentivePercentage) }}</span>
-        </div>
-      </div>
-    </div>
-
-    <hr class="section-divider" />
-
-    <div class="details-section">
-      <h3 class="section-title">{{ 'SCHEME_RULE' | translate }}</h3>
-
-      <div class="rules-container">
-        <div class="rules-section">
-          <h4 class="rules-section-title">{{ 'APPLICABLE_RULES' | translate }}</h4>
-          <div class="rules-list">
-            @for (rule of schemaDetails.applicableRules; track rule) {
-              {{ rule }},
-            }
+    @if (loading) {
+      <div class="details-loading">{{ 'LOADING' | translate }}...</div>
+    } @else if (notFound) {
+      <div class="details-loading">{{ 'NO_DATA' | translate }}</div>
+    } @else {
+      <div class="details-section">
+        <h3 class="section-title">{{ 'SCHEME_DETAILS' | translate }}</h3>
+        <div class="details-grid">
+          <div class="detail-item">
+            <label class="detail-label">{{ 'TIER_LEVEL' | translate }}</label>
+            <span class="detail-value">{{ tierLevel }}</span>
           </div>
-        </div>
-
-        <div class="rules-section">
-          <h4 class="rules-section-title">{{ 'EXCLUSION_RULES' | translate }}</h4>
-          <div class="rules-list">
-            @for (rule of schemaDetails.exclusionRules; track rule) {
-              {{ rule }},
-            }
+          <div class="detail-item">
+            <label class="detail-label">{{ 'SERVICES' | translate }}</label>
+            <span class="detail-value">{{ servicesLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'PERIOD' | translate }}</label>
+            <span class="detail-value">{{ periodLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'START_DATE' | translate }}</label>
+            <span class="detail-value">{{ startDateLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'MINIMUM_AMOUNT' | translate }}</label>
+            <span class="detail-value amount-value">{{ minimumAmountLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'MAXIMUM_AMOUNT' | translate }}</label>
+            <span class="detail-value amount-value">{{ maximumAmountLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'INCENTIVE_PERCENTAGE' | translate }}</label>
+            <span class="detail-value">{{ percentageLabel }}</span>
           </div>
         </div>
       </div>
-    </div>
+
+      <hr class="section-divider" />
+
+      <div class="details-section">
+        <h3 class="section-title">{{ 'SCHEME_RULE' | translate }}</h3>
+
+        <div class="rules-container">
+          <div class="rules-section">
+            <h4 class="rules-section-title">{{ 'APPLICABLE_RULES' | translate }}</h4>
+            <ul class="rules-list">
+              @for (rule of applicableRules; track rule.label) {
+                <li class="rule-item">
+                  {{ rule.label }}
+                  @if (rule.amount) {
+                    <span class="rule-amount">({{ rule.amount }} {{ 'SAR' | translate }})</span>
+                  }
+                </li>
+              } @empty {
+                <li class="rule-item">-</li>
+              }
+            </ul>
+          </div>
+
+          <div class="rules-section">
+            <h4 class="rules-section-title">{{ 'EXCLUSION_RULES' | translate }}</h4>
+            <ul class="rules-list">
+              @for (rule of exclusionRules; track rule.label) {
+                <li class="rule-item">
+                  {{ rule.label }}
+                  @if (rule.amount) {
+                    <span class="rule-amount">({{ rule.amount }} {{ 'SAR' | translate }})</span>
+                  }
+                </li>
+              } @empty {
+                <li class="rule-item">-</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    }
   </div>
 </div>

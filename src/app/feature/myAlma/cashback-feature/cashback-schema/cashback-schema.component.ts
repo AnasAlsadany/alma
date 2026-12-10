@@ -3,7 +3,32 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-import { CustomTableComponent } from '../../../../shared/components/tables/custom-table/custom-table.component';
+import {
+  CustomTableComponent,
+  TableAction,
+  TableColumn,
+  TableConfig,
+} from '../../../../shared/components/tables/custom-table/custom-table.component';
+import { SnackbarService } from '../../../../shared/components/snackbar/snackbar.service';
+import { CashbackService } from '../cashback.service';
+import { CashbackScheme } from '../models/cashback.model';
+import { cashbackErrorMessage } from '../utils/cashback-error.util';
+import {
+  formatDate,
+  formatMoney,
+  formatPercentage,
+} from '../utils/cashback-format.util';
+
+interface SchemeRow {
+  id: number;
+  tierLevel: string;
+  services: string;
+  minimumAmount: string;
+  maximumAmount: string;
+  percentage: string;
+  period: string;
+  startDate: string;
+}
 
 @Component({
   selector: 'app-cashback-schema',
@@ -15,90 +40,147 @@ export class CashbackSchemaComponent implements OnInit {
   private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly cashbackService = inject(CashbackService);
+  private readonly snackbar = inject(SnackbarService);
 
-  searchTerm = '';
-  data = [
-    {
-      tierLevel: 1,
-      serviceType: 'Service Type 1',
-      targetRange: 'Target Range 1',
-      percentagePerLevel: 'Percentage Per Level 1',
-      period: 'Period 1',
-    },
+  schemes: CashbackScheme[] = [];
+  rows: SchemeRow[] = [];
+  loading = false;
+  deletingId: number | null = null;
+
+  /** service key -> display label, from the options endpoint. */
+  private serviceLabels: Record<string, string> = {};
+
+  columns: TableColumn[] = [
+    { key: 'tierLevel', label: 'TIER_LEVEL', sortable: true },
+    { key: 'services', label: 'SERVICES', sortable: false },
+    { key: 'minimumAmount', label: 'MINIMUM_AMOUNT', sortable: true },
+    { key: 'maximumAmount', label: 'MAXIMUM_AMOUNT', sortable: true },
+    { key: 'percentage', label: 'PERCENTAGE_PER_LEVEL', sortable: true },
+    { key: 'period', label: 'PERIOD', sortable: true },
+    { key: 'startDate', label: 'START_DATE', sortable: true },
   ];
 
-  columns: any[] = [];
-
-  actions = [
+  actions: TableAction[] = [
     {
-      label: '',
+      label: 'EDIT',
       icon: 'edit',
       class: 'btn-secondary',
-      action: (row: any) => this.editRow(row),
+      action: (row: SchemeRow) => this.editRow(row),
     },
     {
-      label: '',
+      label: 'VIEW',
       icon: 'view',
       class: 'btn-secondary',
-      action: (row: any) => this.viewRow(row),
+      action: (row: SchemeRow) => this.viewRow(row),
+    },
+    {
+      label: 'DELETE',
+      icon: 'delete',
+      class: 'btn-danger',
+      action: (row: SchemeRow) => this.deleteRow(row),
     },
   ];
 
-  config = {
+  config: TableConfig = {
     showSearch: true,
     showPagination: true,
     pageSize: 5,
-    sortable: true,
     pageSizeOptions: [5, 10, 15],
   };
 
-  constructor() {
-    this.translate.onLangChange
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.setupColumns();
-      });
+  get emptyMessage(): string {
+    return this.translate.instant('NO_DATA');
   }
 
   ngOnInit(): void {
-    this.setupColumns();
+    this.loadServiceLabels();
+    this.loadSchemes();
   }
 
-  setupColumns(): void {
-    this.columns = [
-      {
-        key: 'tierLevel',
-        label: this.translate.instant('TIER_LEVEL'),
-        sortable: true,
-      },
-      {
-        key: 'serviceType',
-        label: this.translate.instant('SERVICE_TYPE'),
-        sortable: true,
-      },
-      {
-        key: 'targetRange',
-        label: this.translate.instant('TARGET_RANGE'),
-        sortable: true,
-      },
-      {
-        key: 'percentagePerLevel',
-        label: this.translate.instant('PERCENTAGE_PER_LEVEL'),
-        sortable: true,
-      },
-      {
-        key: 'period',
-        label: this.translate.instant('PERIOD'),
-        sortable: true,
-      },
-    ];
+  private loadServiceLabels(): void {
+    this.cashbackService
+      .getSchemeOptions()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          const labels: Record<string, string> = {};
+          for (const service of response.data?.services ?? []) {
+            labels[service.key] = service.label;
+          }
+          this.serviceLabels = labels;
+          this.rows = this.schemes.map((scheme) => this.toRow(scheme));
+        },
+        error: () => {
+          // The list still works without labels; keys are shown instead.
+        },
+      });
   }
 
-  editRow(_row: any): void {
-    this.router.navigate(['/alma/cashback/edit-cashback-schema', 1]);
+  private loadSchemes(): void {
+    this.loading = true;
+    this.cashbackService
+      .getSchemes()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.schemes = response.data ?? [];
+          this.rows = this.schemes.map((scheme) => this.toRow(scheme));
+          this.loading = false;
+        },
+        error: (error) => {
+          this.loading = false;
+          this.schemes = [];
+          this.rows = [];
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
   }
 
-  viewRow(_row: any): void {
-    this.router.navigate(['/alma/cashback/details-cashback-schema', 1]);
+  private toRow(scheme: CashbackScheme): SchemeRow {
+    return {
+      id: scheme.id,
+      tierLevel: scheme.tier_level || '-',
+      services: (scheme.services ?? [])
+        .map((key) => this.serviceLabels[key] ?? key)
+        .join(', ') || '-',
+      minimumAmount: formatMoney(scheme.minimum_amount),
+      maximumAmount: formatMoney(scheme.maximum_amount),
+      percentage: formatPercentage(scheme.percentage),
+      period: this.translate.instant('YEARLY'),
+      startDate: formatDate(scheme.start_date),
+    };
+  }
+
+  editRow(row: SchemeRow): void {
+    this.router.navigate(['/alma/cashback/edit-cashback-schema', row.id]);
+  }
+
+  viewRow(row: SchemeRow): void {
+    this.router.navigate(['/alma/cashback/details-cashback-schema', row.id]);
+  }
+
+  deleteRow(row: SchemeRow): void {
+    if (this.deletingId !== null) {
+      return;
+    }
+    this.deletingId = row.id;
+    this.cashbackService
+      .deleteScheme(row.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.deletingId = null;
+          this.snackbar.success(
+            this.translate.instant('CASHBACK_SCHEME_DELETED') ||
+              'Cashback scheme deleted',
+          );
+          this.loadSchemes();
+        },
+        error: (error) => {
+          this.deletingId = null;
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
   }
 }

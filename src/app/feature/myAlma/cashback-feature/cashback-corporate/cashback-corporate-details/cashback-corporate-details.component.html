@@ -18,77 +18,269 @@
           <i class="fa-solid fa-chevron-right"></i>
         </span>
         <span class="cashback-corporate-details-breadcrumb-current">{{
-          corporateDetails.corporateName
+          title
         }}</span>
       </nav>
       <header class="cashback-corporate-details-title-wrap">
-        <h1 class="cashback-corporate-details-title">
-          {{ corporateDetails.corporateName }}
-        </h1>
+        <h1 class="cashback-corporate-details-title">{{ title }}</h1>
       </header>
     </div>
     <div class="header-actions">
-      <app-custom-btn
-        [text]="'LOAD_BALANCE' | translate"
-        [variant]="'primary'"
-        [customClass]="'load-balance-btn'"
-        (buttonClick)="onLoadBalance()"
-      ></app-custom-btn>
+      @if (!loading && canRedeem) {
+        <app-custom-btn
+          [text]="'REDEEM' | translate"
+          [variant]="'primary'"
+          [customClass]="'redeem-btn'"
+          [icon]="'fas fa-money-bill-transfer'"
+          (buttonClick)="openRedeemDialog()"
+        ></app-custom-btn>
+      }
     </div>
   </div>
 
   <div class="details-content">
-    <div class="details-section">
-      <h3 class="section-title">{{ 'BASIC_INFORMATION' | translate }}</h3>
-      <div class="details-grid">
-        <div class="detail-item">
-          <label class="detail-label">{{ 'CORPORATE_NAME' | translate }}</label>
-          <span class="detail-value">{{ corporateDetails.corporateName }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'ARCHIVED_DATE' | translate }}</label>
-          <span class="detail-value">{{ formatDate(corporateDetails.archivedDate) }}</span>
-        </div>
-
-        <div class="detail-item">
-          <label class="detail-label">{{ 'TOTAL_ACHIEVED_AMOUNT' | translate }}</label>
-          <span class="detail-value amount-value">{{ formatCurrency(corporateDetails.totalAchievedAmount) }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'TIER_LEVEL' | translate }}</label>
-          <span class="detail-value">{{ corporateDetails.tierLevel }}</span>
-        </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'CASHBACK_EARNED' | translate }}</label>
-          <span class="detail-value amount-value">{{ formatCurrency(corporateDetails.cashbackEarned) }}</span>
+    @if (loading) {
+      <div class="details-loading">{{ 'LOADING' | translate }}...</div>
+    } @else if (notFound || !detail) {
+      <div class="details-loading">{{ 'NO_DATA' | translate }}</div>
+    } @else {
+      <div class="details-section">
+        <h3 class="section-title">{{ 'BASIC_INFORMATION' | translate }}</h3>
+        <div class="details-grid">
+          <div class="detail-item">
+            <label class="detail-label">{{ 'CORPORATE_NAME' | translate }}</label>
+            <span class="detail-value">{{ title }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'ACHIEVED_DATE' | translate }}</label>
+            <span class="detail-value">{{ achievedAtLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'TIER_LEVEL' | translate }}</label>
+            <span class="detail-value">{{ detail.tier_level || '-' }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'STATUS' | translate }}</label>
+            <span class="detail-value status-value" [class]="detail.status">
+              {{ statusLabel }}
+            </span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'TOTAL_ACHIEVED_AMOUNT' | translate }}</label>
+            <span class="detail-value amount-value">{{ totalAchievedLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'CASHBACK_EARNED' | translate }}</label>
+            <span class="detail-value amount-value">{{ cashbackEarnedLabel }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'SCHEME_PERIOD' | translate }}</label>
+            <span class="detail-value">{{ periodLabel }}</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <hr class="section-divider" />
+      <hr class="section-divider" />
 
-    <div class="details-section">
-      <h3 class="section-title">{{ 'BREAKDOWN_OF_EARNINGS' | translate }}</h3>
-      <div class="details-grid">
-        <div class="detail-item">
-          <label class="detail-label">{{ 'SERVICE' | translate }}</label>
-          <span class="detail-value">{{ corporateDetails.service }}</span>
+      <div class="details-section">
+        <h3 class="section-title">{{ 'BOOKING_LINES' | translate }}</h3>
+        <div class="table-wrapper">
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                <th>{{ 'SERVICE' | translate }}</th>
+                <th>{{ 'LINE_COMPONENT' | translate }}</th>
+                <th class="numeric">{{ 'AMOUNT' | translate }}</th>
+                <th>{{ 'STATUS' | translate }}</th>
+                <th>{{ 'REJECTED_RULE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (line of lineRows; track $index) {
+                <tr [class.excluded-line]="!line.included">
+                  <td>{{ line.service }}</td>
+                  <td>{{ line.component }}</td>
+                  <td class="numeric">{{ line.amount }}</td>
+                  <td>
+                    <span class="line-status" [class.included]="line.included" [class.excluded]="!line.included">
+                      {{ (line.included ? 'LINE_INCLUDED' : 'LINE_EXCLUDED') | translate }}
+                    </span>
+                  </td>
+                  <td>{{ line.rejectedRule }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty-row">{{ 'NO_DATA' | translate }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
         </div>
-        <div class="detail-item full-width">
-          <label class="detail-label">{{ 'APPLICABLE_RULES' | translate }}</label>
-          <span class="detail-value">{{ formatRules(corporateDetails.applicableRules) }}</span>
+      </div>
+
+      <hr class="section-divider" />
+
+      <div class="details-section">
+        <h3 class="section-title">{{ 'TIER_BREAKDOWN' | translate }}</h3>
+        <div class="table-wrapper">
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                <th>{{ 'TIER_LEVEL' | translate }}</th>
+                <th class="numeric">{{ 'TIER_SLICE' | translate }}</th>
+                <th class="numeric">{{ 'INCENTIVE_PERCENTAGE' | translate }}</th>
+                <th class="numeric">{{ 'CASHBACK_AMOUNT' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (tier of tierRows; track $index) {
+                <tr>
+                  <td>{{ tier.tierLevel }}</td>
+                  <td class="numeric">{{ tier.achievedAmount }}</td>
+                  <td class="numeric">{{ tier.percentage }}</td>
+                  <td class="numeric">{{ tier.cashbackAmount }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="empty-row">{{ 'NO_DATA' | translate }}</td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="3">{{ 'GRAND_TOTAL' | translate }}</td>
+                <td class="numeric">{{ grandTotalLabel }}</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
-        <div class="detail-item full-width">
-          <label class="detail-label">{{ 'EXCLUSION_RULES' | translate }}</label>
-          <span class="detail-value">{{ formatRules(corporateDetails.exclusionRules) }}</span>
+      </div>
+
+      @if (isIssued) {
+        <hr class="section-divider" />
+
+        <div class="details-section">
+          <h3 class="section-title">{{ 'PAYOUT' | translate }}</h3>
+          <div class="details-grid">
+            <div class="detail-item">
+              <label class="detail-label">{{ 'PAYOUT_METHOD' | translate }}</label>
+              <span class="detail-value">{{ payoutMethodLabel }}</span>
+            </div>
+            <div class="detail-item">
+              <label class="detail-label">{{ 'ISSUED_DATE' | translate }}</label>
+              <span class="detail-value">{{ issuedAtLabel }}</span>
+            </div>
+            @if (detail.payout_method === 'bank') {
+              <div class="detail-item">
+                <label class="detail-label">{{ 'BANK_TRANSACTION_ID' | translate }}</label>
+                <span class="detail-value">{{ detail.bank_transaction_id || '-' }}</span>
+              </div>
+              <div class="detail-item">
+                <label class="detail-label">{{ 'RECEIPT' | translate }}</label>
+                @if (receiptUrl) {
+                  <a class="detail-value receipt-link" [href]="receiptUrl" target="_blank" rel="noopener">
+                    {{ 'VIEW_RECEIPT' | translate }}
+                  </a>
+                } @else {
+                  <span class="detail-value">-</span>
+                }
+              </div>
+            }
+            @if (detail.payout_method === 'wallet') {
+              <div class="detail-item">
+                <label class="detail-label">{{ 'WALLET_TRANSACTION_ID' | translate }}</label>
+                <span class="detail-value">{{ detail.wallet_transaction_id ?? '-' }}</span>
+              </div>
+            }
+          </div>
         </div>
-        <div class="detail-item">
-          <label class="detail-label">{{ 'STATUS' | translate }}</label>
-          <span class="detail-value status-value">
-            {{ corporateDetails.status }}
-          </span>
+      }
+    }
+  </div>
+</div>
+
+@if (showRedeemDialog && detail) {
+  <div class="modal-overlay" (click)="closeRedeemDialog()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">{{ 'REDEEM_CASHBACK' | translate }}</h3>
+        <button type="button" class="close-btn" (click)="closeRedeemDialog()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="redeem-summary">
+          <div class="detail-row">
+            <span class="detail-label">{{ 'CORPORATE_NAME' | translate }}:</span>
+            <span class="detail-value">{{ title }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'CASHBACK_EARNED' | translate }}:</span>
+            <span class="detail-value amount-value">{{ cashbackEarnedLabel }}</span>
+          </div>
         </div>
+
+        <div class="modal-field">
+          <app-select-input
+            [label]="'PAYOUT_METHOD' | translate"
+            [placeholder]="'PAYOUT_METHOD' | translate"
+            [options]="payoutOptions"
+            [required]="true"
+            [customStyle]="true"
+            [ngModel]="payoutMethod"
+            (valueChange)="onPayoutMethodChange($event)"
+          ></app-select-input>
+        </div>
+
+        @if (isBankPayout) {
+          <div class="modal-field">
+            <app-input-text
+              [label]="'BANK_TRANSACTION_ID' | translate"
+              [placeholder]="'BANK_TRANSACTION_ID' | translate"
+              [required]="true"
+              [(ngModel)]="bankTransactionId"
+            ></app-input-text>
+          </div>
+
+          <div class="modal-field">
+            <label class="detail-label">{{ 'RECEIPT' | translate }}</label>
+            <input
+              class="file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onReceiptSelected($event)"
+            />
+            <span class="field-hint">jpg, jpeg, png, webp · max 5 MB</span>
+            @if (receiptFile) {
+              <span class="field-hint selected-file">{{ receiptFile.name }}</span>
+            }
+            @if (receiptError) {
+              <span class="field-error">{{ receiptError }}</span>
+            }
+          </div>
+        }
+
+        @if (redeemError) {
+          <div class="redeem-error">{{ redeemError }}</div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          (buttonClick)="closeRedeemDialog()"
+        ></app-custom-btn>
+        <app-custom-btn
+          [text]="'REDEEM' | translate"
+          [variant]="'primary'"
+          [disabled]="!canSubmitRedeem"
+          (buttonClick)="submitRedeem()"
+        ></app-custom-btn>
       </div>
     </div>
   </div>
-</div>
+}

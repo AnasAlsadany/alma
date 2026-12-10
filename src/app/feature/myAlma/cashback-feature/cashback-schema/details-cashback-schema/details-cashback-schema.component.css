@@ -196,3 +196,17 @@
   }
 }
 
+
+.details-loading {
+  padding: 24px 0;
+  font-size: 16px;
+  color: var(--secoundary-text, #6b7280);
+}
+
+.rules-list .rule-item + .rule-item {
+  margin-top: 8px;
+}
+
+.rule-amount {
+  color: var(--secoundary-text, #6b7280);
+}

@@ -1,96 +1,320 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { CustomBtnComponent } from '../../../../../shared/components/button/custom-btn/custom-btn.component';
+import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
+import {
+  SelectInputComponent,
+  SelectOption,
+} from '../../../../../shared/components/inputs/select-input/select-input.component';
+import { SnackbarService } from '../../../../../shared/components/snackbar/snackbar.service';
+import { CashbackService } from '../../cashback.service';
+import {
+  CashbackAchievementDetail,
+  CashbackAchievementLine,
+  CashbackPayoutMethod,
+  CashbackRedeemRequest,
+} from '../../models/cashback.model';
+import { cashbackErrorMessage } from '../../utils/cashback-error.util';
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  formatMoneyWithCurrency,
+  formatPercentage,
+  toNumber,
+} from '../../utils/cashback-format.util';
 
-interface CashbackCorporateDetails {
-  id: string;
-  corporateName: string;
-  archivedDate: Date | string;
-  cashbackEarned: number;
-  totalAchievedAmount: number;
-  tierLevel: string;
+const MAX_RECEIPT_BYTES = 5 * 1024 * 1024;
+const ALLOWED_RECEIPT_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+interface LineRow {
   service: string;
-  applicableRules: string[];
-  exclusionRules: string[];
-  status: string;
+  component: string;
+  amount: string;
+  included: boolean;
+  rejectedRule: string;
+}
+
+interface TierRow {
+  tierLevel: string;
+  achievedAmount: string;
+  percentage: string;
+  cashbackAmount: string;
 }
 
 @Component({
   selector: 'app-cashback-corporate-details',
-  imports: [TranslateModule, RouterLink, CustomBtnComponent],
+  imports: [
+    TranslateModule,
+    RouterLink,
+    CustomBtnComponent,
+    FormsModule,
+    SelectInputComponent,
+    InputTextComponent,
+  ],
   templateUrl: './cashback-corporate-details.component.html',
   styleUrl: './cashback-corporate-details.component.css',
 })
 export class CashbackCorporateDetailsComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly translate = inject(TranslateService);
+  private readonly cashbackService = inject(CashbackService);
+  private readonly snackbar = inject(SnackbarService);
 
   readonly corporateListPath = '/alma/cashback/list/corporate';
 
-  corporateDetails: CashbackCorporateDetails = {
-    id: '1',
-    corporateName: 'Aurex Consulting Group',
-    archivedDate: new Date('2025-05-14'),
-    cashbackEarned: 50000,
-    totalAchievedAmount: 150000,
-    tierLevel: 'Level 1',
-    service: 'Flight',
-    applicableRules: [
-      'Booked via platform',
-      'Min SAR 500 per booking',
-      'Must be company-paid',
-      'Only round-trip bookings are valid',
-    ],
-    exclusionRules: [
-      'Bookings entered manually',
-      'Out of policy',
-      'Refunded trips',
-      'Bookings below SAR 100',
-      'Paid with personal card',
-    ],
-    status: 'Issued',
-  };
+  achievementId: string | null = null;
+  loading = true;
+  notFound = false;
+
+  detail: CashbackAchievementDetail | null = null;
+  lineRows: LineRow[] = [];
+  tierRows: TierRow[] = [];
+
+  // Redeem dialog
+  showRedeemDialog = false;
+  redeeming = false;
+  payoutMethod: CashbackPayoutMethod | '' = '';
+  bankTransactionId = '';
+  receiptFile: File | null = null;
+  receiptError = '';
+  redeemError = '';
+
+  get payoutOptions(): SelectOption[] {
+    return [
+      { value: 'wallet', label: this.translate.instant('WALLET') },
+      { value: 'bank', label: this.translate.instant('BANK') },
+    ];
+  }
+
+  get title(): string {
+    return this.detail?.corporate_name || '-';
+  }
+
+  get statusLabel(): string {
+    return this.detail?.status
+      ? this.translate.instant(this.detail.status.toUpperCase())
+      : '-';
+  }
+
+  get cashbackEarnedLabel(): string {
+    return formatMoneyWithCurrency(this.detail?.cashback_earned ?? null);
+  }
+
+  get totalAchievedLabel(): string {
+    return formatMoneyWithCurrency(this.detail?.total_achieved_amount ?? null);
+  }
+
+  get grandTotalLabel(): string {
+    return formatMoneyWithCurrency(this.detail?.grand_total ?? null);
+  }
+
+  get achievedAtLabel(): string {
+    return formatDateTime(this.detail?.achieved_at ?? null);
+  }
+
+  get issuedAtLabel(): string {
+    return formatDateTime(this.detail?.issued_at ?? null);
+  }
+
+  get periodLabel(): string {
+    if (!this.detail?.period_start || !this.detail?.period_end) {
+      return '-';
+    }
+    return `${formatDate(this.detail.period_start)} - ${formatDate(this.detail.period_end)}`;
+  }
+
+  get payoutMethodLabel(): string {
+    const method = this.detail?.payout_method;
+    if (!method) {
+      return '-';
+    }
+    return this.translate.instant(method.toUpperCase());
+  }
+
+  get isIssued(): boolean {
+    return this.detail?.status === 'issued';
+  }
+
+  get canRedeem(): boolean {
+    if (!this.detail || this.isIssued) {
+      return false;
+    }
+    const earned = toNumber(this.detail.cashback_earned) ?? 0;
+    return earned > 0;
+  }
+
+  get receiptUrl(): string | null {
+    return this.detail?.bank_receipt_url ?? null;
+  }
 
   ngOnInit(): void {
     this.route.params
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((params) => {
-        const id = params['id'];
-        if (id) {
-          this.loadCorporateDetails(id);
+        this.achievementId = params['id'] ?? null;
+        if (this.achievementId) {
+          this.loadAchievement(this.achievementId);
+        } else {
+          this.loading = false;
+          this.notFound = true;
         }
       });
   }
 
-  private loadCorporateDetails(id: string): void {
-    if (id !== this.corporateDetails.id) {
-      this.corporateDetails = {
-        ...this.corporateDetails,
-        id,
-        corporateName: `Corporate ${id}`,
-      };
+  private loadAchievement(id: string): void {
+    this.loading = true;
+    this.cashbackService
+      .getAchievement(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.detail = response.data;
+          this.notFound = false;
+          this.lineRows = (response.data?.lines ?? []).map((line) => this.toLineRow(line));
+          this.tierRows = (response.data?.tiers ?? []).map((tier) => ({
+            tierLevel: tier.tier_level || '-',
+            achievedAmount: formatMoney(tier.achieved_amount),
+            percentage: formatPercentage(tier.percentage),
+            cashbackAmount: formatMoney(tier.cashback_amount),
+          }));
+          this.loading = false;
+        },
+        error: (error) => {
+          this.detail = null;
+          this.loading = false;
+          this.notFound = true;
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
+  }
+
+  private toLineRow(line: CashbackAchievementLine): LineRow {
+    return {
+      service: line.service || '-',
+      component: this.componentLabel(line.component),
+      amount: formatMoney(line.amount),
+      included: line.included,
+      rejectedRule: line.rejected_rule || '-',
+    };
+  }
+
+  private componentLabel(component: string): string {
+    const key = component === 'fare' ? 'LINE_FARE' : component === 'tax' ? 'LINE_TAX' : '';
+    if (key) {
+      const translated = this.translate.instant(key);
+      if (translated && translated !== key) {
+        return translated;
+      }
     }
+    return component ? component.charAt(0).toUpperCase() + component.slice(1) : '-';
   }
 
-  formatCurrency(amount: number): string {
-    return `SAR ${amount.toLocaleString()}`;
+  openRedeemDialog(): void {
+    this.payoutMethod = '';
+    this.bankTransactionId = '';
+    this.receiptFile = null;
+    this.receiptError = '';
+    this.redeemError = '';
+    this.showRedeemDialog = true;
   }
 
-  formatDate(date: Date | string): string {
-    const dateObj = typeof date === 'string' ? new Date(date) : date;
-    return dateObj.toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
+  closeRedeemDialog(): void {
+    if (this.redeeming) {
+      return;
+    }
+    this.showRedeemDialog = false;
   }
 
-  formatRules(rules: string[]): string {
-    return rules.join(', ');
+  onPayoutMethodChange(value: string | number | (string | number)[]): void {
+    const selected = Array.isArray(value) ? value[0] : value;
+    this.payoutMethod = (selected === 'bank' || selected === 'wallet' ? selected : '');
+    this.redeemError = '';
   }
 
-  onLoadBalance(): void {}
+  onReceiptSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.receiptError = '';
+
+    if (!file) {
+      this.receiptFile = null;
+      return;
+    }
+
+    if (!ALLOWED_RECEIPT_TYPES.includes(file.type)) {
+      this.receiptError = 'Receipt must be a jpg, jpeg, png or webp image.';
+      this.receiptFile = null;
+      input.value = '';
+      return;
+    }
+
+    if (file.size > MAX_RECEIPT_BYTES) {
+      this.receiptError = 'Receipt must be 5 MB or smaller.';
+      this.receiptFile = null;
+      input.value = '';
+      return;
+    }
+
+    this.receiptFile = file;
+  }
+
+  get isBankPayout(): boolean {
+    return this.payoutMethod === 'bank';
+  }
+
+  get canSubmitRedeem(): boolean {
+    if (this.redeeming || !this.payoutMethod) {
+      return false;
+    }
+    if (this.isBankPayout) {
+      return (
+        this.bankTransactionId.trim().length > 0 &&
+        this.receiptFile !== null &&
+        this.receiptError === ''
+      );
+    }
+    return true;
+  }
+
+  submitRedeem(): void {
+    if (!this.achievementId || !this.canSubmitRedeem) {
+      return;
+    }
+
+    const request: CashbackRedeemRequest = {
+      payout_method: this.payoutMethod as CashbackPayoutMethod,
+    };
+
+    if (this.isBankPayout) {
+      request.bank_transaction_id = this.bankTransactionId.trim();
+      request.receipt = this.receiptFile;
+    }
+
+    this.redeeming = true;
+    this.redeemError = '';
+    this.cashbackService
+      .redeemAchievement(this.achievementId, request)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.redeeming = false;
+          this.showRedeemDialog = false;
+          this.snackbar.success(
+            this.translate.instant('CASHBACK_ISSUED') ||
+              'Cashback issued successfully',
+          );
+          this.loadAchievement(this.achievementId as string);
+        },
+        error: (error) => {
+          this.redeeming = false;
+          this.redeemError = cashbackErrorMessage(error);
+        },
+      });
+  }
 }

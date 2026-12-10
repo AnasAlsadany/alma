@@ -10,20 +10,25 @@
       <li routerLink="cashback" routerLinkActive="active">{{ 'CASHBACK_LIST.TAB_CASHBACK_SCHEMA' | translate }}</li>
     </ul>
     <div class="action">
-      <div class="corporate-action-buttons">
-        <app-custom-btn
-          text="{{ 'CASHBACK_LIST.EXPORT_REPORT' | translate }}"
-          icon="fas fa-download"
-          (buttonClick)="exportReport()"
-        ></app-custom-btn>
-      </div>
-      <div class="cashback-action-buttons">
-        <app-custom-btn
-          text="{{ 'ADD_CASHBACK_SCHEMA' | translate | uppercase}}"
-          icon="fas fa-plus"
-          (buttonClick)="addCashbackSchema()"
-        ></app-custom-btn>
-      </div>
+      @if (isCorporateTab) {
+        <div class="corporate-action-buttons">
+          <app-custom-btn
+            text="{{ 'CASHBACK_LIST.EXPORT_REPORT' | translate }}"
+            icon="fas fa-download"
+            [disabled]="exporting"
+            (buttonClick)="exportReport()"
+          ></app-custom-btn>
+        </div>
+      }
+      @if (isSchemeTab) {
+        <div class="cashback-action-buttons">
+          <app-custom-btn
+            text="{{ 'ADD_CASHBACK_SCHEMA' | translate | uppercase }}"
+            icon="fas fa-plus"
+            (buttonClick)="addCashbackSchema()"
+          ></app-custom-btn>
+        </div>
+      }
     </div>
   </div>
 

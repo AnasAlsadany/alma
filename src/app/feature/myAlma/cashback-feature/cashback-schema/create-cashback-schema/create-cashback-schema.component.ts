@@ -1,13 +1,13 @@
 import { UpperCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
-  Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { PageHeadComponent } from '../../../../../shared/components/page-head/page-head.component';
 import { CustomBtnComponent } from '../../../../../shared/components/button/custom-btn/custom-btn.component';
@@ -17,7 +17,18 @@ import {
   SelectOption,
 } from '../../../../../shared/components/inputs/select-input/select-input.component';
 import { CustomDatePickerComponent } from '../../../../../shared/components/inputs/custom-date-picker/custom-date-picker.component';
-import { TextareaInputComponent } from '../../../../../shared/components/inputs/textarea-input/textarea-input.component';
+import { SnackbarService } from '../../../../../shared/components/snackbar/snackbar.service';
+import { CashbackService } from '../../cashback.service';
+import { CashbackOption } from '../../models/cashback.model';
+import { cashbackErrorMessage } from '../../utils/cashback-error.util';
+import {
+  APPLICABLE_AMOUNT_RULE_KEY,
+  EXCLUSION_AMOUNT_RULE_KEY,
+  buildCashbackSchemaForm,
+  buildSchemePayload,
+  syncRuleAmountControl,
+  toSelectOptions,
+} from '../cashback-schema-form.util';
 
 @Component({
   selector: 'app-create-cashback-schema',
@@ -30,53 +41,112 @@ import { TextareaInputComponent } from '../../../../../shared/components/inputs/
     InputTextComponent,
     SelectInputComponent,
     CustomDatePickerComponent,
-    TextareaInputComponent,
   ],
   templateUrl: './create-cashback-schema.component.html',
   styleUrl: './create-cashback-schema.component.css',
 })
-export class CreateCashbackSchemaComponent {
+export class CreateCashbackSchemaComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly translate = inject(TranslateService);
+  private readonly cashbackService = inject(CashbackService);
+  private readonly snackbar = inject(SnackbarService);
 
-  cashbackSchemaForm: FormGroup = this.fb.group({
-    tierLevel: ['', [Validators.required]],
-    services: [[] as string[], [Validators.required]],
-    period: ['', [Validators.required]],
-    startDate: ['', [Validators.required]],
-    minimumAmount: [0, [Validators.required, Validators.min(0)]],
-    maximumAmount: [0, [Validators.required, Validators.min(0)]],
-    incentivePercentage: [
-      '',
-      [Validators.required, Validators.min(0), Validators.max(100)],
-    ],
-    applicableRules: ['', [Validators.required]],
-    exclusionRules: [''],
-  });
+  cashbackSchemaForm: FormGroup = buildCashbackSchemaForm(this.fb);
 
-  serviceOptions: SelectOption[] = [
-    { label: 'Flight', value: 'flight' },
-    { label: 'Hotel', value: 'hotel' },
-    { label: 'Car Rental', value: 'car_rental' },
-    { label: 'Train', value: 'train' },
-    { label: 'Insurance', value: 'insurance' },
-  ];
+  serviceOptions: SelectOption[] = [];
+  applicableRuleOptions: SelectOption[] = [];
+  exclusionRuleOptions: SelectOption[] = [];
 
-  periodOptions: SelectOption[] = [
-    { label: 'Monthly', value: 'monthly' },
-    { label: 'Quarterly', value: 'quarterly' },
-    { label: 'Yearly', value: 'yearly' },
-  ];
+  loadingOptions = true;
+  saving = false;
 
-  constructor() {
-    this.cashbackSchemaForm.addValidators(() => {
-      const minAmount = this.cashbackSchemaForm.get('minimumAmount')?.value;
-      const maxAmount = this.cashbackSchemaForm.get('maximumAmount')?.value;
-      if (minAmount && maxAmount && maxAmount < minAmount) {
-        return { maxAmountLessThanMin: true };
-      }
-      return null;
-    });
+  private ruleCatalog: CashbackOption[] = [];
+
+  get periodOptions(): SelectOption[] {
+    return [{ value: 'yearly', label: this.translate.instant('YEARLY') }];
+  }
+
+  get showApplicableAmount(): boolean {
+    return this.isRuleSelected('applicableRules', APPLICABLE_AMOUNT_RULE_KEY);
+  }
+
+  get showExclusionAmount(): boolean {
+    return this.isRuleSelected('exclusionRules', EXCLUSION_AMOUNT_RULE_KEY);
+  }
+
+  get applicableAmountLabel(): string {
+    return this.ruleLabel(APPLICABLE_AMOUNT_RULE_KEY);
+  }
+
+  get exclusionAmountLabel(): string {
+    return this.ruleLabel(EXCLUSION_AMOUNT_RULE_KEY);
+  }
+
+  ngOnInit(): void {
+    this.loadOptions();
+    this.watchRuleSelections();
+  }
+
+  private loadOptions(): void {
+    this.loadingOptions = true;
+    this.cashbackService
+      .getSchemeOptions()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          const options = response.data;
+          this.ruleCatalog = [
+            ...(options?.applicable_rules ?? []),
+            ...(options?.exclusion_rules ?? []),
+          ];
+          this.serviceOptions = toSelectOptions(options?.services ?? []);
+          this.applicableRuleOptions = toSelectOptions(options?.applicable_rules ?? []);
+          this.exclusionRuleOptions = toSelectOptions(options?.exclusion_rules ?? []);
+          this.loadingOptions = false;
+        },
+        error: (error) => {
+          this.loadingOptions = false;
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
+  }
+
+  private watchRuleSelections(): void {
+    this.cashbackSchemaForm
+      .get('applicableRules')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() =>
+        syncRuleAmountControl(
+          this.cashbackSchemaForm,
+          'applicableRules',
+          'applicableAmount',
+          APPLICABLE_AMOUNT_RULE_KEY,
+        ),
+      );
+
+    this.cashbackSchemaForm
+      .get('exclusionRules')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() =>
+        syncRuleAmountControl(
+          this.cashbackSchemaForm,
+          'exclusionRules',
+          'exclusionAmount',
+          EXCLUSION_AMOUNT_RULE_KEY,
+        ),
+      );
+  }
+
+  private isRuleSelected(controlName: string, key: string): boolean {
+    const value = this.cashbackSchemaForm.get(controlName)?.value;
+    return Array.isArray(value) && value.map(String).includes(key);
+  }
+
+  private ruleLabel(key: string): string {
+    const rule = this.ruleCatalog.find((item) => item.key === key);
+    return rule?.label ?? '';
   }
 
   onCancel(): void {
@@ -84,25 +154,66 @@ export class CreateCashbackSchemaComponent {
   }
 
   onSave(): void {
-    if (this.cashbackSchemaForm.valid) {
+    if (this.saving) {
       return;
     }
-    this.cashbackSchemaForm.markAllAsTouched();
+
+    if (this.cashbackSchemaForm.invalid) {
+      this.cashbackSchemaForm.markAllAsTouched();
+      return;
+    }
+
+    this.saving = true;
+    this.cashbackService
+      .createScheme(buildSchemePayload(this.cashbackSchemaForm))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.saving = false;
+          this.snackbar.success(
+            this.translate.instant('CASHBACK_SCHEME_CREATED') ||
+              'Cashback scheme created',
+          );
+          this.router.navigate(['/alma/cashback/list/cashback']);
+        },
+        error: (error) => {
+          this.saving = false;
+          this.snackbar.error(cashbackErrorMessage(error));
+        },
+      });
   }
 
   isFieldInvalid(fieldName: string): boolean {
+    if (fieldName === 'maximumAmount' && this.cashbackSchemaForm.hasError('maxAmountLessThanMin')) {
+      const control = this.cashbackSchemaForm.get(fieldName);
+      return !!(control && (control.dirty || control.touched));
+    }
+
     const control = this.cashbackSchemaForm.get(fieldName);
     return !!(control && control.invalid && (control.dirty || control.touched));
   }
 
   getFieldError(fieldName: string): string {
+    if (fieldName === 'maximumAmount' && this.cashbackSchemaForm.hasError('maxAmountLessThanMin')) {
+      return 'Maximum amount must be greater than the minimum amount.';
+    }
+
     const control = this.cashbackSchemaForm.get(fieldName);
     if (!control || !control.errors) {
       return '';
     }
 
     if (control.errors['required']) {
+      if (fieldName === 'services' || fieldName === 'applicableRules') {
+        return 'Select at least one option.';
+      }
       return 'This field is required';
+    }
+    if (control.errors['amountRequired']) {
+      return 'Enter an amount greater than 0 for this rule.';
+    }
+    if (control.errors['percentageRange']) {
+      return 'Percentage must be greater than 0 and at most 100.';
     }
     if (control.errors['min']) {
       return `Minimum value is ${control.errors['min'].min}`;
@@ -110,8 +221,8 @@ export class CreateCashbackSchemaComponent {
     if (control.errors['max']) {
       return `Maximum value is ${control.errors['max'].max}`;
     }
-    if (control.errors['maxAmountLessThanMin']) {
-      return 'Maximum amount must be greater than or equal to minimum amount';
+    if (control.errors['maxlength']) {
+      return 'This value is too long.';
     }
 
     return 'Invalid value';
