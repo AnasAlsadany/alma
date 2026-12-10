@@ -168,11 +168,14 @@ export class CreateCashbackSchemaComponent implements OnInit {
       .createScheme(buildSchemePayload(this.cashbackSchemaForm))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
+        next: (response) => {
           this.saving = false;
+          if (response.success === false) {
+            this.snackbar.error(response.message);
+            return;
+          }
           this.snackbar.success(
-            this.translate.instant('CASHBACK_SCHEME_CREATED') ||
-              'Cashback scheme created',
+            this.translate.instant('CASHBACK_SCHEME_CREATED'),
           );
           this.router.navigate(['/alma/cashback/list/cashback']);
         },
@@ -195,7 +198,7 @@ export class CreateCashbackSchemaComponent implements OnInit {
 
   getFieldError(fieldName: string): string {
     if (fieldName === 'maximumAmount' && this.cashbackSchemaForm.hasError('maxAmountLessThanMin')) {
-      return 'Maximum amount must be greater than the minimum amount.';
+      return this.translate.instant('CASHBACK_MAX_ABOVE_MIN');
     }
 
     const control = this.cashbackSchemaForm.get(fieldName);
@@ -205,26 +208,23 @@ export class CreateCashbackSchemaComponent implements OnInit {
 
     if (control.errors['required']) {
       if (fieldName === 'services' || fieldName === 'applicableRules') {
-        return 'Select at least one option.';
+        return this.translate.instant('CASHBACK_SELECT_AT_LEAST_ONE');
       }
-      return 'This field is required';
+      return this.translate.instant('FIELD_REQUIRED');
     }
     if (control.errors['amountRequired']) {
-      return 'Enter an amount greater than 0 for this rule.';
+      return this.translate.instant('CASHBACK_RULE_AMOUNT_REQUIRED');
     }
     if (control.errors['percentageRange']) {
-      return 'Percentage must be greater than 0 and at most 100.';
+      return this.translate.instant('CASHBACK_PERCENTAGE_RANGE');
     }
-    if (control.errors['min']) {
-      return `Minimum value is ${control.errors['min'].min}`;
-    }
-    if (control.errors['max']) {
-      return `Maximum value is ${control.errors['max'].max}`;
+    if (control.errors['min'] || control.errors['max']) {
+      return this.translate.instant('INVALID_AMOUNT');
     }
     if (control.errors['maxlength']) {
-      return 'This value is too long.';
+      return this.translate.instant('MAX_LENGTH_ERROR');
     }
 
-    return 'Invalid value';
+    return this.translate.instant('INVALID_FORMAT');
   }
 }

@@ -71,7 +71,7 @@
     [actions]="actions"
     [config]="config"
     [loading]="loading"
-    [emptyMessage]="emptyMessage"
+    [emptyMessage]="'NO_DATA_FOUND' | translate"
     (rowClick)="viewRow($event)"
   ></app-custom-table>
 
@@ -87,6 +87,7 @@
           class="page-btn"
           (click)="onPrevPage()"
           [disabled]="currentPage === 1"
+          aria-label="Previous page"
         >
           ‹
         </button>
@@ -95,6 +96,7 @@
             class="page-btn"
             (click)="onPageChange(page)"
             [class.active]="currentPage === page"
+            [attr.aria-label]="'Go to page ' + page"
           >
             {{ page }}
           </button>
@@ -103,6 +105,7 @@
           class="page-btn"
           (click)="onNextPage()"
           [disabled]="currentPage === totalPages"
+          aria-label="Next page"
         >
           ›
         </button>

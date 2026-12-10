@@ -6,7 +6,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CustomBtnComponent } from '../../../../../shared/components/button/custom-btn/custom-btn.component';
 import { SnackbarService } from '../../../../../shared/components/snackbar/snackbar.service';
 import { CashbackService } from '../../cashback.service';
-import { CashbackOption } from '../../models/cashback.model';
+import { CashbackOption, CashbackScheme } from '../../models/cashback.model';
 import { cashbackErrorMessage } from '../../utils/cashback-error.util';
 import {
   formatDate,
@@ -48,6 +48,7 @@ export class DetailsCashbackSchemaComponent implements OnInit {
   applicableRules: RuleView[] = [];
   exclusionRules: RuleView[] = [];
 
+  private scheme: CashbackScheme | null = null;
   private serviceLabels: Record<string, string> = {};
   private ruleLabels: Record<string, string> = {};
 
@@ -83,10 +84,7 @@ export class DetailsCashbackSchemaComponent implements OnInit {
             ...this.toLabelMap(options?.applicable_rules ?? []),
             ...this.toLabelMap(options?.exclusion_rules ?? []),
           };
-          // Labels arrived after the scheme may have rendered.
-          if (this.schemaId && !this.loading) {
-            this.loadScheme(this.schemaId);
-          }
+          this.applyScheme();
         },
         error: () => {
           // Keys are shown when the catalog is unavailable.
@@ -109,23 +107,9 @@ export class DetailsCashbackSchemaComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
-          const scheme = response.data;
+          this.scheme = response.data;
           this.notFound = false;
-          this.tierLevel = scheme.tier_level || '-';
-          this.servicesLabel =
-            (scheme.services ?? [])
-              .map((key) => this.serviceLabels[key] ?? key)
-              .join(', ') || '-';
-          this.startDateLabel = formatDate(scheme.start_date);
-          this.minimumAmountLabel = formatMoney(scheme.minimum_amount);
-          this.maximumAmountLabel = formatMoney(scheme.maximum_amount);
-          this.percentageLabel = formatPercentage(scheme.percentage);
-          this.applicableRules = (scheme.applicable_rules ?? []).map((rule) =>
-            this.toRuleView(rule.key, rule.amount),
-          );
-          this.exclusionRules = (scheme.exclusion_rules ?? []).map((rule) =>
-            this.toRuleView(rule.key, rule.amount),
-          );
+          this.applyScheme();
           this.loading = false;
         },
         error: (error) => {
@@ -134,6 +118,28 @@ export class DetailsCashbackSchemaComponent implements OnInit {
           this.snackbar.error(cashbackErrorMessage(error));
         },
       });
+  }
+
+  private applyScheme(): void {
+    const scheme = this.scheme;
+    if (!scheme) {
+      return;
+    }
+    this.tierLevel = scheme.tier_level || '-';
+    this.servicesLabel =
+      (scheme.services ?? [])
+        .map((key) => this.serviceLabels[key] ?? key)
+        .join(', ') || '-';
+    this.startDateLabel = formatDate(scheme.start_date);
+    this.minimumAmountLabel = formatMoney(scheme.minimum_amount);
+    this.maximumAmountLabel = formatMoney(scheme.maximum_amount);
+    this.percentageLabel = formatPercentage(scheme.percentage);
+    this.applicableRules = (scheme.applicable_rules ?? []).map((rule) =>
+      this.toRuleView(rule.key, rule.amount),
+    );
+    this.exclusionRules = (scheme.exclusion_rules ?? []).map((rule) =>
+      this.toRuleView(rule.key, rule.amount),
+    );
   }
 
   private toRuleView(key: string, amount: string | null): RuleView {

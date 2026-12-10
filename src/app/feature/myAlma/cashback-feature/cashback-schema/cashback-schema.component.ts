@@ -63,21 +63,22 @@ export class CashbackSchemaComponent implements OnInit {
 
   actions: TableAction[] = [
     {
-      label: 'EDIT',
+      label: '',
       icon: 'edit',
       class: 'btn-secondary',
       action: (row: SchemeRow) => this.editRow(row),
     },
     {
-      label: 'VIEW',
+      label: '',
       icon: 'view',
       class: 'btn-secondary',
       action: (row: SchemeRow) => this.viewRow(row),
     },
     {
-      label: 'DELETE',
+      label: '',
       icon: 'delete',
       class: 'btn-danger',
+      condition: () => this.deletingId === null,
       action: (row: SchemeRow) => this.deleteRow(row),
     },
   ];
@@ -88,10 +89,6 @@ export class CashbackSchemaComponent implements OnInit {
     pageSize: 5,
     pageSizeOptions: [5, 10, 15],
   };
-
-  get emptyMessage(): string {
-    return this.translate.instant('NO_DATA');
-  }
 
   ngOnInit(): void {
     this.loadServiceLabels();
@@ -169,11 +166,14 @@ export class CashbackSchemaComponent implements OnInit {
       .deleteScheme(row.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
+        next: (response) => {
           this.deletingId = null;
+          if (response.success === false) {
+            this.snackbar.error(response.message);
+            return;
+          }
           this.snackbar.success(
-            this.translate.instant('CASHBACK_SCHEME_DELETED') ||
-              'Cashback scheme deleted',
+            this.translate.instant('CASHBACK_SCHEME_DELETED'),
           );
           this.loadSchemes();
         },

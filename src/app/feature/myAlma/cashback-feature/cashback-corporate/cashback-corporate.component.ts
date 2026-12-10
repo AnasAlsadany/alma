@@ -93,7 +93,7 @@ export class CashbackCorporateComponent implements OnInit {
 
   actions: TableAction[] = [
     {
-      label: 'VIEW',
+      label: '',
       icon: 'view',
       class: 'btn-secondary',
       action: (row: AchievementRow) => this.viewRow(row),
@@ -123,10 +123,6 @@ export class CashbackCorporateComponent implements OnInit {
 
   get dateRangePlaceholder(): string {
     return this.translate.instant('DATE_RANGE');
-  }
-
-  get emptyMessage(): string {
-    return this.translate.instant('NO_DATA');
   }
 
   ngOnInit(): void {

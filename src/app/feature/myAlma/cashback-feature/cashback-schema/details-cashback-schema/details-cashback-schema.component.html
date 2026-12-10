@@ -26,9 +26,9 @@
 
   <div class="details-content">
     @if (loading) {
-      <div class="details-loading">{{ 'LOADING' | translate }}...</div>
+      <div class="details-loading">{{ 'LOADING...' | translate }}</div>
     } @else if (notFound) {
-      <div class="details-loading">{{ 'NO_DATA' | translate }}</div>
+      <div class="details-loading">{{ 'NO_DATA_FOUND' | translate }}</div>
     } @else {
       <div class="details-section">
         <h3 class="section-title">{{ 'SCHEME_DETAILS' | translate }}</h3>
@@ -73,7 +73,7 @@
           <div class="rules-section">
             <h4 class="rules-section-title">{{ 'APPLICABLE_RULES' | translate }}</h4>
             <ul class="rules-list">
-              @for (rule of applicableRules; track rule.label) {
+              @for (rule of applicableRules; track $index) {
                 <li class="rule-item">
                   {{ rule.label }}
                   @if (rule.amount) {
@@ -89,7 +89,7 @@
           <div class="rules-section">
             <h4 class="rules-section-title">{{ 'EXCLUSION_RULES' | translate }}</h4>
             <ul class="rules-list">
-              @for (rule of exclusionRules; track rule.label) {
+              @for (rule of exclusionRules; track $index) {
                 <li class="rule-item">
                   {{ rule.label }}
                   @if (rule.amount) {

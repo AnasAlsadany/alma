@@ -40,9 +40,9 @@
 
   <div class="details-content">
     @if (loading) {
-      <div class="details-loading">{{ 'LOADING' | translate }}...</div>
+      <div class="details-loading">{{ 'LOADING...' | translate }}</div>
     } @else if (notFound || !detail) {
-      <div class="details-loading">{{ 'NO_DATA' | translate }}</div>
+      <div class="details-loading">{{ 'NO_DATA_FOUND' | translate }}</div>
     } @else {
       <div class="details-section">
         <h3 class="section-title">{{ 'BASIC_INFORMATION' | translate }}</h3>
@@ -110,7 +110,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="5" class="empty-row">{{ 'NO_DATA' | translate }}</td>
+                  <td colspan="5" class="empty-row">{{ 'NO_DATA_FOUND' | translate }}</td>
                 </tr>
               }
             </tbody>
@@ -142,7 +142,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="4" class="empty-row">{{ 'NO_DATA' | translate }}</td>
+                  <td colspan="4" class="empty-row">{{ 'NO_DATA_FOUND' | translate }}</td>
                 </tr>
               }
             </tbody>
@@ -201,10 +201,21 @@
 
 @if (showRedeemDialog && detail) {
   <div class="modal-overlay" (click)="closeRedeemDialog()">
-    <div class="modal-content" (click)="$event.stopPropagation()">
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="redeem-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
       <div class="modal-header">
-        <h3 class="modal-title">{{ 'REDEEM_CASHBACK' | translate }}</h3>
-        <button type="button" class="close-btn" (click)="closeRedeemDialog()">
+        <h3 class="modal-title" id="redeem-dialog-title">{{ 'REDEEM_CASHBACK' | translate }}</h3>
+        <button
+          type="button"
+          class="close-btn"
+          [attr.aria-label]="'CLOSE' | translate"
+          (click)="closeRedeemDialog()"
+        >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -253,7 +264,7 @@
               accept="image/jpeg,image/png,image/webp"
               (change)="onReceiptSelected($event)"
             />
-            <span class="field-hint">jpg, jpeg, png, webp · max 5 MB</span>
+            <span class="field-hint">{{ 'CASHBACK_RECEIPT_HINT' | translate }}</span>
             @if (receiptFile) {
               <span class="field-hint selected-file">{{ receiptFile.name }}</span>
             }

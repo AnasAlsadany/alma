@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, HostListener, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -231,6 +231,13 @@ export class CashbackCorporateDetailsComponent implements OnInit {
     this.showRedeemDialog = false;
   }
 
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.showRedeemDialog) {
+      this.closeRedeemDialog();
+    }
+  }
+
   onPayoutMethodChange(value: string | number | (string | number)[]): void {
     const selected = Array.isArray(value) ? value[0] : value;
     this.payoutMethod = (selected === 'bank' || selected === 'wallet' ? selected : '');
@@ -248,14 +255,14 @@ export class CashbackCorporateDetailsComponent implements OnInit {
     }
 
     if (!ALLOWED_RECEIPT_TYPES.includes(file.type)) {
-      this.receiptError = 'Receipt must be a jpg, jpeg, png or webp image.';
+      this.receiptError = this.translate.instant('CASHBACK_RECEIPT_INVALID_TYPE');
       this.receiptFile = null;
       input.value = '';
       return;
     }
 
     if (file.size > MAX_RECEIPT_BYTES) {
-      this.receiptError = 'Receipt must be 5 MB or smaller.';
+      this.receiptError = this.translate.instant('CASHBACK_RECEIPT_TOO_LARGE');
       this.receiptFile = null;
       input.value = '';
       return;
@@ -302,13 +309,14 @@ export class CashbackCorporateDetailsComponent implements OnInit {
       .redeemAchievement(this.achievementId, request)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
+        next: (response) => {
           this.redeeming = false;
+          if (response.success === false) {
+            this.redeemError = response.message;
+            return;
+          }
           this.showRedeemDialog = false;
-          this.snackbar.success(
-            this.translate.instant('CASHBACK_ISSUED') ||
-              'Cashback issued successfully',
-          );
+          this.snackbar.success(this.translate.instant('CASHBACK_ISSUED'));
           this.loadAchievement(this.achievementId as string);
         },
         error: (error) => {

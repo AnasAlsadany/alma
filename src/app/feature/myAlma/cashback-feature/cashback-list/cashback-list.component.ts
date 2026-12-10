@@ -8,7 +8,7 @@ import {
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { filter } from 'rxjs/operators';
 
 import { PageHeadComponent } from '../../../../shared/components/page-head/page-head.component';
@@ -37,7 +37,6 @@ type CashbackTab = 'corporate' | 'cashback';
 export class CashbackListComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly translate = inject(TranslateService);
   private readonly cashbackService = inject(CashbackService);
   private readonly snackbar = inject(SnackbarService);
   private readonly filtersState = inject(CashbackFiltersState);
@@ -84,11 +83,7 @@ export class CashbackListComponent {
         },
         error: (error) => {
           this.exporting = false;
-          this.snackbar.error(
-            cashbackErrorMessage(error) ||
-              this.translate.instant('EXPORT_FAILED') ||
-              'Export failed',
-          );
+          this.snackbar.error(cashbackErrorMessage(error));
         },
       });
   }
