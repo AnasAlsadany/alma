@@ -1,0 +1,245 @@
+<div class="identity-proof-section">
+  <div class="section-header-identity">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.IDENTITY_PROOF' | translate }}</h3>
+    </div>
+  <form [formGroup]="identityProofForm">
+    <div formArrayName="identityProofs" class="identity-proof-container">
+      @for (identityProof of identityProofsArray.controls; track $index; let i = $index) {
+        <div
+          [formGroupName]="i"
+          class="identity-proof-item"
+        >
+          <div class="identity-proof-header">
+            
+            @if (identityProofsArray.length > 1) {
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="removeIdentityProof(i)"
+              >
+                {{ 'MENU.CORPORATE.REMOVE' | translate }}
+              </button>
+            }
+
+          </div>
+
+          <div class="form-grid">
+
+
+            
+            <div class="form-field">
+              <app-input-text
+                [placeholder]="'MENU.CORPORATE.ENTER_NAME' | translate"
+                formControlName="name"
+                [required]="true"
+                [label]="'STAFF.IDENTITY_NAME' | translate"
+              ></app-input-text>
+              @if (identityProof.get('name')?.invalid && identityProof.get('name')?.touched) {
+                <div class="field-error">
+                  {{ 'MENU.CORPORATE.NAME' | translate }} {{ 'IS_REQUIRED' | translate }}
+                </div>
+              }
+            </div>
+
+            
+            <div class="form-field">
+              <app-input-text
+                [placeholder]="'ENTER_PASSPORT_NUMBER' | translate"
+                formControlName="documentNumber"
+                [required]="true"
+                [maxLength]="10"
+                [label]="'PASSPORT_NUMBER' | translate"
+              ></app-input-text>
+              @if (identityProof.get('documentNumber')?.invalid && identityProof.get('documentNumber')?.touched) {
+                <div class="field-error">
+                  {{ getFieldError('documentNumber', i) }}
+                </div>
+              }
+            </div>
+
+            
+            <div class="form-field">
+              <app-custom-date-picker
+                [label]="('PASSPORT_EXPIRY_DATE' | translate)"
+                [placeholder]="'SELECT_DATE' | translate"
+                [required]="true"
+                formControlName="expiryDate"
+                [label]="'PASSPORT_EXPIRY_DATE' | translate"
+              ></app-custom-date-picker>
+              @if (identityProof.get('expiryDate')?.invalid && identityProof.get('expiryDate')?.touched) {
+                <div class="field-error">
+                  {{ 'PASSPORT_EXPIRY_DATE' | translate }} {{ 'IS_REQUIRED' | translate }}
+                </div>
+              }
+            </div>
+
+            
+            <div class="form-field">
+              <app-custom-date-picker
+                [label]="('PASSPORT_ISSUE_DATE' | translate)"
+                [placeholder]="'SELECT_DATE' | translate"
+                [required]="true"
+                formControlName="issueDate"
+                [label]="'PASSPORT_ISSUE_DATE' | translate"
+              ></app-custom-date-picker>
+              @if (identityProof.get('issueDate')?.invalid && identityProof.get('issueDate')?.touched) {
+                <div class="field-error">
+                  {{ 'PASSPORT_ISSUE_DATE' | translate }} {{ 'IS_REQUIRED' | translate }}
+                </div>
+              }
+            </div>
+
+
+
+            
+            @if (isSaudiNational(i)) {
+              <div class="form-field">
+                <app-input-text
+                  [placeholder]="'STAFF.ENTER_NATIONAL_ID_NAME' | translate"
+                  formControlName="nationalIdName"
+                  [required]="true"
+                  [label]="'NATIONAL_ID_NAME' | translate"
+                ></app-input-text>
+                @if (identityProof.get('nationalIdName')?.invalid && identityProof.get('nationalIdName')?.touched) {
+                  <div class="field-error">
+                    {{ getFieldError('nationalIdName', i) }}
+                  </div>
+                }
+              </div>
+            }
+
+            @if (isSaudiNational(i)) {
+              <div class="form-field">
+                <app-input-text
+                  [placeholder]="'STAFF.ENTER_NATIONAL_ID_NUMBER' | translate"
+                  formControlName="nationalIdNumber"
+                  [required]="true"
+                  [maxLength]="10"
+                  [label]="'NATIONAL_ID_NUMBER' | translate"
+                ></app-input-text>
+                @if (showFieldError('nationalIdNumber', i)) {
+                  <div class="field-error">
+                    @if (identityProof.get('nationalIdNumber')?.hasError('pattern')) {
+                      <span>{{ 'NATIONAL_ID_MUST_BE_10_DIGITS_STARTING_WITH_1' | translate }}</span>
+                    } @else {
+                      <span>{{ 'NATIONAL_ID_NUMBER' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            }
+
+            @if (isSaudiNational(i)) {
+              <div class="form-field">
+                <app-custom-date-picker
+                  [label]="'STAFF.NATIONAL_ID_EXPIRY_DATE' | translate"
+                  [placeholder]="'SELECT_DATE' | translate"
+                  [required]="true"
+                  formControlName="nationalIdExpiryDate"
+                  [label]="'NATIONAL_ID_EXPIRY_DATE' | translate"
+                ></app-custom-date-picker>
+                @if (identityProof.get('nationalIdExpiryDate')?.invalid && identityProof.get('nationalIdExpiryDate')?.touched) {
+                  <div class="field-error">
+                    {{ getFieldError('nationalIdExpiryDate', i) }}
+                  </div>
+                }
+              </div>
+            }
+
+            @if (isSaudiNational(i)) {
+              <div class="form-field">
+                <app-custom-date-picker
+                  [label]="'STAFF.NATIONAL_ID_ISSUE_DATE' | translate"
+                  [placeholder]="'SELECT_DATE' | translate"
+                  [required]="true"
+                  formControlName="nationalIdIssueDate"
+                  [label]="'NATIONAL_ID_ISSUE_DATE' | translate"
+                ></app-custom-date-picker>
+                @if (identityProof.get('nationalIdIssueDate')?.invalid && identityProof.get('nationalIdIssueDate')?.touched) {
+                  <div class="field-error">
+                    {{ getFieldError('nationalIdIssueDate', i) }}
+                  </div>
+                }
+              </div>
+            }
+
+            
+            @if (!isSaudiNational(i)) {
+              <div class="form-field">
+                <app-input-text
+                  [placeholder]="'STAFF.ENTER_IQAMA_NAME' | translate"
+                  formControlName="iqamaName"
+                  [required]="true"
+                  [label]="'IQAMA_NAME' | translate"
+                ></app-input-text>
+                @if (identityProof.get('iqamaName')?.invalid && identityProof.get('iqamaName')?.touched) {
+                  <div class="field-error">
+                    {{ getFieldError('iqamaName', i) }}
+                  </div>
+                }
+              </div>
+            }
+
+            @if (!isSaudiNational(i)) {
+              <div class="form-field">
+                <app-input-text
+                  [placeholder]="'STAFF.ENTER_IQAMA_NUMBER' | translate"
+                  formControlName="iqamaNumber"
+                  [required]="true"
+                  [maxLength]="10"
+                  [label]="'IQAMA_NUMBER' | translate"
+                ></app-input-text>
+                @if (showFieldError('iqamaNumber', i)) {
+                  <div class="field-error">
+                    @if (identityProof.get('iqamaNumber')?.hasError('pattern')) {
+                      <span>{{ 'IQAMA_NUMBER_MUST_BE_10_DIGITS_STARTING_WITH_1' | translate }}</span>
+                    } @else {
+                      <span>{{ 'IQAMA_NUMBER' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            }
+
+            @if (!isSaudiNational(i)) {
+              <div class="form-field">
+                <app-custom-date-picker
+                  [label]="'STAFF.IQAMA_EXPIRY_DATE' | translate"
+                  [placeholder]="'SELECT_DATE' | translate"
+                  [required]="true"
+                  formControlName="iqamaExpiryDate"
+                  [label]="'IQAMA_EXPIRY_DATE' | translate"
+                ></app-custom-date-picker>
+                @if (identityProof.get('iqamaExpiryDate')?.invalid && identityProof.get('iqamaExpiryDate')?.touched) {
+                  <div class="field-error">
+                    {{ getFieldError('iqamaExpiryDate', i) }}
+                  </div>
+                }
+              </div>
+            }
+
+            @if (!isSaudiNational(i)) {
+              <div class="form-field">
+                <app-custom-date-picker
+                  [label]="'STAFF.IQAMA_ISSUE_DATE' | translate"
+                  [placeholder]="'SELECT_DATE' | translate"
+                  [required]="true"
+                  formControlName="iqamaIssueDate"
+                  [label]="'IQAMA_ISSUE_DATE' | translate"
+                ></app-custom-date-picker>
+                @if (identityProof.get('iqamaIssueDate')?.invalid && identityProof.get('iqamaIssueDate')?.touched) {
+                  <div class="field-error">
+                    {{ getFieldError('iqamaIssueDate', i) }}
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </form>
+
+  
+  
+</div>

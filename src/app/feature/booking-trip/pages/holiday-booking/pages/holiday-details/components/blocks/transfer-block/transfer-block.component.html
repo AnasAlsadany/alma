@@ -1,0 +1,37 @@
+<div class="service-section">
+  <div class="service-content">
+    <div class="service-subtitle">
+      <div class="service-indicator"></div>
+      <span class="service-label">Cab</span>
+      <span class="service-text">From {{ data().from }} to {{ data().to }}</span>
+      <span class="service-separator">·</span>
+      <span class="service-text">{{ data().duration }}</span>
+    </div>
+    <div class="cab-card">
+      <img [src]="data().car.image" [alt]="data().car.name" class="cab-image" />
+      <div class="cab-info">
+        <div class="cab-title">
+          {{ data().car.name }} <span class="cab-rating">{{ data().car.rating }}</span>
+          <div class=" rating-star">
+            <i class="fa-solid fa-star"></i>
+
+          </div>
+        </div>
+        <div class="cab-driver">{{ data().car.driver }}</div>
+
+      </div>
+      <div class="cab-route">
+        <span>{{ data().from }}</span>
+        <i class="fa-solid fa-arrow-right"></i>
+        <span>{{ data().to }}</span>
+      </div>
+      <div class="cab-specs">
+        <span>{{ data().car.seats }} Seat</span>
+        <span class="spec-separator"></span>
+        <span>{{ data().car.bags }} Bag</span>
+        <span class="spec-separator"></span>
+        <span>{{ data().car.fuel }}</span>
+      </div>
+    </div>
+  </div>
+</div>

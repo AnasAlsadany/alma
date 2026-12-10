@@ -1,0 +1,123 @@
+@if (data(); as data) {
+  <div class="visa-ground-details">
+    <div class="row g-4">
+      <div class="col-12 col-lg-9">
+        <app-booking-page-head
+          [title]="'GROUND_SERVICE.TRIP_DETAILS' | translate"
+          [bookingDetails]="[
+            { key: 'BOOKING_ON_BEHALF', value: data.tripDetails.bookingOnBehalf },
+            { key: 'TRIP_DATE', value: data.tripDetails.tripDate },
+            { key: 'TRIP_ID', value: data.tripDetails.tripId },
+            { key: 'TRIP_TYPE', value: data.tripDetails.tripType }
+          ]"
+          [tripName]="data.tripDetails.tripName"
+          [status]="data.status"
+        />
+
+        <app-visa-ground-service-card
+          [title]="'GROUND_SERVICE.VISA_SUMMARY'"
+          [visaData]="data.visaSummary"
+        />
+
+        <app-ground-service-details-card
+          title="GROUND_SERVICE.TRAVELLER_DETAILS"
+          [primaryTraveller]="{
+            name: data.travellerDetails[0].name,
+            role: data.travellerDetails[0].role,
+            avatarUrl: data.travellerDetails[0].avatarUrl
+          }"
+          [items]="additionalTravellerItems"
+        />
+
+        <app-ground-service-details-card
+          title="GROUND_SERVICE.BOOKING_DETAILS"
+          [items]="[
+            { label: 'GROUND_SERVICE.BOOKED_BY', value: data.bookingDetails.bookedBy },
+            { label: 'GROUND_SERVICE.BOOKED_ON', value: data.bookingDetails.bookedOn },
+            { label: 'GROUND_SERVICE.APPROVAL_FROM', value: data.bookingDetails.approvalFrom },
+            { label: 'GROUND_SERVICE.CONFIRMATION_NUMBER', value: data.bookingDetails.confirmationNumber },
+            { label: 'GROUND_SERVICE.REFERENCE_NUMBER', value: data.bookingDetails.referenceNumber },
+            { label: 'GROUND_SERVICE.NUMBER_OF_ROOM', value: data.bookingDetails.numberOfRoom.toString() },
+            { label: 'GROUND_SERVICE.PAYMENT_METHOD', value: data.bookingDetails.paymentMethod }
+          ]"
+        />
+
+        <app-ground-service-details-card
+          title="GROUND_SERVICE.COMPANY_BILLING_DETAILS"
+          [items]="[
+            { label: 'GROUND_SERVICE.BILLING_ENTITY', value: data.companyBillingDetails.billingEntity },
+            { label: 'GROUND_SERVICE.COST_CENTER', value: data.companyBillingDetails.costCenter },
+            { label: 'GROUND_SERVICE.REASON_FOR_TRAVEL', value: data.companyBillingDetails.reasonForTravel },
+            { label: 'GROUND_SERVICE.BILL_TO_CLIENT', value: data.companyBillingDetails.billToClient },
+            { label: 'GROUND_SERVICE.TRAVEL_REMARK', value: data.companyBillingDetails.travelRemark }
+          ]"
+        />
+
+        <app-ground-service-details-card
+          title="GROUND_SERVICE.REMARKS"
+          [items]="[
+            { label: 'GROUND_SERVICE.NAME', value: data.remarks.name },
+            { label: 'GROUND_SERVICE.REMARKS_LABEL', value: data.remarks.remark },
+            { label: 'GROUND_SERVICE.DATE', value: data.remarks.date }
+          ]"
+        />
+
+        <app-ground-service-details-card
+          title="GROUND_SERVICE.ADDITIONAL_INFORMATION"
+          [items]="[
+            { label: 'GROUND_SERVICE.ADDITIONAL_TR_NUMBER', value: data.additionalInformation.additionalTrNumber }
+          ]"
+        />
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <div class="fare-summary-sticky">
+          <app-fars-card-details
+            [titleKey]="'E_VISA'"
+            [groundService]="true"
+            [baseFare]="{ adult: data.fareSummary.baseFare.amount }"
+            [totalTaxes]="data.fareSummary.taxesAndFees"
+            [platformFees]="data.fareSummary.platformFees"
+            [discounts]="data.fareSummary.discount.amount !== 0 ? { percentage: data.fareSummary.discount.percentage, amount: data.fareSummary.discount.amount < 0 ? -data.fareSummary.discount.amount : data.fareSummary.discount.amount } : undefined"
+            [totalCost]="data.fareSummary.totalFare" 
+            [currency]="data.fareSummary.currency"
+            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || data.actions.canCancelRequest)"
+            [showBookingButton]="data.status === 'Cancelled'" 
+            [bookingButtonType]="data.status"
+            [primaryButtonKey]="'GROUND_SERVICE.DOWNLOAD_INVOICE'"
+            [secondaryButtonKey]="'GROUND_SERVICE.CANCEL_REQUEST'"
+            (acceptClick)="onDownloadInvoice()"
+            (rejectClick)="onCancelRequest()"
+            (bookClick)="onDownloadInvoice()"
+            (viewRequestClick)="onViewRequest()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <app-cancellation-request-ground
+      [(open)]="showCancellationDrawer"
+      [data]="data"
+      (closeRequested)="onDrawerCloseRequested()"
+      (sendRequestClick)="onCancellationSendRequest($event)"
+    >
+      <div cardContent>
+        <app-visa-ground-service-card
+          [title]="'GROUND_SERVICE.VISA_SUMMARY'"
+          [visaData]="data.visaSummary"
+          [cancellationRequest]="true"
+        />
+      </div>
+    </app-cancellation-request-ground>
+
+    <app-cancellation-request-ground-popup
+      [(open)]="showCancelConfirmPopup"
+      (confirmCancel)="onCancelPopupConfirm()"
+      (dismiss)="onCancelPopupDismiss()"
+    />
+  </div>
+} @else {
+  <div class="no-data">
+    <p>{{ 'GROUND_SERVICE.NO_DETAILS' | translate }}</p>
+  </div>
+}

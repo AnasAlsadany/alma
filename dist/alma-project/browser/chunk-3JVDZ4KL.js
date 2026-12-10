@@ -1,0 +1,1 @@
+import"./chunk-C6Q5SG76.js";var o=[{path:"",loadComponent:()=>import("./chunk-LKJESD5N.js").then(t=>t.TrainGroundServiceFeatureComponent),title:"Train"},{path:"details/:id",loadComponent:()=>import("./chunk-5BBVBP5F.js").then(t=>t.TrainGroundDetailsComponent),title:"Train Details"}];export{o as TRAIN_GROUND_ROUTES};

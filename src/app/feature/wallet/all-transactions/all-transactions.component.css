@@ -1,0 +1,56 @@
+.all-transactions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .show-items select,
+.filter-container .search-filter input,
+.filter-container .date-filter input {
+  height: 40px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .filter-container {
+    gap: 12px;
+  }
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}

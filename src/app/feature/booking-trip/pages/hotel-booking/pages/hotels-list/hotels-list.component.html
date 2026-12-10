@@ -1,0 +1,73 @@
+<app-searchbar-hotel-list class="mb-4" [attr.aria-label]="ariaLabels.SEARCH_BAR" />
+
+<section class="row" [attr.aria-label]="ariaLabels.HOTELS_LIST">
+  <div class="col-md-3">
+    <app-filters-sidebar-list class="sidebar" [attr.aria-label]="ariaLabels.FILTERS_SIDEBAR" />
+  </div>
+
+  <div class="col-md-9">
+    @if (error() && !loading()) {
+      <div 
+        class="alert alert-danger d-flex align-items-center justify-content-between" 
+        role="alert"
+        aria-live="assertive"
+        [attr.aria-label]="ariaLabels.ERROR_STATE">
+        <div>
+          <i class="fa-solid fa-exclamation-circle me-2" aria-hidden="true"></i>
+          {{ error() }}
+        </div>
+        <button 
+          class="btn btn-sm btn-outline-danger ms-3" 
+          type="button"
+          (click)="retrySearch()"
+          [attr.aria-label]="translationKeys.RETRY | translate">
+          {{ translationKeys.RETRY | translate }}
+        </button>
+      </div>
+    }
+
+    @if (showContent()) {
+      <app-hotel-card-list
+        [hotels]="hotels()"
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        [itemsPerPage]="itemsPerPage()"
+        [showPagination]="true"
+        (pageChange)="onPageChange($event)"
+        (bookNow)="onBookNow($event)"
+        [attr.aria-label]="ariaLabels.HOTEL_CARD" />
+    }
+
+    @if (showEmptyState()) {
+      <div 
+        class="no-hotels-container"
+        [attr.aria-label]="ariaLabels.NO_HOTELS_MESSAGE"
+        role="region">
+        <app-no-data
+          [title]="translationKeys.NO_HOTELS_TITLE | translate"
+          [desc]="translationKeys.NO_HOTELS_DESC | translate"
+          [isBtn]="true"
+          [isBtn2]="true"
+          [btnText]="translationKeys.OFFLINE_REQUEST | translate"
+          [btnText2]="translationKeys.BACK_TO_SEARCH | translate"
+          [btnPadding]="uiConfig.BUTTON_PADDING"
+          [btnPadding2]="uiConfig.BUTTON_PADDING"
+          [btnFontSize]="uiConfig.BUTTON_FONT_SIZE"
+          [btnFontSize2]="uiConfig.BUTTON_FONT_SIZE"
+          [btnBorderRadius]="uiConfig.BUTTON_BORDER_RADIUS"
+          [btnBorderRadius2]="uiConfig.BUTTON_BORDER_RADIUS"
+          [btnFontWeight]="uiConfig.BUTTON_FONT_WEIGHT"
+          [btnFontWeight2]="uiConfig.BUTTON_FONT_WEIGHT"
+          icon=""
+          icon2=""
+          [svgComponent]="NoDataHotelsComponent"
+          (buttonClick)="onOfflineRequest()"
+          (buttonClick2)="onBackToSearch()" />
+      </div>
+    }
+  </div>
+</section>
+
+<app-offline-request-hotel-drawer
+  [visible]="isOfflineRequestDrawerOpen()"
+  (visibleChange)="onOfflineRequestDrawerClose($event)" />

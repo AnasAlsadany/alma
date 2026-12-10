@@ -1,0 +1,447 @@
+<div class="wallet-component">
+  <div class="header-section">
+    <app-page-head
+      *ngIf="isAdmin"
+      [title]="'MY_WALLET' | translate"
+      [description]="'WALLET_DESCRIPTION_ADMIN' | translate"
+    ></app-page-head>
+    <app-page-head
+      *ngIf="isCorporate"
+      [title]="'MY_WALLET' | translate"
+      [description]="'WALLET_DESCRIPTION_CORPORATE' | translate"
+    ></app-page-head>
+    <app-page-head
+      *ngIf="isStaff"
+      [title]="'MY_WALLET' | translate"
+      [description]="'WALLET_DESCRIPTION_STAFF' | translate"
+    ></app-page-head>
+  </div>
+  <div
+    class="wallet-card-section"
+    [ngClass]="{ 'admin-wallet-section': isAdmin }"
+  >
+    <div class="wallet-card card-1">
+      <div class="label">{{ "BALANCE" | translate }}</div>
+      <div class="value-conatiner">
+        <div class="svg">
+          <svg
+            width="28"
+            height="24"
+            viewBox="0 0 28 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M17.75 7.3125H27.125V5.4375C27.125 4.1943 26.6311 3.00201 25.7521 2.12294C24.873 1.24386 23.6807 0.75 22.4375 0.75H5.5625C4.3193 0.75 3.12701 1.24386 2.24794 2.12294C1.36886 3.00201 0.875 4.1943 0.875 5.4375V18.5625C0.875 19.8057 1.36886 20.998 2.24794 21.8771C3.12701 22.7561 4.3193 23.25 5.5625 23.25H22.4375C23.6807 23.25 24.873 22.7561 25.7521 21.8771C26.6311 20.998 27.125 19.8057 27.125 18.5625V16.6875H17.75C16.5068 16.6875 15.3145 16.1936 14.4354 15.3146C13.5564 14.4355 13.0625 13.2432 13.0625 12C13.0625 10.7568 13.5564 9.56451 14.4354 8.68544C15.3145 7.80636 16.5068 7.3125 17.75 7.3125ZM17.75 9.1875C17.0041 9.1875 16.2887 9.48382 15.7613 10.0113C15.2338 10.5387 14.9375 11.2541 14.9375 12C14.9375 12.7459 15.2338 13.4613 15.7613 13.9887C16.2887 14.5162 17.0041 14.8125 17.75 14.8125H27.125V9.1875H17.75ZM17.75 13.875C17.3792 13.875 17.0166 13.765 16.7083 13.559C16.4 13.353 16.1596 13.0601 16.0177 12.7175C15.8758 12.3749 15.8387 11.9979 15.911 11.6342C15.9834 11.2705 16.162 10.9364 16.4242 10.6742C16.6864 10.412 17.0205 10.2334 17.3842 10.161C17.7479 10.0887 18.1249 10.1258 18.4675 10.2677C18.8101 10.4096 19.103 10.65 19.309 10.9583C19.515 11.2666 19.625 11.6292 19.625 12C19.625 12.4973 19.4275 12.9742 19.0758 13.3258C18.7242 13.6775 18.2473 13.875 17.75 13.875Z"
+              fill="#FF8F00"
+            />
+            <path
+              d="M27.125 5.4375V7.3125H24.3125C24.0617 6.02485 23.6326 4.77848 23.0375 3.60938C22.5243 2.60195 21.895 1.65804 21.1625 0.796875H22.4375C23.6726 0.796813 24.8578 1.28423 25.7356 2.1532C26.6133 3.02216 27.1126 4.20244 27.125 5.4375Z"
+              fill="#FF6F00"
+            />
+            <path
+              d="M24.5656 9.1875H27.125V14.8125H23.7781C24.4147 13.0092 24.6825 11.0963 24.5656 9.1875Z"
+              fill="#FF6F00"
+            />
+            <path
+              d="M22.9531 16.6875H27.125V18.5625C27.125 19.8057 26.6311 20.998 25.7521 21.8771C24.873 22.7561 23.6807 23.25 22.4375 23.25H15.7531C16.1 23.1094 16.4469 22.95 16.7844 22.7812C19.4278 21.4458 21.5854 19.3144 22.9531 16.6875Z"
+              fill="#FF6F00"
+            />
+          </svg>
+        </div>
+        <div class="value-number">
+          {{ wallet.balance }} {{ wallet.currency }}
+        </div>
+      </div>
+    </div>
+    <div class="wallet-card card-2" *ngIf="canFundWallet">
+      <div class="label">{{ "ADD_MONEY_TO_WALLET" | translate }}</div>
+      <form class="value-card">
+        <div class="form-group">
+          <app-input-text
+            [label]="'AMOUNT' | translate"
+            [placeholder]="'ENTER_AMOUNT' | translate"
+            [required]="true"
+            [type]="'number'"
+            [(ngModel)]="amount"
+            name="amount"
+          ></app-input-text>
+          <app-custom-btn
+            [text]="'TOP_UP_WALLET' | translate"
+            [padding]="'8px 16px'"
+            [variant]="'primary'"
+            [type]="'submit'"
+            (buttonClick)="top_up()"
+          ></app-custom-btn>
+        </div>
+      </form>
+    </div>
+    <div class="wallet-card card-2" *ngIf="isAdmin">
+      <div class="label">{{ "ADD_MONEY_TO_CORPORATE_WALLET" | translate }}</div>
+      <form class="value-card">
+        <div class="form-group">
+          <app-input-text
+            [label]="'AMOUNT' | translate"
+            [placeholder]="'ENTER_AMOUNT' | translate"
+            [required]="true"
+            [type]="'number'"
+            [(ngModel)]="corporateAmount"
+            name="corporateAmount"
+          ></app-input-text>
+          <app-select-input
+            [label]="'CORPORATE' | translate"
+            [placeholder]="'SELECT_CORPORATE' | translate"
+            [required]="true"
+            [options]="corporateOptions"
+            [searchable]="true"
+            [(ngModel)]="corporateId"
+            name="corporateId"
+            (searchChange)="onCorporateSearch($event)"
+            (valueChange)="onCorporateSelect($event)"
+            [multiple]="false"
+          ></app-select-input>
+          <app-custom-btn
+            [text]="'ADD_MONEY' | translate"
+            [padding]="'8px 16px'"
+            [variant]="'primary'"
+            [type]="'submit'"
+            (buttonClick)="addMoneyToCorporateWallet()"
+          ></app-custom-btn>
+        </div>
+      </form>
+    </div>
+    <div class="wallet-card card-3" *ngIf="!isAdmin">
+      <div class="reward-section">
+        <div class="svg">
+          <svg
+            width="50"
+            height="49"
+            viewBox="0 0 50 49"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M35.4292 33.8047L36.5893 34.0769L40.3556 44.8976C40.4756 45.2423 40.1964 45.5947 39.8334 45.5566L34.5541 45.0039C34.4066 44.9885 34.26 45.0395 34.154 45.1431L30.3589 48.8544C30.098 49.1095 29.6603 49.0066 29.5404 48.662L25.7494 37.7705L26.2979 36.9667L35.4292 33.8047Z"
+              fill="#FF4755"
+            />
+            <path
+              d="M25.7494 37.7706L24.9834 35.5699L35.8256 31.8828L36.5893 34.077C33.5106 36.2739 29.7827 37.6187 25.7494 37.7706Z"
+              fill="#FC2B3A"
+            />
+            <path
+              d="M14.5543 33.8047L13.3941 34.0769L9.62784 44.8976C9.50783 45.2423 9.78709 45.5947 10.1501 45.5566L15.4294 45.0039C15.5768 44.9885 15.7235 45.0395 15.8294 45.1431L19.6245 48.8544C19.8854 49.1095 20.3231 49.0066 20.4431 48.662L24.234 37.7705L23.6855 36.9667L14.5543 33.8047Z"
+              fill="#FF4755"
+            />
+            <path
+              d="M24.2341 37.7706L25.0001 35.5699L14.1579 31.8828L13.3942 34.077C16.4729 36.2739 20.2008 37.6187 24.2341 37.7706Z"
+              fill="#FC2B3A"
+            />
+            <path
+              d="M25.0001 34.3198C7.23571 34.3198 7.22097 17.1871 7.2357 16.8902C7.70264 7.48341 15.4775 0 25.0001 0C34.5228 0 42.2976 7.48341 42.7645 16.8902C42.7793 17.1871 42.7867 34.3198 25.0001 34.3198Z"
+              fill="#FFCB5B"
+            />
+            <path
+              d="M25.0001 33.7885C15.4775 33.7885 7.70293 26.3051 7.2359 16.8984C7.22116 17.1954 7.2135 17.4943 7.2135 17.7949C7.2135 27.6181 15.1769 35.5815 25.0001 35.5815C34.8234 35.5815 42.7867 27.6181 42.7867 17.7949C42.7867 17.4943 42.7791 17.1954 42.7643 16.8984C42.2973 26.3051 34.5228 33.7885 25.0001 33.7885Z"
+              fill="#F7B737"
+            />
+            <path
+              d="M25.0002 30.6267C11.0163 30.6267 10.9976 17.1855 11.0163 16.889C11.4786 9.56807 17.5627 3.77344 25.0002 3.77344C32.4376 3.77344 38.5218 9.56807 38.984 16.889C39.0028 17.1855 39.0123 30.6267 25.0002 30.6267Z"
+              fill="#FF9838"
+            />
+            <path
+              d="M25.0001 30.014C17.5626 30.014 11.4797 24.2192 11.0174 16.8984C10.9986 17.1949 10.988 17.4937 10.988 17.7949C10.988 25.5335 17.2614 31.807 25.0001 31.807C32.7387 31.807 39.0121 25.5335 39.0121 17.7949C39.0121 17.4936 39.0015 17.1949 38.9828 16.8984C38.5204 24.2192 32.4374 30.014 25.0001 30.014Z"
+              fill="#FF8709"
+            />
+            <path
+              d="M26.2827 10.9614L27.5896 13.6094C27.7979 14.0315 28.2007 14.3242 28.6666 14.3918L31.5887 14.8165C32.762 14.9869 33.2305 16.4288 32.3815 17.2564L30.267 19.3175C29.9299 19.6461 29.7761 20.1196 29.8556 20.5836L30.3548 23.494C30.4022 23.77 30.2791 24.2603 30.2791 24.2603H28.2793L25 22.4165L21.7208 24.2602L19.7374 24.3001C19.7374 24.3001 19.5951 23.786 19.6452 23.4939L20.1444 20.5835C20.2241 20.1195 20.0702 19.646 19.733 19.3174L17.6185 17.2563C16.7696 16.4288 17.238 14.9869 18.4113 14.8164L21.3334 14.3917C21.7993 14.3241 22.2021 14.0314 22.4105 13.6093L23.7173 10.9614C24.242 9.89828 25.7581 9.89828 26.2827 10.9614Z"
+              fill="#FFF5F5"
+            />
+            <path
+              d="M24.7682 21.6041L19.7217 24.2573C20.0152 24.9999 20.9192 25.4206 21.7207 24.9992L24.3344 23.6251C24.7511 23.4061 25.2489 23.4061 25.6657 23.6251L28.2794 24.9992C29.0809 25.4206 29.985 24.9999 30.2784 24.2573L25.2319 21.6041C25.0866 21.5278 24.9133 21.5278 24.7682 21.6041Z"
+              fill="#EFE2DD"
+            />
+          </svg>
+        </div>
+        <div class="reward-label">
+          <div class="reward-name">
+            {{ wallet.points }} {{ "POINTS" | translate }}
+          </div>
+          <div class="reward-link">{{ "REDEEM_POINTS" | translate }}</div>
+        </div>
+      </div>
+      <div class="footer" (click)="openRewardModal()">
+        <div>{{ "REWARDS" | translate }}</div>
+        <div><i class="fas fa-chevron-right"></i></div>
+      </div>
+    </div>
+    <div class="wallet-card card-4" *ngIf="!isAdmin">
+      <div class="voucher-section">
+        <div class="svg">
+          <svg
+            width="50"
+            height="33"
+            viewBox="0 0 50 33"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M45.3664 32.0802H4.63357C2.36585 32.0802 0.5 30.2431 0.5 27.9467V5.03982C0.5 2.7721 2.36585 0.90625 4.63357 0.90625H45.3664C47.6342 0.90625 49.5 2.7721 49.5 5.03982V27.9467C49.5 30.2431 47.6342 32.0802 45.3664 32.0802Z"
+              fill="#FF4061"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M6.9301 22.2324C5.35131 22.2324 4.05957 20.9406 4.05957 19.3618C4.05957 18.271 4.51886 17.5821 5.23649 17.0654C4.51886 16.5487 4.05957 15.8598 4.05957 14.769C4.05957 13.1902 5.35131 11.8984 6.9301 11.8984C8.70983 11.8984 9.51358 13.0754 10.4609 14.3958C10.5757 14.568 10.6905 14.7116 10.8053 14.8838C10.9201 15.0847 10.9488 15.3431 10.8053 15.544C10.5183 16.0033 10.346 16.52 10.346 17.0654C10.346 17.6108 10.5183 18.1275 10.8053 18.5868C10.9488 18.7877 10.9201 19.0461 10.8053 19.247C10.6905 19.4192 10.5757 19.5628 10.4609 19.735C9.51358 21.0554 8.70983 22.2324 6.9301 22.2324Z"
+              fill="#E63A57"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M19.2733 22.2324C17.4936 22.2324 16.6898 21.0554 15.7425 19.735C15.6277 19.5628 15.5129 19.4192 15.3981 19.247C15.2833 19.0461 15.2546 18.7877 15.3981 18.5868C15.7138 18.1275 15.8574 17.6108 15.8574 17.0654C15.8574 16.52 15.7138 16.0033 15.3981 15.544C15.2546 15.3431 15.2833 15.0847 15.3981 14.8838C15.5129 14.7116 15.6277 14.568 15.7425 14.3958C16.6898 13.0754 17.4936 11.8984 19.2733 11.8984C20.8521 11.8984 22.1438 13.1902 22.1438 14.769C22.1438 15.8598 21.6845 16.5487 20.9669 17.0654C21.6845 17.5821 22.1438 18.271 22.1438 19.3618C22.1438 20.9406 20.8521 22.2324 19.2733 22.2324Z"
+              fill="#E63A57"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M17.9242 27.0913C17.7232 27.0913 17.5223 26.9765 17.4075 26.8043L13.7619 20.4891C13.6184 20.2021 13.7045 19.8576 13.9915 19.6854C14.2499 19.5418 14.5944 19.628 14.7666 19.915L18.4122 26.2302C18.5844 26.4885 18.4696 26.8617 18.2112 27.0052C18.1251 27.0626 18.0103 27.0913 17.9242 27.0913Z"
+              fill="#E63A57"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M8.27924 27.0913C8.19312 27.0913 8.0783 27.0626 7.99218 27.0052C7.73384 26.8617 7.61901 26.4885 7.79125 26.2302L11.4368 19.915C11.6091 19.628 11.9535 19.5418 12.2119 19.6854C12.4989 19.8576 12.585 20.2021 12.4415 20.4891L8.79593 26.8043C8.68111 26.9765 8.48017 27.0913 8.27924 27.0913Z"
+              fill="#E63A57"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.6757 32.0802H12.5275V19.8231C12.5275 19.5073 12.7858 19.249 13.1016 19.249C13.4173 19.249 13.6757 19.5073 13.6757 19.8231V32.0802ZM12.5275 0.90625H13.6757V13.1634C13.6757 13.4792 13.4173 13.7375 13.1016 13.7375C12.7858 13.7375 12.5275 13.4792 12.5275 13.1634V0.90625Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M0.5 17.0701V15.9219H6.35589C6.67165 15.9219 6.92999 16.1802 6.92999 16.496C6.92999 16.8117 6.67165 17.0701 6.35589 17.0701H0.5ZM49.5 15.9219V17.0701H19.8474C19.5316 17.0701 19.2733 16.8117 19.2733 16.496C19.2733 16.1802 19.5316 15.9219 19.8474 15.9219H49.5Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12.5275 21.1443V19.8238C12.5275 19.5081 12.7858 19.2497 13.1016 19.2497C13.4173 19.2497 13.6757 19.5081 13.6757 19.8238V21.1443C13.4747 21.173 13.3025 21.173 13.1016 21.173C12.9006 21.173 12.7284 21.173 12.5275 21.1443ZM12.5275 11.8725C12.7284 11.8438 12.9006 11.8438 13.1016 11.8438C13.3025 11.8438 13.4747 11.8438 13.6757 11.8725V13.1642C13.6757 13.48 13.4173 13.7383 13.1016 13.7383C12.7858 13.7383 12.5275 13.48 12.5275 13.1642V11.8725Z"
+              fill="#FFA915"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M6.9301 21.6568C5.35131 21.6568 4.05957 20.365 4.05957 18.7862C4.05957 17.6954 4.51886 17.0352 5.23649 16.4898C4.51886 15.9731 4.05957 15.3129 4.05957 14.2221C4.05957 12.6433 5.35131 11.3516 6.9301 11.3516C8.70983 11.3516 9.51358 12.4998 10.4609 13.8489C10.5757 13.9925 10.6905 14.1647 10.8053 14.3082C10.9201 14.5091 10.9488 14.7675 10.8053 14.9684C10.5183 15.4277 10.346 15.9444 10.346 16.4898C10.346 17.0352 10.5183 17.5806 10.8053 18.0399C10.9488 18.2121 10.9201 18.4705 10.8053 18.6714C10.6905 18.8437 10.5757 19.0159 10.4609 19.1594C9.51358 20.5086 8.70983 21.6568 6.9301 21.6568Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M19.2733 21.6568C17.4936 21.6568 16.6898 20.5086 15.7425 19.1594C15.6277 19.0159 15.5129 18.8437 15.3981 18.6714C15.2833 18.4705 15.2546 18.2121 15.3981 18.0112C15.7138 17.5806 15.8574 17.0352 15.8574 16.4898C15.8574 15.9444 15.7138 15.4277 15.3981 14.9684C15.2546 14.7675 15.2833 14.5091 15.3981 14.3082C15.5129 14.1647 15.6277 13.9925 15.7425 13.8489C16.6898 12.4998 17.4936 11.3516 19.2733 11.3516C20.8521 11.3516 22.1438 12.6433 22.1438 14.2221C22.1438 15.3129 21.6845 15.9731 20.9669 16.4898C21.6845 17.0352 22.1438 17.6954 22.1438 18.7862C22.1438 20.365 20.8521 21.6568 19.2733 21.6568Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M16.2879 19.9022C16.1157 19.6725 15.9435 19.4142 15.7425 19.1558C15.6277 19.0123 15.5129 18.8401 15.3981 18.6679C15.2833 18.4669 15.2546 18.2086 15.3981 18.0076C15.7138 17.577 15.8574 17.0316 15.8574 16.4862C15.8574 15.9408 15.7138 15.4241 15.3981 14.9649C15.2546 14.7639 15.2833 14.5056 15.3981 14.3046C15.5129 14.1611 15.6277 13.9889 15.7425 13.8454C15.9435 13.587 16.1157 13.3287 16.2879 13.0703C17.2065 13.9315 17.7806 15.1371 17.7806 16.4862C17.7806 17.8354 17.2065 19.0697 16.2879 19.9022Z"
+              fill="#FFA915"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M17.9242 26.5047C17.7232 26.5047 17.5223 26.4186 17.4075 26.2176L13.7619 19.9025C13.6184 19.6154 13.7045 19.271 13.9915 19.1274C14.2499 18.9552 14.5944 19.0413 14.7666 19.3284L18.4122 25.6435C18.5844 25.9306 18.4696 26.2751 18.2112 26.4186C18.1251 26.476 18.0103 26.5047 17.9242 26.5047Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M14.3934 20.9933L13.7619 19.9025C13.6184 19.6154 13.7045 19.271 13.9915 19.1274C14.2499 18.9552 14.5944 19.0413 14.7666 19.3284L15.4555 20.534C15.1398 20.7349 14.7666 20.8785 14.3934 20.9933Z"
+              fill="#FFA915"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M8.27911 26.5047C8.193 26.5047 8.07818 26.476 7.99206 26.4186C7.73371 26.2751 7.61889 25.9306 7.79112 25.6435L11.4367 19.3284C11.6089 19.0413 11.9534 18.9552 12.2117 19.1274C12.4988 19.271 12.5849 19.6154 12.4414 19.9025L8.79581 26.2176C8.68099 26.4186 8.48005 26.5047 8.27911 26.5047Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M10.7477 20.534L11.4366 19.3284C11.6088 19.0413 11.9533 18.9552 12.2117 19.1274C12.4987 19.271 12.5848 19.6154 12.4413 19.9025L11.8098 20.9933C11.4366 20.8785 11.0634 20.7349 10.7477 20.534Z"
+              fill="#FFA915"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M42.9264 23.3826H36.0084C35.6927 23.3826 35.4343 23.1242 35.4343 22.8085C35.4343 22.4927 35.6927 22.2344 36.0084 22.2344H42.9264C43.2422 22.2344 43.5005 22.4927 43.5005 22.8085C43.5005 23.1242 43.2422 23.3826 42.9264 23.3826Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M42.9265 27.6951H33.1379C32.8222 27.6951 32.5638 27.4367 32.5638 27.121C32.5638 26.8052 32.8222 26.5469 33.1379 26.5469H42.9265C43.2422 26.5469 43.5006 26.8052 43.5006 27.121C43.5006 27.4367 43.2422 27.6951 42.9265 27.6951Z"
+              fill="#FFD119"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M9.91528 13.0703C10.0875 13.3287 10.2597 13.587 10.4607 13.8454C10.5755 13.9889 10.6903 14.1611 10.8051 14.3046C10.92 14.5056 10.9487 14.7639 10.8051 14.9649C10.5181 15.4241 10.3459 15.9408 10.3459 16.4862C10.3459 17.0316 10.5181 17.577 10.8051 18.0363C10.9487 18.2086 10.92 18.4669 10.8051 18.6679C10.6903 18.8401 10.5755 19.0123 10.4607 19.1558C10.2885 19.4142 10.0875 19.6725 9.91528 19.9022C8.99671 19.041 8.42261 17.8354 8.42261 16.4862C8.42261 15.1371 8.99671 13.9315 9.91528 13.0703Z"
+              fill="#FFA915"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.1016 20.386C10.9487 20.386 9.19763 18.6349 9.19763 16.482C9.19763 14.3292 10.9487 12.5781 13.1016 12.5781C15.2545 12.5781 17.0055 14.3292 17.0055 16.482C17.0055 18.6349 15.2545 20.386 13.1016 20.386Z"
+              fill="#FFD119"
+            />
+          </svg>
+        </div>
+        <div class="label">
+          <div class="voucher-name">SAR {{ wallet.voucher }}</div>
+        </div>
+      </div>
+      <div class="footer">
+        <div>{{ "GIFT_VOUCHER" | translate }}</div>
+      </div>
+    </div>
+    <div class="wallet-card card-2 card-2-full-width" *ngIf="canFundWallet">
+      <div class="label" *ngIf="!isAdmin">
+        {{ "ADD_MONEY_TO_STAFF_WALLET" | translate }}
+      </div>
+      <div class="label" *ngIf="isAdmin">
+        {{ "ADD_MONEY_TO_ALMA_STAFF_WALLET" | translate }}
+      </div>
+      <form class="value-card">
+        <div class="form-group">
+          <app-input-text
+            [label]="'AMOUNT' | translate"
+            [placeholder]="'ENTER_AMOUNT' | translate"
+            [required]="true"
+            [type]="'number'"
+            [(ngModel)]="staffAmount"
+            name="staffAmount"
+          ></app-input-text>
+          <app-select-input
+            [label]="'EMPLOYEE' | translate"
+            [placeholder]="'SELECT_EMPLOYEE' | translate"
+            [required]="true"
+            [options]="staffOptions"
+            [searchable]="true"
+            [(ngModel)]="staffId"
+            name="staffId"
+            (searchChange)="onStaffSearch($event)"
+            (valueChange)="onStaffSelect($event)"
+            [multiple]="false"
+          ></app-select-input>
+          <app-custom-btn
+            [text]="'ADD_MONEY' | translate"
+            [padding]="'8px 16px'"
+            [variant]="'primary'"
+            [type]="'submit'"
+            (buttonClick)="addMoneyToStaffWallet()"
+          ></app-custom-btn>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="transaction-history">
+    <div class="title-report d-flex justify-content-between align-items-center">
+      <h1>{{ "TRANSACTION_HISTORY" | translate }}</h1>
+      <div class="report-button" *ngIf="isAdmin || isCorporate">
+        <app-custom-btn
+          [text]="'DOWNLOAD_REPORT' | translate"
+          [padding]="'8px 16px'"
+          [variant]="'primary'"
+          [type]="'button'"
+          [disabled]="isDownloading"
+          icon="fas fa-download"
+          (buttonClick)="downloadReport()"
+        ></app-custom-btn>
+      </div>
+    </div>
+    <div class="admin-tabs" *ngIf="isAdmin">
+      <a
+        [routerLink]="['all-transactions']"
+        routerLinkActive="active"
+        class="admin-tab-item"
+      >
+        {{ "ALL_TRANSACTIONS" | translate }}
+      </a>
+      <a
+        [routerLink]="['employee']"
+        routerLinkActive="active"
+        class="admin-tab-item"
+      >
+        {{ "EMPLOYEE" | translate }}
+      </a>
+    </div>
+    <app-no-data
+      *ngIf="noTransactions"
+      [svgComponent]="TransactionSvg"
+      [desc]="'NO_TRANSACTIONS_DESC' | translate"
+      [title]="'NO_TRANSACTIONS_YET' | translate"
+      [isBtn]="false"
+    ></app-no-data>
+    <div
+      class="transaction-history-container"
+      *ngIf="!noTransactions && !isAdmin"
+    >
+      <div class="filter-container">
+        <div class="show-items">
+          <span>{{ "SHOW" | translate }}</span>
+          <app-select-input
+            [(ngModel)]="pageSize"
+            [options]="pageSizeOptions"
+            [customStyle]="true"
+            (valueChange)="onPageSizeChange($event)"
+          ></app-select-input>
+          <span>{{ "ENTRIES" | translate }}</span>
+        </div>
+        <div class="filter-group">
+          <div class="search-filter" style="min-width: 220px">
+            <app-input-text
+              [(ngModel)]="searchTerm"
+              [placeholder]="searchPlaceholder"
+              (ngModelChange)="onSearchChange($event)"
+              [icon]="'search'"
+              [iconPosition]="'right'"
+            ></app-input-text>
+          </div>
+        </div>
+      </div>
+      <app-custom-table
+        [columns]="columnData"
+        [data]="transactionsData"
+        [config]="config"
+      ></app-custom-table>
+
+      <!-- Shared Pagination Component -->
+      <app-pagination
+        [paginationData]="paginationData"
+        [showInfo]="true"
+        [showControls]="true"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
+    </div>
+    <div
+      class="transaction-history-container"
+      *ngIf="!noTransactions && isAdmin"
+    >
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <app-reward
+    *ngIf="showRewardModal"
+    (modalClosed)="closeRewardModal()"
+  ></app-reward>
+  <app-payment-option
+    *ngIf="showPaymentModal"
+    (modalClosed)="closePaymentModal()"
+  ></app-payment-option>
+</div>

@@ -1,0 +1,70 @@
+<section>
+  <div class="section-head">
+    <app-page-head [title]="'CONTACT_US' | translate"></app-page-head>
+    <div class="action">
+      <app-custom-btn
+        [text]="'SUBMIT' | translate"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        [disabled]="isLoading()"
+        (click)="onSubmit()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [customClass]="'text-uppercase'"
+        [disabled]="isLoading()"
+        (click)="onCancel()"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="section-content">
+    <form [formGroup]="form">
+      <p class="form-title">{{ 'CONTACT_DETAILS' | translate }}</p>
+      <div class="row">
+        <div class="col-lg-4">
+          <app-input-text
+            [label]="'NAME' | translate"
+            [placeholder]="'ENTER_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getErrorMessage('name')"
+            [showError]="hasError('name')"
+            formControlName="name"
+          ></app-input-text>
+        </div>
+        <div class="col-lg-4">
+          <app-input-text
+            [label]="'EMAIL' | translate"
+            [placeholder]="'ENTER_EMAIL' | translate"
+            [required]="true"
+            [errorMessage]="getErrorMessage('email')"
+            [showError]="hasError('email')"
+            formControlName="email"
+          ></app-input-text>
+        </div>
+        <div class="col-lg-4">
+          <app-phone-input
+            [label]="'PHONE' | translate"
+            [placeholder]="'ENTER_PHONE' | translate"
+            [required]="true"
+            [errorMessage]="getErrorMessage('phone')"
+            [showError]="hasError('phone')"
+            formControlName="phone"
+          ></app-phone-input>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-8">
+          <app-textarea-input
+            [label]="'MESSAGE' | translate"
+            [placeholder]="'ENTER_MESSAGE' | translate"
+            [required]="true"
+            [errorMessage]="getErrorMessage('message')"
+            [showError]="hasError('message')"
+            formControlName="message"
+          ></app-textarea-input>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

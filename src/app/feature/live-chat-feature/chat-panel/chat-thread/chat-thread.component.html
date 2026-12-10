@@ -1,0 +1,62 @@
+@if (conversation(); as selectedConversation) {
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <button
+          type="button"
+          class="chat-back-btn"
+          (click)="closeConversation()"
+          [attr.aria-label]="'BACK' | translate"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15 18l-6-6 6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <div class="chat-header-avatar">
+          @if (selectedConversation.avatar) {
+            <img
+              [src]="selectedConversation.avatar"
+              [alt]="contactName(selectedConversation)"
+              (error)="onImageError($event)"
+            />
+          } @else {
+            <div class="avatar-initials">
+              {{ getInitials(contactName(selectedConversation)) }}
+            </div>
+          }
+        </div>
+        <h3 class="chat-header-name">{{ contactName(selectedConversation) }}</h3>
+      </div>
+      <div class="chat-header-actions">
+        <!-- @if (canEndChat()) {
+          <app-custom-btn
+            [text]="'END_CHAT' | translate"
+            variant="custom"
+            customClass="end-chat-btn"
+            type="button"
+            padding="8px 18px"
+            borderRadius="8px"
+            fontSize="12px"
+            fontWeight="600"
+            (buttonClick)="endChat()"
+          ></app-custom-btn>
+        } -->
+      </div>
+    </div>
+
+    <app-message-list />
+    <app-chat-composer />
+  </div>
+} @else {
+  <div class="chat-container empty">
+    <div class="empty-state">
+      <p>{{ "SELECT_A_CHAT_TO_START_CONVERSATION" | translate }}</p>
+    </div>
+  </div>
+}

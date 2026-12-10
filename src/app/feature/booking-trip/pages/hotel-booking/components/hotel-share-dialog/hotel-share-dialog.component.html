@@ -1,0 +1,40 @@
+<div class="hotel-share-dialog">
+  <div class="dialog-header">
+    <div class="header-icon">
+      <img src="assets/icons/ic_share.svg" alt="" width="24" height="24" />
+    </div>
+    <h3 class="dialog-title">{{ 'SHARE_DIALOG.SHARE_HOTEL' | translate }}</h3>
+  </div>
+
+  @if (hotel(); as h) {
+    <div class="hotel-preview">
+      @if (h.image) {
+        <img [src]="h.image" [alt]="h.name" class="hotel-preview-img" />
+      }
+      <div class="hotel-preview-info">
+        <p class="hotel-preview-name">{{ h.name }}</p>
+        <p class="hotel-preview-location">
+          <i class="fa-solid fa-location-dot"></i>
+          {{ h.location }}
+        </p>
+      </div>
+    </div>
+  }
+
+  <p class="share-label">{{ 'SHARE_DIALOG.SHARE_VIA' | translate }}</p>
+
+  <div class="share-options">
+    <button type="button" class="share-option share-option-whatsapp" (click)="shareViaWhatsApp()">
+      <span class="share-option-icon"><i class="fa-brands fa-whatsapp"></i></span>
+      <span class="share-option-label">{{ 'SHARE_DIALOG.SHARE_VIA_WHATSAPP' | translate }}</span>
+    </button>
+    <button type="button" class="share-option share-option-email" (click)="shareViaEmail()">
+      <span class="share-option-icon"><i class="fa-regular fa-envelope"></i></span>
+      <span class="share-option-label">{{ 'SHARE_DIALOG.SHARE_VIA_EMAIL' | translate }}</span>
+    </button>
+    <button type="button" class="share-option share-option-copy" (click)="copyLink()">
+      <span class="share-option-icon"><i class="fa-regular fa-copy"></i></span>
+      <span class="share-option-label">{{ 'SHARE_DIALOG.COPY_LINK' | translate }}</span>
+    </button>
+  </div>
+</div>

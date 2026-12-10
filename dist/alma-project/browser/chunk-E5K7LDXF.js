@@ -1,0 +1,1 @@
+var s="premium_economy";function i(e,u){if(e.some(r=>r.value===s))return e;let t={value:s,label:u},n=e.findIndex(r=>r.value==="economy");return n>=0?[...e.slice(0,n+1),t,...e.slice(n+1)]:[t,...e]}function c(e){switch(e){case"business":return"Business";case"first":return"First";case s:return"Premium Economy";default:return"Economy"}}export{i as a,c as b};

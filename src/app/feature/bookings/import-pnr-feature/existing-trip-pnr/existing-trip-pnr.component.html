@@ -1,0 +1,110 @@
+<div class="existing-trip-page">
+  <app-page-head
+    [title]="'EXISTING_TRIP' | translate"
+    [description]="'EXISTING_TRIP_DESCRIPTION' | translate"
+  />
+
+  @if (tripData(); as trip) {
+    <!-- Trip ID Card (standalone trip number) -->
+    <div class="cardss">
+      <div class="trip-number">{{ trip.tripNumber }}</div>
+
+      <h2 class="card-section-title">{{ 'BASIC_DETAILS' | translate }}</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <div class="detail-item">
+            <span class="detail-label">{{ 'TRIP_NAME' | translate }}</span>
+            <span class="detail-value">{{ trip.tripId }}</span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="detail-item">
+            <span class="detail-label">{{ 'CORPORATE' | translate }}</span>
+            <span class="detail-value">{{ trip.corporate }}</span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="detail-item">
+            <span class="detail-label">{{ 'BOOKING_TYPE' | translate }}</span>
+            <span class="detail-value">{{ trip.bookingType }}</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="card-divider" />
+
+      <h2 class="card-section-title">{{ 'TRAVELER_DETAILS' | translate }}</h2>
+      <div class="traveler-field">
+        <app-select-input
+          [(ngModel)]="selectedTravelers"
+          [options]="travelerSelectOptions"
+          [label]="'TRAVELER' | translate"
+          [required]="true"
+          [multiple]="true"
+          [customStyle]="true"
+          [searchable]="true"
+          [disabled]="true"
+          [placeholder]="'SELECT_TRAVELER' | translate"
+        />
+      </div>
+    </div>
+
+    <!-- Flight Details Card(s) -->
+    @for (flight of trip.flights; track flight.pnr) {
+      <div class="cardss">
+        <h2 class="card-section-title">{{ 'FLIGHT_DETAILS' | translate }}</h2>
+        <app-flight-details-card [flight]="flight" [manualBooking]="true" />
+      </div>
+    }
+
+    <!-- Insurance Details Card -->
+    @if (trip.insurance; as ins) {
+      <div class="cardss">
+        <h2 class="card-section-title">{{ 'INSURANCE_DETAILS2' | translate }}</h2>
+
+        <div class="insurance-provider">
+          <img [src]="ins.providerLogo" [alt]="ins.providerName" class="insurance-logo" />
+          <div class="insurance-info">
+            <span class="insurance-name">{{ 'INSURANCE' | translate }}: <strong>{{ ins.providerName }}</strong></span>
+            <span class="insurance-destination">{{ ins.destination }}</span>
+          </div>
+        </div>
+
+        <hr class="card-divider" />
+
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="meta-item">
+              <span class="meta-label">{{ 'BOOKED_ON' | translate }}</span>
+              <span class="meta-value">{{ ins.bookedOn }}</span>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="meta-item">
+              <span class="meta-label">{{ 'START_DATE' | translate }}</span>
+              <span class="meta-value">{{ ins.startDate }}</span>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="meta-item">
+              <span class="meta-label">{{ 'END_DATE' | translate }}</span>
+              <span class="meta-value">{{ ins.endDate }}</span>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="meta-item">
+              <span class="meta-label">{{ 'INSURANCE_TYPE' | translate }}</span>
+              <span class="meta-value">{{ ins.insuranceType }}</span>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="meta-item">
+              <span class="meta-label">{{ 'PRICE' | translate }}</span>
+              <span class="meta-value meta-price">{{ ins.price }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

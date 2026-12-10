@@ -1,0 +1,234 @@
+<div [formGroup]="formGroup">
+  <div class="col-md-6 mb-3">
+    <label class="section-label">{{ 'CATALOG_MODE' | translate }}</label>
+    <app-radio-input
+      formControlName="catalog_mode"
+      [options]="catalogModeOptions"
+      [name]="'catalogMode'"
+      direction="horizontal"
+    />
+  </div>
+  <div class="row g-3">
+    <div class="col-md-3">
+      <app-select-input
+        formControlName="excursion_type"
+        [label]="'EXCURSION_TYPE' | translate"
+        [options]="excursionTypeOptions"
+        [required]="true"
+        [customStyle]="true"
+        [showError]="showError('excursion_type')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <app-custom-date-picker
+        formControlName="activity_date"
+        [label]="'ACTIVITY_DATE' | translate"
+        [required]="true"
+        [showError]="showError('activity_date')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+
+    @if (needsLocation) {
+      <div class="col-md-3">
+        <app-select-input
+          formControlName="location_id"
+          [label]="'LOCATION' | translate"
+          [options]="facade.excursionLocationOptions()"
+          [required]="true"
+          [searchable]="true"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+          [showError]="showError('location_id')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+    }
+
+    @if (isAllActivity && isIdsMode) {
+      <div class="col-md-3">
+        <app-select-input
+          formControlName="category_id"
+          [label]="'CATEGORY' | translate"
+          [options]="facade.excursionCategoryOptions()"
+          [searchable]="true"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+        />
+      </div>
+    }
+    @if (isAllActivity && !isIdsMode) {
+      <div class="col-md-3">
+        <app-input-text formControlName="category_name" [label]="'CATEGORY_NAME' | translate" />
+      </div>
+    }
+
+    @if (isIdsMode) {
+      <div class="col-md-3">
+        <app-select-input
+          formControlName="activity_id"
+          [label]="'ACTIVITY' | translate"
+          [options]="facade.excursionActivityOptions()"
+          [required]="true"
+          [searchable]="true"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+          [showError]="showError('activity_id')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+    } @else {
+      <div class="col-md-3">
+        <app-input-text
+          formControlName="activity_name"
+          [label]="'ACTIVITY_NAME' | translate"
+          [required]="true"
+          [showError]="showError('activity_name')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+    }
+
+    @if (!isMovie && isIdsMode) {
+      <div class="col-md-3">
+        <app-select-input
+          formControlName="package_id"
+          [label]="'PACKAGE' | translate"
+          [options]="facade.excursionPackageOptions()"
+          [required]="true"
+          [searchable]="true"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+          [showError]="showError('package_id')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+    }
+    @if (!isMovie && !isIdsMode) {
+      <div class="col-md-3">
+        <app-input-text
+          formControlName="package_name"
+          [label]="'PACKAGE_NAME' | translate"
+          [required]="true"
+          [showError]="showError('package_name')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+    }
+
+    @if (isDining) {
+      <div class="col-md-3">
+        <app-input-text
+          formControlName="time"
+          [label]="'TIME' | translate"
+          type="time"
+          [required]="true"
+          [showError]="showError('time')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+    }
+
+    @if (isMovie && isIdsMode) {
+      <div class="col-md-3">
+        <app-select-input
+          formControlName="movie_showtime_id"
+          [label]="'SHOWTIME' | translate"
+          [options]="facade.excursionShowtimeOptions()"
+          [required]="true"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+          [showError]="showError('movie_showtime_id')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+      <div class="col-md-3">
+        <div class="seat-picker-field">
+          <label class="seat-picker-label">{{ 'SEATS' | translate }}</label>
+          <button
+            type="button"
+            class="seat-picker-trigger"
+            [disabled]="!formGroup.get('movie_showtime_id')?.value"
+            (click)="openSeatPopup()"
+          >
+            @if (selectedSeatLabels) {
+              <span class="seat-picker-value">{{ selectedSeatLabels }}</span>
+            } @else {
+              <span class="seat-picker-placeholder">{{ 'SELECT' | translate }}</span>
+            }
+            <span class="seat-picker-arrow" aria-hidden="true">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <app-select-input
+          formControlName="meal_item_id"
+          [label]="'FNB' | translate"
+          [options]="facade.excursionFnbOptions()"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+        />
+      </div>
+      <div class="col-md-3">
+        <app-input-text formControlName="meal_qty" [label]="'MEAL_QTY' | translate" type="number" />
+      </div>
+    }
+
+    @if (isMovie && !isIdsMode) {
+      <div class="col-md-3">
+        <app-input-text
+          formControlName="start_time"
+          [label]="'START_TIME' | translate"
+          type="time"
+          [required]="true"
+          [showError]="showError('start_time')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+      <div class="col-md-3">
+        <app-input-text formControlName="cinema_name" [label]="'CINEMA_NAME' | translate" />
+      </div>
+      <div class="col-md-3">
+        <app-input-text
+          formControlName="seat_labels"
+          [label]="'SEAT_LABELS' | translate"
+          [placeholder]="'D4, D5'"
+        />
+      </div>
+    }
+
+    <div class="col-md-3">
+      <app-input-text formControlName="adults" [label]="'ADULTS' | translate" type="number" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="children" [label]="'CHILDREN' | translate" type="number" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="infants" [label]="'INFANTS' | translate" type="number" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="trip_name" [label]="'TRIP_NAME' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="confirmation_number" [label]="'CONFIRMATION_NUMBER' | translate" />
+    </div>
+    <div class="col-md-6">
+      <app-input-text formControlName="special_requests" [label]="'SPECIAL_REQUESTS' | translate" />
+    </div>
+  </div>
+</div>
+
+<app-excursion-seat-selection-popup
+  [open]="seatPopupOpen()"
+  [seats]="facade.excursionSeatsRaw()"
+  [selectedSeatIds]="selectedSeatIds"
+  [maxSelectableSeats]="maxSelectableSeats"
+  (closePopup)="closeSeatPopup()"
+  (confirm)="onSeatsConfirmed($event)"
+/>

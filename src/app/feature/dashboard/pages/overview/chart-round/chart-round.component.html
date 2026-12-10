@@ -1,0 +1,18 @@
+<div class="chart-container">
+  <h3 class="chart-title">{{ 'DASHBOARD.SPENDS' | translate }}</h3>
+  <div class="chart-wrapper">
+    <canvas #chartCanvas></canvas>
+    <div class="chart-legend">
+      @for (item of legendItems(); track item.name) {
+        <div class="chart-legend-item">
+          <div
+            class="chart-legend-item-color"
+            [style.backgroundColor]="item.color"
+          ></div>
+          <div class="chart-legend-item-name">{{ item.name }}</div>
+          <div class="chart-legend-item-value">({{ item.value }}%)</div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

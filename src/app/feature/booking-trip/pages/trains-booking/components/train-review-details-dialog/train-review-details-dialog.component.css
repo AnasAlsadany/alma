@@ -1,0 +1,22 @@
+hr {
+  opacity: 0.2;
+}
+
+.text-main {
+  color: var(--secoundary-text);
+}
+
+.text-secondary {
+  color: var(--secoundary-text);
+}
+
+h3.fw-bold.text-main {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+p.text-mainsmall,
+span.text-secondary {
+  font-size: 14px;
+  font-weight: 400;
+}

@@ -1,0 +1,59 @@
+<div class="budget-payment-section" [formGroup]="formGroup">
+  <div class="section-header">
+    <h3 class="section-title">{{ 'BUDGET_AND_PAYMENT' | translate }}</h3>
+    <app-toggle-input [formControlName]="'budgetAndPaymentEnabled'" [label]="''"></app-toggle-input>
+  </div>
+
+  <div class="section-content">
+    <div class="field-group" *ngFor="let field of fields">
+      <div class="field-header">
+        <label class="field-label">{{ field.label | translate }}</label>
+        <p class="field-description">{{ field.description | translate }}</p>
+      </div>
+      <div class="field-input" *ngIf="!field.hasToggle || formGroup.get(field.key + 'Enabled')?.value">
+        <div *ngIf="field.type === 'simple'" class="simple-budget">
+          <app-input-text [formControlName]="field.key" [placeholder]="field.placeholder | translate"
+            type="number"></app-input-text>
+          <span class="currency-label">SAR</span>
+        </div>
+
+        <div *ngIf="field.type === 'flexibility'" class="flexibility-budget position-relative">
+          <app-input-text [formControlName]="field.key" placeholder="0" type="number"></app-input-text>
+          <div class="flexibility-options currency-label-flexibility">
+            <button type="button" class="option-btn" [class.active]="formGroup.get(field.key + 'Type')?.value === 'SAR'"
+              (click)="formGroup.get(field.key + 'Type')?.setValue('SAR')">
+              SAR
+            </button>
+            <button type="button" class="option-btn" [class.active]="formGroup.get(field.key + 'Type')?.value === '%'"
+              (click)="formGroup.get(field.key + 'Type')?.setValue('%')">
+              %
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="field.type === 'complex'" class="complex-budget">
+          <span>{{ 'MAXIMUM_BUDGET_IS' | translate }}</span>
+          <div class="position-relative">
+            <app-input-text [formControlName]="field.key + 'Value'" placeholder="0" type="number"></app-input-text>
+            <span class="currency-label">%</span>
+          </div>
+
+          <app-select-input [formControlName]="field.key + 'Operator'" [customStyle]="true"
+            [options]="[{label: 'LESS_THAN', value: 'less'}, {label: 'MORE_THAN', value: 'more'}]"></app-select-input>
+          <span>{{ 'THE' | translate }}</span>
+          <app-select-input [formControlName]="field.key + 'FareType'" [customStyle]="true"
+            [options]="[{label: 'CHEAPEST_FARE', value: 'cheapest'}, {label: 'RECOMMENDED_FARE', value: 'recommended'}]"></app-select-input>
+          <span>{{ 'UPTO_MAXIMUM_OF' | translate }}</span>
+          <div class="position-relative">
+            <app-input-text [formControlName]="field.key + 'MaxValue'" placeholder="0" type="number"></app-input-text>
+            <span class="currency-label">%</span>
+          </div>
+          <div class="info-message">
+            <i class="fas fa-info-circle"></i>
+            <span>{{ 'VALUE_BETWEEN_0_AND_100' | translate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

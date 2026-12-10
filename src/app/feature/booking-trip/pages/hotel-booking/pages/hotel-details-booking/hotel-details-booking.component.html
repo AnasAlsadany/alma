@@ -1,0 +1,251 @@
+<div class="hotel-booking-details-container">
+  <div class="mb-6">
+    <button 
+      class="back-btn mb-3" 
+      type="button"
+      (click)="goBack()"
+      [attr.aria-label]="ariaLabels.BACK_BUTTON">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      <span>{{ translationKeys.BACK | translate }}</span>
+    </button>
+  </div>
+
+  <!-- @if (loading()) {
+    <div 
+      class="d-flex justify-content-center align-items-center py-5"
+      role="status"
+      aria-live="polite"
+      [attr.aria-label]="ariaLabels.LOADING_STATE">
+      <div class="spinner-border text-primary" aria-hidden="true">
+        <span class="visually-hidden">{{ translationKeys.LOADING | translate }}</span>
+      </div>
+    </div>
+  } -->
+
+  @if (error() && !loading()) {
+    <div 
+      class="alert alert-danger d-flex align-items-center justify-content-between" 
+      role="alert"
+      aria-live="assertive">
+      <div>
+        <i class="fa-solid fa-exclamation-circle me-2" aria-hidden="true"></i>
+        {{ error() }}
+      </div>
+      @if (hasRoomIdError()) {
+        <button 
+          class="btn btn-sm btn-outline-danger ms-3" 
+          type="button"
+          (click)="goBackToHotelDetails()"
+          [attr.aria-label]="translationKeys.SELECT_ROOM | translate">
+          {{ translationKeys.SELECT_ROOM | translate }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (showContent()) {
+    <div class="row">
+      <div class="col-lg-9">
+        <app-booking-page-head
+          [title]="translationKeys.ROOM_DETAILS | translate"
+          [bookingDetails]="bookingDetails()"
+          [nameLabelKey]="translationKeys.ROOM_NAME"
+          [action]="translationKeys.CHANGE_FARE | translate"
+          (actionClick)="goBack()" />
+
+        <app-hotel-booking-card-details-page 
+          [hotelDetails]="hotelDetails()" 
+          [roomDetails]="roomDetails()" />
+
+        <app-important-info-hotel-details />
+
+        <section 
+          class="mb-5"
+          role="region"
+          [attr.aria-label]="ariaLabels.TRAVELER_DETAILS">
+          <h3 class="section-header mb-3">
+            {{ translationKeys.TRAVELER_DETAILS | translate }}
+          </h3>
+          <app-travelar-details
+            [travelersDetails]="travelersDetails()"
+            [availableTravelers]="travelers()"
+            [loading]="travelersDetailsLoading()"
+            [error]="travelersDetailsError()"
+            [readOnly]="false"
+            [apiMode]="true"
+            (travelerDelete)="onTravelerDelete($event)"
+            (travelersDetailsChange)="travelersDetails.set($event)" />
+        </section>
+
+        <section 
+          class="mb-5"
+          role="region"
+          [attr.aria-label]="ariaLabels.ROOM_PROTECTION">
+          <h3 class="section-header head-theme mb-3 ms-2">
+            {{ translationKeys.ROOM_PROTECTION | translate }}
+          </h3>
+
+          @let insurance = insurancePlan();
+          <div class="card rounded-4 bg-theme-card">
+            <div class="card-body rounded-4">
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="text-success fs-4">
+                  <img
+                    [src]="'/assets/icons/surface1.svg'"
+                    alt=""
+                    class="insurance-icon"
+                    aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 class="section-header fs-6">
+                    {{ insurance?.planName ?? (translationKeys.INSURANCE_TITLE | translate) }}
+                  </h3>
+                  <p class="small theme-text-main mt-1">
+                    {{ insurance?.description ?? (translationKeys.INSURANCE_DESC | translate) }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="insurance-gradient-bg rounded-3 p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <h4 class="h6 fw-bold mb-0 head-theme">
+                    {{ insurance?.providerName ?? (translationKeys.MEDICAL_INSURANCE | translate) }}
+                  </h4>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-dark">
+                      {{ insurance?.rateDisplay ?? 'SAR 50' }}
+                    </span>
+                    <input
+                      type="checkbox"
+                      class="form-check-input mt-0 rounded-4 border-muted"
+                      [checked]="insuranceSelected()"
+                      (change)="toggleInsurance()"
+                      [disabled]="insurance?.isMandatory"
+                      [attr.aria-label]="ariaLabels.INSURANCE_CHECKBOX" />
+                  </div>
+                </div>
+
+                <ul class="list-unstyled mb-0" role="list">
+                  @if (insurance) {
+                    @if (insurance.coverageLimits.medical) {
+                      <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main" role="listitem">
+                        <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+                        <span>
+                          <strong>{{ translationKeys.MEDICAL_COVERAGE | translate }}:</strong>
+                          {{ currency() }} {{ insurance.coverageLimits.medical | number }}
+                        </span>
+                      </li>
+                    }
+                    @if (insurance.coverageLimits.tripCancellation) {
+                      <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main" role="listitem">
+                        <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+                        <span>
+                          <strong>{{ translationKeys.CANCELLATION_COVERAGE | translate }}:</strong>
+                          {{ currency() }} {{ insurance.coverageLimits.tripCancellation | number }}
+                        </span>
+                      </li>
+                    }
+                    @if (insurance.coverageLimits.baggageLoss) {
+                      <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main" role="listitem">
+                        <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+                        <span>
+                          <strong>{{ translationKeys.BAGGAGE_COVERAGE | translate }}:</strong>
+                          {{ currency() }} {{ insurance.coverageLimits.baggageLoss | number }}
+                        </span>
+                      </li>
+                    }
+                    @for (term of insurance.termsAndConditions; track term) {
+                      <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main" role="listitem">
+                        <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+                        <span>{{ term }}</span>
+                      </li>
+                    }
+                  } @else {
+                    <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main" role="listitem">
+                      <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+                      <span>
+                        <strong>{{ translationKeys.TOTAL_COVERAGE | translate }}:</strong>
+                        {{ translationKeys.TOTAL_COVERAGE_DESC | translate }}
+                      </span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main" role="listitem">
+                      <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+                      <span>
+                        <strong>{{ translationKeys.SUPPORT_24_7 | translate }}:</strong>
+                        {{ translationKeys.SUPPORT_24_7_DESC | translate }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section 
+          role="region"
+          [attr.aria-label]="ariaLabels.POLICIES">
+          <h3 class="section-header mb-3">
+            {{ translationKeys.POLICIES_TITLE | translate }}
+          </h3>
+          <div class="rounded-4 bg-theme-card">
+            @let policy = cancellationPolicy();
+            <div
+              class="policy-item d-flex justify-content-between align-items-center p-3 cursor-pointer"
+              role="button"
+              tabindex="0"
+              (click)="openCancellationPolicy()"
+              (keydown.enter)="openCancellationPolicy()"
+              (keydown.space)="openCancellationPolicy(); $event.preventDefault()"
+              [attr.aria-label]="translationKeys.CANCELLATION_FEE | translate">
+              <div>
+                <h6 class="mb-1 head-theme">
+                  {{ translationKeys.CANCELLATION_FEE | translate }}
+                </h6>
+                <p class="mb-0 theme-text-main small">
+                  {{ policy?.summary ?? ((translationKeys.FROM | translate) + ' SAR 220') }}
+                </p>
+              </div>
+              <i class="fa-solid fa-chevron-right head-theme flip-rtl" aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-3">
+        <div 
+          class="sticky-top" 
+          [style.top]="uiConfig.STICKY_TOP_OFFSET" 
+          style="z-index: 0;"
+          role="complementary"
+          [attr.aria-label]="ariaLabels.FARE_SUMMARY">
+          <app-fare-summary 
+            [titleKey]="translationKeys.PRICE_SUMMARY"
+            [baseFare]="baseFare()"
+            [otherServices]="otherServices()"
+            [discounts]="discounts()"
+            [totalCost]="totalCost()"
+            [currency]="currency()"
+            [bookingType]="'hotel'"
+            [currentStep]="1"
+            (action)="onFareAction($event)" />
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<app-drawer
+  [visible]="openCancellationDrawer()"
+  (visibleChange)="onCancellationDrawerChange($event)"
+  [header]="translationKeys.CANCELLATION_POLICY | translate"
+  [width]="uiConfig.CANCELLATION_DRAWER_WIDTH"
+  role="dialog"
+  [attr.aria-label]="ariaLabels.CANCELLATION_DRAWER">
+  <app-cancellation-hotel-drawer
+    [cancellationPolicy]="cancellationPolicy()"
+    [roomName]="roomDetails()?.room?.name ?? 'N/A'"
+    [currency]="currency()"
+    [checkInDate]="checkInDateForCancellation()"
+    [inclusions]="roomInclusions()" />
+</app-drawer>

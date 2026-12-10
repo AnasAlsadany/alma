@@ -1,0 +1,17 @@
+<div class="menu-bar">
+  <a class="menu-item" routerLink="overview" routerLinkActive="active">
+    <div class="menu-icon overview-icon">
+      <i class="fas fa-table-columns"></i>
+    </div>
+    <span class="menu-text">{{ 'DASHBOARD.OVERVIEW' | translate }}</span>
+  </a>
+
+  @for (service of serviceTabs(); track service.key) {
+    <a class="menu-item" [routerLink]="service.route" routerLinkActive="active">
+      <div class="menu-icon">
+        <img [src]="service.icon" [alt]="service.label" />
+      </div>
+      <span class="menu-text">{{ service.label }}</span>
+    </a>
+  }
+</div>

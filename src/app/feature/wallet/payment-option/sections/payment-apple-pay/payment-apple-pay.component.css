@@ -1,0 +1,186 @@
+.apple-pay-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+/* Benefits List */
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.benefits-list li {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  position: relative;
+  padding-left: 20px;
+}
+
+.benefits-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  font-size: 18px;
+  color: var(--user-theme-color);
+}
+
+/* Apple Pay Button */
+.apple-pay-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.apple-pay-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  height: 48px;
+  background: #000000;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0 20px;
+}
+
+.apple-pay-button:hover {
+  background: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.apple-pay-button:active {
+  transform: translateY(0);
+}
+
+.apple-logo {
+  width: 18px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.apple-pay-button span {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Warning Message */
+.warning-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff5f5;
+  border: 1px solid #ffebee;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.warning-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warning-icon i {
+  font-size: 18px;
+  color: #e53935;
+}
+
+.warning-text {
+  margin: 0;
+  font-size: 13px;
+  color: #e53935;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.btn-cancel,
+.btn-primary {
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-transform: uppercase;
+}
+
+.btn-cancel {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+.btn-cancel:hover {
+  background: #f0f0f0;
+  border-color: #ccc;
+}
+
+.btn-primary {
+  background: #e53935;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #d32f2f;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .apple-pay-button {
+    max-width: 100%;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-cancel,
+  .btn-primary {
+    width: 100%;
+  }
+}
+

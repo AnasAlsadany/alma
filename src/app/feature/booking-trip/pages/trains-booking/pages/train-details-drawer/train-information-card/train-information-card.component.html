@@ -1,0 +1,151 @@
+<div class="train-card">
+  <header class="train-card__header">
+    <div class="train-card__header-info">
+      <h5 class="train-card__title">
+        {{ 'TRAIN_BOOKING.DEPARTURE_INFORMATION' | translate }}
+      </h5>
+      <div class="train-card__meta">
+        <div class="train-card__meta-item">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          <span class="train-card__meta-value">{{ formattedDate() }}</span>
+        </div>
+        <div class="train-card__meta-item">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <span>{{ departureTime() }} - {{ arrivalTime() }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="train-card__route">
+      <span class="train-card__route-from">{{ segment()?.from_station?.name ?? train()?.from ?? '-' }}</span>
+      <i class="fa-solid fa-arrow-right train-card__route-arrow" aria-hidden="true"></i>
+      <span class="train-card__route-to">
+        {{ segment()?.to_station?.name ?? train()?.to ?? '-' }}
+        ({{ segment()?.to_station?.code ?? train()?.arrivalCode ?? '-' }})
+      </span>
+    </div>
+  </header>
+
+  <section class="train-card__details">
+    <div class="train-card__details-content">
+      <div class="row g-0 h-100">
+        <div class="col-md-2 train-card__operator">
+          <div class="train-card__logo-wrapper">
+            <img
+              [src]="operatorLogo()"
+              [alt]="operatorName() + ' logo'"
+              class="train-card__logo"
+              loading="lazy"
+            />
+          </div>
+          <div class="train-card__train-number">
+            Train No: {{ trainNumber() }}
+          </div>
+        </div>
+
+        <div class="col-md-6 train-card__timeline-wrapper">
+          <div class="train-card__timeline">
+            <div class="train-card__timeline-stop">
+              <div class="train-card__timeline-marker"></div>
+              <div class="train-card__timeline-details">
+                <h6 class="train-card__stop-name">{{ segment()?.from_station?.name ?? train()?.from ?? '-' }}</h6>
+                <p class="train-card__stop-address">{{ fromStationSubtitle() }}</p>
+              </div>
+            </div>
+
+            <div class="train-card__stops-badge">
+              <span class="badge train-card__badge">
+                {{ segment()?.stops_text ?? train()?.stops ?? '-' }}
+              </span>
+            </div>
+
+            <div class="train-card__timeline-stop">
+              <div class="train-card__timeline-marker"></div>
+              <div class="train-card__timeline-details">
+                <h6 class="train-card__stop-name">{{ segment()?.to_station?.name ?? train()?.to ?? '-' }}</h6>
+                <p class="train-card__stop-address">{{ toStationSubtitle() }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 train-card__schedule">
+          <div class="train-card__schedule-content">
+            <div class="train-card__date-group">
+              <div class="train-card__date-item">
+                <span class="train-card__date-label">Departure Date</span>
+                <time class="train-card__date-value" [attr.datetime]="segment()?.available_from + 'T' + departureTime()">
+                  {{ segment()?.available_from | date:'dd-MM-yyyy' }}, {{ departureTime() }}
+                </time>
+              </div>
+              <div class="train-card__date-item">
+                <span class="train-card__date-label">Arrival Date</span>
+                <time class="train-card__date-value" [attr.datetime]="segment()?.available_to + 'T' + arrivalTime()">
+                  {{ segment()?.available_to | date:'dd-MM-yyyy' }}, {{ arrivalTime() }}
+                </time>
+              </div>
+            </div>
+            <div class="train-card__class">{{ segment()?.class ?? '-' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="train-card__baggage">
+      <div class="train-card__baggage-info">
+        <div>
+          <h6 class="train-card__baggage-title">
+            {{ 'TRAIN_BOOKING.CABIN_CHECKIN_BAGGAGE' | translate }}
+          </h6>
+          <p class="train-card__baggage-subtitle">
+            @if (segment()?.baggage_included) {
+              {{ 'TRAIN_BOOKING.INCLUDED_NOT_INCLUDED' | translate }} — {{ segment()?.baggage_kg ?? 0 }} kg
+            } @else {
+              {{ 'FLIGHT_BOOKING.CHECK_IN_BAGGAGE_NOT_INCLUDED' | translate }}
+            }
+          </p>
+        </div>
+        <div class="train-card__refundable">
+          <span class="train-card__refundable-dot" aria-hidden="true"></span>
+          <span class="train-card__refundable-text">
+            @if (segment()?.refundable) {
+              {{ 'TRAIN_BOOKING.REFUNDABLE' | translate }}
+            } @else {
+              {{ 'FLIGHT_BOOKING.NON_REFUNDABLE' | translate }}
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (showFooter()) {
+    <footer class="train-card__footer">
+      <div class="train-card__info-block">
+        <h6 class="train-card__info-title">
+          {{ 'TRAIN_BOOKING.DISCLAIMER' | translate }}:
+        </h6>
+        @if (tripDetails()?.disclaimer_text) {
+          <p class="train-card__info-text">{{ tripDetails()!.disclaimer_text }}</p>
+        } @else {
+          <p class="train-card__info-text">
+            {{ 'TRAIN_BOOKING.DISCLAIMER_TEXT' | translate }}
+          </p>
+        }
+      </div>
+
+      <div class="train-card__info-block">
+        <h6 class="train-card__info-title">
+          {{ 'TRAIN_BOOKING.NOTE' | translate }}:
+        </h6>
+        @if (tripDetails()?.note_text) {
+          <p class="train-card__info-text">{{ tripDetails()!.note_text }}</p>
+        } @else {
+          <p class="train-card__info-text">
+            {{ 'TRAIN_BOOKING.NOTE_TEXT' | translate }}
+          </p>
+        }
+      </div>
+    </footer>
+  }
+</div>

@@ -1,0 +1,1 @@
+function s(r){if(Array.isArray(r))return r;if(!r||typeof r!="object")return[];let e=r;if(e.self||e.family_members)return e.self?[e.self]:[];let n=e.travelers;return Array.isArray(n)?n:[]}export{s as a};

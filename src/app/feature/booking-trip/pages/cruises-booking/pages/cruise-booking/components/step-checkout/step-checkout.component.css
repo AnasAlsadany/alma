@@ -1,0 +1,149 @@
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: var(--user-theme-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-block: 16px;
+  padding-left: 2px;
+}
+
+::ng-deep .page-trip-name-text {
+  color: var(--secoundary-text) !important;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.head-theme {
+  color: var(--secoundary-text) !important;
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+}
+
+.border-color {
+  border-top: 1px solid var(--border-color);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.card {
+  box-shadow: 10px 10px 10px 10px var(--card-shadow) !important;
+}
+
+::ng-deep .traveler-form-container {
+  background-color: var(--main-bg) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 4px 12px #0000000F !important;
+}
+
+.bullet {
+  color: var(--user-theme-color);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.sticky-top {
+  position: sticky;
+  z-index: 10;
+}
+
+.insurance-icon {
+  width: 35px;
+  height: 40px;
+}
+
+.green-color {
+  color: #00B652;
+}
+
+.insurance-gradient-bg {
+  background: linear-gradient(90deg, #EBF5FF 0%, #EDFFF7 100%);
+
+}
+
+/* Dark mode support for insurance gradient */
+:host-context(.dark) .insurance-gradient-bg,
+:host-context(.dark-theme) .insurance-gradient-bg,
+:host-context([data-theme="dark"]) .insurance-gradient-bg {
+  background: var(--card-bg); /* Use theme card bg or a subtle transparent white */
+  border: 1px solid var(--border-color);
+}
+
+.insurance-gradient-bg h4 {
+  color: #030514 !important;
+}
+
+:host-context(.dark) .insurance-gradient-bg h4,
+:host-context(.dark-theme) .insurance-gradient-bg h4,
+:host-context([data-theme="dark"]) .insurance-gradient-bg h4 {
+  color: var(--secoundary-text) !important;
+}
+
+/* Fix text-dark in dark mode */
+:host-context(.dark) .text-dark,
+:host-context(.dark-theme) .text-dark,
+:host-context([data-theme="dark"]) .text-dark {
+  color: var(--secoundary-text) !important;
+}
+
+.padd {
+  padding-right: 10rem !important;
+}
+
+.link {
+  color: var(--user-theme-color);
+}
+
+@media (max-width: 992px) {
+  .sticky-top {
+    position: relative;
+    top: 0;
+  }
+}
+
+::ng-deep .form-check-input:checked {
+  background-color: var(--user-theme-color) !important;
+  border-color: var(--user-theme-color) !important;
+}
+
+.understand{
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--main-border);
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.free-cancellation-banner {
+  background-color: #E8F5E9;
+  color: #00B652;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

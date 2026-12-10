@@ -1,0 +1,176 @@
+<app-drawer
+  [(visible)]="isVisible"
+  [header]="drawerTitleKey | translate"
+  [width]="'560px'"
+  styleClass="expense-form-drawer"
+>
+  <form [formGroup]="expenseForm" class="expense-form">
+    <div class="form-row">
+      <div class="form-group">
+        <app-input-text
+          [label]="'TRIP_ID' | translate"
+          formControlName="tripId"
+          [placeholder]="'ENTER_TRIP_ID' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('tripId')"
+          [showError]="isFieldInvalid('tripId')"
+        ></app-input-text>
+      </div>
+
+      <div class="form-group">
+        <app-select-input
+          [label]="'SERVICE_TYPE' | translate"
+          formControlName="serviceType"
+          [options]="serviceTypeOptions"
+          [placeholder]="'SELECT' | translate"
+          [customStyle]="true"
+          [required]="true"
+          [errorMessage]="getFieldError('serviceType')"
+          [showError]="isFieldInvalid('serviceType')"
+        ></app-select-input>
+      </div>
+    </div>
+
+    @if (isCorporate()) {
+      <div class="form-row">
+        <div class="form-group form-group--full">
+          <app-select-input
+            [label]="'TRAVELER_NAME' | translate"
+            formControlName="traveler"
+            [options]="travelerOptions"
+            [placeholder]="'SELECT_TRAVELER' | translate"
+            [customStyle]="true"
+            [required]="true"
+            [errorMessage]="getFieldError('traveler')"
+            [showError]="isFieldInvalid('traveler')"
+          ></app-select-input>
+        </div>
+      </div>
+    }
+
+    <div class="form-row">
+      <div class="form-group">
+        <app-select-input
+          [label]="'EXPENSE_CATEGORY' | translate"
+          formControlName="expenseCategory"
+          [options]="expenseCategoryOptions"
+          [placeholder]="'SELECT' | translate"
+          [customStyle]="true"
+          [required]="true"
+          [errorMessage]="getFieldError('expenseCategory')"
+          [showError]="isFieldInvalid('expenseCategory')"
+        ></app-select-input>
+      </div>
+
+      <div class="form-group">
+        <app-custom-date-picker
+          [label]="'EXPENSE_DATE' | translate"
+          formControlName="expenseDate"
+          [placeholder]="'SELECT_DATE' | translate"
+          [required]="true"
+        ></app-custom-date-picker>
+        @if (isFieldInvalid('expenseDate')) {
+          <div class="error-message">{{ getFieldError('expenseDate') }}</div>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">{{ 'UPLOAD_RECEIPT' | translate }}</label>
+      <div
+        class="file-upload-area"
+        [class.drag-over]="isDragOver"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        (click)="fileInput.click()"
+      >
+        <input
+          #fileInput
+          type="file"
+          hidden
+          accept=".pdf,.jpeg,.jpg,.png"
+          (change)="onFileSelected($event)"
+        />
+        <div class="upload-content">
+          <i class="fas fa-file-arrow-up upload-icon"></i>
+          <p class="upload-text">{{ 'DRAG_DROP_UPLOAD_FILE' | translate }}</p>
+        </div>
+      </div>
+      <p class="file-info-text">
+        <i class="fas fa-circle-info"></i>
+        {{ 'ACCEPTED_FILE_TYPES' | translate }} PDF, JPEG, and PNG.
+        {{ 'MAX_FILE_SIZE' | translate }}: 2MB.
+      </p>
+    </div>
+
+    @if (displayedFileName) {
+      <div class="uploaded-file">
+        <div class="uploaded-file-info">
+          <i class="fas fa-file-pdf uploaded-file-icon"></i>
+          <span class="uploaded-file-name">{{ displayedFileName }}</span>
+        </div>
+        <button
+          type="button"
+          class="uploaded-file-remove"
+          (click)="removeFile()"
+          aria-label="Remove file"
+        >
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    }
+
+    <div class="form-row">
+      <div class="form-group">
+        <app-input-text
+          [label]="'EXPENSE_AMOUNT' | translate"
+          formControlName="expenseAmount"
+          type="number"
+          [placeholder]="'ENTER_AMOUNT' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('expenseAmount')"
+          [showError]="isFieldInvalid('expenseAmount')"
+        ></app-input-text>
+      </div>
+
+      <div class="form-group">
+        <app-select-input
+          [label]="'PAYMENT_METHOD' | translate"
+          formControlName="paymentMethod"
+          [options]="paymentMethodOptions"
+          [placeholder]="'SELECT' | translate"
+          [customStyle]="true"
+          [required]="true"
+          [errorMessage]="getFieldError('paymentMethod')"
+          [showError]="isFieldInvalid('paymentMethod')"
+        ></app-select-input>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <app-textarea-input
+        [label]="'NOTES' | translate"
+        formControlName="notes"
+        [placeholder]="'WRITE_HERE' | translate"
+        [rows]="4"
+      ></app-textarea-input>
+    </div>
+
+    <div class="form-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (buttonClick)="onClose()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="submitLabelKey | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="expenseForm.invalid || isSubmitting"
+        (buttonClick)="onSubmit()"
+      ></app-custom-btn>
+    </div>
+  </form>
+</app-drawer>

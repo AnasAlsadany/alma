@@ -1,0 +1,54 @@
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-container .search-filter {
+  min-width: 220px;
+}
+
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+
+  .date-filter {
+    flex-direction: column;
+  }
+
+  .search-filter {
+    min-width: 100%;
+  }
+}
+
+::ng-deep .custom-select-display {
+  gap: 33px !important;
+}

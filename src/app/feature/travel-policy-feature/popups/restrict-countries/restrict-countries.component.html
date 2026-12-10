@@ -1,0 +1,85 @@
+<div class="popup-overlay" *ngIf="open" (click)="onBackdropClick()">
+  <div class="popup-container" (click)="$event.stopPropagation()">
+    <div class="popup-header">
+      <h2 class="popup-title">{{ 'RESTRICT_COUNTRIES' | translate }}</h2>
+      <button type="button" class="close-btn" (click)="onClose()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="popup-content">
+      <p class="popup-description">
+        {{ 'RESTRICT_COUNTRIES_POPUP_DESCRIPTION' | translate }}
+      </p>
+
+      <form [formGroup]="restrictForm" (ngSubmit)="onSubmit()">
+        <!-- Restriction Type Radio Buttons -->
+        <div class="restriction-options">
+          <div class="restriction-option" (click)="onRestrictionTypeChange('only_within')">
+            <div class="radio-container">
+              <div class="radio-button" [class.selected]="restrictionType === 'only_within'">
+                <div class="radio-inner" *ngIf="restrictionType === 'only_within'"></div>
+              </div>
+              <div class="radio-content">
+                <label class="radio-label">{{ 'ONLY_ALLOWED_WITHIN_COUNTRY' | translate }}</label>
+                <p class="radio-description">{{ 'ONLY_ALLOWED_WITHIN_COUNTRY_DESC' | translate }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="restriction-option" (click)="onRestrictionTypeChange('block_all')">
+            <div class="radio-container">
+              <div class="radio-button" [class.selected]="restrictionType === 'block_all'">
+                <div class="radio-inner" *ngIf="restrictionType === 'block_all'"></div>
+              </div>
+              <div class="radio-content">
+                <label class="radio-label">{{ 'BLOCK_ALL_TRAVEL' | translate }}</label>
+                <p class="radio-description">{{ 'BLOCK_ALL_TRAVEL_DESC' | translate }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Select Countries -->
+        <div class="form-field">
+          <app-select-input 
+            label="Select country"
+            placeholder="Select"
+            [options]="countryOptions"
+            [customStyle]="true"
+            [multiple]="true"
+            [required]="true"
+            formControlName="countries"
+            [clearable]="true">
+          </app-select-input>
+        </div>
+
+        <!-- Reason Textarea -->
+        <div class="form-field">
+          <app-textarea-input [label]="'REASON_OPTIONAL' | translate" [placeholder]="'WRITE_REASON_HERE' | translate" [rows]="4"
+            formControlName="reason">
+          </app-textarea-input>
+        </div>
+
+        <!-- Info Message -->
+        <div class="info-message">
+          <i class="fas fa-info-circle"></i>
+          <span>{{ 'RESTRICT_COUNTRIES_INFO_MESSAGE' | translate }}</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="popup-actions">
+          <button type="button" class="btn btn-cancel" (click)="onClose()">
+            {{ 'CANCEL' | translate }}
+          </button>
+          <button type="submit" class="btn btn-save" [disabled]="restrictForm.invalid">
+            {{ 'SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

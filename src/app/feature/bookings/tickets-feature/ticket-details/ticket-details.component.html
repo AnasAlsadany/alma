@@ -1,0 +1,74 @@
+<div class="ticket-details-container">
+  <div class="row g-4">
+    <div class="col-12 col-lg-9">
+      <section class="my-3">
+        <app-booking-page-head
+          [title]="'TICKET_DETAILS.TITLE' | translate"
+          [bookingDetails]="bookingHeadDetails"
+          [tripName]="data().tripName"
+          [status]="''"
+          [showEditIcon]="false"
+        />
+      </section>
+
+      <!-- Flights Summary -->
+      <div class="flight-summary-section">
+        <div class="flight-summary-wrap">
+          <app-personal-tip-details-card
+            [flightData]="data().flight"
+            [titleInBody]="true"
+            [flagTitle]="true"
+          />
+        </div>
+      </div>
+
+      <!-- Traveler Details -->
+      <app-ground-service-details-card
+        [title]="'GROUND_SERVICE.TRAVELLER_DETAILS' | translate"
+        [primaryTraveller]="primaryTraveller"
+        [items]="travellerItems"
+      />
+
+      <!-- Booking Details -->
+      <app-ground-service-details-card
+        [title]="'BOOKING_DETAILS' | translate"
+        [items]="bookingDetailItems"
+      />
+
+      <!-- Company & Billing Details -->
+      <app-ground-service-details-card
+        [title]="'COMPANY_BILLING_DETAILS' | translate"
+        [items]="companyBillingItems"
+      />
+
+      <!-- Additional Information -->
+      <app-ground-service-details-card
+        [title]="'ADDITIONAL_INFORMATION' | translate"
+        [items]="additionalInfoItems"
+      />
+    </div>
+
+    <div class="col-12 col-lg-3">
+      <div class="sticky-sidebar">
+        <app-fars-card-details
+          [baseFare]="{ adult: data().fareSummary.baseFareAdult }"
+          [otherServices]="data().fareSummary.otherServices"
+          [totalTaxes]="data().fareSummary.taxesAndFees"
+          [platformFees]="data().fareSummary.platformFees"
+          [discounts]="data().fareSummary.discounts"
+          [totalCost]="data().fareSummary.totalFare"
+          [currency]="data().fareSummary.currency"
+          [showActionButtons]="false"
+        />
+
+        <app-custom-btn
+          class="download-ticket-btn"
+          [text]="'TICKET_DETAILS.DOWNLOAD_TICKET' | translate"
+          type="button"
+          variant="primary"
+          (buttonClick)="onDownloadTicket()"
+        />
+      </div>
+    </div>
+  </div>
+</div>

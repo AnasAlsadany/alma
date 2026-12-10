@@ -1,0 +1,127 @@
+<app-dialog [open]="open()" [width]="'560px'" (close)="onClose()">
+  <div class="upload-popup-body">
+    <h3 class="upload-popup-title">{{ 'UPLOAD_MANUAL_BOOKINGS_BULK' | translate }}</h3>
+    <p class="upload-popup-description">{{ 'UPLOAD_MANUAL_BOOKINGS_BULK_DESCRIPTION' | translate }}</p>
+
+    <form [formGroup]="importForm" class="import-meta-form">
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <app-select-input
+            formControlName="corporateId"
+            [label]="'CORPORATE' | translate"
+            [required]="true"
+            [options]="corporateOptions()"
+            [searchable]="true"
+            [customStyle]="true"
+            (searchChange)="onCorporateSearch($event)"
+          />
+        </div>
+        <div class="col-md-6">
+          <app-select-input
+            formControlName="serviceType"
+            [label]="'SERVICE_TYPE' | translate"
+            [required]="true"
+            [options]="serviceTypeOptions()"
+            [customStyle]="true"
+          />
+        </div>
+        <div class="col-md-6">
+          <app-select-input
+            formControlName="bookingType"
+            [label]="'BOOKING_TYPE' | translate"
+            [required]="true"
+            [options]="bookingTypeOptions()"
+            [customStyle]="true"
+          />
+        </div>
+        <div class="col-md-6">
+          <app-select-input
+            formControlName="paymentMode"
+            [label]="'PAYMENT_METHOD' | translate"
+            [required]="true"
+            [options]="paymentModeOptions()"
+            [customStyle]="true"
+          />
+        </div>
+      </div>
+    </form>
+
+    <section class="upload-step">
+      <h4 class="upload-step-title">{{ 'UPLOAD_STEP_1_TITLE' | translate }}</h4>
+      <p class="upload-step-text">{{ 'UPLOAD_STEP_1_DESCRIPTION' | translate }}</p>
+      <app-custom-btn
+        [text]="'DOWNLOAD_TEMPLATE' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [icon]="'fas fa-download'"
+        (buttonClick)="onDownloadTemplate()"
+        [customClass]="'download-template-btn'"
+      />
+    </section>
+
+    <section class="upload-step">
+      <h4 class="upload-step-title">{{ 'UPLOAD_STEP_2_TITLE' | translate }}</h4>
+      <p class="upload-step-text">{{ 'UPLOAD_STEP_2_DESCRIPTION' | translate }}</p>
+      <div
+        class="file-upload-area"
+        [class.drag-over]="isDragOver()"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)"
+      >
+        <input
+          #fileInputRef
+          type="file"
+          [accept]="acceptTypes"
+          class="file-input"
+          (click)="$event.stopPropagation()"
+          (change)="onFileSelected($event)"
+        />
+        @if (!selectedFile()) {
+          <div class="file-upload-content">
+            <p class="upload-hint">{{ 'DRAG_DROP_OR_BROWSE' | translate }}</p>
+          </div>
+        } @else {
+          <div class="file-selected-content">
+            <div class="file-info">
+              <p class="file-name">{{ getFileName() }}</p>
+              <p class="file-size">{{ getFileSize() }}</p>
+            </div>
+            <button type="button" class="btn-remove-file" (click)="onRemoveFile($event)">×</button>
+          </div>
+        }
+      </div>
+      <p class="upload-accepted-note">{{ 'ACCEPTED_CSV_ONLY' | translate }}</p>
+    </section>
+
+    @if (importResult(); as result) {
+      <section class="import-result">
+        <p>{{ 'IMPORT_CREATED' | translate }}: {{ result.created }}</p>
+        <p>{{ 'IMPORT_FAILED' | translate }}: {{ result.failed }}</p>
+        @if (result.errors.length) {
+          <ul>
+            @for (err of result.errors; track err.row) {
+              <li>{{ 'ROW' | translate }} {{ err.row }}: {{ err.message }}</li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    <div class="row">
+      <div class="col-md-6">
+        <app-custom-btn [text]="'CANCEL' | translate" [variant]="'secondary'" [type]="'button'" [customClass]="'w-100'" (buttonClick)="onClose()" />
+      </div>
+      <div class="col-md-6">
+        <app-custom-btn
+          [text]="'UPLOAD_DOCUMENT' | translate"
+          [variant]="'primary'"
+          [type]="'button'"
+          [disabled]="!canUpload()"
+          [customClass]="'upload-doc-btn w-100'"
+          (buttonClick)="onUploadDocument()"
+        />
+      </div>
+    </div>
+  </div>
+</app-dialog>

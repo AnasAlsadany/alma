@@ -1,0 +1,64 @@
+<div class="booking-container">
+  <h3 class="booking-title">{{ 'DASHBOARD.BOOKINGS' | translate }}</h3>
+  <div class="booking-content">
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_BOOKINGS' | translate"
+      [value]="data().bookings.totalBookings.value"
+      [trend]="data().bookings.totalBookings.change ?? ''"
+      [showTrend]="data().bookings.totalBookings.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().bookings.totalBookings.direction, data().bookings.totalBookings.change)"
+      [icon]="'fas fa-chart-line'"
+      [iconColor]="'#7C3AED'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_REVENUE' | translate"
+      [value]="data().bookings.totalRevenue.value"
+      [trend]="data().bookings.totalRevenue.change ?? ''"
+      [showTrend]="data().bookings.totalRevenue.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().bookings.totalRevenue.direction, data().bookings.totalRevenue.change)"
+      [icon]="'fas fa-arrow-trend-up'"
+      [iconColor]="'#16a34a'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_SPENDS' | translate"
+      [value]="data().bookings.totalSpends.value"
+      [trend]="data().bookings.totalSpends.change ?? ''"
+      [showTrend]="data().bookings.totalSpends.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().bookings.totalSpends.direction, data().bookings.totalSpends.change)"
+      [icon]="'fas fa-wallet'"
+      [iconColor]="'var(--svg-color)'"
+    ></app-custom-card>
+  </div>
+</div>
+<div class="adoption-container">
+  <h3 class="booking-title">{{ 'DASHBOARD.ADOPTION' | translate }}</h3>
+  <div class="booking-content">
+    <app-custom-card
+      [title]="'DASHBOARD.BOOKED_BY_TRAVELERS' | translate"
+      [value]="data().adoption.bookedByTravelers"
+      icon="fas fa-user"
+      [iconColor]="'var(--svg-color)'"
+      [description]="'DASHBOARD.DIRECT_USER_ENGAGEMENT' | translate"
+      [showTrend]="false"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.BOOKING_VIA_APP' | translate"
+      [value]="data().adoption.bookingViaApp"
+      icon="fas fa-mobile-alt"
+      [iconColor]="'var(--svg-color)'"
+      [description]="'DASHBOARD.MOBILE_ADOPTION_RATE' | translate"
+      [showTrend]="false"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_ACTIVE_USERS' | translate"
+      [value]="data().adoption.totalActiveUsers"
+      icon="fas fa-users"
+      [iconColor]="'var(--svg-color)'"
+      [description]="'DASHBOARD.IN_LAST_30_DAYS' | translate"
+      [showTrend]="false"
+    ></app-custom-card>
+  </div>
+</div>

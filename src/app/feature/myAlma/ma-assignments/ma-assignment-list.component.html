@@ -1,0 +1,71 @@
+<div class="assignment-page">
+  <div class="assignment-page__header">
+    <app-page-head
+      [title]="'DELEGATED.ASSIGNMENTS_TITLE' | translate"
+      [description]="'DELEGATED.ASSIGNMENTS_HINT' | translate"
+    ></app-page-head>
+    <app-custom-btn
+      type="button"
+      variant="primary"
+      icon="fas fa-plus"
+      fontSize="14px"
+      fontWeight="600"
+      padding="11px 18px"
+      borderRadius="10px"
+      [text]="'DELEGATED.ADD_ASSIGNMENT' | translate"
+      (buttonClick)="onAdd()"
+    />
+  </div>
+
+  <div class="assignment-card">
+    <div class="filter-bar">
+      <div class="search-box">
+        <app-input-text
+          [ngModel]="searchTerm()"
+          [placeholder]="'DELEGATED.SEARCH_PLACEHOLDER' | translate"
+          [icon]="'fa-solid fa-magnifying-glass'"
+          [iconPosition]="'left'"
+          (ngModelChange)="onSearch($event)"
+        />
+      </div>
+      <p class="result-count">
+        {{ filteredRows().length }} / {{ rows().length }}
+      </p>
+    </div>
+
+    @if (loading()) {
+      <p class="assignment-status">{{ 'LOADING' | translate }}</p>
+    } @else {
+      <app-custom-table
+        [columns]="columns"
+        [data]="filteredRows()"
+        [actions]="actions"
+        [config]="config"
+        [emptyMessage]="'NO_DATA_FOUND' | translate"
+      ></app-custom-table>
+    }
+  </div>
+</div>
+
+<ng-template #employeeTemplate let-row>
+  @if (row) {
+    <div class="employee-cell">
+      <span class="employee-cell__avatar">{{ row.employee_initials }}</span>
+      <span class="employee-cell__meta">
+        <span class="employee-cell__name">{{ row.employee_name }}</span>
+        @if (row.employee_email) {
+          <span class="employee-cell__email">{{ row.employee_email }}</span>
+        }
+      </span>
+    </div>
+  }
+</ng-template>
+
+<ng-template #statusTemplate let-row>
+  @if (row) {
+    <span class="status-pill" [class.status-pill--active]="row.is_active" [class.status-pill--inactive]="!row.is_active">
+      <span class="status-pill__dot"></span>
+      {{ row.status_label }}
+    </span>
+  }
+</ng-template>

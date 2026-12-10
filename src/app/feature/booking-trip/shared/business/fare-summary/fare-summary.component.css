@@ -1,0 +1,254 @@
+/* Fare Summary Card */
+.fare-summary-container {
+  position: relative;
+  top: auto;
+  width: 100%;
+}
+
+:host {
+  display: block;
+  width: 100%;
+}
+.approved-hint {
+  background: #E8F5E9;
+  color: #388E3C;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.fare-summary-error {
+  color: var(--third-bg, #ef4137);
+}
+
+.action-buttons {
+  width: 100%;
+}
+app-custom-btn ::ng-deep .custom-btn {
+  width: 100%;
+}
+.fare-summary-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.fare-summary-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  /* margin: 0 0 20px 0; */
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.fare-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fare-section {
+  display: flex;
+  flex-direction: column;
+  /* gap: 8px; */
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.fare-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.fare-item.discount {
+  color: var(--main-text);
+}
+
+.fare-item.discount .item-name,
+.fare-item.discount .item-amount {
+  color: #388E3C;
+}
+
+.item-name {
+  color: var(--main-text);
+}
+
+.item-amount {
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.fare-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.total-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.total-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.accept-btn {
+  width: 100%;
+}
+
+.reject-btn {
+  width: 100%;
+  border: 1px solid var(--error-color);
+  color: #E33939;
+  background: transparent;
+}
+
+.reject-btn:hover {
+  background: #FFEBEE;
+}
+.gift-card-section h2{
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .fare-summary-card {
+    position: relative;
+    top: 0;
+  }
+}
+
+
+
+/* Wrapper */
+.gift-card-wrapper {
+  height: 48px;
+}
+
+/* Input */
+.gift-card-input {
+  height: 48px;
+  padding-right: 90px;
+  background-color: #fff;
+  color: #212529;
+}
+
+/* Button container */
+.gift-card-btn-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+
+ ::ng-deep .form-control {
+  box-shadow: none !important;
+  border-color: var(--border-color) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: var(--bg-card) !important;
+  color: var(--secoundary-text) !important;
+  border-radius: 4px !important;
+}
+
+/* Payment Error Message */
+.payment-error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: #FFF3F3;
+  border: 1px solid #FFCDD2;
+  border-radius: 8px;
+  color: #D32F2F;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.payment-error-message i {
+  color: #D32F2F;
+  font-size: 16px;
+}
+
+/* Disabled button state */
+app-custom-btn[disabled] ::ng-deep .custom-btn {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* Template uses .fare-actions; stacked CTAs below the fare card */
+.fare-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+:host ::ng-deep .fare-actions button.custom-btn {
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+/* Primary CTA — solid theme fill, white label */
+:host ::ng-deep .fare-actions button.custom-btn.btn-primary-theme {
+  background-color: var(--user-theme-color, #ef4137);
+  color: #ffffff;
+  border: 1px solid var(--user-theme-color, #ef4137);
+}
+
+/* Secondary CTA (Processing Hold) — white fill, dark outline */
+:host ::ng-deep .fare-actions button.custom-btn.btn-secondary-theme {
+  background-color: var(--main-bg);
+  color: var(--main-text);
+  border: 1px solid var(--main-text, #212529);
+  font-weight: 600 !important;
+}
+
+/* :host ::ng-deep .fare-actions button.custom-btn.btn-secondary-theme:hover:not(:disabled) {
+  background-color: #f8f9fa;
+} */

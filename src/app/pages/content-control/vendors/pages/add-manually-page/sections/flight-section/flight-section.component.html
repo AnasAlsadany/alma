@@ -1,0 +1,68 @@
+<section class="am-section">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.FLIGHT_DETAILS' | translate }}</h3>
+
+  @for (row of rows().controls; track $index) {
+    <div class="row g-3 mb-3" [formGroup]="row">
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="flightType"
+          [label]="'ADD_MANUALLY.FLIGHT_TYPE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PLACEHOLDER' | translate"
+          [required]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="airlines"
+          [label]="'ADD_MANUALLY.AIRLINES' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PLACEHOLDER' | translate"
+          [required]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="cabinClass"
+          [label]="'ADD_MANUALLY.CABIN_CLASS' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PLACEHOLDER' | translate"
+          [required]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-custom-date-picker
+          formControlName="date"
+          [label]="'ADD_MANUALLY.DATE' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="duration"
+          [label]="'ADD_MANUALLY.DURATION' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_DAYS' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-select-input
+          formControlName="departureAirport"
+          [label]="'ADD_MANUALLY.DEPARTURE_AIRPORT' | translate"
+          [options]="airportOptions"
+          [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+          [customStyle]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-select-input
+          formControlName="arrivalAirport"
+          [label]="'ADD_MANUALLY.ARRIVAL_AIRPORT' | translate"
+          [options]="airportOptions"
+          [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+          [customStyle]="true"
+        />
+      </div>
+    </div>
+  }
+
+  <button type="button" class="am-add-more" (click)="addRow()">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    {{ 'ADD_MANUALLY.ADD_MORE' | translate }}
+  </button>
+</section>

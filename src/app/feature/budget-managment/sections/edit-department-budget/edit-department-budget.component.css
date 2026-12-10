@@ -1,0 +1,215 @@
+.edit-department-budget-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.edit-department-budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.budget-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.form-left,
+.form-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  height: fit-content;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.amount-container {
+  position: relative;
+}
+
+.amount-container .currency-suffix {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.add-employee-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.add-employee-btn:hover {
+  color: #c0392b;
+}
+
+.employee-forms-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.employee-form-section {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--secondary-bg);
+}
+
+.employee-form-fields {
+  display: grid;
+  grid-template-columns: 1fr .5fr 1fr .2fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.form-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.grade-display {
+  background: var(--secondary-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.amount-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amount-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--main-text);
+  background: var(--main-bg);
+}
+
+.amount-input:focus {
+  outline: none;
+  border-color: var(--user-theme-color);
+}
+
+.currency-suffix {
+  position: absolute;
+  right: 8px;
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.form-group-btn-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-employee-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-employee-btn:hover:not(:disabled) {
+  background: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
+}
+
+.delete-employee-btn:disabled {
+  color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .budget-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-form-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .edit-department-budget-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

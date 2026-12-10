@@ -1,0 +1,100 @@
+<div class="phone-container">
+  @if (isCountryDropdownOpen) {
+    <button
+      type="button"
+      class="country-dropdown-backdrop"
+      aria-label="Close"
+      (click)="closeCountryDropdown()"
+    ></button>
+  }
+  <!-- Label -->
+  <label *ngIf="label" class="phone-label" [for]="'phone-' + label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Phone Input Field -->
+  <div class="phone-wrapper">
+    <!-- Country Code Selector -->
+    <div class="country-code-selector">
+      <button
+        type="button"
+        class="country-code-button"
+        [disabled]="disabled"
+        (click)="toggleCountryDropdown()"
+        [class.open]="isCountryDropdownOpen"
+      >
+        <img
+          class="country-flag"
+          [src]="flagSrc(selectedCountry?.code)"
+          alt=""
+          (error)="hideMissingFlag($event)"
+        />
+        <span class="country-code">{{ selectedDialCode }}</span>
+        <span class="dropdown-arrow">▼</span>
+      </button>
+
+      <!-- Country Dropdown -->
+      <div class="country-dropdown" [class.open]="isCountryDropdownOpen">
+        <div *ngIf="searchable" class="dropdown-search">
+          <input
+            type="text"
+            placeholder="Search countries..."
+            class="search-input"
+            (input)="onSearchInput($event)"
+            [disabled]="disabled"
+          />
+        </div>
+        @if (isCountryDropdownOpen) {
+          <div class="country-list">
+            @for (country of filteredCountryCodes; track country.code) {
+              <button
+                type="button"
+                class="country-option"
+                (click)="selectCountry(country)"
+                [class.selected]="country.code === selectedIso"
+              >
+                <img
+                  class="country-flag"
+                  [src]="flagSrc(country.code)"
+                  alt=""
+                  loading="lazy"
+                  (error)="hideMissingFlag($event)"
+                />
+                <span class="country-name">{{ country.name }}</span>
+                <span class="country-dial-code">{{ country.dialCode }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Phone Number Input -->
+    <input
+      [id]="'phone-' + label"
+      type="tel"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [class]="inputClasses"
+      [value]="value"
+      (input)="onPhoneInput($event)"
+      (blur)="onBlur()"
+      [attr.aria-describedby]="helpText ? 'help-' + label : null"
+      [attr.aria-invalid]="hasError"
+    />
+  </div>
+
+  <!-- Help Text -->
+  <div *ngIf="helpText" class="help-text" [id]="'help-' + label">
+    {{ helpText }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="showError && errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+  <div *ngIf="showBuiltInError" class="error-message" role="alert">
+    {{ 'INVALID_PHONE_NUMBER_FORMAT' | translate }}
+  </div>
+</div>

@@ -1,0 +1,116 @@
+@if (corporate(); as corp) {
+  <div class="corp-details">
+
+    <!-- Breadcrumb -->
+    <nav class="corp-details__breadcrumb">
+      <a class="corp-details__breadcrumb-link" routerLink="/alma/content-control">
+        {{ 'CONTENT_CONTROL.TITLE' | translate }}
+      </a>
+      <span class="corp-details__breadcrumb-sep">
+        <i class="fa-solid fa-chevron-right"></i>
+      </span>
+      <span class="corp-details__breadcrumb-current">{{ corp.companyName ?? corp.name }}</span>
+    </nav>
+
+    <!-- Header card -->
+    <div class="corp-details__header">
+      <div class="corp-details__header-left">
+        <div class="corp-details__logo">
+          @if (corp.logoUrl) {
+            <img [src]="corp.logoUrl" [alt]="corp.name" />
+          } @else {
+            <span class="corp-details__initials">{{ getInitials(corp.name) }}</span>
+          }
+        </div>
+        <div class="corp-details__header-info">
+          <h1 class="corp-details__name">{{ corp.companyName ?? corp.name }}</h1>
+          @if (corp.email) {
+            <p class="corp-details__location">{{ corp.email }}</p>
+          }
+        </div>
+      </div>
+      <button type="button" class="corp-details__assign-btn" (click)="onAssignOpen()">
+        {{ 'CORPORAT.ASSIGN_VENDORS' | translate }}
+      </button>
+    </div>
+
+    <!-- Vendors card -->
+    @if (showVendorsSection()) {
+      <div class="corp-details__card">
+
+      <!-- Filter row -->
+      @if (form) {
+        <div class="corp-details__filter" [formGroup]="form">
+          <div class="corp-details__filter-service">
+            <app-select-input
+              formControlName="service"
+              [options]="serviceOptions()"
+              [placeholder]="'CORPORAT.FILTER_ALL_SERVICES' | translate"
+              [customStyle]="true"
+            />
+          </div>
+          <div class="corp-details__filter-status">
+            <app-select-input
+              formControlName="status"
+              [options]="getStatusSelectOptions()"
+              [placeholder]="'VENDORS.FILTER_STATUS_PLACEHOLDER' | translate"
+              [customStyle]="true"
+            />
+          </div>
+          <div class="corp-details__filter-search">
+            <app-input-text
+              formControlName="search"
+              [label]="''"
+              [placeholder]="'VENDORS.SEARCH_PLACEHOLDER' | translate"
+              [icon]="'fa-solid fa-search'"
+              iconPosition="right"
+            />
+          </div>
+        </div>
+      }
+
+      <!-- Grid -->
+      <div class="corp-details__grid">
+        @for (v of filteredVendorServices(); track trackById($index, v)) {
+          <app-content-card
+            variant="corporate-details"
+            [item]="{ type: 'vendor-service', data: v }"
+            [actions]="cardActions"
+            (actionSelected)="onCardAction($event, v)"
+          />
+        }
+      </div>
+    </div>
+    }
+
+  </div>
+} @else {
+  <div class="corp-details-not-found">
+    <p>{{ 'CORPORAT.NOT_FOUND' | translate }}</p>
+  </div>
+}
+
+<!-- Assign Vendor Drawer -->
+@if (showModal()) {
+  <app-assign-vendor-drawer
+    [corporateAdminId]="id()"
+    [corporateName]="corporate()?.companyName ?? corporate()?.name ?? ''"
+    (cancel)="onAssignClose()"
+    (assigned)="onAssigned()"
+  />
+}
+
+<!-- Unassign Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="!!unassignTarget()"
+  [icon]="'fa-solid fa-triangle-exclamation'"
+  [title]="unassignTitle"
+  [description]="unassignDescription"
+  [confirmText]="'VENDORS.ACTION_UNASSIGN' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-danger'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="onUnassignConfirm()"
+  (cancelClick)="onUnassignCancel()"
+  (backdropClick)="onUnassignCancel()"
+/>

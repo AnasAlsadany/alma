@@ -1,0 +1,162 @@
+:host {
+  display: block;
+}
+
+.room-config-card {
+  /* background-color: var(--card-bg, #ffffff); */
+  color: var(--main-text, #212529);
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.title-text {
+  color: var(--secondary-text, #212529);
+}
+
+.text-muted {
+  color: var(--forth-text, #6c757d) !important;
+}
+
+.icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: var(--muted-bg, #fff3cd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-box i {
+  color: var(--warning-color, #ffc107);
+}
+
+.room-section {
+  border: none;
+  background-color: var(--input-bg, #f8f9fa);
+  border-radius: 12px !important;
+  transition: background-color 0.3s ease;
+}
+
+.counter-control {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 4px;
+  border-radius: 20px;
+  width: fit-content;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.counter-btn {
+  width: 28px; 
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+  border-width: 1px;
+}
+
+.counter-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f8f9fa;
+  border-color: #dee2e6 !important;
+  color: #adb5bd !important;
+}
+
+.counter-btn i {
+  font-size: 0.75rem;
+}
+
+.x-small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.bg-danger-subtle {
+  background-color: rgba(220, 53, 69, 0.05) !important;
+}
+
+.text-danger {
+  color: #ff3b30 !important; /* Brighter iOS-like red */
+}
+
+.text-theme {
+  color: #ff3b30;
+}
+
+.text-decoration-underline {
+  text-decoration: underline !important;
+}
+
+.btn-secondary {
+  background-color: #e9ecef;
+  color: #6c757d;
+  border: none;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #dee2e6;
+  color: #495057;
+}
+
+/* Dark Mode Styles */
+:host-context(.dark) .room-config-card,
+:host-context(.dark-theme) .room-config-card,
+:host-context([data-theme="dark"]) .room-config-card,
+:host-context(.dark-mode) .room-config-card {
+  background-color: var(--card-bg, #1e1e1e);
+  color: var(--main-text, #e0e0e0);
+  border: 1px solid var(--border-color, #444) !important;
+  box-shadow: none !important;
+}
+
+:host-context(.dark) .room-section,
+:host-context(.dark-theme) .room-section,
+:host-context([data-theme="dark"]) .room-section,
+:host-context(.dark-mode) .room-section {
+  background-color: var(--input-bg, #2c2c2c);
+}
+
+:host-context(.dark) .counter-control,
+:host-context(.dark-theme) .counter-control,
+:host-context([data-theme="dark"]) .counter-control,
+:host-context(.dark-mode) .counter-control {
+  background-color: #3a3a3a;
+  box-shadow: none;
+}
+
+:host-context(.dark) .counter-btn,
+:host-context(.dark-theme) .counter-btn,
+:host-context([data-theme="dark"]) .counter-btn,
+:host-context(.dark-mode) .counter-btn {
+  background-color: #3a3a3a;
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+:host-context(.dark) .title-text,
+:host-context(.dark-theme) .title-text,
+:host-context([data-theme="dark"]) .title-text,
+:host-context(.dark-mode) .title-text {
+  color: var(--main-text, #e0e0e0);
+}
+
+:host-context(.dark) .btn-secondary,
+:host-context(.dark-theme) .btn-secondary,
+:host-context([data-theme="dark"]) .btn-secondary,
+:host-context(.dark-mode) .btn-secondary {
+  background-color: #444;
+  color: #adb5bd;
+}
+.counter-btn.btn-outline-danger:hover,
+.counter-btn.btn-outline-danger:focus {
+  background-color: transparent !important;
+  color: var(--danger-color, #ff3b30); 
+  box-shadow: none !important;
+}
+

@@ -1,0 +1,80 @@
+<section class="expense-managment-container">
+  <div class="section-header">
+    <app-page-head
+      [title]="pageTitle | translate"
+      [description]="'EXPENSE_MANAGEMENT_DESCRIPTION' | translate"
+    ></app-page-head>
+    @if (isStaff() || isCorporate()) {
+      <app-custom-btn
+        [text]="'ADD_EXPENSE_MANAGEMENT' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (buttonClick)="onAddExpenseManagement()"
+        [icon]="'fas fa-plus'"
+      ></app-custom-btn>
+    }
+  </div>
+
+  <div class="expense-managment-body">
+    <app-expense-table-filters
+      (filterChange)="onFilterChange($event)"
+    ></app-expense-table-filters>
+
+    @if (loading() && !hasLoaded()) {
+      <div class="loading-container">
+        <p>{{ 'LOADING' | translate }}...</p>
+      </div>
+    } @else if (expenses().length > 0) {
+      <app-custom-table
+        [data]="expenses()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="config"
+        [loading]="loading()"
+        (rowClick)="onRowAction('view', $event)"
+        (bulkAction)="onRowAction($event.action, $event.selectedRows[0])"
+      ></app-custom-table>
+
+      <div class="pagination-container">
+        <app-pagination
+          [paginationData]="paginationData()"
+          [showInfo]="true"
+          [showControls]="true"
+          (pageChange)="onPageChange($event)"
+        ></app-pagination>
+      </div>
+    } @else if (hasLoaded()) {
+      <div class="no-data">
+        <app-no-data
+          [svgComponent]="emptySvgComponent"
+          [title]="'NO_EXPENSES_RECORDED' | translate"
+          [desc]="'NO_EXPENSES_RECORDED_DESCRIPTION' | translate"
+          [isBtn]="false"
+        ></app-no-data>
+      </div>
+    }
+  </div>
+
+  <ng-template #statusTemplate let-row>
+    <span [class]="row.statusClass || getStatusClass(row.status)">{{
+      row.status
+    }}</span>
+  </ng-template>
+  <ng-template #approvalStatusTemplate let-row>
+    <span [class]="getStatusClass(row.approvalStatus)">{{
+      row.approvalStatus || '---'
+    }}</span>
+  </ng-template>
+  <ng-template #reimbursementStatusTemplate let-row>
+    <span [class]="getStatusClass(row.reimbursementStatus)">{{
+      row.reimbursementStatus || '---'
+    }}</span>
+  </ng-template>
+
+  <app-expense-managment-form
+    [isVisible]="showAddExpenseSlider"
+    mode="add"
+    (close)="onCloseAddExpenseSlider()"
+    (submit)="onSubmitExpense()"
+  ></app-expense-managment-form>
+</section>

@@ -1,0 +1,18 @@
+.feature-card {
+  transition: all .3s ease;
+  border-radius: 18px !important;
+}
+
+.feature-card:hover {
+  border-color: #d1d1d1 !important;
+  transform: translateY(-3px);
+}
+
+
+.title-theme{
+    color: var(--secoundary-text);
+}
+
+.subtitle-theme{
+    color: var(--main-text);
+}   

@@ -1,0 +1,33 @@
+@if (loading()) {
+  <div class="no-excursions-container">
+    <p>{{ 'LOADING' | translate }}...</p>
+  </div>
+} @else if (excursions().length > 0) {
+  <app-excursion-card-list
+    [excursions]="excursions()"
+    [cardType]="showMapSection() ? 'dining' : 'all-activity'"
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    [itemsPerPage]="itemsPerPage"
+    [showPagination]="true"
+    (pageChange)="onPageChange($event)"
+    (selectExcursion)="onSelectExcursion($event)"
+  />
+} @else {
+  <div class="no-excursions-container">
+    <app-no-data
+      [title]="(showMapSection() ? 'EXCURSION_LIST.NO_DINING_TITLE' : 'EXCURSION_LIST.NO_ACTIVITIES_TITLE') | translate"
+      [desc]="(showMapSection() ? 'EXCURSION_LIST.NO_DINING_DESC' : 'EXCURSION_LIST.NO_ACTIVITIES_DESC') | translate"
+      [isBtn]="true"
+      [isBtn2]="false"
+      [btnText]="'EXCURSION_LIST.BACK_TO_SEARCH' | translate"
+      [btnPadding]="'12px 24px'"
+      [btnFontSize]="'14px'"
+      [btnBorderRadius]="'8px'"
+      [btnFontWeight]="'600'"
+      icon=""
+      [svgComponent]="NoDataExcursionComponent"
+      (buttonClick)="onBackToSearch()"
+    />
+  </div>
+}

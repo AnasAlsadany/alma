@@ -1,0 +1,40 @@
+@if (open()) {
+  <div class="modal-overlay" (click)="onBackdropClick()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">{{ 'EDIT_ADDRESS_DETAILS' | translate }}</h3>
+        <button class="close-btn" (click)="onClose()" type="button" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="info-text">{{ 'ADDRESS_INFO_TEXT' | translate }}</p>
+        @if (data(); as address) {
+          <app-address-details-form
+            mode="edit"
+            [initialValue]="address"
+            (cancel)="onClose()"
+            (save)="onSave($event)"
+          />
+        }
+      </div>
+
+      <div class="modal-footer">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          [type]="'button'"
+          (buttonClick)="onClose()"
+        />
+        <app-custom-btn
+          [text]="'SAVE_CONTINUE' | translate"
+          [variant]="'primary'"
+          [type]="'button'"
+          [disabled]="!(addressDetailsForm()?.isFormValid ?? false) || addressFormFacade.saving()"
+          (buttonClick)="onSubmit()"
+        />
+      </div>
+    </div>
+  </div>
+}

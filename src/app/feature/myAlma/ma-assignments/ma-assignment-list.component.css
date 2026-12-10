@@ -1,0 +1,262 @@
+.assignment-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.assignment-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+:host ::ng-deep .assignment-page__header app-page-head h1 {
+  color: var(--secoundary-text);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:host ::ng-deep .assignment-page__header app-page-head p {
+  color: var(--forth-text);
+  font-size: 14px;
+}
+
+.assignment-page__header app-custom-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.assignment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 16px;
+  padding: 18px 18px 6px;
+  background: var(--secondary-bg);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--secoundary-text) 6%, transparent);
+  overflow: hidden;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 4px 12px;
+}
+
+.result-count {
+  margin: 0;
+  color: var(--forth-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search-box { width: min(320px, 100%); }
+
+:host ::ng-deep .search-box .form-input {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 999px;
+  background: var(--secondary-bg);
+  min-height: 40px;
+  color: var(--secoundary-text);
+  padding-inline-start: 40px !important;
+  padding-inline-end: 16px !important;
+}
+
+:host ::ng-deep .search-box .form-input:focus {
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--user-theme-color) 12%, transparent);
+}
+
+:host ::ng-deep .search-box .input-icon {
+  color: var(--forth-text);
+  font-size: 14px;
+  line-height: 1;
+  width: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+:host ::ng-deep .search-box .input-icon-left {
+  inset-inline-start: 14px;
+  inset-inline-end: auto;
+}
+
+.assignment-status {
+  margin: 0;
+  padding: 16px;
+  color: var(--forth-text);
+}
+
+.employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.employee-cell__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-tertiary-bg);
+  color: var(--secoundary-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.employee-cell__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.employee-cell__name {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.employee-cell__email {
+  color: var(--forth-text);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill--active {
+  background: #e7f8ee;
+  color: #1f9d55;
+}
+
+.status-pill--inactive {
+  background: var(--muted-bg);
+  color: var(--forth-text);
+}
+
+:host ::ng-deep .assignment-card .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+:host ::ng-deep .assignment-card .table-controls { display: none !important; }
+
+:host ::ng-deep .assignment-card .table-wrapper {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow-x: auto;
+}
+
+:host ::ng-deep .assignment-card .custom-table { min-width: 860px; }
+
+:host ::ng-deep .assignment-card .table-header-cell,
+:host ::ng-deep .assignment-card .actions-header {
+  background-color: var(--forth-bg) !important;
+  padding: 12px 16px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--forth-text) !important;
+  width: auto;
+}
+
+:host ::ng-deep .assignment-card .header-label {
+  max-width: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--forth-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:host ::ng-deep .assignment-card .table-cell,
+:host ::ng-deep .assignment-card .actions-cell,
+:host ::ng-deep .assignment-card .empty-cell {
+  background-color: var(--secondary-bg) !important;
+  color: var(--main-text);
+}
+
+:host ::ng-deep .assignment-card .actions-header,
+:host ::ng-deep .assignment-card .actions-cell {
+  text-align: start;
+}
+
+:host ::ng-deep .assignment-card .table-row {
+  border: none !important;
+  border-bottom: 1px solid var(--secondary-border-color) !important;
+  cursor: default;
+}
+
+:host ::ng-deep .assignment-card .action-buttons {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+:host ::ng-deep .assignment-card .assignment-action {
+  background: transparent !important;
+  border: none !important;
+  color: var(--svg-color) !important;
+  padding: 4px 0 !important;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: none !important;
+  gap: 6px;
+}
+
+:host ::ng-deep .assignment-card .assignment-action svg,
+:host ::ng-deep .assignment-card .assignment-action .action-icon {
+  color: var(--svg-color) !important;
+  width: 16px;
+  height: 16px;
+}
+
+:host ::ng-deep .assignment-card .assignment-action:hover {
+  background: transparent !important;
+  color: var(--secoundary-text) !important;
+}
+
+@media (max-width: 700px) {
+  .assignment-page__header,
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box { width: 100%; }
+
+  .result-count { text-align: end; }
+}

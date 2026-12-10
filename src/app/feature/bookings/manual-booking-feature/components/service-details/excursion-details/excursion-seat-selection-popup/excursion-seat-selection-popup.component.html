@@ -1,0 +1,92 @@
+<app-dialog [open]="open()" [width]="'920px'" (close)="onClose()">
+  <div class="seat-popup-body">
+    <div class="seat-popup-header">
+      <h3 class="seat-popup-title">{{ 'SELECT_SEATS' | translate }}</h3>
+      <p class="seat-popup-summary">
+        {{ selectedLabels().length }} {{ 'SEATS_SELECTED' | translate }}
+        @if (selectedLabels().length) {
+          <span class="seat-popup-labels">({{ selectedLabels().join(', ') }})</span>
+        }
+      </p>
+    </div>
+
+    @if (seatRows().length) {
+      <div class="seat-popup-map">
+        <div class="seat-legend">
+          <div class="legend-item">
+            <span class="legend-swatch available"></span>
+            <span>{{ 'AVAILABLE' | translate }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch selected"></span>
+            <span>{{ 'SELECTED' | translate }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch booked"></span>
+            <span>{{ 'BOOKED' | translate }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch wheelchair"><i class="fa-solid fa-wheelchair"></i></span>
+            <span>{{ 'WHEELCHAIR' | translate }}</span>
+          </div>
+        </div>
+
+        <div class="seat-map-wrap">
+          <div class="screen-label">{{ 'SCREEN' | translate }}</div>
+
+          <div class="seat-grid">
+            @for (row of seatRows(); track row.row) {
+              <div class="seat-row">
+                <span class="row-label">{{ row.row }}</span>
+                <div class="seat-row-seats">
+                  @for (seat of row.seats; track seat.id) {
+                    <button
+                      type="button"
+                      class="seat-btn"
+                      [class.available]="!seat.booked && !isSelected(seat.id)"
+                      [class.selected]="isSelected(seat.id)"
+                      [class.booked]="seat.booked"
+                      [class.wheelchair]="seat.isWheelchair && !seat.booked"
+                      [disabled]="seat.booked"
+                      [attr.title]="seatTitle(seat)"
+                      [attr.aria-label]="seatTitle(seat)"
+                      (click)="toggleSeat(seat)"
+                    >
+                      @if (isSelected(seat.id)) {
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                      } @else if (seat.isWheelchair) {
+                        <i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+                      } @else {
+                        <span class="seat-code">{{ seat.label }}</span>
+                      }
+                      @if (seat.seatType && !isSelected(seat.id) && !seat.isWheelchair) {
+                        <span class="seat-type">{{ seatTypeLabel(seat.seatType) }}</span>
+                      }
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <p class="seat-popup-empty">{{ 'NO_SEATS_AVAILABLE' | translate }}</p>
+    }
+
+    <div class="seat-popup-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (buttonClick)="onClose()"
+      />
+      <app-custom-btn
+        [text]="'CONFIRM' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (buttonClick)="onConfirm()"
+      />
+    </div>
+  </div>
+</app-dialog>

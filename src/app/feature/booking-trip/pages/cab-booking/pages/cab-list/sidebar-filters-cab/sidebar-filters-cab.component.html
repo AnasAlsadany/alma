@@ -1,0 +1,139 @@
+<div class="filters-container">
+  <!-- Sort By -->
+  <div class="section mb-2">
+    <label class="section-label mb-2">{{ 'CAB_BOOKING.SORT_BY' | translate }}</label>
+    <app-select-input
+      [options]="sortOptions"
+      [(ngModel)]="selectedSortBy"
+      [placeholder]="'CAB_BOOKING.SELECT' | translate"
+      [customStyle]="true">
+    </app-select-input>
+  </div>
+
+  <!-- Filters Header -->
+  <div class="section d-flex justify-content-between align-items-center py-2 mb-2 ">
+    <h6 class="filter-header mb-0">{{ 'CAB_BOOKING.FILTERS' | translate }}</h6>
+    <button class="btn-reset" (click)="resetFilters()">{{ 'CAB_BOOKING.RESET' | translate }}</button>
+  </div>
+
+  <!-- Source Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('source')">
+      <span>{{ 'CAB_BOOKING.SOURCE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['source']) {
+      <div class="accordion-content">
+        @for (source of sources; track source.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="source.name"
+              [(ngModel)]="source.checked">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Cab Type Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('cabType')">
+      <span>{{ 'CAB_BOOKING.CAB_TYPE_HEADER' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['cabType'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['cabType']) {
+      <div class="accordion-content">
+        <div class="select-actions d-flex gap-2 align-items-center mb-2">
+          <button type="button" class="link-btn theme-text-secondary" (click)="$event.stopPropagation(); selectNoneCabTypes()">
+            {{ 'CAB_BOOKING.SELECT_NONE' | translate }}
+          </button>
+          <span class="divider">|</span>
+          <button type="button" class="link-btn theme-text-primary" (click)="$event.stopPropagation(); selectAllCabTypes()">
+            {{ 'CAB_BOOKING.SELECT_ALL' | translate }}
+          </button>
+        </div>
+        @for (cabType of cabTypes; track cabType.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="cabType.name"
+              [(ngModel)]="cabType.checked">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Fuel Type Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('fuelType')">
+      <span>{{ 'CAB_BOOKING.FUEL_TYPE_HEADER' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['fuelType'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['fuelType']) {
+      <div class="accordion-content">
+        @for (fuelType of fuelTypes; track fuelType.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="fuelType.name"
+              [(ngModel)]="fuelType.checked">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Car Model Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('carModel')">
+      <span>{{ 'CAB_BOOKING.CAR_MODEL_HEADER' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['carModel'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['carModel']) {
+      <div class="accordion-content">
+        <div class="select-actions d-flex gap-2 align-items-center mb-2">
+          <button type="button" class="link-btn theme-text-secondary" (click)="$event.stopPropagation(); selectNoneCarModels()">
+            {{ 'CAB_BOOKING.SELECT_NONE' | translate }}
+          </button>
+          <span class="divider">|</span>
+          <button type="button" class="link-btn theme-text-primary" (click)="$event.stopPropagation(); selectAllCarModels()">
+            {{ 'CAB_BOOKING.SELECT_ALL' | translate }}
+          </button>
+        </div>
+        @for (carModel of carModels; track carModel.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="carModel.name"
+              [(ngModel)]="carModel.checked">
+            </app-checkbox-input>
+          </div>
+        }
+        <button type="button" class="view-more-btn" (click)="$event.stopPropagation(); toggleViewMoreCarModels()">
+          {{ 'CAB_BOOKING.VIEW_MORE' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- Policy Accordion -->
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('policy')">
+      <span>{{ 'CAB_BOOKING.POLICY_HEADER' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['policy'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['policy']) {
+      <div class="accordion-content">
+        @for (policy of policies; track policy.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="policy.name"
+              [(ngModel)]="policy.checked">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

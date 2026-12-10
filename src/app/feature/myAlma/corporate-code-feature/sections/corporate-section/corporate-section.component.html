@@ -1,0 +1,121 @@
+<div class="corporate-container">
+  <div class="corporate-header">
+    <div class="title">
+      <app-page-head
+        [title]="'CORPORATE' | translate"
+        [description]="'CORPORATE_DESCRIPTION' | translate"
+      ></app-page-head>
+    </div>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'ADD_CORPORATE' | translate"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        (click)="onAddCorporate()"
+        [icon]="'fas fa-plus'"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="corporate-body">
+    <div class="filter-container">
+      <div class="search-control">
+        <div class="search-input-container">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="{{ 'SEARCH' | translate }}"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+    </div>
+    <div class="corporate-body-content">
+      <div class="corporate-cards-grid">
+        @for (corporate of corporateCards; track corporate.id) {
+          <div class="corporate-card">
+            <div>
+              <div class="card-header">
+                <div class="corporate-info">
+                  <div class="corporate-logo">
+                    <img
+                      [src]="corporate.logo"
+                      [alt]="corporate.name"
+                      (error)="onImageError($event, corporate)"
+                      (load)="onImageLoad($event, corporate)"
+                    />
+                  </div>
+                  <h3 class="corporate-name">{{ corporate.name }}</h3>
+                </div>
+              </div>
+
+              <div class="airlines-section">
+                @if (corporate.airlines.airline1) {
+                  <div class="airline-item">
+                    <span class="airline-label">Airline 1</span>
+                    <span class="airline-value">{{
+                      corporate.airlines.airline1
+                    }}</span>
+                  </div>
+                }
+                @if (corporate.airlines.airline2) {
+                  <div class="airline-item">
+                    <span class="airline-label">Airline 2</span>
+                    <span class="airline-value">{{
+                      corporate.airlines.airline2
+                    }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+            @if (corporate.totalAirlines && corporate.totalAirlines > 0) {
+              <div class="card-footer">
+                <button class="view-more-btn" (click)="onAddAction(corporate)">
+                  @if (!corporate.hasMoreAirlines) {
+                    <span>{{ 'View More' | translate }}</span>
+                  } @else {
+                    <span>
+                      {{ 'View More' | translate }} (+{{
+                        (corporate.totalAirlines || 0) - 2
+                      }})
+                    </span>
+                  }
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isModalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="side-modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <button class="close-btn" (click)="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <h2 class="modal-title">{{ selectedCorporate?.name }}</h2>
+        <app-custom-btn
+          [text]="'ADD_NEW' | translate"
+          [variant]="'primary'"
+          [customClass]="'text-uppercase'"
+          (click)="onAddCorporate()"
+          [icon]="'fas fa-plus'"
+        ></app-custom-btn>
+      </div>
+
+      <div class="modal-body">
+        <app-custom-table
+          [data]="airlineData"
+          [columns]="tableColumns"
+          [actions]="tableActions"
+          [config]="tableConfig"
+        ></app-custom-table>
+      </div>
+    </div>
+  </div>
+}

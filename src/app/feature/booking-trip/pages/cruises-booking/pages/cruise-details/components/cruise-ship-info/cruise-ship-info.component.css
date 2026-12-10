@@ -1,0 +1,55 @@
+.section-title {
+color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.description-text { 
+  color: var(--secoundary-text) !important; 
+  font-weight: 400; 
+  font-style: normal; 
+  font-size: 16px; 
+  letter-spacing: 0; 
+}
+
+.bullet {
+  color: var(--main-text);
+}
+
+.facts-card {
+  background-color: var(--main-bg) !important; /* White in light mode */
+  border-radius: 16px;
+  padding: 16px !important;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+.fact-label {
+  font-size: 13px;
+  color: var(--therdy-text);
+}
+
+.fact-value {
+  font-size: 13px;
+  color: var(--secoundary-text);
+}
+
+
+
+
+.card {
+  background-color: #ffffff;
+  color: var(--main-text);
+  border-radius: 16px !important;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* Dark Mode Styles */
+:host-context(.dark) .card,
+:host-context(.dark-theme) .card,
+:host-context([data-theme="dark"]) .card,
+:host-context(.dark-mode) .card {
+  background-color: transparent;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}

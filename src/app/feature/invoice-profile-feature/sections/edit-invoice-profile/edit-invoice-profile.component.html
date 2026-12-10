@@ -1,0 +1,41 @@
+<section class="invoice-profile-page">
+  <div class="header">
+    <app-page-head
+      [title]="'EDIT_INVOICE_PROFILE' | translate"
+      [description]="'EDIT_INVOICE_PROFILE_DESCRIPTION' | translate"
+    />
+    <div class="action">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (buttonClick)="onClose()"
+      />
+      <app-custom-btn
+        [text]="'UPDATE' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="!(invoiceProfileForm()?.isFormValid ?? false) || formFacade.saving() || detailFacade.loading()"
+        (buttonClick)="onSubmit()"
+      />
+    </div>
+  </div>
+
+  <div class="form-container">
+    @if (detailFacade.loading()) {
+      <div class="form-loading">
+        <div class="loading-spinner"></div>
+      </div>
+    } @else {
+      @let invoiceProfile = detailFacade.invoiceProfile();
+      @if (invoiceProfile) {
+        <app-invoice-profile-form
+          mode="edit"
+          [initialValue]="invoiceProfile"
+          (cancel)="onClose()"
+          (save)="onSave($event)"
+        />
+      }
+    }
+  </div>
+</section>

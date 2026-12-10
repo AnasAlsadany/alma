@@ -1,0 +1,126 @@
+<div class="sos-feature-component">
+  <div class="sos-header d-flex justify-content-between align-items-center">
+    <app-page-head
+      [title]="'SOS_FEATURE_TITLE' | translate"
+      [description]="'SOS_FEATURE_DESCRIPTION' | translate"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'ADD_SOS_REQUEST' | translate"
+      [variant]="'primary'"
+      [icon]="'fas fa-plus'"
+      (buttonClick)="openRaiseSosModal()"
+    ></app-custom-btn>
+  </div>
+  <!-- No Data (General) - Show SVG when no data at all -->
+  <div class="no-data" *ngIf="!sosFeatureData">
+    <app-no-data
+      [title]="'NO_SOS_FEATURE_DATA_TITLE' | translate"
+      [desc]="'NO_SOS_FEATURE_DATA_DESCRIPTION' | translate"
+      [isBtn]="true"
+      [svgComponent]="emptySvgComponent"
+      [btnText]="'ADD_SOS_REQUEST' | translate"
+      (buttonClick)="openRaiseSosModal()"
+    ></app-no-data>
+  </div>
+
+  <!-- Table Content - Show when we have data -->
+  <div class="sos-feature-content-data" *ngIf="sosFeatureData">
+    <!-- Custom Filter Components -->
+    <div class="filter-container">
+      <!-- Left Side: Entries Per Page -->
+      <div class="entries-control">
+        <span class="entries-label">{{ "SHOW" | translate }}</span>
+        <div class="entries-dropdown">
+          <app-select-input
+            [(ngModel)]="entriesPerPage"
+            [options]="entriesOptions"
+            [customStyle]="true"
+            (valueChange)="onEntriesChange($event)"
+          ></app-select-input>
+        </div>
+        <span class="entries-label">{{ "ENTRIES" | translate }}</span>
+      </div>
+
+      <!-- Right Side: Status, Date Range, Search -->
+      <div class="right-filters">
+        <!-- Status Filter -->
+        <div class="filter-group status-dropdown">
+          <app-select-input
+            [(ngModel)]="selectedStatus"
+            [options]="statusOptions"
+            [placeholder]="'STATUS' | translate"
+            [customStyle]="true"
+            [clearable]="true"
+            (valueChange)="onStatusChange($event)"
+          ></app-select-input>
+        </div>
+
+        <!-- Date Range Filter -->
+        <div class="filter-group date-range-filter">
+          <app-select-input
+            [(ngModel)]="selectedDateRange"
+            [options]="dateRangeOptions"
+            [placeholder]="dateRangePlaceholder"
+            [customStyle]="true"
+            [clearable]="true"
+            (valueChange)="onDateRangeChange($event)"
+          ></app-select-input>
+          <ng-container *ngIf="showCustomRange">
+            <app-custom-date-picker
+              [(ngModel)]="dateFrom"
+              [placeholder]="'FROM_DATE' | translate"
+              (dateChange)="onDateFromChange($event)"
+            ></app-custom-date-picker>
+            <app-custom-date-picker
+              [(ngModel)]="dateTo"
+              [placeholder]="'TO_DATE' | translate"
+              (dateChange)="onDateToChange($event)"
+            ></app-custom-date-picker>
+          </ng-container>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="filter-group search-filter">
+          <app-input-text
+            [(ngModel)]="searchTerm"
+            [placeholder]="'SEARCH' | translate"
+            [icon]="'search'"
+            [iconPosition]="'right'"
+            (ngModelChange)="onSearchChange($event)"
+          ></app-input-text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <app-custom-table
+        [data]="paginatedData"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="config"
+        [useExternalFilters]="true"
+        [loading]="false"
+        [emptyMessage]="'NO_DATA_FOUND' | translate"
+        (sortChange)="onTableSort($event)"
+      ></app-custom-table>
+    </div>
+
+    <!-- Custom Pagination -->
+    <app-pagination
+      [paginationData]="paginationData"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+
+  <!-- Raise SOS Modal -->
+  <app-raise-sos
+    [isVisible]="showRaiseSosModal"
+    [tripId]="'101839'"
+    [saving]="savingSosRequest"
+    (close)="closeRaiseSosModal()"
+    (save)="onSaveSosRequest($event)"
+  ></app-raise-sos>
+</div>

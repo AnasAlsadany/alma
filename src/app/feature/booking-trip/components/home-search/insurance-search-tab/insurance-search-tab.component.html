@@ -1,0 +1,95 @@
+<form class="search-section home-search mb-5" [formGroup]="insuranceSearchForm" (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <h6 class="insurance-search-header mb-3">{{ 'INSURANCE_SEARCH.HEADER' | translate }}</h6>
+
+    <div class="search-bar">
+      <!-- Destination (wider) -->
+      <div
+        class="search-field search-field-destination field-container position-relative"
+        (click)="openDestinationDropdown($event)">
+        <app-select-input
+          #destinationSelect
+          formControlName="destination"
+          [label]="'INSURANCE_SEARCH.DESTINATION' | translate"
+          [placeholder]="'INSURANCE_SEARCH.DESTINATION' | translate"
+          [options]="destinationOptions()"
+          [searchable]="true"
+          [clearable]="false">
+        </app-select-input>
+        @if (getDestinationDetail(); as detail) {
+          <div class="sub-text">{{ detail }}</div>
+        }
+        <i class="field-icon calender-icon fa-solid fa-angle-down"></i>
+      </div>
+
+      <!-- Start Date -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openStartDatePicker($event)">
+        <app-custom-date-picker
+          #startDatePicker
+          formControlName="startDate"
+          [label]="'INSURANCE_SEARCH.START_DATE' | translate"
+          [placeholder]="'INSURANCE_SEARCH.START_DATE' | translate"
+          [minDate]="todayDate()"
+          class="w-100">
+        </app-custom-date-picker>
+        <div class="date-formatted">{{ getFormattedDate('startDate') }}</div>
+        <div class="date-day-name">
+          {{ getDateSubtext('startDate') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}
+        </div>
+        <i class="field-icon calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <!-- End Date -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openEndDatePicker($event)">
+        <app-custom-date-picker
+          #endDatePicker
+          formControlName="endDate"
+          [label]="'INSURANCE_SEARCH.END_DATE' | translate"
+          [placeholder]="'INSURANCE_SEARCH.ADD_END_DATE' | translate"
+          [minDate]="todayDate()"
+          class="w-100">
+        </app-custom-date-picker>
+        <div class="date-formatted">{{ getFormattedDate('endDate') }}</div>
+        <div class="date-day-name">
+          {{ getDateSubtext('endDate') || ('INSURANCE_SEARCH.ADD_END_DATE' | translate) }}
+        </div>
+        <i class="field-icon calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <!-- Travelers & Age -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openTravelerDropdown($event)">
+        <app-select-input
+          #travelerSelect
+          formControlName="traveler"
+          [label]="'INSURANCE_SEARCH.TRAVELERS_AGE' | translate"
+          [placeholder]="'INSURANCE_SEARCH.TRAVELERS_AGE' | translate"
+          [options]="travelerOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true">
+        </app-select-input>
+        <div class="travelers-count-overlay">{{ getTravelersCountLabel() }}</div>
+        <div class="sub-text">{{ getBookingForSubtitle() }}</div>
+        <i class="field-icon calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+
+    <div class="search-actions">
+      <app-custom-btn
+        type="submit"
+        [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"
+        [disabled]="isSubmitting()">
+      </app-custom-btn>
+    </div>
+  </div>
+</form>

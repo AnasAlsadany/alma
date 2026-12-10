@@ -1,0 +1,124 @@
+@if (departure) {
+<div class="train-departure-wrap mb-3">
+  <div class="card border-0 train-departure-card">
+    <div class="card-body p-3">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+        <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+          @if (departure.operatorLogo) {
+          <div class="operator-logo">
+            <img [src]="departure.operatorLogo" [alt]="''" class="object-fit-contain w-100 h-100" />
+
+          </div>
+          } @else {
+            <div class="operator-logo">
+            <img src="assets/FakeImage/Trains.svg" alt="train" class="w-100 h-100" />
+          </div>
+          }
+          <div class="min-w-0">
+            <span class="train-departure-price">
+             {{ departure.trainNumber }}
+            </span>
+            <div class="train-departure-route d-flex align-items-center flex-wrap">
+              <span class="text-truncate">{{ departure.routeFrom }}</span>
+              <i class="fa-solid fa-arrow-right-long train-departure-arrow mx-2"></i>
+              <span class="text-truncate">{{ departure.routeTo }}</span>
+              @if (departure.arrivalStationCode) {
+              <span class="ms-1 text-nowrap">({{ departure.arrivalStationCode }})</span>
+              }
+            </div>
+
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start gap-3 flex-shrink-0">
+          <div class="d-flex flex-column align-items-end gap-2">
+            <span class="departure-pill departure-pill-muted">
+              <i class="fa-solid fa-circle fa-2xs departure-pill-dot"></i>
+              @if (departure.refundable) {
+ {{ 'TRAIN_BOOKING.REFUNDABLE' | translate }}
+              } @else {
+              {{ 'FLIGHT_BOOKING.NON_REFUNDABLE' | translate }}
+              }
+            </span>
+            @if (departure.inPolicy !== null) {
+            <span
+              class="departure-pill"
+              [class.departure-pill-success]="departure.inPolicy"
+              [class.departure-pill-warn]="!departure.inPolicy">
+              <i
+                class="fa-solid"
+                [class.fa-circle-check]="departure.inPolicy"
+                [class.fa-circle-xmark]="!departure.inPolicy"></i>
+              @if (departure.inPolicy) {
+              {{ 'FLIGHT_BOOKING.IN_POLICY' | translate }}
+              } @else {
+              {{ 'FLIGHT_BOOKING.OUT_POLICY' | translate }}
+              }
+            </span>
+            }
+          </div>
+          @if (dropdown) {
+          <button
+            type="button"
+            class="btn btn-link p-0 train-departure-chevron"
+            (click)="toggleCollapse()"
+            [attr.aria-expanded]="!isCollapsed">
+            <i
+              class="fa-solid"
+              [class.fa-chevron-up]="!isCollapsed"
+              [class.fa-chevron-down]="isCollapsed"></i>
+          </button>
+          }
+        </div>
+
+      </div>
+
+
+      <div class="row g-0" [class.d-none]="dropdown && isCollapsed">
+      <hr class="train-departure-divider my-2" />
+
+        <div class="col-md-6 border-end-custom pe-md-4">
+          <div class="train-departure-col-title mb-3">{{ 'FLIGHT_BOOKING.FROM' | translate }}</div>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-location-dot train-departure-icon fa-fw"></i>
+              <span class="train-departure-detail">{{ departure.departure.city }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-regular fa-calendar train-departure-icon fa-fw"></i>
+              <span class="train-departure-detail">{{ departure.departure.date | date : 'EEE, d MMM y' }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-regular fa-clock train-departure-icon fa-fw"></i>
+              <span class="train-departure-detail">{{ departure.departure.timeLabel }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 ps-md-4 pt-4 pt-md-0">
+          <div class="train-departure-col-title mb-3">{{ 'TO' | translate }}</div>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-location-dot train-departure-icon fa-fw"></i>
+              <span class="train-departure-detail">
+                {{ departure.arrival.city }}
+                @if (departure.arrivalStationCode) {
+                <span> ({{ departure.arrivalStationCode }})</span>
+                }
+              </span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-regular fa-calendar train-departure-icon fa-fw"></i>
+              <span class="train-departure-detail">{{ departure.arrival.date | date : 'EEE, d MMM y' }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-regular fa-clock train-departure-icon fa-fw"></i>
+              <span class="train-departure-detail">{{ departure.arrival.timeLabel }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

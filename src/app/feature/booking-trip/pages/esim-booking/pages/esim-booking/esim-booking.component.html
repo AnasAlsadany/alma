@@ -1,0 +1,46 @@
+<div class="row g-4">
+  <div class="col-12 col-lg-9">
+
+    @if (bookingService.currentStep() !== 3) {
+    <div class="mb-4">
+      <app-booking-page-head
+        [title]="'Trip Details'"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="'Business Trip'"
+        [showEditIcon]="true"
+      ></app-booking-page-head>
+    </div>
+    }
+
+    <router-outlet></router-outlet>
+  </div>
+
+  <div class="col-12 col-lg-3">
+    <div class="sticky-wrapper d-flex flex-column gap-3">
+
+      @if (bookingService.currentStep() !== 3) {
+        <app-fare-summary
+          [currentStep]="bookingService.currentStep()"
+          [requiresApproval]="bookingService.isApprovalRequired()"
+          [bookingType]="'flight'"
+          [baseFare]="bookingService.baseFare()"
+          [otherServices]="bookingService.otherServices()"
+          [discounts]="bookingService.discounts()"
+          [totalCost]="bookingService.totalCost()"
+          (action)="onFareAction($event)"
+        ></app-fare-summary>
+      }
+    </div>
+  </div>
+</div>
+
+<app-booking-success-modal
+  [open]="bookingService.isOpen()"
+  [title]="bookingService.modalTitle()"
+  [icon]="bookingService.modalIcon()"
+  [subtitle]="bookingService.modalSubtitle()"
+  [description]="bookingService.modalDescription()"
+  okButtonText="ESIM_BOOKING.GO_TO_MY_ORDER"
+  [okRoute]="myOrderRoute"
+  (close)="bookingService.closeModal()">
+</app-booking-success-modal>

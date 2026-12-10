@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 30px;
+  z-index: 0;
+}
+
+/* Line details card overrides - use :host for encapsulation */
+:host ::ng-deep .line-details-card-header h3 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text) !important;
+  margin: 0 !important;
+}
+
+:host ::ng-deep .line-details-card-body {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--secoundary-text) !important;
+}

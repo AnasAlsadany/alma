@@ -1,0 +1,34 @@
+<div class="section-group">
+  <div class="sectio-row">
+    <div class="title">
+      {{ "PAYMENT_TYPE" | translate }}
+    </div>
+  </div>
+  <div class="table-row-details">
+    <div class="table-item">
+      <div class="table-item-value">
+        {{ "Default" | translate }}
+      </div>
+      <div class="table">
+        <app-custom-table
+          [data]="clientDetails.default"
+          [columns]="paymentTypeColumnsDefault"
+          [config]="tableConfig">
+        </app-custom-table>
+      </div>
+    </div>
+    <div class="table-item">
+      <div class="table-item-value">
+        {{ "Exception" | translate }}
+      </div>
+      <div class="table">
+        <app-custom-table
+          [data]="clientDetails.exception"
+          [columns]="paymentTypeColumns"
+          [actions]="paymentTypeActions"
+          [config]="tableConfig">
+        </app-custom-table>
+      </div>
+    </div>
+  </div>
+</div>

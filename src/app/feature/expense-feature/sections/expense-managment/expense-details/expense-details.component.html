@@ -1,0 +1,327 @@
+<div class="expense-details-container">
+  <!-- Breadcrumb -->
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <app-page-head
+      title="#{{ expense()?.tripId }}"
+      subTitle="{{ pageSubtitleKey | translate }}"
+      [subTitleLink]="backLink"
+    ></app-page-head>
+    <div class="action-buttons" *ngIf="expense()?.canAct && !loading()">
+      <app-custom-btn
+        [text]="'REJECT' | translate"
+        [variant]="'secondary'"
+        (buttonClick)="openRejectModal()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'ACCEPT' | translate"
+        [variant]="'primary'"
+        (buttonClick)="openAcceptModal()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'EDIT_DETAILS' | translate"
+        [variant]="'primary'"
+        [customClass]="'btn-outline-primary'"
+        [icon]="'fas fa-edit'"
+        (buttonClick)="openEditModal()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading()">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Expense Details -->
+  <div class="expense-details-card" *ngIf="expense() && !loading()">
+    <!-- Expense Details Section -->
+    <div class="details-section">
+      <h2 class="section-title">{{ "EXPENSE_DETAILS" | translate }}</h2>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">{{ "TRIP_ID" | translate }}:</span>
+          <span class="detail-value">#{{ expense()?.tripId }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "TRAVELER_NAME" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.travelerName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "CORPORATE_NAME" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.corporateName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "SERVICE_TYPE" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.service }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label"
+            >{{ "EXPENSE_CATEGORY" | translate }}:</span
+          >
+          <span class="detail-value">{{ expense()?.expenseCategory }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "EXPENSE_DATE" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.expenseDate }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">{{ "EXPENSE_AMOUNT" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.amount }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "REPORT_DATE" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.reportDate }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "STATUS" | translate }}:</span>
+          <span class="detail-value">
+            <span [class]="getStatusClass(expense()?.status)">{{
+              expense()?.status
+            }}</span>
+          </span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "POLICY" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.policy }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label"
+            >{{ "REASON_FOR_OUT_OF_POLICY" | translate }}:</span
+          >
+          <span class="detail-value">{{ expense()?.reasonForOutOfPolicy }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "NOTES" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.notes }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "PAYMENT_METHOD" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.paymentMethod }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "RECEIPT" | translate }}:</span>
+          <span class="detail-value">
+            <i class="fas fa-file"></i> {{ expense()?.receipt }}
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">{{ "ACTION" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.action }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label"
+            >{{ "REASON_FOR_REJECT" | translate }}:</span
+          >
+          <span class="detail-value">{{ expense()?.reasonForReject }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">{{ "PAID_AMOUNT" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.paidAmount }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">{{ "REMARK" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.remark }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reimbursement Details Section -->
+    <div class="details-section">
+      <h2 class="section-title">{{ "REIMBURSEMENT_DETAILS" | translate }}</h2>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label"
+            >{{ "REIMBURSE_METHOD" | translate }}:</span
+          >
+          <span class="detail-value">{{ expense()?.reimburseMethod }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label"
+            >{{ "REIMBURSE_AMOUNT" | translate }}:</span
+          >
+          <span class="detail-value">{{ expense()?.reimburseAmount }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">{{ "REIMBURSE_BY" | translate }}:</span>
+          <span class="detail-value">{{ expense()?.reimburseBy }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Accept Reimburse Request Modal -->
+<app-expense-card
+  [isVisible]="showAcceptModal()"
+  [modalType]="'accept'"
+  [title]="'ACCEPTING_REIMBURSE_REQUEST'"
+  [description]="'ACCEPT_REIMBURSE_DESCRIPTION'"
+  [formGroup]="acceptForm"
+  [paymentMethodOptions]="paymentMethodOptions"
+  [cancelText]="'CANCEL'"
+  [submitText]="'SUBMIT'"
+  (close)="closeAcceptModal()"
+  (submit)="onSubmitAccept()"
+>
+  <form [formGroup]="acceptForm">
+    <div class="form-group">
+      <label class="form-label">
+        {{ "PAYMENT_METHOD" | translate }} <span class="required">*</span>
+      </label>
+      <app-select-input
+        formControlName="paymentMethod"
+        [options]="paymentMethodOptions"
+        [placeholder]="'ENTER_PAYMENT' | translate"
+        [customStyle]="true"
+      ></app-select-input>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        {{ "AMOUNT" | translate }} <span class="required">*</span>
+      </label>
+      <app-input-text
+        formControlName="amount"
+        [placeholder]="'ENTER_AMOUNT' | translate"
+        type="number"
+      ></app-input-text>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        {{ "COMMENT" | translate }} <span class="required">*</span>
+      </label>
+      <app-textarea-input
+        formControlName="comment"
+        [placeholder]="'WRITE_HERE' | translate"
+        [rows]="4"
+      ></app-textarea-input>
+      <div
+        class="error-message"
+        *ngIf="
+          acceptForm.get('comment')?.invalid &&
+          acceptForm.get('comment')?.touched
+        "
+      >
+        {{ "COMMENT_REQUIRED" | translate }}
+      </div>
+    </div>
+  </form>
+</app-expense-card>
+
+<!-- Reject Reimburse Request Modal -->
+<app-expense-card
+  [isVisible]="showRejectModal()"
+  [modalType]="'reject'"
+  [title]="'REJECTING_REIMBURSE_REQUEST'"
+  [description]="'REJECT_REIMBURSE_DESCRIPTION'"
+  [formGroup]="rejectForm"
+  [cancelText]="'CANCEL'"
+  [submitText]="'SUBMIT'"
+  (close)="closeRejectModal()"
+  (submit)="onSubmitReject()"
+>
+  <form [formGroup]="rejectForm">
+    <div class="form-group">
+      <label class="form-label">
+        {{ "REASON_FOR_REJECTION" | translate }}
+        <span class="required">*</span>
+      </label>
+      <app-textarea-input
+        formControlName="reason"
+        [placeholder]="'WRITE_HERE' | translate"
+        [rows]="4"
+      ></app-textarea-input>
+      <div
+        class="error-message"
+        *ngIf="
+          rejectForm.get('reason')?.invalid &&
+          rejectForm.get('reason')?.touched
+        "
+      >
+        {{ "REASON_REQUIRED" | translate }}
+      </div>
+    </div>
+  </form>
+</app-expense-card>
+
+<!-- Edit Reimburse Request Modal -->
+<app-expense-card
+  [isVisible]="showEditModal()"
+  [modalType]="'edit'"
+  [title]="'EDIT_REIMBURSE_REQUEST'"
+  [description]="'EDIT_REIMBURSE_DESCRIPTION'"
+  [formGroup]="editForm"
+  [paymentMethodOptions]="paymentMethodOptions"
+  [cancelText]="'CANCEL'"
+  [submitText]="'UPDATE'"
+  (close)="closeEditModal()"
+  (submit)="onSubmitEdit()"
+>
+  <form [formGroup]="editForm">
+    <div class="form-group">
+      <label class="form-label">
+        {{ "PAYMENT_METHOD" | translate }} <span class="required">*</span>
+      </label>
+      <app-select-input
+        formControlName="paymentMethod"
+        [options]="paymentMethodOptions"
+        [placeholder]="'ENTER_PAYMENT' | translate"
+        [customStyle]="true"
+      ></app-select-input>
+      <div
+        class="error-message"
+        *ngIf="
+          editForm.get('paymentMethod')?.invalid &&
+          editForm.get('paymentMethod')?.touched
+        "
+      >
+        {{ "PAYMENT_METHOD_REQUIRED" | translate }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        {{ "AMOUNT" | translate }} <span class="required">*</span>
+      </label>
+      <app-input-text
+        formControlName="amount"
+        [placeholder]="'ENTER_AMOUNT' | translate"
+        type="number"
+      ></app-input-text>
+      <div
+        class="error-message"
+        *ngIf="
+          editForm.get('amount')?.invalid && editForm.get('amount')?.touched
+        "
+      >
+        {{ "AMOUNT_REQUIRED" | translate }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ "COMMENT" | translate }}</label>
+      <app-textarea-input
+        formControlName="comment"
+        [placeholder]="'WRITE_HERE' | translate"
+        [rows]="4"
+      ></app-textarea-input>
+    </div>
+  </form>
+</app-expense-card>
+
+<!-- Edit Expense Drawer -->
+<app-expense-managment-form
+  [isVisible]="showEditSlider"
+  mode="edit"
+  [expenseData]="expense()"
+  (close)="closeEditSlider()"
+  (submit)="onSubmitEditSlider($event)"
+></app-expense-managment-form>

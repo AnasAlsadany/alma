@@ -1,0 +1,331 @@
+<ul class="list">
+  <li
+    class="list-item"
+    routerLink="/alma/dashboard"
+    routerLinkActive="active"
+    (click)="onNavigationClick()"
+  >
+    <div>{{ "MENU.DASHBOARD" | translate }}</div>
+  </li>
+
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('myAlma')"
+    [class.active]="isMenuOpen('myAlma')"
+    (click)="toggleMenu('myAlma'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.MY_ALMA.TITLE" | translate }}</div>
+    <span
+      ><app-dropdown-arrow [isOpen]="isMenuOpen('myAlma')"></app-dropdown-arrow
+    ></span>
+
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('myAlma')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/company-profile"
+          >{{ "MENU.MY_ALMA.PROFILE" | translate }}</a
+        >
+        <a class="menu-link" routerLink="/alma/staff/list">{{
+          "MENU.MY_ALMA.STAFF" | translate
+        }}</a>
+        <a class="menu-link" routerLink="/alma/ma-assignments">{{
+          "MENU.MY_ALMA.MA_ASSIGNMENTS" | translate
+        }}</a>
+        <a class="menu-link" routerLink="/alma/role">{{
+          "MENU.MY_ALMA.ROLE" | translate
+        }}</a>
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/credit-control"
+          >{{ "MENU.MY_ALMA.CREDIT_CONTROL" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/corporate-code"
+          >{{ "MENU.MY_ALMA.CORPORATE_CODE" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/service-fee"
+          >{{ "MENU.MY_ALMA.SERVICE_FEE" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/markup"
+          >{{ "MENU.MY_ALMA.MARKUP" | translate }}</a
+        >
+      </div>
+      <div class="menu-col">
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/announcement">{{
+          "MENU.MY_ALMA.ANNOUNCEMENT" | translate
+        }}</a>
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/general-settings"
+          >{{ "MENU.MY_ALMA.GENERAL_SETTINGS" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/reward-program"
+          >{{ "MENU.MY_ALMA.REWARD_PROGRAMS" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/cashback"
+          >{{ "MENU.MY_ALMA.CASHBACK" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/email-template"
+          >{{ "MENU.MY_ALMA.EMAIL_TEMPLATE" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/label-management"
+          >{{ "MENU.MY_ALMA.LABEL_MANAGEMENT" | translate }}</a
+        >
+        <a class="menu-link" href="#">{{
+          "MENU.MY_ALMA.CREDIT_QUEUE" | translate
+        }}</a>
+      </div>
+    </div>
+  </li>
+
+  <li
+    class="list-item"
+    routerLink="/alma/client"
+    routerLinkActive="active"
+    (click)="onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.CLIENT" | translate }}</div>
+  </li>
+
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('booking')"
+    [class.active]="isMenuOpen('booking')"
+    (click)="toggleMenu('booking'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.BOOKINGS.TITLE" | translate }}</div>
+    <span
+      ><app-dropdown-arrow [isOpen]="isMenuOpen('booking')"></app-dropdown-arrow
+    ></span>
+
+    <div
+      class="mega-menu-part"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('booking')"
+    >
+      <div class="mega-menu-top">
+        <div class="menu-col">
+          <span class="list-head text-uppercase">{{
+            "MENU.BOOKINGS.AIR" | translate
+          }}</span>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/tickets">{{
+            "MENU.BOOKINGS.TICKETS" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/active-bookings">{{
+            "MENU.BOOKINGS.ACTIVE" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/import-pnr">{{
+            "MENU.BOOKINGS.IMPORT" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/manual-booking">{{
+            "MENU.BOOKINGS.MANUAL" | translate
+          }}</a>
+        </div>
+        <div class="menu-col">
+          <span class="list-head text-uppercase">{{
+            "MENU.BOOKINGS.GROUND" | translate
+          }}</span>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/hotel">{{
+            "MENU.BOOKINGS.HOTEL" | translate
+          }}</a>
+          <a class="menu-link"  routerLinkActive="active" routerLink="/alma/ground-service/cab">{{
+            "MENU.BOOKINGS.CABS" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/train">{{
+            "MENU.BOOKINGS.TRAIN" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/cruise">{{
+            "MENU.BOOKINGS.CRUISES" | translate
+          }}</a>
+        </div>
+        <div class="menu-col">
+          <span class="list-head text-uppercase">{{
+            "MENU.BOOKINGS.OTHER" | translate
+          }}</span>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/holiday">{{
+            "MENU.BOOKINGS.HOLIDAYS" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/insurance">{{
+            "MENU.BOOKINGS.INSURANCE" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/visa">{{
+            "MENU.BOOKINGS.VISA" | translate
+          }}</a>
+          <a class="menu-link"  routerLinkActive="active" routerLink="/alma/ground-service/esim">{{
+            "MENU.BOOKINGS.ESIM" | translate
+          }}</a>
+          <a class="menu-link" routerLinkActive="active" routerLink="/alma/ground-service/excursion">{{
+            "MENU.BOOKINGS.EXCURSION" | translate
+          }}</a>
+        </div>
+      </div>
+      <div class="menu-divider"></div>
+      <div class="mega-menu-bottom">
+        <div class="menu-footer">
+          <a
+            class="menu-link strong"
+            routerLinkActive="active"
+            routerLink="/alma/allbooking"
+            >{{ "MENU.BOOKINGS.ALL" | translate }}</a
+          >
+          <a class="menu-link strong" href="#">{{
+            "MENU.BOOKINGS.OFFLINE" | translate
+          }}</a>
+        </div>
+      </div>
+    </div>
+  </li>
+
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('billing')"
+    [class.active]="isMenuOpen('billing')"
+    (click)="toggleMenu('billing'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.BILLING.TITLE" | translate }}</div>
+    <span
+      ><app-dropdown-arrow [isOpen]="isMenuOpen('billing')"></app-dropdown-arrow
+    ></span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('billing')"
+    >
+      <div class="menu-col">
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/invoice">{{
+          "MENU.BILLING.INVOICES" | translate
+        }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/reports">{{
+          "MENU.BILLING.REPORTS" | translate
+        }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/content-control">{{
+          "MENU.BILLING.CONTENT" | translate
+        }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/payment-gateway">{{
+          "MENU.BILLING.PAYMENT" | translate
+        }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/activity-log">{{
+          "MENU.BILLING.ACTIVITY" | translate
+        }}</a>
+      </div>
+    </div>
+  </li>
+
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('expense')"
+    [class.active]="isMenuOpen('expense')"
+    (click)="toggleMenu('expense'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.EXPENSE.TITLE" | translate }}</div>
+    <span
+      ><app-dropdown-arrow [isOpen]="isMenuOpen('expense')"></app-dropdown-arrow
+    ></span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('expense')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/expense/category"
+          >{{ "MENU.EXPENSE.CATEGORIES" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/expense/policy"
+          >{{ "MENU.EXPENSE.POLICY" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/expense/managment"
+          >{{ "EXPENSE_MANAGEMENT" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/expense/report"
+          >{{ "MENU.EXPENSE.REPORTS" | translate }}</a
+        >
+      </div>
+    </div>
+  </li>
+
+  <li
+    class="list-item"
+    routerLink="/alma/wallet"
+    routerLinkActive="active"
+    (click)="onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.WALLET" | translate }}</div>
+  </li>
+
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('help')"
+    [class.active]="isMenuOpen('help')"
+    (click)="toggleMenu('help'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.HELP.TITLE" | translate }}</div>
+    <span
+      ><app-dropdown-arrow [isOpen]="isMenuOpen('help')"></app-dropdown-arrow
+    ></span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('help')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/concierge-chat"
+          >{{ "CONCIERGE" | translate }}</a
+        >
+        <a class="menu-link" routerLinkActive="active" routerLink="/alma/sos">{{
+          "SOS" | translate
+        }}</a>
+        <a
+          class="menu-link"
+          routerLinkActive="active"
+          routerLink="/alma/chat"
+          >{{ "LIVE_CHAT" | translate }}</a
+        >
+        <a class="menu-link" routerLink="/alma/faq">{{ "FAQ" | translate }}</a>
+        <a class="menu-link" href="#">{{ "MATERIALS" | translate }}</a>
+      </div>
+    </div>
+  </li>
+</ul>

@@ -1,0 +1,265 @@
+.room-card {
+  display: flex;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  align-items: stretch;
+  box-shadow: 0px 4px 12px #0000000F;
+}
+
+/* --- Left Column Wrapper --- */
+.left-column {
+  width: 380px; /* Fixed width for the left side */
+  flex-shrink: 0;
+  border-right: 1px solid var(--main-border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* Image */
+.room-image {
+  width: 100%;
+  height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 0px;
+}
+
+.room-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-gallery-icon {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.image-gallery-icon i {
+  background: white;
+  color: var(--main-text);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Room Details */
+.room-details-left {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Take remaining height */
+  padding-top: 20px;
+}
+
+.room-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap; /* Allow items to wrap */
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.feature-item {
+  width: 48%; /* Two columns */
+  font-size: 16px;
+  font-weight:500;
+  color: var(--main-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feature-check {
+  color: #16A34A; /* Green check */
+}
+
+.details-link {
+  color: #E23F3F;
+  font-size: 14px;
+  text-decoration: underline;
+  font-weight: 500;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* --- Right Column (Options) --- */
+.room-options {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0; /* Remove padding from row to handle borders */
+  border-bottom: 1px solid var(--main-border);
+}
+
+.option-row:last-child {
+  border-bottom: none;
+}
+
+.option-info {
+  flex: 1;
+  padding: 15px;
+
+}
+
+.opt-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-bottom: 4px;
+}
+
+.opt-inclusions {
+  list-style: none;
+  padding-left: 6px;
+  margin: 0 0 8px 0;
+}
+
+.opt-inclusions li {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main-text); /* Use theme var */
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 22px;
+  margin-bottom: 7px;
+}
+
+.view-more {
+  font-size: 13px;
+  color: #E23F3F;
+  text-decoration: underline;
+  font-weight: 500;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+/* Price & Action Side */
+.option-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 260px; /* Fixed width to align borders */
+  flex-shrink: 0;
+  padding: 24px;
+  border-left: 1px solid var(--main-border);
+}
+
+.price-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.price-flag {
+  font-size: 16px;
+  color: var(--main-text);
+}
+
+.price-flag.flag-green {
+  color: #16a34a;
+}
+
+.price-flag.flag-red {
+  color: #dc2626;
+}
+
+.currency, .amount {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.tax {
+  font-size: 11px;
+  color: var(--main-text);
+  margin-left: 2px;
+}
+
+.btn-select {
+  background: var(--main-bg);
+  border: 1px solid var(--main-text);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  max-width: 140px;
+  transition: all 0.2s;
+}
+
+.btn-select:hover {
+  background: var(--forth-bg);
+}
+
+@media (max-width: 992px) {
+  .room-card {
+    flex-direction: column;
+  }
+  .left-column {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--main-border);
+    flex-direction: row; /* Horizontal on tablet? Or vertical? Design usually vertical mobile */
+    gap: 20px;
+  }
+  .room-image {
+    width: 50%;
+    margin-bottom: 0;
+    height: auto;
+  }
+  .room-details-left {
+    width: 50%;
+  }
+}
+
+@media (max-width: 576px) {
+  .left-column {
+    flex-direction: column;
+  }
+  .room-image, .room-details-left {
+    width: 100%;
+  }
+  .option-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .option-action {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .btn-select {
+    max-width: 100%;
+  }
+}

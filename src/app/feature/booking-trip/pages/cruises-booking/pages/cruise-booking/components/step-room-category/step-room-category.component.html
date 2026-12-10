@@ -1,0 +1,59 @@
+<div class="d-flex flex-column">
+  <!-- Top Section: Category Selection -->
+  <app-cruises-card-list
+    [hotels]="mainCategories()"
+    [sectionTitle]="''"
+    [showPagination]="false"
+    [layout]="'grid'"
+    [activeId]="selectedCategoryId()"
+    (cardSelect)="onCategorySelect($event)">
+  </app-cruises-card-list>
+
+  <!-- Recommended Section -->
+  @if (recommendedHotels().length > 0) {
+    <app-cruises-card-list
+      [hotels]="recommendedHotels()"
+      [sectionTitle]="'Recommended'"
+      [showPagination]="false"
+      [navigateOnBook]="false"
+      [detailsLabel]="'View Details'"
+      [featureIcon]="'fa-solid fa-circle fa-2xs'"
+      (bookNow)="selectCategory($event)"
+      (viewDetails)="openRoomDetails($event)">
+    </app-cruises-card-list>
+  }
+
+  <!-- Other Rooms Section -->
+  @if (roomHotels().length > 0) {
+    <div class="other-cruises-header">
+       <h3 class="section-title">Select your Room</h3>
+    </div>
+
+    @if (showOtherOptions()) {
+      <app-cruises-card-list
+        [hotels]="roomHotels()"
+        [sectionTitle]="''"
+        [showPagination]="false"
+        [navigateOnBook]="false"
+        [detailsLabel]="'View Details'"
+        [featureIcon]="'fa-solid fa-circle fa-2xs'"
+        (bookNow)="selectCategory($event)"
+        (viewDetails)="openRoomDetails($event)">
+      </app-cruises-card-list>
+    }
+  }
+
+  <!-- Drawer Overlay -->
+  <app-drawer 
+    [(visible)]="openDrawer" 
+    [header]="'Interior' | translate" 
+    width="928px"> 
+    @if (selectedRoomDetails(); as details) {
+      <app-room-details-drawer 
+        [room]="details" 
+        (close)="closeRoomDetails()" 
+        (book)="bookFromDrawer()"> 
+      </app-room-details-drawer>
+    }
+  </app-drawer>
+</div>

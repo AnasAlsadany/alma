@@ -1,0 +1,26 @@
+::ng-deep .custom-table-container {
+  border: none !important;
+  gap: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+::ng-deep .table-wrapper{
+  box-shadow: none !important;
+}
+::ng-deep .table-controls{
+  display: none !important;
+}
+::ng-deep tr{
+  border : 1px solid var(--secondary-border-color) ;
+  border-bottom: none;
+}
+.table-row-details{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.table-item-value{
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}

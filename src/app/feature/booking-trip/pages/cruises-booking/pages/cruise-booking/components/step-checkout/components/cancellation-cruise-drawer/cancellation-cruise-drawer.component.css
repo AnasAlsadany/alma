@@ -1,0 +1,153 @@
+.cancellation-container {
+  padding: 24px;
+  background-color: #fff;
+  border: 1px solid #E4E7EC; /* Light border */
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif; /* Assuming Inter or similar sans-serif */
+}
+
+.policy-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #101828; /* Dark text */
+  margin-bottom: 16px;
+}
+
+.trip-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 16px;
+}
+
+.divider {
+  height: 1px;
+  background-color: #EAECF0;
+  margin-bottom: 24px;
+}
+
+.fee-section {
+  margin-bottom: 24px;
+}
+
+.fee-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 8px;
+}
+
+.fee-description {
+  font-size: 14px;
+  color: #667085; /* Grey text */
+  margin-bottom: 16px;
+  line-height: 20px;
+}
+
+.backend-policy-section {
+  margin-bottom: 8px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #d0d5dd;
+  background-color: #f9fafb;
+}
+
+.backend-policy-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: #101828;
+  margin-bottom: 8px;
+}
+
+.backend-policy-intro {
+  font-size: 13px;
+  color: #667085;
+  line-height: 20px;
+  margin-bottom: 12px;
+}
+
+.backend-policy-text {
+  font-size: 14px;
+  color: #475467;
+  line-height: 22px;
+  margin: 0;
+}
+
+.backend-policy-list {
+  margin-bottom: 0;
+}
+
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rule-item:last-child {
+  margin-bottom: 0;
+}
+
+.check-icon {
+  color: #00B652; /* Green check */
+  margin-top: 3px; /* Align with text top */
+  font-size: 14px;
+}
+
+.rule-text {
+  font-size: 14px;
+  color: #475467; /* Slightly darker grey than description */
+  line-height: 20px;
+}
+
+/* Table Styles */
+.table-container {
+  border: 1px solid #EAECF0;
+  border-radius: 8px;
+  overflow: hidden; /* For border radius */
+}
+
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fee-table th {
+  background-color: #F9FAFB; /* Light grey header bg */
+  padding: 12px 24px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #101828;
+  border-bottom: 1px solid #EAECF0;
+}
+
+.fee-table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: #101828;
+  border-bottom: 1px solid #EAECF0;
+}
+
+.fee-table tr:last-child td {
+  border-bottom: none;
+}
+
+.date-col {
+  width: 50%;
+  color: #101828;
+}
+
+.fee-col {
+  width: 50%;
+}
+
+.text-red {
+  color: #F04438; /* Red for fee */
+}

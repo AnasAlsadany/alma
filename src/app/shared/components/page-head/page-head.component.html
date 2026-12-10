@@ -1,0 +1,16 @@
+<section>
+  <div *ngIf="subTitle" class="sub-title">
+    @if (subTitleLink) {
+      <a class="sub-title-link" [routerLink]="subTitleLink">{{ subTitle }}</a>
+    } @else {
+      <span>{{ subTitle }}</span>
+    }
+    <span> <i class="fa-solid fa-chevron-right"></i> </span>
+    <span>{{ title }}</span>
+  </div>
+  <h1>
+    {{ title }}
+    <div class="padge" *ngIf="padge" [ngClass]="padgeClass">{{ padge }}</div>
+  </h1>
+  <p>{{ description }}</p>
+</section>

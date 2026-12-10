@@ -1,0 +1,84 @@
+<div class="popup-overlay" *ngIf="open" (click)="onBackdropClick()">
+  <div class="popup-container" (click)="$event.stopPropagation()">
+    <div class="popup-header">
+      <h2 class="popup-title">{{ 'RESTRICT_SECTORS' | translate }}</h2>
+      <button type="button" class="close-btn" (click)="onClose()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="popup-content">
+      <p class="popup-description">
+        {{ 'RESTRICT_SECTORS_POPUP_DESCRIPTION' | translate }}
+      </p>
+
+      <form [formGroup]="restrictForm" (ngSubmit)="onSubmit()">
+        <!-- Only Within Sector Checkbox -->
+        <div class="checkbox-section">
+          <div class="checkbox-option" (click)="onToggleOnlyWithin()">
+            <div class="checkbox-container">
+              <div class="checkbox" [class.checked]="onlyWithinSector">
+                <svg *ngIf="onlyWithinSector" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.6667 3.5L5.25 9.91667L2.33334 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="checkbox-content">
+                <label class="checkbox-label">{{ 'ONLY_ALLOWED_WITHIN_SECTOR' | translate }}</label>
+                <p class="checkbox-description">{{ 'ONLY_ALLOWED_WITHIN_SECTOR_DESC' | translate }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- From and To Fields -->
+        <div class="form-row">
+          <div class="form-field">
+            <app-input-text
+              [label]="'FROM' | translate"
+              [placeholder]="'ENTER_AIRPORT_CITY_COUNTRY' | translate"
+              [required]="true"
+              formControlName="from">
+            </app-input-text>
+          </div>
+
+          <div class="form-field">
+            <app-input-text
+              [label]="'TO' | translate"
+              [placeholder]="'ENTER_AIRPORT_CITY_COUNTRY' | translate"
+              [required]="true"
+              formControlName="to">
+            </app-input-text>
+          </div>
+        </div>
+
+        <!-- Reason Textarea -->
+        <div class="form-field">
+          <app-textarea-input
+            [label]="'REASON_OPTIONAL' | translate"
+            [placeholder]="'WRITE_REASON_HERE' | translate"
+            [rows]="4"
+            formControlName="reason">
+          </app-textarea-input>
+        </div>
+
+        <!-- Info Message -->
+        <div class="info-message">
+          <i class="fas fa-info-circle"></i>
+          <span>{{ 'RESTRICT_SECTORS_INFO_MESSAGE' | translate }}</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="popup-actions">
+          <button type="button" class="btn btn-cancel" (click)="onClose()">
+            {{ 'CANCEL' | translate }}
+          </button>
+          <button type="submit" class="btn btn-submit" [disabled]="restrictForm.invalid">
+            {{ 'SUBMIT' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

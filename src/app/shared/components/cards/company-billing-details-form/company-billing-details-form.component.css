@@ -1,0 +1,46 @@
+.form-container {
+  background: var(--main-bg);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--secondary-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+  width: 100%;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form-group{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap : 20px ;
+}
+.form-group app-input-text ,.form-group app-textarea-input{
+  width: 100%;
+}
+.form-row{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 678px) {
+  .form-group{
+    flex-direction: column;
+  }
+}

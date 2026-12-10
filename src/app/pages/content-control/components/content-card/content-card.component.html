@@ -1,0 +1,45 @@
+<div
+  class="content-card"
+  (click)="onCardClick($event)"
+  role="button"
+  tabindex="0"
+  (keydown.enter)="onCardClick($event)"
+>
+  <div class="content-card__logo">
+    @if (logoUrl) {
+      <img [src]="logoUrl" [alt]="name" />
+    } @else {
+      <span class="content-card__initials">{{ getInitials(name) }}</span>
+    }
+  </div>
+
+  <div class="content-card__info">
+    <h3 class="content-card__name">{{ name }}</h3>
+    @if (location) {
+      <p class="content-card__location">{{ location }}</p>
+    }
+    @if (isCorporate) {
+      <button type="button" class="content-card__assign-link" (click)="onAssignClick($event)">
+        {{ 'CORPORAT.ASSIGN_VENDOR_LINK' | translate }}
+      </button>
+    }
+  </div>
+
+  <div class="content-card__actions" (click)="$event.stopPropagation()">
+    @if (showStatusDot) {
+      <span
+        class="content-card__status-dot"
+        [class.content-card__status-dot--active]="isActive"
+        [class.content-card__status-dot--inactive]="!isActive"
+        [attr.aria-label]="isActive ? ('VENDORS.STATUS_ACTIVE' | translate) : ('VENDORS.STATUS_INACTIVE' | translate)"
+      ></span>
+    }
+    @if (actions().length > 0) {
+      <app-action-menu
+        [items]="actions()"
+        [triggerAriaLabel]="'VENDORS.ACTIONS' | translate"
+        (itemSelected)="onActionSelected($event)"
+      />
+    }
+  </div>
+</div>

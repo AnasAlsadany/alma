@@ -1,0 +1,134 @@
+<div class="filters-container">
+  @if (loading()) {
+    <div class="filters-loading text-muted small py-3">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</div>
+  } @else if (error()) {
+    <div class="filters-error text-danger small py-3">{{ error() }}</div>
+  } @else {
+    <div class="section mb-2">
+      <label class="section-label mb-2">{{ 'CRUISE_LIST.FILTERS_SIDEBAR.SORT_BY' | translate }}</label>
+      <app-select-input
+        [options]="sortOptions"
+        [(ngModel)]="selectedSortBy"
+        [placeholder]="'HOTEL_LIST.SELECT' | translate"
+        [customStyle]="true">
+      </app-select-input>
+    </div>
+
+    <div class="section d-flex justify-content-between align-items-center py-2 mb-2 border-top">
+      <h6 class="filter-header mb-0">{{ 'CRUISE_LIST.FILTERS_SIDEBAR.FILTERS' | translate }}</h6>
+      <button type="button" class="btn-reset" (click)="resetFilters()">
+        {{ 'CRUISE_LIST.FILTERS_SIDEBAR.RESET' | translate }}
+      </button>
+    </div>
+
+    @if (sources.length) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('source')">
+          <span>{{ 'CRUISE_LIST.FILTERS_SIDEBAR.SOURCE' | translate }}</span>
+          <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (expanded()['source']) {
+          <div class="accordion-content">
+            @for (source of sources; track source.id) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="source.name"
+                  [(ngModel)]="source.checked">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (cruiseLines.length) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('cruiseLine')">
+          <span>{{ 'CRUISE_LIST.CRUISE_LINE' | translate }}</span>
+          <i class="fa" [ngClass]="expanded()['cruiseLine'] ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (expanded()['cruiseLine']) {
+          <div class="accordion-content">
+            <div class="d-flex justify-content-between mb-2 select-links">
+              <span class="action-link" (click)="selectNone('cruiseLine')">
+                {{ 'CRUISE_LIST.FILTERS_SIDEBAR.SELECT_NONE' | translate }}
+              </span>
+              <span class="action-link" (click)="selectAll('cruiseLine')">
+                {{ 'CRUISE_LIST.FILTERS_SIDEBAR.SELECT_ALL' | translate }}
+              </span>
+            </div>
+            @for (line of visibleCruiseLines; track line.id) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="line.name"
+                  [(ngModel)]="line.checked">
+                </app-checkbox-input>
+              </div>
+            }
+            @if (cruiseLines.length > 5) {
+              <div class="view-more-container mt-2">
+                <span class="view-more-link" (click)="toggleViewMoreCruiseLines()">
+                  {{ 'CRUISE_LIST.FILTERS_SIDEBAR.VIEW_MORE' | translate }}
+                </span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (durations.length) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('duration')">
+          <span>{{ 'CRUISE_LIST.FILTERS_SIDEBAR.DURATION' | translate }}</span>
+          <i class="fa" [ngClass]="expanded()['duration'] ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (expanded()['duration']) {
+          <div class="accordion-content">
+            @for (d of durations; track d.id) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="d.name"
+                  [(ngModel)]="d.checked">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (priceMax() > priceMin()) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('price')">
+          <span>{{ 'CRUISE_LIST.FILTERS_SIDEBAR.PRICE' | translate }}</span>
+          <i class="fa" [ngClass]="expanded()['price'] ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (expanded()['price']) {
+          <div class="accordion-content">
+            <div class="price-chip-container">
+              <span class="price-chip">{{ priceCurrency() }} {{ price() | number }}</span>
+            </div>
+            <div class="slider-container">
+              <div class="slider-track-bg"></div>
+              <div class="slider-track-fill" [style.width.%]="priceFillPercent()"></div>
+              <input
+                type="range"
+                [min]="priceMin()"
+                [max]="priceMax()"
+                [value]="price()"
+                (input)="onPriceChange($any($event.target).value)"
+                class="slider-input" />
+            </div>
+            <div class="price-range-labels d-flex justify-content-between mt-1">
+              <span>{{ priceCurrency() }} {{ priceMin() | number }}</span>
+              <span>{{ priceCurrency() }} {{ priceMax() | number }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  }
+</div>

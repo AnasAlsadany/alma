@@ -1,0 +1,36 @@
+<section>
+  <div class="svg" *ngIf="svgContent || svgComponent">
+    <div [innerHTML]="svgContent" *ngIf="svgContent"></div>
+    <ng-container *ngIf="svgComponent">
+      <ng-container *ngComponentOutlet="svgComponent"></ng-container>
+    </ng-container>
+  </div>
+  <div class="content">
+    <div class="title" [innerHTML]="title"></div>
+    <div class="desc">{{desc}}</div>
+   <div class="no-data-actions">
+    <app-custom-btn
+      *ngIf="isBtn"
+      [variant]="btnVariant"
+      [padding]="btnPadding"
+      [text]="btnText"
+      [fontSize]="btnFontSize"
+      [icon]="icon"
+      [borderRadius]="btnBorderRadius"
+      [fontWeight]="btnFontWeight"
+      (buttonClick)="onButtonClick()">
+    </app-custom-btn>
+    <app-custom-btn
+      *ngIf="isBtn2"
+      [variant]="btnVariant2"
+      [padding]="btnPadding2"
+      [text]="btnText2"
+      [fontSize]="btnFontSize2"
+      [icon]="icon2"
+      [borderRadius]="btnBorderRadius2"
+      [fontWeight]="btnFontWeight2"
+      (buttonClick)="onButtonClick2()">
+    </app-custom-btn>
+   </div>
+  </div>
+</section>

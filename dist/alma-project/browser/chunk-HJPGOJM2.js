@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-KQOG2UL6.js";function i(e){e&&(e.setValue([]),e.markAsPristine(),e.updateValueAndValidity({emitEvent:!1}))}function a(e,r,t){e.corporateChanged$.pipe(o(r)).subscribe(()=>i(t()))}export{i as a,a as b};

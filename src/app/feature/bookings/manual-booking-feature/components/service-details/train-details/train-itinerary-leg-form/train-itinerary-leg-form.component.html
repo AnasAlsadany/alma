@@ -1,0 +1,74 @@
+<div class="segment-card" [formGroup]="segmentGroup">
+  <div class="segment-card-header d-flex justify-content-between align-items-center mb-3">
+    <h4 class="segment-title mb-0">{{ 'FLIGHT_BOOKING.SEGMENT' | translate }} {{ legIndex + 1 }}</h4>
+    @if (canRemove) {
+      <button type="button" class="btn btn-link text-danger p-0" (click)="remove.emit()">
+        {{ 'REMOVE' | translate }}
+      </button>
+    }
+  </div>
+  <div class="row g-3">
+    <div class="col-md-3">
+      <app-input-text formControlName="train_number" [label]="'TRAIN_NUMBER' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="operator_code" [label]="'OPERATOR_CODE' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-custom-date-picker
+        formControlName="departure_date"
+        [label]="'DEPARTURE_DATE' | translate"
+        [required]="true"
+        [showError]="showError('departure_date')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+    <div class="col-md-3">
+      <app-select-input
+        formControlName="from_station_id"
+        [label]="'FROM_LOCATION' | translate"
+        [options]="stationOptions"
+        [searchable]="true"
+        [customStyle]="true"
+        (valueChange)="onFromStationChange($event)"
+      />
+    </div>
+    <div class="col-md-3">
+      <app-select-input
+        formControlName="to_station_id"
+        [label]="'TO_LOCATION' | translate"
+        [options]="stationOptions"
+        [searchable]="true"
+        [customStyle]="true"
+        (valueChange)="onToStationChange($event)"
+      />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="from_location" [label]="'FROM_STATION' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="to_location" [label]="'TO_STATION' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-custom-date-picker formControlName="arrival_date" [label]="'ARRIVAL_DATE' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="departure_time" [label]="'DEPARTURE_TIME' | translate" type="time" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="arrival_time" [label]="'ARRIVAL_TIME' | translate" type="time" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="travel_class" [label]="'FARE_CLASS' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="coach" [label]="'COACH' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="seat" [label]="'SEAT' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="duration_minutes" [label]="'DURATION' | translate" type="number" />
+    </div>
+  </div>
+</div>

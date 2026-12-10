@@ -1,0 +1,379 @@
+.esim-summary-card-section {
+  margin-bottom: 16px;
+}
+
+.esim-summary-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--secoundary-text);
+  margin: 0 0 12px 0;
+}
+
+.esim-summary-divider {
+  height: 1px;
+  background: var(--secondary-border-color);
+  margin: 0 0 12px 0;
+}
+
+.esim-summary-card {
+  background: var(--main-bg);
+  border-radius: 16px;
+
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+}
+
+:host-context(.dark) .esim-summary-card {
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+}
+
+.esim-summary-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.esim-summary-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.esim-summary-flag {
+  width: 67px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 0.5px solid var(--secondary-border-color);
+  flex-shrink: 0;
+}
+
+.esim-summary-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.esim-summary-country {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--secoundary-text);
+}
+
+.esim-summary-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.esim-detail-item {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  padding: 0;
+}
+
+.esim-detail-divider {
+  width: 2px;
+  height: 20px;
+  background: var(--secondary-border-color);
+  flex-shrink: 0;
+}
+
+.esim-coverage-link {
+  font-weight: 400;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.esim-coverage-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  text-align: inherit;
+}
+
+.esim-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.esim-summary-policies {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.esim-policy-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.esim-policy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.esim-policy-dot.refundable {
+  background: #00B652;
+}
+
+.esim-policy-dot.non-refundable {
+  background: #e33939;
+}
+
+.esim-policy-icon {
+  font-size: 12px;
+}
+
+.esim-policy-icon.policy-green {
+  color: #00B652;
+}
+
+.esim-policy-icon.policy-red {
+  color: var(--user-theme-color);
+}
+
+.esim-policy-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+.esim-policy-row:last-child .esim-policy-text {
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.policy-green {
+  color: #00B652;
+}
+
+.policy-red {
+  color: var(--user-theme-color);
+}
+
+.esim-policy-vertical-divider {
+  width: 1px;
+  height: 41px;
+  background: var(--secondary-border-color);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+.esim-summary-right .btn {
+  margin-inline-start: 0 !important;
+}
+
+.esim-edit-btn .custom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: 1rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--esim-danger);
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
+}
+
+.esim-edit-btn .custom-btn:hover {
+  opacity: 0.85;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (max-width: 576px) {
+  .esim-summary-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .esim-summary-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .esim-summary-policies {
+    align-items: flex-end;
+  }
+}
+
+
+:host ::ng-deep .supported-countries-dialog .dialog-card {
+  width: 532px;
+  height: 620px;
+  max-width: min(532px, 90vw);
+  max-height: min(620px, 90vh);
+  padding: 30px;
+  border-radius: 12px;
+  background: var(--main-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .supported-countries-dialog .dialog-header {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 2;
+  line-height: 0;
+}
+
+:host ::ng-deep .supported-countries-dialog .close-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 24px;
+  color: var(--secoundary-text) !important;
+}
+
+.supported-countries-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.supported-countries-title {
+  flex: 0 0 auto;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--secoundary-text);
+  margin: 0;
+  padding-inline-end: 28px;
+}
+
+.supported-countries-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+  margin: -4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--svg-color) transparent;
+}
+
+.supported-countries-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.supported-countries-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.supported-countries-list::-webkit-scrollbar-thumb {
+  background: var(--svg-color);
+  border-radius: 3px;
+}
+
+.supported-country-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  background: var(--main-bg);
+  border: 0.5px solid var(--main-border);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.supported-country-flag {
+  width: 67px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 0.5px solid var(--secondary-border-color);
+  flex-shrink: 0;
+}
+
+.supported-country-name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--fifth-text);
+  min-width: 0;
+}
+
+.supported-countries-empty {
+  color: var(--main-text);
+  font-size: 14px;
+  line-height: 21px;
+  margin: 0;
+  padding: 16px 0;
+}
+
+@media (max-width: 575.98px) {
+  :host ::ng-deep .supported-countries-dialog .dialog-card {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    padding: 20px;
+  }
+
+  .supported-countries-modal {
+    gap: 20px;
+  }
+
+  .supported-countries-title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .supported-country-flag {
+    width: 56px;
+    height: 38px;
+  }
+
+  .supported-country-name {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
+
+:host-context(.dark) ::ng-deep .supported-countries-dialog .dialog-card {
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+}
+
+:host-context(.dark) .supported-country-item {
+  box-shadow: none;
+  border-color: var(--border-color);
+}
+
+:host-context([dir='rtl']) .esim-summary-policies,
+:host-context(html[dir='rtl']) .esim-summary-policies {
+  align-items: flex-start;
+}

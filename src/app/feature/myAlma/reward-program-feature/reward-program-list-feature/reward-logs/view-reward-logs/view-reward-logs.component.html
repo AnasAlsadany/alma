@@ -1,0 +1,104 @@
+<div class="reward-logs-view">
+  <nav class="view-reward-logs-breadcrumb" aria-label="Breadcrumb">
+    <a
+      class="view-reward-logs-breadcrumb-link"
+      [routerLink]="rewardLogsListPath"
+    >
+      {{ 'REWARD_PROGRAM' | translate }}
+    </a>
+    <span class="view-reward-logs-breadcrumb-sep" aria-hidden="true">
+      <i class="fa-solid fa-chevron-right"></i>
+    </span>
+    <span class="view-reward-logs-breadcrumb-current">{{
+      travelerInfo.travelerName
+    }}</span>
+  </nav>
+
+  <header class="view-reward-logs-header">
+    <h1 class="view-reward-logs-title">{{ travelerInfo.travelerName }}</h1>
+  </header>
+
+  <div class="details">
+    <div class="form-group">
+      <div class="form-label">
+        <p>{{ 'TRAVELER_INFORMATION' | translate }}</p>
+
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'TRAVELER_NAME' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ travelerInfo.travelerName }}</p>
+          </div>
+        </div>
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'CORPORATE_NAME' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ travelerInfo.corporateName }}</p>
+          </div>
+        </div>
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'EMAIL_ADDRESS' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ travelerInfo.emailAddress }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr/>
+    <div class="form-group">
+      <div class="form-label">
+        <p>{{ 'TRANSACTION_HISTORY' | translate }}</p>
+
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'DATE_OF_TRANSACTION' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ transactionHistory.dateOfTransaction }}</p>
+          </div>
+        </div>
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'BOOKING_TYPE' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ transactionHistory.bookingType }}</p>
+          </div>
+        </div>
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'TOTAL_POINTS_EARNED' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ transactionHistory.totalPointsEarned }}</p>
+          </div>
+        </div>
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'TOTAL_POINTS_REDEEMED' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ transactionHistory.totalPointsRedeemed }}</p>
+          </div>
+        </div>
+        <div class="form-item">
+          <div class="item-label">
+            <p>{{ 'CURRENT_POINTS_BALANCE' | translate }}</p>
+          </div>
+          <div class="item-value">
+            <p>{{ transactionHistory.currentPointsBalance }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

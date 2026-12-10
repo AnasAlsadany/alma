@@ -1,0 +1,116 @@
+@if (formFacade.optionsLoading()) {
+  <div class="form-loading">
+    <div class="loading-spinner"></div>
+    <p>{{ 'LOADING_COST_CENTER_DATA' | translate }}</p>
+  </div>
+} @else {
+  <form [formGroup]="costCenterForm" class="cost-center-form">
+    <div class="form-section">
+      <h3 class="section-title">{{ 'COST_CENTER_DETAILS' | translate }}</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text
+            [label]="'COST_CENTER_ID' | translate"
+            [placeholder]="'ENTER_CENTER_ID' | translate"
+            [required]="true"
+            formControlName="code"
+            [errorMessage]="getFieldError('code')"
+            [showError]="isFieldInvalid('code')"
+          />
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            [label]="'INVOICE_PROFILE' | translate"
+            [placeholder]="'SELECT' | translate"
+            [options]="invoiceProfileOptions()"
+            [customStyle]="true"
+            [required]="true"
+            formControlName="invoice_profile_id"
+          />
+          @if (isFieldInvalid('invoice_profile_id')) {
+            <div class="error-message">{{ getFieldError('invoice_profile_id') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'COST_CENTER_NAME' | translate"
+            [placeholder]="'ENTER_COST_CENTER_NAME' | translate"
+            [required]="true"
+            formControlName="name"
+            [errorMessage]="getFieldError('name')"
+            [showError]="isFieldInvalid('name')"
+          />
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'COST_CENTER_BUDGET' | translate"
+            [placeholder]="'ENTER_COST_CENTER_BUDGET' | translate"
+            [required]="true"
+            type="number"
+            formControlName="budget"
+            [errorMessage]="getFieldError('budget')"
+            [showError]="isFieldInvalid('budget')"
+          />
+          <div class="form-hint">
+            {{ 'COST_CENTER_BUDGET_HINT' | translate }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group cost-center-heads-field">
+        <app-select-input
+          [label]="'COST_CENTER_HEAD' | translate"
+          [placeholder]="'ENTER_COST_CENTER_HEAD' | translate"
+          [options]="employeeOptions()"
+          [multiple]="true"
+          [searchable]="true"
+          [customStyle]="true"
+          [required]="true"
+          formControlName="heads"
+        />
+        @if (isFieldInvalid('heads')) {
+          <div class="error-message">{{ getFieldError('heads') }}</div>
+        }
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="form-section">
+      <h3 class="section-title">{{ 'BOOKING_DETAILS' | translate }}</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input
+            [label]="'EMPLOYEE' | translate"
+            [placeholder]="'SELECT_EMPLOYEE' | translate"
+            [options]="employeeOptions()"
+            [multiple]="true"
+            [searchable]="true"
+            [customStyle]="true"
+            [required]="true"
+            formControlName="employees"
+          />
+          @if (isFieldInvalid('employees')) {
+            <div class="error-message">{{ getFieldError('employees') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'AMOUNT' | translate"
+            [placeholder]="'ENTER_AMOUNT' | translate"
+            [required]="true"
+            type="number"
+            formControlName="amount"
+            [errorMessage]="getFieldError('amount')"
+            [showError]="isFieldInvalid('amount')"
+          />
+        </div>
+      </div>
+    </div>
+  </form>
+}

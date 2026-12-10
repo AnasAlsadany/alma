@@ -1,0 +1,172 @@
+/* ── Host ── */
+:host {
+  display: block;
+  padding: 0 0 2rem 0;
+}
+
+/* ── Breadcrumb (align with payment-gateway details) ── */
+.vendor-details-page__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.vendor-details-page__breadcrumb-link {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vendor-details-page__breadcrumb-link:hover {
+  color: var(--main-text);
+  text-decoration: none;
+}
+
+.vendor-details-page__breadcrumb-sep {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+}
+
+.vendor-details-page__breadcrumb-current {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ── Page Header ── */
+.vendor-details-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 16px;
+}
+
+.vendor-details-page__header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vendor-details-page__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  line-height: 1.25;
+}
+
+/* Status badge — match payment-gateway pill typography & colors */
+.vendor-details-page__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.vendor-details-page__status--active {
+  color: #13b94f;
+  background-color: #e9f7ef;
+  border: 1px solid var(--main-border);
+}
+
+.vendor-details-page__status--inactive {
+  color: #ef4444;
+  background-color: #fdecec;
+  border: 1px solid var(--main-border);
+}
+
+/* ── Card ── */
+.vendor-details-page__card {
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0 1.5rem;
+}
+
+/* ── Section ── */
+.vendor-details-section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.vendor-details-section--last {
+  border-bottom: none;
+}
+
+.vendor-details-section__title {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Field (label + value pair) ── */
+.vd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-bottom: 1rem;
+}
+
+.vd-field__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.vd-field__value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.5;
+}
+
+.vd-field__link {
+  font-size: 16px;
+  font-weight: 400;
+  color: 0382E9;
+  text-decoration: underline;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.vd-field__link:hover {
+  color: 0382E9;
+}
+
+/* ── Not found ── */
+.vendor-details-page--not-found {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.vendor-details-page--not-found p {
+  margin-bottom: 1rem;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+}
+
+.vendor-details-page--loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+}

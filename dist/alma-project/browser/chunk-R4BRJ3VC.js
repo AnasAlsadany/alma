@@ -1,0 +1,1 @@
+import{c as r}from"./chunk-TUGUXNV2.js";function i(t,n=new r){return t!=null&&Number.isFinite(t)&&t>0?n.set("corporate_id",String(t)):n}function a(t,n,e=new r){return i(t,e).set("booking_for",n?.trim()||"business")}export{i as a,a as b};

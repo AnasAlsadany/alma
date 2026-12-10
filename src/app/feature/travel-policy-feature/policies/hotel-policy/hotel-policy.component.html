@@ -1,0 +1,40 @@
+<div class="hotel-policy-container">
+  <div class="policy-header">
+    <h2 class="policy-title">{{ 'HOTEL_POLICY' | translate }}</h2>
+    <div class="policy-actions">
+      <app-custom-btn [text]="'CANCEL' | translate" [variant]="'secondary'" (buttonClick)="onCancel()"></app-custom-btn>
+      <app-custom-btn [text]="'SAVE' | translate" [variant]="'primary'" [disabled]="loading() || !policyForm.valid"
+        (buttonClick)="onSave()"></app-custom-btn>
+    </div>
+  </div>
+
+  <form [formGroup]="policyForm" class="policy-form">
+    <app-booking-fare-section [formGroup]="policyForm" [fields]="bookingFareFields" [showToggle]="true"
+      [sectionTitle]="'HOTEL CATEGORY'"></app-booking-fare-section>
+
+
+    <div class="star-rating-section">
+      <div class="left">
+        <label class="field-label">{{ 'HOTEL_STAR_RATING' | translate }}</label>
+        <p class="field-description">{{ 'ALL_FARE_TYPES_ALLOWED' | translate }}</p>
+      </div>
+      <div class="star-rating">
+        <button type="button" *ngFor="let star of [1,2,3,4,5]; let i = index" class="star-btn"
+          [class.active]="(policyForm.get('hotelStarRating')?.value ?? 0) >= star" (click)="selectStarRating(star)">
+          <i class="fa-solid fa-star"></i> {{ star }}
+        </button>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+    <app-booking-rules-section [formGroup]="policyForm" [fields]="bookingRulesFields"></app-booking-rules-section>
+
+    <div class="separator"></div>
+
+    <app-budget-payment-section [formGroup]="policyForm" [fields]="budgetPaymentFields"></app-budget-payment-section>
+
+    <div class="separator"></div>
+
+    <app-approval-wallet-section [formGroup]="policyForm"></app-approval-wallet-section>
+  </form>
+</div>

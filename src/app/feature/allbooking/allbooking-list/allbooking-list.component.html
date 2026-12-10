@@ -1,0 +1,75 @@
+<div class="allbooking-dashboard-component">
+  <app-page-head
+    [title]="'MENU.BOOKINGS.ALL' | translate"
+    [description]="'ALL_BOOKING_DESCRIPTION' | translate"
+  ></app-page-head>
+
+  <div class="allbooking-dashboard-body-data">
+    <app-allbooking-list-filters
+      [showOptions]="showOptions()"
+      [serviceOptions]="serviceOptions()"
+      [tripStatusOptions]="tripStatusOptions()"
+      [bookingTypeOptions]="bookingTypeOptions()"
+      [(selectedShowEntries)]="selectedShowEntries"
+      [(selectedServiceType)]="selectedServiceType"
+      [(selectedStatus)]="selectedStatus"
+      [(selectedBookingType)]="selectedBookingType"
+      (showEntriesChange)="onShowEntriesChange($event)"
+      (serviceTypeChange)="onServiceTypeChange()"
+      (statusChange)="onTripStatusChange()"
+      (bookingTypeChange)="onBookingTypeChange()"
+      (searchChange)="onSearchChange($event)"
+    />
+
+    @if (showEmptyState()) {
+      <div class="allbooking-dashboard-body-no-data-inner">
+        <app-no-data
+          [svgComponent]="noAllBookingDataSvg"
+          [title]="'NO_BOOKINGS_YET' | translate"
+          [desc]="'NO_BOOKINGS_YET_DESCRIPTION' | translate"
+          [isBtn]="true"
+          [btnText]="'BOOK_A_TRIP' | translate"
+        ></app-no-data>
+      </div>
+    }
+
+    @if (showTable()) {
+      <app-custom-table
+        [data]="allBookingData()"
+        [config]="allBookingConfig()"
+        [columns]="allBookingColumns()"
+        [actions]="actions()"
+        [loading]="isLoading()"
+        [totalItemCount]="totalItemCount()"
+        (pageChange)="onPageChange($event)"
+      ></app-custom-table>
+    }
+  </div>
+</div>
+
+<ng-template #travelersCellTemplate let-row="$implicit">
+  @if (row) {
+    <span class="travelers-cell">
+      @if (row.traveler_name) {
+        <span class="travelers-primary">{{ row.traveler_name }}</span>
+      }
+      @if (row.travelers_extra_count > 0) {
+        <span
+          class="travelers-more"
+          [attr.title]="row.travelers_tooltip"
+          [attr.aria-label]="row.travelers_tooltip"
+        >
+          +{{ row.travelers_extra_count }}
+        </span>
+      }
+    </span>
+  }
+</ng-template>
+
+<ng-template #statusBadgeTemplate let-row="$implicit">
+  @if (row) {
+    <span [class]="'status-badge ' + getStatusClass(row.raw_status)">
+      {{ row.status }}
+    </span>
+  }
+</ng-template>

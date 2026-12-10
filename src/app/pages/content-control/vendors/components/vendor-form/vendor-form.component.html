@@ -1,0 +1,206 @@
+@if (form(); as f) {
+  <form [formGroup]="f" class="vendor-form" (ngSubmit)="onSubmit()">
+
+    <!-- Page Header -->
+    <div class="vendor-form__page-header">
+      <div class="vendor-form__page-header-left">
+        <h1 class="vendor-form__page-title">
+          {{ (mode() === 'add' ? 'VENDORS.ADD_TITLE' : 'VENDORS.EDIT_TITLE') | translate }}
+        </h1>
+        <p class="vendor-form__page-subtitle">
+          {{ 'VENDORS.FORM.SUBTITLE' | translate }}
+        </p>
+      </div>
+      <div class="vendor-form__page-header-actions">
+        <button type="button" class="vendor-form__btn-cancel" (click)="onCancel()">
+          {{ 'CANCEL' | translate }}
+        </button>
+        <button type="submit" class="vendor-form__btn-save" [disabled]="submitting()">
+          {{ 'SAVE' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="vendor-form__card">
+
+      <!-- BASIC DETAILS -->
+      <section class="vendor-form__section">
+        <h3 class="vendor-form__section-title">{{ 'VENDORS.FORM.BASIC_DETAILS' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-xl-3 col-md-6">
+            <app-select-input
+              formControlName="vendorIds"
+              [label]="'VENDORS.FORM.VENDOR_NAME' | translate"
+              [options]="vendorNameOptions()"
+              [placeholder]="'VENDORS.FORM.VENDOR_NAME_PLACEHOLDER' | translate"
+              [multiple]="mode() === 'add'"
+              [searchable]="true"
+              [customStyle]="true"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-select-input
+              formControlName="serviceType"
+              [label]="'VENDORS.FORM.SERVICE_TYPE' | translate"
+              [options]="serviceTypeOptions()"
+              [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+              [customStyle]="true"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- VENDOR STATUS -->
+      <section class="vendor-form__section vendor-form__section--status vendor-form__section--last">
+        <h3 class="vendor-form__section-title mb-0">{{ 'VENDORS.FORM.VENDOR_STATUS' | translate }}</h3>
+        <app-toggle-input formControlName="isActive" label="" />
+      </section>
+
+      <!-- REGISTRY DETAILS — hidden for now; uncomment when needed -->
+      <!--
+      <section class="vendor-form__section">
+        <h3 class="vendor-form__section-title">{{ 'VENDORS.FORM.REGISTRY_DETAILS' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="commercialRegistryNumber"
+              [label]="'VENDORS.FORM.COMMERCIAL_REGISTRY_NUMBER' | translate"
+              [placeholder]="'VENDORS.FORM.COMMERCIAL_REGISTRY_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="vatNumber"
+              [label]="'VENDORS.FORM.VAT_NUMBER' | translate"
+              [placeholder]="'VENDORS.FORM.VAT_NUMBER_PLACEHOLDER' | translate"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="vendor-form__section">
+        <h3 class="vendor-form__section-title">{{ 'VENDORS.FORM.CONTACT_INFORMATION' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-xl-3 col-md-6">
+            <app-phone-input
+              formControlName="primaryPersonName"
+              [label]="'VENDORS.FORM.PRIMARY_PERSON_NUMBER' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="designation"
+              [label]="'VENDORS.FORM.DESIGNATION' | translate"
+              [placeholder]="'VENDORS.FORM.DESIGNATION_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="email"
+              type="email"
+              [label]="'VENDORS.FORM.EMAIL' | translate"
+              [placeholder]="'VENDORS.FORM.EMAIL_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-phone-input
+              formControlName="phoneNumber"
+              [label]="'VENDORS.FORM.PHONE_NUMBER' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-select-input
+              formControlName="country"
+              [label]="'VENDORS.FORM.COUNTRY_OF_RESIDENCE' | translate"
+              [options]="countryOptions"
+              [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+              [customStyle]="true"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="city"
+              [label]="'VENDORS.FORM.CITY' | translate"
+              [placeholder]="'VENDORS.FORM.CITY_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-12">
+            <app-input-text
+              formControlName="officeAddress"
+              [label]="'VENDORS.FORM.OFFICE_ADDRESS' | translate"
+              [placeholder]="'VENDORS.FORM.OFFICE_ADDRESS_PLACEHOLDER' | translate"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="vendor-form__section">
+        <h3 class="vendor-form__section-title">{{ 'VENDORS.FORM.INTEGRATION_DETAILS' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="apiKey"
+              [label]="'VENDORS.FORM.API_KEY' | translate"
+              [placeholder]="'VENDORS.FORM.API_KEY_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="apiSecret"
+              [label]="'VENDORS.FORM.API_SECRET' | translate"
+              [placeholder]="'VENDORS.FORM.API_SECRET_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="endpointUrl"
+              [label]="'VENDORS.FORM.ENDPOINT_URL' | translate"
+              [placeholder]="'VENDORS.FORM.ENDPOINT_URL_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="technicalDocumentationLink"
+              [label]="'VENDORS.FORM.TECHNICAL_DOCS_LINK' | translate"
+              [placeholder]="'VENDORS.FORM.TECHNICAL_DOCS_PLACEHOLDER' | translate"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="vendor-form__section vendor-form__section--last">
+        <h3 class="vendor-form__section-title">{{ 'VENDORS.FORM.BILLING_INFORMATION' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-xl-4 col-md-6">
+            <app-input-text
+              formControlName="bankName"
+              [label]="'VENDORS.FORM.BANK_NAME' | translate"
+              [placeholder]="'VENDORS.FORM.BANK_NAME_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-input-text
+              formControlName="swiftBicCode"
+              [label]="'VENDORS.FORM.SWIFT_BIC' | translate"
+              [placeholder]="'VENDORS.FORM.SWIFT_BIC_PLACEHOLDER' | translate"
+            />
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <app-select-input
+              formControlName="currency"
+              [label]="'VENDORS.FORM.CURRENCY' | translate"
+              [options]="currencyOptions"
+              [placeholder]="'VENDORS.FORM.CURRENCY_PLACEHOLDER' | translate"
+              [customStyle]="true"
+            />
+          </div>
+        </div>
+      </section>
+      -->
+
+    </div>
+  </form>
+}

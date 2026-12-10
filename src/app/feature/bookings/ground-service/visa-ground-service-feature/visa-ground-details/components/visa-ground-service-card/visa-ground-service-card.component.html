@@ -1,0 +1,45 @@
+<section class="mb-3">
+  <div class="card rounded-4 bg-theme-card border-0 mt-3">
+    <div class="card-body p-0">
+      <div class="visa-card-container">
+        <h3 class="section-header">{{ title() | translate }}</h3>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="visa-flag-wrap">
+            <img
+              [src]="visaData().flagImagePath"
+              [alt]="visaData().country"
+              class="visa-flag-icon"
+            />
+          </div>
+          <div class="flex-grow-1">
+            <h4 class="visa-type-heading mb-3">
+              <span class="visa-type-label">{{ visaData().visaType }}</span>
+              <span class="visa-type-separator">|</span>
+              <span class="visa-type-country">{{ visaData().country }}</span>
+            </h4>
+            <!-- Date range like image: Sun, 30 Jul 2025 To Mon, 31 Aug 2025 with calendar icons -->
+            <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+              <div class="d-flex align-items-center gap-1">
+                <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
+                <span class="theme-text-main small">{{ visaData().startDate }}</span>
+              </div>
+              <span class="text-theme small">{{ 'TO' | translate }}</span>
+              <div class="d-flex align-items-center gap-1">
+                <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
+                <span class="theme-text-main small">{{ visaData().endDate }}</span>
+              </div>
+            </div>
+
+          </div>
+          @if (cancellationRequest()) {
+            @if (visaData().price != null) {
+            <span class="visa-price text-theme fw-medium">SAR {{ visaData().price }}</span>
+          }
+          }
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.form-header {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.create-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-content {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-head {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+hr{
+  border: 1px solid var(--secondary-border-color);
+}
+
+.select-component {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}

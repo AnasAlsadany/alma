@@ -1,0 +1,103 @@
+@for (segment of flightSegments(); track segment.id || $index; let isFirst = $first) {
+  <div class="container head text-small" >
+
+    <div class="card-body ">
+      <div class="d-flex   gap-4">
+
+          <img src="./assets/FakeImage/Logo_of_Saudia 1.png" [alt]="getAirlineName(segment)" width="46" height="46">
+        <div>
+          <h5 class="mb-0 theme-text-secondary">{{ getAirlineName(segment) }}</h5>
+          <div class="d-flex align-items-center     mb-2 ">
+            <div
+              class="d-flex align-items-center gap-2 mt-2 fs-6 theme-text-secondary">
+              @if (getRoute(segment); as routeData) {
+                <div class="d-flex align-items-center
+                gap-2">
+                  <span>{{ routeData.from.city }}</span>
+                  <span>({{ routeData.from.code }})</span>
+                </div>
+                <i
+                  class="fa-solid fa-arrow-right-long theme-text-primary  flip-rtl"></i>
+                <div class="d-flex align-items-center
+                gap-2">
+                  <span>{{ routeData.to.city }}</span>
+                  <span>({{ routeData.to.code }})</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+    <span class="m-0 border-text w-100">  <hr class="m-0" /></span>
+    <div class="card-body ">
+      <div class="mb-4 mt-3">
+        <h6 class="mb-2 theme-text-secondary">{{
+          'FLIGHT_BOOKING.CANCELLATION_FEE_PER_PASSENGER' | translate }}</h6>
+        <p class="theme-text-main mb-3">
+          {{ 'FLIGHT_BOOKING.CANCELLATION_FEE_NOTE' | translate }} </p>
+
+        @if (getCancellationTableRows(segment).length > 0) {
+          <div class="table-responsive border theme-bg-main rounded-3">
+            <table class="table table-color mb-0 theme-bg-main text-sm">
+
+              <colgroup>
+                <col style="width: 40%">
+                <col style="width: 60%">
+              </colgroup>
+
+              <thead class="theme-bg-main">
+                <tr class="theme-bg-main">
+                  <th scope="col" class="p-3">
+                    {{ 'FLIGHT_BOOKING.REQUEST_TIME' | translate }}
+                  </th>
+                  <th scope="col" class="p-3">
+                    {{ 'FLIGHT_BOOKING.ADULT_TICKETS' | translate }}
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (row of getCancellationTableRows(segment); track $index) {
+                  <tr>
+                    <td class="p-4 border-0">
+                      @if (row.time.includes('\n')) {
+                        <div>
+                          <div>{{ row.time.split('\n')[1] }}</div>
+                        </div>
+                      } @else {
+                        {{ row.time }}
+                      }
+                    </td>
+                    <td class="p-4 border-0"
+                        [class.text-danger]="!row.isRefundable"
+                        [class.text-success]="row.isRefundable">
+                      {{ row.policy }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="alert alert-info">
+            <p class="mb-0">{{ 'FLIGHT_BOOKING.CANCELLATION_POLICY_NOT_AVAILABLE' | translate }}</p>
+          </div>
+        }
+
+      </div>
+
+    </div>
+  </div>
+} @empty {
+  <div class="container head text-small">
+    <div class="card-body">
+      <div class="alert alert-info">
+        <p class="mb-0">{{ 'FLIGHT_BOOKING.CANCELLATION_POLICY_NOT_AVAILABLE' | translate }}</p>
+      </div>
+    </div>
+  </div>
+}

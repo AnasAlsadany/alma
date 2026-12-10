@@ -1,0 +1,69 @@
+<div class="excursion-summary-card">
+  <div class="card-header">
+    <h3 class="card-title">{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="excursion-main">
+    <img [src]="image" [alt]="excursionName" class="excursion-image" />
+
+    <div class="excursion-info">
+      <h4 class="excursion-name">{{ excursionName }}</h4>
+      <div class="excursion-location">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="18"
+          fill="currentColor"
+          class="location-icon"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"
+          />
+          <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        </svg>
+        <span class="location-text">{{ location }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-details-row">
+    <div class="detail-col">
+      <span class="detail-label">{{ 'GROUND_SERVICE.EXCURSION_TYPE' | translate }}</span>
+      <span class="detail-value">{{ excursionType }}</span>
+    </div>
+    <div class="detail-col">
+      <span class="detail-label">{{ 'GROUND_SERVICE.START_DATE' | translate }}</span>
+      <span class="detail-value">{{ startDate }}</span>
+    </div>
+    <div class="detail-col">
+      <span class="detail-label">{{ 'GROUND_SERVICE.DURATION' | translate }}</span>
+      <span class="detail-value">{{ duration }}</span>
+    </div>
+    <div class="detail-col detail-col-policy">
+      <div class="policy-row">
+        <span class="policy-dot"></span>
+        <span class="policy-text">{{ policy }}</span>
+      </div>
+      <div class="policy-row policy-status-row">
+        <svg
+          class="policy-check"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M13.3334 4L6.00002 11.3333L2.66669 8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="policy-status-text">{{ policyStatus }}</span>
+      </div>
+    </div>
+  </div>
+</div>

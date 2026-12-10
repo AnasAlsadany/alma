@@ -1,0 +1,81 @@
+<app-dialog
+  [open]="open()"
+  width="520px"
+  (close)="onClose()">
+  <div class="exception-dialog-body">
+    <h3 class="exception-dialog-title">{{ titleKey() | translate }}</h3>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="exception-field">
+        <app-select-input
+          formControlName="country"
+          [label]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.COUNTRY' | translate"
+          [required]="true"
+          [options]="countryOptions()"
+          [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.ENTER_AIRPORT_CITY_COUNTRY' | translate"
+          [customStyle]="true"
+          class="exception-select"
+          (valueChange)="onCountryChange()"
+        />
+      </div>
+
+      <div class="exception-field">
+        @if (isHotelCatalogMode()) {
+          <app-select-input
+            formControlName="city"
+            [label]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.CITY' | translate"
+            [required]="true"
+            [options]="cityOptions()"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.ENTER_CITY' | translate"
+            [customStyle]="true"
+            class="exception-select"
+          />
+        } @else {
+          <app-input-text
+            formControlName="city"
+            [label]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.CITY' | translate"
+            [required]="true"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.ENTER_CITY' | translate"
+            class="exception-input"
+          />
+        }
+      </div>
+
+      <div class="exception-field">
+        <label class="exception-label">{{ budgetLabelKey() | translate }}</label>
+        <div class="input-unit-group input-unit-group-full">
+          <input
+            type="number"
+            class="input-field input-field-flex"
+            formControlName="budget"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.HOTEL.ENTER_AMOUNT' | translate"
+          />
+          <span class="unit-badge">SAR</span>
+        </div>
+      </div>
+
+      <div class="exception-actions">
+        <app-custom-btn
+          type="button"
+          [text]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CANCEL' | translate"
+          variant="secondary"
+          padding="12px 24px"
+          fontSize="12px"
+          fontWeight="600"
+          customClass="btn-cancel"
+          (buttonClick)="onClose()"
+        />
+        <app-custom-btn
+          type="submit"
+          [text]="submitBtnKey() | translate"
+          variant="primary"
+          padding="12px 24px"
+          fontSize="12px"
+          fontWeight="600"
+          customClass="btn-save"
+          [disabled]="form.invalid"
+        />
+      </div>
+    </form>
+  </div>
+</app-dialog>

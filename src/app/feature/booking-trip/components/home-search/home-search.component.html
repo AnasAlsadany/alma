@@ -1,0 +1,60 @@
+<div class="search-section home-search" [formGroup]="homeSearchForm">
+  <div class="booking-type">
+    <h5>{{ "HOME_SEARCH.BOOKING_FOR" | translate }}</h5>
+
+    <!-- Corporate admin: Business, LTA, Guest (no Personal, no Direct) -->
+    <app-radio-input
+      *appShowIf="{ roles: ['corporate'] }"
+      formControlName="bookingType"
+      [options]="bookingOptionsCorporate"
+      name="bookingTypeCorporate"
+      direction="horizontal"
+    ></app-radio-input>
+
+    <!-- Staff: Business, Personal, LTA, Guest (hide Direct) -->
+    <app-radio-input
+      *appShowIf="{ roles: ['staff'] }"
+      formControlName="bookingType"
+      [options]="bookingOptionsStaff"
+      name="bookingTypeStaff"
+      direction="horizontal"
+    ></app-radio-input>
+
+    <!-- Alma: Business, Direct, Guest (hide Personal, LTA) -->
+    <app-radio-input
+      *appShowIf="{ roles: ['alma'] }"
+      formControlName="bookingType"
+      [options]="bookingOptionsAlma"
+      name="bookingType"
+      direction="horizontal"
+    ></app-radio-input>
+
+    <div
+      *appShowIf="{ roles: ['alma'] }"
+      class="booking-on-behalf"
+    >
+      <app-select-input
+        formControlName="corporateId"
+        [options]="corporateOptions()"
+        [placeholder]="'SELECT_CORPORATE' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        [customStyle]="true"
+      />
+    </div>
+  </div>
+
+  <div class="service-tabs">
+    @for (tab of visibleTabs(); track tab.name) {
+      <button
+        type="button"
+        class="tab"
+        [class.active]="isActiveTab(tab.name)"
+        (click)="navigateToTab(tab.name)"
+      >
+        <img class="tab-icon" [src]="tab.icon" [alt]="tab.name" />
+        <span class="tab-label">{{ tab.name | translate }}</span>
+      </button>
+    }
+  </div>
+</div>

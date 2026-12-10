@@ -1,0 +1,57 @@
+<section>
+  <app-page-head
+    [title]="'CUSTOMER_SUPPORT' | translate"
+    [description]="'CUSTOMER_SUPPORT_DESCRIPTION' | translate"
+  ></app-page-head>
+  <div class="customer-support-container">
+    <div class="general-information">
+      <div class="head">
+        <h2>{{ "GENERAL_INFORMATION" | translate }}</h2>
+      </div>
+      <div class="description">
+        <div class="row-separator">
+          <div class="label">{{ "TMC_NAME" | translate }}</div>
+          <div class="value">{{ generalInformation().tmcName }}</div>
+        </div>
+        <div class="row-separator">
+          <div class="label">{{ "TMC_ADDRESS" | translate }}</div>
+          <div class="value">{{ generalInformation().tmcAddress }}</div>
+        </div>
+        <div class="row-separator">
+          <div class="label">{{ "EMAIL_ID" | translate }}</div>
+          <div class="value">{{ generalInformation().email }}</div>
+        </div>
+        @for (person of generalInformation().contactPersons; track $index; let i = $index) {
+          <div class="row-separator">
+            <div class="label">
+              {{ (i === 0 ? 'CONTACT_PERSON_1' : i === 1 ? 'CONTACT_PERSON_2' : 'CONTACT_PERSON') | translate }}
+              @if (i > 1) {
+                {{ i + 1 }}
+              }
+            </div>
+            <div class="value">{{ person }}</div>
+          </div>
+        }
+        <div class="row-separator">
+          <div class="label">{{ "WORKING_DAYS_TIMING" | translate }}</div>
+          <div class="value">{{ generalInformation().workingDays }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="escalation">
+      <div class="head">
+        <h2>{{ "ESCALATION" | translate }}</h2>
+      </div>
+      <div class="description">
+        <div class="row-separator">
+          <div class="label">{{ "EMAIL_ID" | translate }}</div>
+          <div class="value">{{ escalation().email }}</div>
+        </div>
+        <div class="row-separator">
+          <div class="label">{{ "PHONE_NUMBER" | translate }}</div>
+          <div class="value">{{ escalation().phoneNumber || escalation().mobileNumber }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

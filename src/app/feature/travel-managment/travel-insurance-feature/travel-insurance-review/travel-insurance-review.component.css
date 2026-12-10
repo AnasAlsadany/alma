@@ -1,0 +1,70 @@
+
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block-end: 16px !important;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 1rem;
+}
+
+.booking-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--main-bg);
+  border-radius: 8px;
+}
+
+.note-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.note-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.note-bold {
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.note-link {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.note-link:hover {
+  opacity: 0.8;
+}
+
+.no-data {
+  padding: 2rem;
+  text-align: center;
+  color: var(--main-text);
+}
+
+:host ::ng-deep .reject-btn {
+  display: none !important;
+}
+
+
+:host ::ng-deep .section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 !important;
+  margin-block-end: 12px !important;
+}

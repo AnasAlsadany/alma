@@ -1,0 +1,47 @@
+
+.wallet-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, #00B652 10%, white);
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #00B652 30%, transparent);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.wallet-button.is-locked {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.wallet-button:hover {
+  background: color-mix(in srgb, #00B652 15%, rgb(193, 191, 191));
+  border-color: color-mix(in srgb, #00B652 40%, transparent);
+}
+
+.wallet-icon {
+  font-size: 18px;
+  color: var(--user-theme-color);
+}
+
+.wallet-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-label {
+  font-size: 11px;
+  color: #262626 ;
+  line-height: 11.2px;
+  font-weight: 400;
+}
+
+.wallet-amount {
+  font-size: 12px;
+  line-height: 14px;
+  color: #00B69B;
+  font-weight: 600;
+}

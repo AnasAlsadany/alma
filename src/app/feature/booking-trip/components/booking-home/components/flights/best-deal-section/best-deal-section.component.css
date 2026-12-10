@@ -1,0 +1,33 @@
+.deal-card {
+  transition: all .3s ease;
+  cursor: pointer;
+}
+
+.deal-card:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+.text-mini {
+  font-size: 10px;
+}
+
+.arrow-move {
+  transition: transform .3s ease;
+}
+
+.deal-card:hover .arrow-move {
+  transform: translateX(4px);
+}
+
+.theme-main-text{
+    color: var(--main-text);
+}
+
+.theme-secondary-text{
+    color: var(--secoundary-text);
+}
+
+.theme-main-bg{
+    background-color: var(--user-theme-color);
+}

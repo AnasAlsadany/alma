@@ -1,0 +1,30 @@
+<div class="role-page-page">
+<div class="header">
+  <app-page-head
+    [title]="'Add Role' | translate"
+    [description]="
+      'Create_roles_and_assign_permissions_to_them_accordingly.' | translate
+    "
+  ></app-page-head>
+
+  <div class="actions">
+    <app-custom-btn
+      [text]="'Cancel' | translate"
+      [variant]="'secondary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="onBack()"
+    ></app-custom-btn>
+    <app-custom-btn
+      [text]="'Save' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="roleAdd.onSubmit()"
+    ></app-custom-btn>
+  </div>
+</div>
+
+<div class="role-container">
+  <app-role-add #roleAdd ></app-role-add>
+  </div>
+
+</div>

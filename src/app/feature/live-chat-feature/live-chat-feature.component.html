@@ -1,0 +1,17 @@
+<section>
+  <app-page-head [title]="'CHAT' | translate"></app-page-head>
+
+  <div class="chat-type">
+    @for (tab of tabs(); track tab.key) {
+      <button
+        class="chat-type-btn"
+        [class.active]="activeTabKey() === tab.key"
+        (click)="selectTab(tab)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <app-chat-panel />
+</section>

@@ -1,0 +1,347 @@
+.cancel-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.stepper-container {
+  margin-bottom: 16px;
+  width: 70%;
+}
+
+
+/* Step content */
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  width: 100%;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0 0 8px;
+}
+
+.select-all-row {
+  padding: 4px 0;
+}
+
+/* Service cards */
+.service-card {
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 6px;
+
+}
+
+.service-card-header {
+  margin-bottom: 12px;
+}
+
+/* Warning banner */
+.warning-banner {
+  margin-top: 4px;
+  padding: 8px 16px;
+  background: #FDCBC8;
+  border-radius: 8px;
+  color: var(--user-theme-color);
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 16px;
+
+}
+
+/* Cab card */
+.cab-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cab-image {
+  width: 64px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cab-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cab-vehicle-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 4px;
+}
+
+.cab-route {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin-bottom: 4px;
+}
+
+.cab-route .route-arrow {
+  color: var(--third-bg);
+  font-weight: 600;
+  margin: 0 6px;
+}
+
+.cab-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cab-meta .cab-date,
+.cab-meta .cab-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--secoundary-text);
+}
+
+
+
+.cab-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Status badges (shared between flight/cab) */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--secoundary-text);
+}
+
+.status-dot {
+  font-size: 6px;
+  flex-shrink: 0;
+}
+
+.status-badge.non-refundable .status-dot {
+  color: var(--third-bg);
+}
+
+.status-badge.non-refundable {
+  color: var(--third-bg);
+}
+
+.status-badge.refundable .status-dot {
+  color: var(--secoundary-text);
+}
+
+.status-badge.in-policy {
+  color: #00b652;
+}
+
+.status-badge.in-policy i {
+  color: #00b652;
+  font-size: 12px;
+}
+
+/* Hotel card inside drawer */
+.hotel-card-in-drawer {
+  margin-top: -8px;
+}
+::ng-deep .flight-meta{
+  display: none !important;
+}
+
+::ng-deep .hotel-card-in-drawer .booking-card-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+::ng-deep .hotel-card-in-drawer .card {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+::ng-deep .hotel-card-in-drawer section.mb-3 {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .hotel-card-in-drawer .card.mt-3 {
+  margin-top: 0 !important;
+}
+
+::ng-deep .hotel-card-in-drawer .section-header {
+  display: none !important;
+}
+
+/* Step 2: Refund Sector */
+.refund-sector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.edit-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.refund-service-card {
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.refund-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.refund-date-time {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--secoundary-text);
+}
+
+.meta-item i {
+  color: var(--main-text);
+  opacity: 0.85;
+  font-size: 13px;
+}
+
+.important-question {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin: 0 0 8px;
+}
+
+/* Charges card */
+.charges-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.charges-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.charges-title {
+  font-size: 16px;
+  font-weight:500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.charges-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  margin: 2px 0 0;
+}
+
+.charges-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--user-theme-color);
+  white-space: nowrap;
+}
+
+.refund-row {
+  margin-top: 16px;
+  padding-top: 8px;
+}
+
+.refund-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0 0 4px;
+}
+
+.refund-note {
+  font-size: 12px;
+  color: var(--user-theme-color);
+  margin: 0;
+  font-weight: 400;
+}
+
+.refund-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--user-theme-color);
+  white-space: nowrap;
+}
+
+/* Footer */
+.drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid var(--main-border);
+}
+
+/* Remove flight card border inside service card */
+::ng-deep .service-card .flight-card,
+::ng-deep .refund-service-card .flight-card {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .refund-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .cab-card-body {
+    flex-wrap: wrap;
+  }
+
+  .cab-status {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 12px;
+  }
+}

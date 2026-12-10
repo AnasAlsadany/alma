@@ -1,0 +1,97 @@
+::ng-deep .line-details-card-header h3{
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text) !important;
+  margin: 0 !important;
+
+}
+::ng-deep .line-details-card-body {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--secoundary-text) !important;
+}
+
+
+::ng-deep .section-header h3 {
+
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text) !important;
+  margin-block: 16px !important;
+}
+
+
+
+/* Booking API Error Banner */
+.booking-error-banner {
+  padding: 14px 16px;
+  background-color: #fff5f5;
+  border: 1px solid #f5c2c7;
+  border-radius: 8px;
+  color: #842029;
+}
+
+.booking-error-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.booking-error-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #dc3545;
+}
+
+.booking-error-message {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.booking-error-list {
+  margin: 8px 0 0 28px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Booking Note Styling */
+.booking-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--main-bg);
+  border-radius: 8px;
+}
+
+.note-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.note-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.note-bold {
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.note-link {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.note-link:hover {
+  opacity: 0.8;
+}

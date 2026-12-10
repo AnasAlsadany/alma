@@ -1,0 +1,34 @@
+<div class="plan-card">
+  <div class="plan-card-body">
+    <div class="plan-card-row">
+      <div class="plan-card-left">
+        <div class="plan-card-radio-wrap">
+          <input
+            class="plan-card-radio"
+            type="radio"
+            name="evisaPlan"
+            [value]="plan().id"
+            [checked]="isChecked()"
+            [id]="'plan-' + plan().id"
+            (change)="onSelect()"
+          />
+          <label class="plan-card-title" [for]="'plan-' + plan().id">
+            {{ plan().name }}
+          </label>
+        </div>
+        <p class="plan-card-date">
+          {{ (plan().useApplyNowLabel ? 'VISAS_BOOKING.APPLY_NOW_GET_VISA_BY' : 'VISAS_BOOKING.GET_VISA_BY') | translate }}
+          <span class="plan-card-date-highlight">{{ plan().applyDate }}</span>
+        </p>
+      </div>
+      <div class="plan-card-price">SAR {{ plan().price }}</div>
+    </div>
+    <div class="plan-card-divider"></div>
+    <h6 class="plan-card-details-heading">{{ 'VISAS_BOOKING.DETAILS' | translate }}:</h6>
+    <ol class="plan-card-details-list">
+      @for (detail of detailItems(); track $index) {
+        <li>{{ detail }}</li>
+      }
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="left-sidebar">
+
+    <div class="profile-picture-section">
+        <div class="profile-picture-container">
+            <img [src]="profileImageUrl" [alt]="userProfile?.user?.name" class="profile-picture"
+                (error)="onImageError($event)" />
+            <button class="edit-picture-btn" (click)="fileInput.click()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                <input #fileInput type="file" accept="image/*" (change)="onLogoSelected($event)"
+                    style="display: none" />
+            </button>
+        </div>
+    </div>
+
+
+    <div class="profile-completion">
+        <h3 class="completion-title">
+            {{ "COMPLETE_YOUR_PROFILE" | translate }}
+        </h3>
+        <div class="d-flex flex-column">
+            <span class="completion-text">{{ completionPercentage }}%
+                {{ "COMPLETED" | translate }}
+            </span>
+
+            <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="completionPercentage"></div>
+            </div>
+        </div>
+    </div>
+    <div class="profile-completion corporate-background"
+        [style.background-image]="'url(' + (userProfile?.user?.parent?.profile_image_url || '') + ')'">
+        <h3 class="completion-title">
+            {{
+            userProfile?.user?.parent?.name
+            }}
+        </h3>
+
+    </div>
+
+    <div class="security-section">
+        <h3 class="security-title">
+            <i class="fa-solid fa-shield-halved"></i>
+            {{ "SECURITY" | translate }}
+        </h3>
+        <div class="security-item">
+            <div class="security-info">
+                <span class="security-label">{{ "TWO_FACTOR_AUTH" | translate }}</span>
+                <span class="security-status" [class.enabled]="totpEnabled" [class.disabled]="!totpEnabled">
+                    {{ totpEnabled ? ('ENABLED' | translate) : ('DISABLED' | translate) }}
+                </span>
+            </div>
+            <button routerLink="/staff/totp-management" class="security-btn" [class.btn-primary]="!totpEnabled"
+                [class.btn-outline]="totpEnabled">
+                {{ totpEnabled ? ('MANAGE' | translate) : ('ENABLE' | translate) }}
+            </button>
+        </div>
+    </div>
+
+
+    <button class="logout-btn" (click)="logout.emit()">
+        <i class="fa-solid fa-power-off"></i>
+        {{ "LOGOUT" | translate }}
+    </button>
+</div>

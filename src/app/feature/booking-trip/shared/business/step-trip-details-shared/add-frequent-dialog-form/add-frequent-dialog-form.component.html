@@ -1,0 +1,54 @@
+<div class>
+  <h5 class="mb-3 text-mid head-theme">{{ 'FLIGHT_BOOKING.ADD_FREQUENT_FLYER' |
+    translate }}</h5>
+
+  <p class="theme-text-main mb-4 small-text">
+    {{ 'FLIGHT_BOOKING.ADD_FREQUENT_FLYER_DESC' | translate }}
+  </p>
+
+  <form [formGroup]="frequentFlyerForm" (ngSubmit)="onSaveFrequentFlyer()">
+    <div class="mb-4  d-flex flex-column gap-2">
+
+      <!-- Airline Select -->
+      <app-select-input
+        [label]="'FREQUENT_FLYER_AIRLINES' | translate"
+        [placeholder]="'SELECT_AIRLINE' | translate"
+        [options]="airlineOptions()"
+        [errorMessage]="'FIELD_REQUIRED' | translate"
+        [showError]="frequentFlyerForm.get('airline')?.invalid && frequentFlyerForm.get('airline')?.touched || false"
+        formControlName="airline"
+        [searchable]="true"
+        [required]="true"
+       ></app-select-input>
+
+      <!-- Flyer Number Input -->
+      <app-input-text
+        [label]="'FREQUENT_FLYER_NUMBER' | translate"
+        [placeholder]="'FLIGHT_BOOKING.ENTER_FREQUENT_FLYER_NUMBER' | translate"
+        [errorMessage]="'FIELD_REQUIRED' | translate"
+        [required]="true"
+        [showError]="frequentFlyerForm.get('flyerNumber')?.invalid && frequentFlyerForm.get('flyerNumber')?.touched || false"
+        formControlName="flyerNumber"></app-input-text>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-center">
+      <div class="flex-fill">
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.CANCEL' | translate"
+          [variant]="'secondary'"
+          [customClass]="'w-100'"
+          (buttonClick)="onCancel()"
+          type="button"></app-custom-btn>
+      </div>
+
+      <div class="flex-fill">
+        <app-custom-btn
+          [text]="'FLIGHT_BOOKING.SAVE' | translate"
+          [variant]="'primary'"
+          [customClass]="'w-100'"
+          (buttonClick)="onSaveFrequentFlyer()"
+          [disabled]="frequentFlyerForm.invalid"></app-custom-btn>
+      </div>
+    </div>
+  </form>
+</div>

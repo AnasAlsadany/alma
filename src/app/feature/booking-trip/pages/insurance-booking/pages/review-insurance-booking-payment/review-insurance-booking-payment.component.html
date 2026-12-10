@@ -1,0 +1,96 @@
+<div class="hotel-booking-details-container">
+  <div class="row">
+    <div class="col-lg-9">
+      <section class="mt-3">
+        <app-booking-page-head
+          [title]="'HOTEL_BOOKING.REVIEW_YOUR_BOOKINGS' | translate"
+          [bookingDetails]="bookingDetails()"
+          [tripName]="insuranceCardData().name"
+          [status]="''"
+        ></app-booking-page-head>
+      </section>
+
+      <app-booking-summary-card
+        [hotelData]="insuranceCardData()"
+        [title]="'INSURANCE_DETAILS.INSURANCE_SUMMARY'"
+        [type]="'insurance'"
+        (editClick)="onBookingSummaryEditClick()"
+      ></app-booking-summary-card>
+
+      <section class="mb-3">
+        <app-line-details-card
+          [titleKey]="'HOTEL_BOOKING.TRAVELER_DETAILS' | translate"
+          [lineDetails]="travelerNames()"
+        ></app-line-details-card>
+      </section>
+
+      <section class="mb-3">
+        <app-company-billing-details-form
+          [prefill]="billingPrefill()"
+          (submitEvent)="onBook()"
+        ></app-company-billing-details-form>
+      </section>
+
+      @if (canShowPaymentOptions()) {
+        <section class="mb-3">
+          <app-payment-options-card
+            [useCorporateWallet]="useCorporateWallet()"
+            (corporateWalletChange)="useCorporateWallet.set($event)">
+          </app-payment-options-card>
+        </section>
+      }
+
+      <div class="booking-note">
+        <p class="note-label mb-2">{{ 'NOTE' | translate }}:</p>
+        <p class="note-text">
+          {{ 'COMPLETE_BOOKINGS_NOTE' | translate }}
+          <span class="note-bold">"{{ 'CONFIRM_PAY' | translate }}"</span>
+          {{ 'AND' | translate }}
+          <a href="#" class="note-link">{{ 'FARE_RULES' | translate }}</a>,
+          <a href="#" class="note-link">{{ 'PRIVACY_POLICY' | translate }}</a>,
+          <a href="#" class="note-link">{{ 'USER_AGREEMENT' | translate }}</a>,
+          {{ 'AND' | translate }}
+          <a href="#" class="note-link">{{ 'TERMS_OF_SERVICE' | translate }}</a>
+          {{ 'OF_ALMA_TRAVELS' | translate }}
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="sticky-top" style="top: 30px; z-index: 0;">
+        <app-fare-summary
+          [titleKey]="'INSURANCE'"
+          [baseFare]="fareSummary().baseFare"
+          [baseFareTranslateParams]="fareSummary().baseFareTranslateParams"
+          [otherServices]="fareSummary().otherServices"
+          [discounts]="fareSummary().discounts"
+          [totalCost]="fareSummary().totalCost"
+          [currency]="fareSummary().currency"
+          [bookingType]="'insurance'"
+          [currentStep]="4"
+          [requiresApproval]="requiresApproval()"
+          [isLoading]="isBooking()"
+          (action)="onFareAction($event)"
+        ></app-fare-summary>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-booking-success-modal
+  [open]="bookingService.isOpen()"
+  [title]="bookingService.modalTitle()"
+  [icon]="bookingService.modalIcon()"
+  [subtitle]="bookingService.modalSubtitle()"
+  [description]="bookingService.modalDescription()"
+  (close)="onSuccessModalClose()"
+></app-booking-success-modal>
+
+<app-booking-success-modal
+  [open]="bookingService.isApprovalDialogOpen()"
+  [title]="bookingService.approvalModalTitle()"
+  [icon]="bookingService.approvalModalIcon()"
+  [subtitle]="bookingService.approvalModalSubtitle()"
+  [description]="bookingService.approvalModalDescription()"
+  (close)="bookingService.closeApprovalModal()"
+></app-booking-success-modal>

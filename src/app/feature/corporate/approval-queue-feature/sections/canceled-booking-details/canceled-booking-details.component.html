@@ -1,0 +1,182 @@
+@if (!loading && bookingDetails) {
+  <div class="booking-details-container">
+    <div class="page-header">
+      <app-page-head [title]="'BOOKING_DETAILS' | translate"></app-page-head>
+      <div class="page-description-container">
+        <div class="page-description">
+          <span>
+            {{ "TRIP_DATE" | translate }}:
+            {{ bookingDetails.trip_dates?.departure_date }}</span
+          >
+          <span>|</span>
+          <span> {{ "TRIP_ID" | translate }}: {{ bookingDetails.trip_id }}</span>
+          <span>|</span>
+          <span>
+            {{ "TRIP_TYPE" | translate }}: {{ bookingDetails.trip_type }}</span
+          >
+        </div>
+        <div class="page-trip-name">
+          <span>
+            {{ "TRIP_NAME" | translate }}: {{ bookingDetails.trip_name }}</span
+          >
+          @if (bookingDetails.status) {
+            <span
+              [class]="'status-badge ' + getStatusClass(bookingDetails.status)"
+              class="mx-2"
+            >
+              {{ bookingDetails.status | translate }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-details-content">
+      <div class="main-content">
+        @for (booking of getBookingsByType('flight'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="flight"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('car_rental'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="car_rental"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('hotel'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="hotel"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('train'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="train"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('cruise'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="cruise"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('insurance'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="insurance"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('visa'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="visa"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('esim'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="esim"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('excursion'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="excursion"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        @for (booking of getBookingsByType('package'); track booking) {
+          <app-service-booking-card
+            [booking]="booking"
+            serviceType="package"
+            [showCorporateTag]="false"
+          ></app-service-booking-card>
+        }
+
+        <app-traveler-details-card
+          [primaryTraveler]="bookingDetails?.traveler"
+          [otherTravelers]="bookingDetails?.travelers"
+          titleKey="TRAVELER_DETAILS"
+        ></app-traveler-details-card>
+
+        <app-booking-details-card
+          [requestedBy]="bookingDetails?.requestedBy"
+          [requestedOn]="bookingDetails?.requestedOn"
+          [approvedOn]="bookingDetails?.approvedOn"
+          [cancelledOn]="bookingDetails?.cancelledOn"
+          [cancellationReason]="bookingDetails?.cancellationReason"
+          [refundAmount]="bookingDetails?.refundAmount"
+          [paymentMethod]="bookingDetails?.paymentMethod"
+          [approvalBy]="bookingDetails?.approvalBy"
+          [currency]="bookingDetails?.currency"
+          [formatCurrency]="formatCurrency.bind(this)"
+          titleKey="BOOKING_DETAILS"
+        ></app-booking-details-card>
+
+        @if (bookingDetails.billingEntity || bookingDetails.costCenter || bookingDetails.traveler?.cost_center) {
+          <app-company-details-card
+            [billingEntity]="bookingDetails?.billingEntity"
+            [costCenter]="bookingDetails?.costCenter || bookingDetails?.traveler?.cost_center"
+            [reasonForTravel]="bookingDetails?.reasonForTravel"
+            [billToClient]="bookingDetails?.billToClient"
+            [travelRemark]="bookingDetails?.travelRemark"
+            titleKey="COMPANY_BILLING_DETAILS"
+          ></app-company-details-card>
+        }
+
+        @if (bookingDetails?.additionalTRNumber) {
+          <app-additional-info-details-card
+            [additionalTRNumber]="bookingDetails?.additionalTRNumber"
+            titleKey="ADDITIONAL_INFORMATION"
+          ></app-additional-info-details-card>
+        }
+      </div>
+
+      <div class="sidebar">
+        <app-fars-card-details
+          [bookings]="bookingDetails?.bookings || []"
+          [baseFare]="bookingDetails?.fareSummary?.baseFare"
+          [otherServices]="bookingDetails?.fareSummary?.otherServices || []"
+          [totalTaxes]="bookingDetails?.fareSummary?.taxesAndFees || getTotalTaxes()"
+          [platformFees]="bookingDetails?.fareSummary?.platformFees || 0"
+          [discounts]="bookingDetails?.fareSummary?.discounts"
+          [totalCost]="bookingDetails?.fareSummary?.total || bookingDetails?.total_cost || 0"
+          [currency]="bookingDetails?.fareSummary?.currency || bookingDetails?.currency || 'SAR'"
+          [status]="bookingDetails?.status"
+          [formatCurrency]="formatCurrency.bind(this)"
+          [getBookingTypeLabel]="getBookingTypeLabel.bind(this)"
+          [showActionButtons]="true"
+        ></app-fars-card-details>
+      </div>
+    </div>
+  </div>
+}
+
+@if (loading) {
+  <div class="loading-container">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>{{ "LOADING_BOOKING_DETAILS" | translate }}</p>
+    </div>
+  </div>
+}

@@ -1,0 +1,576 @@
+/* Same layout as ExcursionActivityContentComponent: two columns, left content, right sticky sidebar */
+.activity-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.activity-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-sidebar {
+  flex-shrink: 0;
+  width: 360px;
+  position: sticky;
+  top: 24px;
+  align-self: flex-start;
+}
+
+/* Header: same as activity (header-top, back-link, activity-title, rating-badge, btn-icon) */
+.back-link {
+  color: var(--user-theme-color);
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 20px !important;
+}
+
+.activity-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.movie-tag-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--muted-bg);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--main-text);
+  border: 1px solid var(--main-border);
+}
+
+.movie-certification {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--muted-bg);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--main-text);
+  border: 1px solid var(--main-border);
+}
+
+.movie-meta-item {
+  font-size: 14px;
+  color: var(--main-text);
+}
+.movie-meta-item span {
+  font-weight: 600;
+  color: var(--secoundary-text);
+  border-left : 1px solid var(--main-border);
+}
+
+.rating-badge {
+  background-color: #dcfce7;
+  color: #16a34a;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.star-badge {
+  font-size: 12px;
+}
+
+.review-count-text {
+  margin-left: 2px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--main-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon img {
+  width: 20px;
+  height: 20px;
+  filter: invert(1) brightness(0);
+}
+
+:host-context(.dark) .btn-icon img {
+  filter: brightness(1);
+}
+
+/* Poster + Trailer: row + col — poster 340×424px, trailer fills remaining column */
+.movie-visuals.row {
+  align-items: stretch;
+}
+
+.movie-poster-col {
+  flex: 0 0 auto;
+}
+
+.movie-poster-wrap {
+  width: 340px;
+  height: 424px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.movie-trailer-col {
+  min-width: 0;
+}
+
+.movie-trailer-wrap {
+  width: 100%;
+  height: 424px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+}
+
+.movie-trailer-video {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.movie-trailer-video iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+}
+
+.movie-trailer-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #000;
+  cursor: pointer;
+}
+
+.movie-trailer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-trailer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.movie-play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+  color: white;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  padding-left: 4px;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  pointer-events: none;
+}
+
+.movie-trailer-thumb:hover .movie-play-btn {
+  background: #b91c1c;
+}
+
+.movie-trailer-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Tabs */
+.nav-tabs-wrapper {
+  position: sticky;
+  top: 0;
+  background: var(--main-bg);
+  z-index: 100;
+  padding: 10px 0;
+}
+
+.tab-link {
+  font-size: 14px;
+  color: var(--main-text);
+  text-decoration: none;
+  padding-bottom: 8px;
+  font-weight: 400;
+  border-bottom: 2px solid transparent;
+}
+
+
+.tab-link.active {
+  color: var(--user-theme-color);
+  font-weight: 600;
+  border-bottom-color: var(--user-theme-color);
+}
+.tab-link:hover{
+  color: var(--secoundary-text);
+
+}
+
+/* Sections */
+.section {
+  margin-bottom: 20px;
+  scroll-margin-top: 100px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-block: 14px;
+
+  color: var(--secoundary-text);
+}
+
+/* About the movie */
+.about-card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  background: var(--main-bg);
+}
+
+.movie-about-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--main-text);
+  margin: 0 0 20px;
+  white-space: pre-line;
+}
+
+.movie-details-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.movie-detail-row {
+  font-size: 14px;
+}
+
+.movie-detail-label {
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-right: 6px;
+}
+
+.movie-detail-value {
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+/* Cast & Crew horizontal scroll */
+.movie-cast-crew-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 12px 0px;
+}
+
+.movie-cast-crew-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.movie-cast-crew-scroll::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.movie-person-card {
+  flex-shrink: 0;
+  width: 140px;
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+.movie-person-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 10px;
+  background: var(--muted-bg);
+}
+
+.movie-person-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-person-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-bottom: 1px;
+}
+
+.movie-person-as {
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.movie-person-role {
+  font-size: 12px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+/* Rating & Reviews (reuse dining-style) */
+.reviews-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--main-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.rating-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.score-box {
+  background: #16a34a;
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 12px;
+  min-width: 56px;
+  text-align: center;
+}
+
+.score-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.verdict {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.count {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.reviews-list .review-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.reviews-list .review-item:last-of-type {
+  border-bottom: none;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.separator {
+  color: #d6d6d6;
+  font-size: 14px;
+}
+
+.star-icon {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.star-icon.active {
+  color: #fbbf24;
+}
+
+.review-date {
+  font-size: 12px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.comment {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.view-more {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Sidebar booking card */
+.movie-booking-card {
+  background: var(--main-bg);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+.movie-booking-price {
+  font-size: 12px;
+  color: var(--main-text);
+  margin: 0 0 12px;
+}
+
+.movie-booking-price strong {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--secoundary-text);
+}
+
+.movie-booking-non-refundable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--user-theme-color);
+  margin: 0 0 20px;
+}
+
+.non-refundable-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+  flex-shrink: 0;
+}
+
+/* Shared app-custom-btn: full-width red CTA (matches previous .btn-book-ticket) */
+:host ::ng-deep .movie-sidebar-book-btn {
+  display: block;
+  width: 100%;
+}
+
+:host ::ng-deep .movie-sidebar-book-btn .custom-btn {
+  width: 100%;
+
+}
+
+
+
+.cancellation-policy-box {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.cancellation-policy-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #00B652;
+  margin: 0 0 8px;
+}
+
+.cancellation-policy-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #00B652;
+  margin: 0 0 8px;
+}
+
+.cancellation-policy-link {
+  font-size: 13px;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.cancellation-policy-link:hover {
+  color: #e86d6d;
+}
+
+/* Footer */
+.movie-footer {
+  text-align: right;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.movie-footer-text {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+@media (max-width: 1024px) {
+  .activity-layout {
+    flex-direction: column;
+  }
+
+  .activity-sidebar {
+    width: 100%;
+    position: static;
+  }
+}

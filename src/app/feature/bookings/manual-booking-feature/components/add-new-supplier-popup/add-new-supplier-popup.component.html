@@ -1,0 +1,89 @@
+<app-dialog
+  [open]="open()"
+  [width]="'528px'"
+  (close)="onClose()"
+>
+  <div class="add-supplier-popup-body">
+    <h3 class="add-supplier-popup-title">{{ 'ADD_NEW_SUPPLIER' | translate }}</h3>
+    <p class="add-supplier-popup-description">{{ 'ADD_SUPPLIER_DETAILS' | translate }}</p>
+
+    <form [formGroup]="form" class="add-supplier-form" (ngSubmit)="onSave()">
+      <div class="form-field">
+        <app-input-text
+          formControlName="supplierName"
+          [label]="'SUPPLIER_NAME' | translate"
+          [required]="true"
+          [placeholder]="'ENTER_SUPPLIER_NAME' | translate"
+          [showError]="isControlInvalid('supplierName')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+      <div class="form-field">
+        <app-input-text
+          formControlName="supplierCode"
+          [label]="'SUPPLIER_CODE_LABEL' | translate"
+          [required]="true"
+          [placeholder]="'ENTER_SUPPLIER_CODE' | translate"
+          [showError]="isControlInvalid('supplierCode')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+      <div class="form-field">
+        <app-phone-input
+          formControlName="phoneNumber"
+          [label]="'PHONE_NUMBER' | translate"
+          [required]="true"
+          [placeholder]="'000-000-0000'"
+          [showError]="isControlInvalid('phoneNumber')"
+          [errorMessage]="'REQUIRED' | translate"
+          [defaultCountry]="'+966'"
+        />
+      </div>
+      <div class="form-field">
+        <app-input-text
+          formControlName="email"
+          type="email"
+          [label]="'EMAIL_ADDRESS' | translate"
+          [required]="true"
+          [placeholder]="'ENTER_EMAIL' | translate"
+          [showError]="isControlInvalid('email')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+      <div class="form-field">
+        <app-input-text
+          formControlName="address"
+          [label]="'ADDRESS' | translate"
+          [required]="true"
+          [placeholder]="'ENTER_ADDRESS' | translate"
+          [showError]="isControlInvalid('address')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+
+         <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          [type]="'button'"
+          (buttonClick)="onCancel()"
+          [customClass]="'add-supplier-cancel-btn w-100'"
+        />
+      </div>
+
+        <div class="col-md-6">
+          <app-custom-btn
+          [text]="'SAVE' | translate"
+          [variant]="'primary'"
+          [type]="'submit'"
+          [disabled]="!canSave()"
+          (buttonClick)="onSave()"
+          [customClass]="'add-supplier-save-btn w-100'"
+        />
+        </div>
+      </div>
+    </form>
+  </div>
+</app-dialog>

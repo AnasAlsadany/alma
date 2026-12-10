@@ -1,0 +1,48 @@
+<div class="search-header" [formGroup]="searchForm">
+  <div class="search-field">
+    <app-select-input
+      [label]="'ESIM_BOOKING.PLAN_TYPE' | translate"
+      [options]="planTypeOptions()"
+      formControlName="planType"
+      [customStyle]="true"
+      placeholder="ESIM_BOOKING.SELECT_PLAN_TYPE">
+    </app-select-input>
+  </div>
+
+  <div class="search-field">
+    <app-select-input
+      [label]="'ESIM_BOOKING.LOCATION' | translate"
+      formControlName="searchCountry"
+      [options]="locationOptions()"
+      [placeholder]="locationPlaceholder()"
+      [searchable]="true"
+      [clearable]="false"
+      [customStyle]="true">
+    </app-select-input>
+  </div>
+
+  <div class="search-field">
+    <app-select-input
+      [label]="'ESIM_BOOKING.BOOKING_FOR' | translate"
+      formControlName="bookingFor"
+      [options]="bookingForOptions()"
+      [searchable]="true"
+      [clearable]="true"
+      [customStyle]="true"
+      [multiple]="true"
+      [compactSelectedDisplay]="true"
+      [checkboxOptions]="true"
+      placeholder="ESIM_BOOKING.SELECT_BOOKING_FOR">
+    </app-select-input>
+  </div>
+
+  <app-custom-btn
+    class="search-btn-host"
+    icon="fas fa-search"
+    [customClass]="'btn-search-icon'"
+    variant="primary"
+    padding="0"
+    borderRadius="6px"
+    (buttonClick)="onSearchClick()">
+  </app-custom-btn>
+</div>

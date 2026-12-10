@@ -1,0 +1,357 @@
+
+@if (isVisible) {
+<div class="employee-details-container">
+
+  @if (loading()) {
+  <div class="loading">
+    <p>{{ 'LOADING_EMPLOYEE_DETAILS' | translate }}</p>
+  </div>
+  }
+
+
+
+  @if (getCurrentEmployeeData() && !loading() && !error()) {
+  <div
+    class="details-container"
+  >
+
+    <div class="section-group">
+      <div class="sectio-row">
+        <div class="title">{{ 'BASIC_DETAILS' | translate }}</div>
+      </div>
+      <div class="section-row-details">
+        <div class="section-item">
+          <div class="section-item-label">{{ 'TITLE' | translate }}</div>
+          <div class="section-item-value">
+            {{ getTitleName(getCurrentEmployeeData()?.staff_profile?.title_id || getCurrentEmployeeData()?.title_id) || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'FIRST_NAME' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.first_name || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'MIDDLE_NAME' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.middle_name || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'LAST_NAME' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.last_name || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'GENDER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.gender || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'DATE_OF_BIRTH' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.date_of_birth) }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'MOBILE_NUMBER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.phone_number || "N/A" }}
+          </div>
+        </div>
+
+        <div class="section-item">
+          <div class="section-item-label">{{ 'WORK_EMAIL_ADDRESS' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.email || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'EMPLOYEE_CODE' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.employee_code || "N/A" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+
+    <div class="section-group">
+      <div class="sectio-row">
+        <div class="title">{{ 'IDENTITY_PROOF' | translate }}</div>
+      </div>
+      <div class="section-row-details">
+
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.NATIONALITY' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.nationality || 'N/A' }}
+          </div>
+        </div>
+
+
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.IDENTITY_NAME' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.identity_name || getFullName() }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.PASSPORT_NUMBER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.passport_number || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.PASSPORT_EXPIRY_DATE' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.passport_expiry_date) }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.PASSPORT_ISSUE_DATE' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.issue_date) }}
+          </div>
+        </div>
+
+
+        @if (getCurrentEmployeeData()?.national_name || getCurrentEmployeeData()?.national_number) {
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.NATIONAL_ID_NAME' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.national_name || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.NATIONAL_ID_NUMBER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.national_number || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.NATIONAL_ID_EXPIRY_DATE' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.national_expiry_date) }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.NATIONAL_ID_ISSUE_DATE' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.national_issue_date) }}
+          </div>
+        </div>
+        }
+
+
+        @if (getCurrentEmployeeData()?.iqama_name || getCurrentEmployeeData()?.iqama_number) {
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.IQAMA_NAME' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.iqama_name || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.IQAMA_NUMBER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.iqama_number || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.IQAMA_EXPIRY_DATE' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.iqama_expiry_date) }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'STAFF.IQAMA_ISSUE_DATE' | translate }}</div>
+          <div class="section-item-value">
+            {{ formatDate(getCurrentEmployeeData()?.iqama_issue_date) }}
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <hr />
+
+
+    <div class="section-group">
+      <div class="sectio-row">
+        <div class="title">{{ 'BILLING_DETAILS' | translate }}</div>
+      </div>
+      <div class="section-row-details">
+        <div class="section-item">
+          <div class="section-item-label">{{ 'BILLING_ENTITY' | translate }}</div>
+          <div class="section-item-value">
+            {{ getBillingEntityDisplay(getCurrentEmployeeData()) }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'COST_CENTER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCostCenterDisplay(getCurrentEmployeeData()?.cost_center) }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+
+    <div class="section-group">
+      <div class="sectio-row">
+        <div class="title">{{ 'POLICY' | translate }}</div>
+      </div>
+      <div class="section-row-details">
+        <div class="section-item">
+          <div class="section-item-label">{{ 'TRAVEL_POLICY' | translate }}</div>
+          <div class="section-item-value">
+            {{
+              getCurrentEmployeeData()?.travel_policies?.business?.name
+                || getCurrentEmployeeData()?.travel_policy
+                || "Default Travel Policy"
+            }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'CLASSIFICATION' | translate }}</div>
+          <div class="section-item-value">
+            {{ getClassificationDisplay() }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'ROLE' | translate }}</div>
+          <div class="section-item-value">
+            {{ getRoleName(getCurrentEmployeeData()?.staff_profile?.role_id || getCurrentEmployeeData()?.role_id) }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+
+    <div class="section-group">
+      <div class="sectio-row">
+        <div class="title">{{ 'APPROVER' | translate }}</div>
+      </div>
+      @if (getEmployeeApprovers().length === 0) {
+      <div class="section-row-details">
+        <div class="section-item">
+          <div class="section-item-value">N/A</div>
+        </div>
+      </div>
+      }
+
+      @if (getEmployeeApprovers().length > 0) {
+      <div class="approvers-details-list">
+        @for (approver of getEmployeeApprovers(); track approver.id ?? $index) {
+        <div
+          class="approver-detail-card"
+        >
+          <div class="approver-detail-level">
+            {{ getApproverLevelLabel(approver.level) | translate }}
+          </div>
+          <div class="approver-detail-name">{{ getApproverPersonName(approver) }}</div>
+          <div class="approver-detail-email">{{ approver.work_email || 'N/A' }}</div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+    <hr />
+
+
+    <div class="section-group">
+      <div class="sectio-row">
+        <div class="title">{{ 'PREFERENCES' | translate }}</div>
+      </div>
+      <div class="section-row-details">
+        <div class="section-item">
+          <div class="section-item-label">{{ 'SEAT_PREFERENCES' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.seat_preferences || "Free" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'MEAL_PREFERENCES' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.meal_preferences || "Breakfast" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'FREQUENT_FLYER_AIRLINES' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.frequent_flyer_airlines || "N/A" }}
+          </div>
+        </div>
+        <div class="section-item">
+          <div class="section-item-label">{{ 'FREQUENT_FLYER_NUMBER' | translate }}</div>
+          <div class="section-item-value">
+            {{ getCurrentEmployeeData()?.frequent_flyer_number || "N/A" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  }
+
+  <div class="details-container">
+
+    <div class="section-group ">
+      <div class="sectio-row">
+        <div class="title">{{ 'DEFAULT_TRAVEL_POLICY' | translate }}</div>
+      </div>
+      <div class="section-row-card column-1">
+        <div class="card-item">
+          <div class="card-details">
+            <div class="card-details-item">
+              <div class="card-item-label">{{ 'FLIGHTS' | translate }}</div>
+            </div>
+            <div class="card-details-icon">
+              <button>
+                <i class="fa fa-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-details">
+            <div class="card-details-item">
+              <div class="card-item-label">{{ 'HOTELS' | translate }}</div>
+
+            </div>
+            <div class="card-details-icon">
+              <button>
+                <i class="fa fa-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-item">
+          <div class="card-details">
+            <div class="card-details-item">
+              <div class="card-item-label">{{ 'CAB' | translate }}</div>
+
+            </div>
+            <div class="card-details-icon">
+              <button>
+                <i class="fa fa-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

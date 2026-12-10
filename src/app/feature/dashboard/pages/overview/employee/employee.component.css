@@ -1,0 +1,18 @@
+.employee-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.employee-container > div {
+  min-width: 0;
+  height: 100%;
+}
+
+@media (max-width: 992px) {
+  .employee-container {
+    grid-template-columns: 1fr;
+  }
+}

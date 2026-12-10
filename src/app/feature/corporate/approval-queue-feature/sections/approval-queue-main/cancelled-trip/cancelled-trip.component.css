@@ -1,0 +1,243 @@
+.cancelled-trip-container {
+  min-height: 100vh;
+}
+
+
+.trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.trip-card {
+  background: var(--forth-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  
+  transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px;
+}
+
+.trip-card:hover {
+  
+}
+
+.trip-detail-icon {
+  cursor: pointer;
+  color: var(--user-theme-color);
+  font-size: 18px;
+}
+
+.trip-detail-icon:hover {
+  opacity: 0.8;
+}
+
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trip-badge.cancelled-badge {
+  background: #FFEBEE;
+  color: #D32F2F;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-text {
+  text-transform: uppercase;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trip-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.right-side,
+.left-side {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.trip-image {
+  min-width: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  border-radius: 8px;
+}
+
+.trip-image i {
+  font-size: 24px;
+  color: var(--user-theme-color);
+}
+
+.trip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.top {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.trip-type {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.trip-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.left-side .trip-info {
+  align-items: flex-end;
+  gap: 0;
+}
+
+.requester {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+.requester-role {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+
+.trip-details {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.detail-row.cancellation-reason {
+  width: 100%;
+  background: #FFF3E0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid #F57C00;
+}
+
+.detail-row.refund-amount {
+  color: #388E3C;
+  font-weight: 500;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  text-transform: capitalize;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  word-break: break-word;
+}
+
+.detail-row.refund-amount .value {
+  color: #388E3C;
+  font-weight: 600;
+}
+
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-spinner i {
+  font-size: 48px;
+  color: var(--user-theme-color);
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner p {
+  font-size: 16px;
+  color: var(--main-text);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+@media (max-width: 768px) {
+  .cancelled-trip-container {
+    padding: 16px;
+  }
+
+  .trip-details {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trip-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,274 @@
+<div class="traveler-form-container" [class.read-only]="formDisabled()">
+
+  <!-- READ ONLY VIEW -->
+  @if (formDisabled()) {
+    <div class="read-only-content">
+      <div class="read-only-section">
+        <span class="document-type-badge">
+          {{ (travelerData()?.document_type === 'iqama' ? 'HOTEL_BOOKING.TRAVELER_FORM.IQAMA' : 'HOTEL_BOOKING.TRAVELER_FORM.PASSPORT') | translate }}
+        </span>
+      </div>
+
+      <div class="read-only-section">
+        <h4 class="read-only-section-title">{{ 'HOTEL_BOOKING.TRAVELER_FORM.PERSONAL_INFO' | translate }}</h4>
+        <div class="read-only-grid cols-3">
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.TITLE' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.title || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.FIRST_NAME' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.first_name || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.MIDDLE_NAME' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.middle_name || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.LAST_NAME' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.last_name || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.BIRTH_DATE' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.date_of_birth || '-' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-only-section">
+        <h4 class="read-only-section-title">{{ 'HOTEL_BOOKING.TRAVELER_FORM.DOCUMENT_INFO' | translate }}</h4>
+        <div class="read-only-grid cols-3">
+          <div class="read-only-field">
+            <span class="field-label">{{ documentNumberLabel() }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.document_number || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ issuingCountryLabel() }}</span>
+            <span class="field-value fw-bold">{{ countryLabel(travelerData()?.document_issuing_country) || countryLabel(travelerData()?.nationality) || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.EXPIRATION_DATE' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.document_expiration_date || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.ISSUE_DATE' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.document_issue_date || '-' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-only-section">
+        <h4 class="read-only-section-title">{{ 'HOTEL_BOOKING.TRAVELER_FORM.CONTACT_INFO' | translate }}</h4>
+        <div class="read-only-grid cols-3">
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.NATIONALITY' | translate }}</span>
+            <span class="field-value fw-bold">{{ countryLabel(travelerData()?.nationality) || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.RESIDENCE' | translate }}</span>
+            <span class="field-value fw-bold">{{ countryLabel(travelerData()?.country_of_residence) || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.MOBILE' | translate }}</span>
+            <span class="field-value fw-bold" style="direction: ltr; text-align: left;">{{ travelerData()?.mobile_number || '-' }}</span>
+          </div>
+          <div class="read-only-field">
+            <span class="field-label">{{ 'HOTEL_BOOKING.TRAVELER_FORM.EMAIL' | translate }}</span>
+            <span class="field-value fw-bold">{{ travelerData()?.email || '-' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- EDITABLE FORM -->
+  @if (!formDisabled()) {
+    <form [formGroup]="travelerForm" class="traveler-form">
+
+      <div class="mb-4">
+        <app-radio-input
+          formControlName="documentType"
+          [options]="documentTypeOptions()"
+          name="documentType"
+          direction="horizontal">
+        </app-radio-input>
+      </div>
+
+      <!-- Row 1: Title, First name, Middle name -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-2">
+          <app-select-input
+            formControlName="title"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.TITLE' | translate"
+            [options]="titleOptions()"
+            [required]="showRequiredMarks()"
+            [searchable]="true">
+          </app-select-input>
+          @if (isFieldInvalid('title')) {
+            <div class="field-error">{{ getFieldError('title') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-5">
+          <app-input-text
+            formControlName="firstName"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.FIRST_NAME' | translate"
+            placeholder="Ahmed"
+            [required]="showRequiredMarks()">
+          </app-input-text>
+          @if (isFieldInvalid('firstName')) {
+            <div class="field-error">{{ getFieldError('firstName') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-5">
+          <app-input-text
+            formControlName="middleName"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.MIDDLE_NAME' | translate"
+            placeholder="">
+          </app-input-text>
+        </div>
+      </div>
+
+      <!-- Row 2: Last name, Document number, Issuing country -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <app-input-text
+            formControlName="lastName"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.LAST_NAME' | translate"
+            placeholder="Raisi"
+            [required]="showRequiredMarks()">
+          </app-input-text>
+          @if (isFieldInvalid('lastName')) {
+            <div class="field-error">{{ getFieldError('lastName') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-4">
+          <app-input-text
+            formControlName="passportNumber"
+            [label]="documentNumberLabel()"
+            [placeholder]="documentNumberPlaceholder()"
+            [required]="showRequiredMarks()">
+          </app-input-text>
+          @if (isFieldInvalid('passportNumber')) {
+            <div class="field-error">{{ getFieldError('passportNumber') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-4">
+          <app-select-input
+            formControlName="passportIssuingCountry"
+            [label]="issuingCountryLabel()"
+            [placeholder]="'HOTEL_BOOKING.TRAVELER_FORM.SELECT' | translate"
+            [options]="countryOptions()"
+            [required]="showRequiredMarks()"
+            [searchable]="true">
+          </app-select-input>
+          @if (isFieldInvalid('passportIssuingCountry')) {
+            <div class="field-error">{{ getFieldError('passportIssuingCountry') }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 3: Expiration, Issue, Birth dates -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <app-custom-date-picker
+            formControlName="expirationDate"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.EXPIRATION_DATE' | translate"
+            placeholder="DD/MM/YYYY"
+            [required]="showRequiredMarks()">
+          </app-custom-date-picker>
+          @if (isFieldInvalid('expirationDate')) {
+            <div class="field-error">{{ getFieldError('expirationDate') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-4">
+          <app-custom-date-picker
+            formControlName="issueDate"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.ISSUE_DATE' | translate"
+            placeholder="DD/MM/YYYY"
+            [required]="showRequiredMarks()">
+          </app-custom-date-picker>
+          @if (isFieldInvalid('issueDate')) {
+            <div class="field-error">{{ getFieldError('issueDate') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-4">
+          <app-custom-date-picker
+            formControlName="dateOfBirth"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.BIRTH_DATE' | translate"
+            placeholder="02/10/1997"
+            [required]="showRequiredMarks()">
+          </app-custom-date-picker>
+          @if (isFieldInvalid('dateOfBirth')) {
+            <div class="field-error">{{ getFieldError('dateOfBirth') }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 4: Nationality, Residence, Mobile -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <app-select-input
+            formControlName="nationality"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.NATIONALITY' | translate"
+            [options]="nationalityOptions()"
+            [required]="showRequiredMarks()"
+            [searchable]="true">
+          </app-select-input>
+          @if (isFieldInvalid('nationality')) {
+            <div class="field-error">{{ getFieldError('nationality') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-4">
+          <app-select-input
+            formControlName="countryOfResidence"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.RESIDENCE' | translate"
+            [options]="countryOptions()"
+            [required]="showRequiredMarks()"
+            [searchable]="true">
+          </app-select-input>
+          @if (isFieldInvalid('countryOfResidence')) {
+            <div class="field-error">{{ getFieldError('countryOfResidence') }}</div>
+          }
+        </div>
+        <div class="col-12 col-md-4">
+          <app-phone-input
+            formControlName="mobileNumber"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.MOBILE' | translate"
+            [required]="showRequiredMarks()"
+            [showError]="isFieldInvalid('mobileNumber')"
+            [errorMessage]="getFieldError('mobileNumber')">
+          </app-phone-input>
+        </div>
+      </div>
+
+      <!-- Row 5: Email -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <app-input-text
+            formControlName="email"
+            [label]="'HOTEL_BOOKING.TRAVELER_FORM.EMAIL' | translate"
+            placeholder="m.ahmedraisi@almatravel.co"
+            type="email"
+            [required]="showRequiredMarks()">
+          </app-input-text>
+          @if (isFieldInvalid('email')) {
+            <div class="field-error">{{ getFieldError('email') }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="mb-3">
+        <app-checkbox-input
+          formControlName="confirmDetails"
+          [label]="'HOTEL_BOOKING.TRAVELER_FORM.CONFIRM_DETAILS' | translate">
+        </app-checkbox-input>
+        @if (isFieldInvalid('confirmDetails')) {
+          <div class="field-error">{{ getFieldError('confirmDetails') }}</div>
+        }
+      </div>
+
+    </form>
+  }
+
+</div>

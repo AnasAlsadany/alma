@@ -1,0 +1,91 @@
+<div class="flight-cards">
+
+  <form [formGroup]="airportDetailsForm" class="policy-card">
+    <div class="row align-items-center policy-card-head justify-content-between">
+      <div class="col">
+        <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_DETAILS' | translate }}</span>
+      </div>
+      <div class="col-auto">
+        <app-toggle-input formControlName="enabled" />
+      </div>
+    </div>
+
+    <div class="policy-card-body" formArrayName="airports">
+      @for (airportRow of airports.controls; track $index) {
+        <div class="airport-group" [formGroupName]="$index">
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_CODE' | translate }}</h4>
+              <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_CODE_DESC' | translate }}</span>
+            </div>
+            <div class="col-md-6 d-flex align-items-center gap-2">
+              <div class="flex-grow-1">
+                <app-input-text
+                  formControlName="code"
+                  [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ENTER_AIRPORT_CODE' | translate"
+                />
+              </div>
+
+              @if (airports.length > 1) {
+                <button
+                  type="button"
+                  class="delete-btn"
+                  (click)="removeAirport($index)"
+                  [attr.aria-label]="'DELETE' | translate"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14.1a2 2 0 0 1-2 1.9H8a2 2 0 0 1-2-1.9L5 6h14Z"
+                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_NAME' | translate }}</h4>
+              <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_NAME_DESC' | translate }}</span>
+            </div>
+            <div class="col-md-6">
+              <app-select-input
+                formControlName="name"
+                [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SELECT_AIRPORT' | translate"
+                [options]="airportOptions()"
+                [customStyle]="true"
+              />
+            </div>
+          </div>
+
+          @if ($index < airports.length - 1) {
+            <hr class="airport-divider" />
+          }
+
+        </div>
+      }
+
+      <button
+        type="button"
+        class="add-more-btn"
+        (click)="addAirport()"
+      >
+        {{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ADD_MORE' | translate }}
+      </button>
+    </div>
+  </form>
+
+  <app-booking-fare-card
+    [policyType]="'flight'"
+    [preset]="scopePreset() ?? null"
+  />
+  <app-booking-rules-card
+    [preset]="scopePreset() ?? null"
+  />
+  <app-budget-payment-card
+    [preset]="scopePreset() ?? null"
+  />
+  <app-approval-wallet-card
+    [showOutOfPolicyPayment]="true"
+    [preset]="scopePreset() ?? null"
+  />
+
+</div>

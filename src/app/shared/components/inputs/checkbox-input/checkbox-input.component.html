@@ -1,0 +1,20 @@
+<div class="checkbox-container">
+  <div class="checkbox-wrapper" (click)="onCheckboxChange()" [class]="checkboxClasses">
+    <input
+      type="checkbox"
+      [checked]="value"
+      [disabled]="disabled"
+      class="checkbox-input"
+      (change)="onCheckboxChange()"
+      style="display: none;"
+    />
+    <div class="checkbox-custom">
+      <div class="checkbox-checkmark" *ngIf="value">
+        <i class="fas fa-check"></i>
+      </div>
+    </div>
+  </div>
+  <label *ngIf="label" class="checkbox-label" (click)="onCheckboxChange()">
+    {{ label }}
+  </label>
+</div>

@@ -1,0 +1,113 @@
+<div class="corporate-details-container">
+  <div class="details-header">
+    <div class="header-content">
+      <app-page-head
+        [title]="corporateDetails.corporateName"
+        [subTitle]="'VIEW_CORPORATE_CODE_SETUP' | translate"
+      ></app-page-head>
+    </div>
+    <div class="header-actions">
+      <app-custom-btn
+        [text]="'EDIT_SETUP_CODE' | translate"
+        [variant]="'primary'"
+        [customClass]="'edit-btn'"
+        [icon]="'fas fa-pencil-alt'"
+        (click)="onEditSetup()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  
+  <div class="details-content">
+    
+    <div class="details-section">
+      <h2 class="section-title">{{ "CORPORATE" | translate }}</h2>
+      <div class="detail-item">
+        <span class="detail-value">{{ corporateDetails.corporateName }}</span>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    
+    <div class="details-section">
+      <h2 class="section-title">{{ "AIRLINE_CORPORATE_CODE" | translate }}</h2>
+      <div class="details-grid">
+        <div class="detail-item">
+          <label class="detail-label">{{ "AIRLINE_NAME" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.airlineName }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "CORPORATE_CODE" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.corporateCode }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "VALID_FROM" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.validFrom }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "EXPIRES_ON" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.expiresOn }}</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    
+    <div class="details-section">
+      <h2 class="section-title">{{ "CONTRACTED_TRAVEL_PARTNER" | translate }}</h2>
+      <div class="details-grid">
+        <div class="detail-item">
+          <label class="detail-label">{{ "SUPPLIER" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.supplier }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "PPC" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.ppc }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ "TRAVEL_TYPE" | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.travelType }}</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="details-section">
+      
+      <div class="details-section col-md-12 col-lg-6">
+        <h2 class="section-title">{{ "OSI_MARK" | translate }}</h2>
+        <div class="detail-item">
+          <span class="detail-value">{{ corporateDetails.osiMark }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="details-section">
+      <div class="details-section col-md-12 col-lg-6">
+        <h2 class="section-title">{{ "PROMOTIONAL_TEXT" | translate }}</h2>
+        <div class="detail-item">
+          <span class="detail-value">{{ corporateDetails.promotionalText }}</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    
+    <div class="details-section">
+      <h2 class="section-title">{{ "STATUS" | translate }}</h2>
+      <div class="detail-item">
+        <span class="detail-value status-badge" [ngClass]="getStatusClass(corporateDetails.status)">
+          {{ corporateDetails.status }}
+        </span>
+      </div>
+    </div>
+
+  </div>
+</div>

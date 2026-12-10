@@ -1,0 +1,87 @@
+<div class="form-border-bottom">
+  <div class="form-section" [formGroup]="notepadForm">
+    <h3 class="section-title">{{ 'NOTEPAD_CONFIGURATION' | translate }}</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'SELECT_MODULE' | translate }} <span class="required">*</span>
+        </label>
+        <div class="custom-select">
+          <app-select-input
+            [options]="titleOptions"
+            [placeholder]="'SELECT' | translate"
+            [searchable]="true"
+            [clearable]="true"
+            formControlName="selectedModule"
+          ></app-select-input>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <app-input-text
+          [label]="'GDC_CODE' | translate"
+          [required]="true"
+          type="text"
+          formControlName="gdcCode"
+          [placeholder]="'ENTER_GDC_CODE' | translate"
+        ></app-input-text>
+      </div>
+    </div>
+
+    <!-- ADD MORE BUTTON -->
+    <div class="form-row" *ngIf="notepadForms.length === 0">
+      <div class="form-group">
+        <a class="add-link" (click)="addNotepad()"> {{ 'ADD_MORE' | translate }} </a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngFor="let notepad of notepadForms; let i = index" class="form-section" [formGroup]="notepad">
+    <div class="branch-header">
+      <h3 class="section-title">{{ "NOTEPAD" | translate }} - {{ i + 1 }}</h3>
+      <button
+        type="button"
+        class="remove-branch-btn"
+        (click)="removeNotepad(i)"
+      >
+        <i class="fa-regular fa-trash-can"></i>
+      </button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">
+          {{ "SELECT_MODULE" | translate }} <span class="required">*</span>
+        </label>
+        <div class="custom-select">
+          <app-select-input
+            [options]="titleOptions"
+            [placeholder]="'SELECT' | translate"
+            [searchable]="true"
+            [clearable]="true"
+            formControlName="selectedModule"
+          ></app-select-input>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <app-input-text
+          [label]="'GDC_CODE' | translate"
+          [required]="true"
+          type="text"
+          formControlName="gdcCode"
+          [placeholder]="'ENTER_GDC_CODE' | translate"
+        ></app-input-text>
+      </div>
+    </div>
+
+    <!-- ADD MORE BUTTON -->
+    <div class="form-row" *ngIf="i === notepadForms.length - 1">
+      <div class="form-group">
+        <a class="add-link" (click)="addNotepad()">
+          {{ "ADD_MORE" | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

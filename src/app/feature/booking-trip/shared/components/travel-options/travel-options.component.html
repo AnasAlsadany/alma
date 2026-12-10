@@ -1,0 +1,24 @@
+<!-- More Travel Options -->
+<section class="content-section video-footer">
+  <h2 class="fw-medium">{{ 'TRAVEL_OPTIONS.TITLE' | translate }}</h2>
+  <p class="section-subtitle">{{ 'TRAVEL_OPTIONS.SUBTITLE' | translate }}</p>
+  <div class="options-tabs">
+    <ng-container *ngFor="let t of tabs">
+      <span
+        role="button"
+        tabindex="0"
+        (click)="setActive(t.id)"
+        (keydown.enter)="setActive(t.id)"
+        [class.active]="activeTab === t.id">
+        {{ t.label | translate }}
+      </span>
+    </ng-container>
+  </div>
+  <div class="options-list">
+    <ng-container *ngFor="let opt of getActiveOptions(); let i = index">
+      <div class="option-item">
+        <span class="option-title">{{ opt }}</span>
+      </div>
+    </ng-container>
+  </div>
+</section>

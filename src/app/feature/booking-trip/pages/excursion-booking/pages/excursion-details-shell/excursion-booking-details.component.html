@@ -1,0 +1,9 @@
+<div class="excursion-booking-details">
+  @if (showAllActivity()) {
+    <app-excursion-all-activity />
+  } @else if (showDining()) {
+    <app-excursion-all-activity [showMapSection]="true" />
+  } @else if (showMovie()) {
+    <app-excursion-movie />
+  }
+</div>

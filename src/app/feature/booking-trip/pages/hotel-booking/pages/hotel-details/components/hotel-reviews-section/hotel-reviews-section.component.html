@@ -1,0 +1,39 @@
+<h3 class="section-title">{{ translationKeys.RATING_AND_REVIEWS | translate }}</h3>
+
+<div 
+  class="reviews-card"
+  role="region"
+  [attr.aria-label]="ariaLabels.REVIEWS_SECTION">
+  
+  <div class="rating-box">
+    <div 
+      class="score-box"
+      role="img"
+      [attr.aria-label]="'Rating: ' + formattedRating() + ' out of 10'">
+      {{ formattedRating() }}
+    </div>
+    
+    <div class="score-text">
+      <div class="verdict-row">
+        <div class="verdict">{{ reviews().verdict }}</div>
+        
+        <div 
+          class="star-rating"
+          role="img"
+          [attr.aria-label]="'Star rating: ' + reviews().starRating + ' out of 5 stars'">
+          @for (star of starArray; track trackByStar($index, star)) {
+            <i 
+              class="fa-solid fa-star star-icon" 
+              [class.active]="isStarActive(star)"
+              aria-hidden="true">
+            </i>
+          }
+        </div>
+      </div>
+      
+      <div class="count">
+        {{ reviewCountText() }} {{ translationKeys.VERIFIED_REVIEWS | translate }}
+      </div>
+    </div>
+  </div>
+</div>

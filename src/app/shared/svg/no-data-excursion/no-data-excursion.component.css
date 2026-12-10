@@ -1,0 +1,4 @@
+/* SVG component styles */
+:host {
+  display: block;
+}

@@ -1,0 +1,104 @@
+<div [formGroup]="formGroup">
+  <div class="row g-3">
+    <div class="col-md-3">
+      @if (hasDestinationOptions) {
+        <app-select-input
+          formControlName="destination_id"
+          [label]="'DESTINATION' | translate"
+          [options]="destinationOptions"
+          [searchable]="true"
+          [customStyle]="true"
+          [required]="true"
+          [showError]="showError('destination_id')"
+          [errorMessage]="'REQUIRED' | translate"
+          (valueChange)="onDestinationSelected($event)"
+        />
+      } @else {
+        <app-input-text
+          formControlName="destination_id"
+          [label]="'DESTINATION' | translate"
+          type="number"
+          [required]="true"
+          [showError]="showError('destination_id')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      }
+    </div>
+
+    <div class="col-md-3">
+      @if (hasPlanOptions) {
+        <app-select-input
+          formControlName="plan_id"
+          [label]="'INSURANCE_PLAN' | translate"
+          [options]="planOptions"
+          [searchable]="true"
+          [customStyle]="true"
+          [required]="true"
+          [showError]="showError('plan_id')"
+          [errorMessage]="'REQUIRED' | translate"
+          (valueChange)="onPlanSelected($event)"
+        />
+      } @else {
+        <app-input-text
+          formControlName="plan_id"
+          [label]="'INSURANCE_PLAN' | translate"
+          type="number"
+          [required]="true"
+          [showError]="showError('plan_id')"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      }
+    </div>
+
+    <div class="col-md-3">
+      <app-custom-date-picker
+        formControlName="start_date"
+        [label]="'START_DATE' | translate"
+        [required]="true"
+        [showError]="showError('start_date')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <app-custom-date-picker
+        formControlName="end_date"
+        [label]="'END_DATE' | translate"
+        [required]="true"
+        [showError]="showError('end_date')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <app-input-text
+        formControlName="confirmation_number"
+        [label]="'CONFIRMATION_NUMBER' | translate"
+        [required]="true"
+        [showError]="showError('confirmation_number')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <app-input-text
+        formControlName="trip_name"
+        [label]="'TRIP_NAME' | translate"
+        [required]="true"
+        [showError]="showError('trip_name')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <app-input-text
+        formControlName="adults"
+        [label]="'ADULTS' | translate"
+        type="number"
+        [required]="true"
+        [showError]="showError('adults')"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+    </div>
+  </div>
+</div>

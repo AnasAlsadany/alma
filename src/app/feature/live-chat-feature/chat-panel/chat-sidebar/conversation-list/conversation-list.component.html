@@ -1,0 +1,54 @@
+<div class="chat-list-items">
+  @for (row of conversations(); track row.id) {
+    <div
+      class="chat-item"
+      [class.active]="isSelected(row)"
+      (click)="selectConversation(row)"
+    >
+      <div class="chat-item-avatar">
+        @if (row.avatar) {
+          <img
+            [src]="row.avatar"
+            [alt]="contactName(row)"
+            (error)="onImageError($event)"
+          />
+        } @else {
+          <div class="avatar-initials">
+            {{ getInitials(contactName(row)) }}
+          </div>
+        }
+      </div>
+      <div class="chat-item-content">
+        <div class="chat-item-header">
+          <h3 class="chat-item-name">
+            <span class="chat-item-name-text">
+              <span class="chat-item-name-scroll">{{ contactName(row) }}</span>
+            </span>
+            @if (row.counterpart_flag_label) {
+              <span class="chat-item-flag">{{ row.counterpart_flag_label }}</span>
+            }
+          </h3>
+          <span class="chat-item-time">
+            {{ formatListTime(row.last_message_at, row.last_message_at_label) }}
+          </span>
+        </div>
+        <div class="chat-item-footer">
+          <p class="chat-item-message">{{ row.last_message_preview || '' }}</p>
+          @if (row.can_send_messages && row.unread_count > 0) {
+            <span class="chat-item-badge">{{ row.unread_count }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-list">
+      <p>
+        @if (loadingList()) {
+          {{ "LOADING" | translate }}
+        } @else {
+          {{ "NO_CONVERSATIONS" | translate }}
+        }
+      </p>
+    </div>
+  }
+</div>

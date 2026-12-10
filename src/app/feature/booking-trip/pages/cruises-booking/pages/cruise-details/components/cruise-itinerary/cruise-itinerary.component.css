@@ -1,0 +1,72 @@
+.itinerary-wrapper {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.itinerary-card {
+  background-color: var(--main-bg);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+:host-context(.dark) .itinerary-card {
+  border-color: var(--border-color);
+}
+
+.itinerary-card:hover:not(.itinerary-card--selected) {
+  border-color: rgba(0, 48, 73, 0.35);
+}
+
+.itinerary-card--selected {
+  background-color: #003049 !important;
+  border-color: #003049 !important;
+  box-shadow: none;
+}
+
+.itinerary-card--selected .overview-tab-label,
+.itinerary-card--selected .day-label,
+.itinerary-card--selected .day-value,
+.itinerary-card--selected .item-date,
+.itinerary-card--selected .item-location,
+.itinerary-card--selected .item-desc {
+  color: #fff !important;
+}
+
+.overview-tab-label {
+  font-size: 0.95rem;
+  color: var(--main-text);
+}
+
+.day-label {
+  font-size: 0.75rem;
+  line-height: 1.1;
+  color: var(--main-text);
+}
+
+.day-value {
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: var(--secoundary-text);
+}
+
+.day-box {
+  min-width: 35px;
+}
+
+.item-date {
+  font-size: 0.8rem;
+  color: var(--forth-text);
+}
+
+.item-location {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--main-text);
+}
+
+.item-desc {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--forth-text);
+}

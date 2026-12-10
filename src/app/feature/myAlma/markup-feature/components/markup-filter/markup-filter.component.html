@@ -1,0 +1,30 @@
+<div class="markup-filter">
+  <div class="markup-filter-search">
+    <input
+      type="text"
+      class="form-control markup-filter-input"
+      [value]="searchTerm()"
+      (input)="onSearchInput($event)"
+      [placeholder]="searchPlaceholder()"
+      aria-label="Search configurations"
+    />
+    <i class="fas fa-search markup-filter-icon" aria-hidden="true"></i>
+  </div>
+
+  <div class="markup-filter-list">
+
+    @if (configs().length === 0) {
+      <div class="markup-filter-empty text-muted small">
+        No configurations found.
+      </div>
+    } @else {
+      @for (config of configs(); track trackByConfig($index, config)) {
+        <app-selectable-card
+          [label]="config.name"
+          [selected]="selectedConfigId() === config.id"
+          (selectedChange)="onSelectConfig(config)"
+        />
+      }
+    }
+  </div>
+</div>

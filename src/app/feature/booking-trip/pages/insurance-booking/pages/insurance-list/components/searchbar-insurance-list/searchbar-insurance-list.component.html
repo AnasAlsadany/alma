@@ -1,0 +1,50 @@
+<div class="searchbar-container">
+  <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-end gap-2">
+    <div class="search-field destination-field d-flex flex-column">
+      <label class="field-label">{{ 'INSURANCE_SEARCH.DESTINATION' | translate }}</label>
+      <app-select-input
+        formControlName="destination"
+        [options]="destinationOptions()"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'INSURANCE_SEARCH.DESTINATION' | translate">
+      </app-select-input>
+      @if (getSelectedDestinationLabel(); as destinationLabel) {
+        <div class="value-overlay">{{ destinationLabel }}</div>
+      }
+    </div>
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'INSURANCE_SEARCH.START_DATE' | translate }}</label>
+      <app-custom-date-picker formControlName="startDate" [placeholder]="'INSURANCE_SEARCH.START_DATE' | translate">
+      </app-custom-date-picker>
+      <div class="value-overlay">{{ formatDisplayDate(searchForm.get('startDate')?.value) }}</div>
+    </div>
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'INSURANCE_SEARCH.END_DATE' | translate }}</label>
+      <app-custom-date-picker formControlName="endDate" [placeholder]="'INSURANCE_SEARCH.ADD_END_DATE' | translate">
+      </app-custom-date-picker>
+      <div class="value-overlay">{{ formatDisplayDate(searchForm.get('endDate')?.value) }}</div>
+    </div>
+    <div class="search-field travelers-field d-flex flex-column">
+      <label class="field-label">{{ 'INSURANCE_LIST.TRAVELERS_LABEL' | translate }}</label>
+      <app-select-input
+        formControlName="travelers"
+        [options]="travelerOptions()"
+        [searchable]="true"
+        [multiple]="true"
+        [compactSelectedDisplay]="true"
+        [checkboxOptions]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'INSURANCE_LIST.TRAVELERS_LABEL' | translate">
+      </app-select-input>
+      @if (hasTravelerSelection()) {
+        <div class="value-overlay">{{ getSelectedTravelerLabel() }}</div>
+      }
+    </div>
+    <button type="submit" class="search-btn d-flex align-items-center justify-content-center" aria-label="Search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>

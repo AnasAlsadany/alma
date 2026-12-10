@@ -1,0 +1,92 @@
+<div class="esim-review-booking-container">
+  <div class="row">
+    <div class="col-md-9">
+      <section class="mt-3">
+        <app-booking-page-head
+          [title]="'ESIM_BOOKING.REVIEW_DETAILS' | translate"
+          [bookingDetails]="bookingDetails()"
+          [tripName]="tripName()"
+          [status]="''">
+        </app-booking-page-head>
+      </section>
+
+      <app-esim-summary-card
+        [apiPlan]="stateService.selectedApiPlan()"
+        [apiProduct]="stateService.selectedApiProduct()"
+        [inPolicyOverride]="stateService.farePreview()?.is_in_policy ?? null"
+        [destination]="stateService.searchResult()?.destination ?? stateService.selectedDestination() ?? stateService.selectedApiProduct()?.destination ?? checkoutContext()?.destination ?? null"
+        [providerName]="stateService.selectedApiProduct()?.provider?.name ?? ''"
+        [supportedCountriesCount]="stateService.selectedApiProduct()?.supported_countries_count ?? null"
+        [supportedCountries]="stateService.supportedCountries()"
+        [coverageClickable]="true"
+        (editClick)="onSummaryEdit()" />
+
+      <section class="mb-3">
+        <app-line-details-card
+          [titleKey]="'HOTEL_BOOKING.TRAVELER_DETAILS' | translate"
+          [lineDetails]="travelerDisplayName()">
+        </app-line-details-card>
+      </section>
+
+      @if (isBusinessBooking()) {
+        <section class="mb-3">
+          <app-company-billing-details-form
+            [prefill]="billingPrefill()"
+            (submitEvent)="onBook()">
+          </app-company-billing-details-form>
+        </section>
+      }
+
+
+
+
+
+      @if (canShowPaymentOptions()) {
+        <section class="mb-3">
+          <app-payment-options-card
+            [useCorporateWallet]="useCorporateWallet()"
+            (corporateWalletChange)="onCorporateWalletChange($event)"
+            [useAmazonPay]="useAmazonPay()"
+            (amazonPayChange)="onAmazonPayChange($event)"
+            [corporateWalletBalance]="walletBalance()"
+            [currency]="walletCurrency()">
+          </app-payment-options-card>
+        </section>
+      }
+
+
+    </div>
+
+    <div class="col-md-3">
+      <div class="sticky-top esim-sticky-sidebar">
+        <app-fare-summary
+          [titleKey]="'ESIM_BOOKING.ESIM_SUMMARY'"
+          [bookingType]="'esim'"
+          [baseFare]="baseFare()"
+          [baseFareTranslateParams]="{ count: stateService.farePreview()?.adults ?? 1 }"
+          [otherServices]="otherServices()"
+          [discounts]="discounts()"
+          [totalCost]="totalCost()"
+          [currency]="fareSummary().currency"
+          [currentStep]="3"
+          [isBookDisabled]="actionsDisabled()"
+          [isLoading]="isCreating() || isHydrating() || checkoutContextLoading()"
+          [errorMessage]="fareGateError()"
+          (action)="onFareAction($event)"
+          [requiresApproval]="requiresApproval()">
+        </app-fare-summary>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-booking-success-modal
+  [open]="stateService.isSuccessModalOpen()"
+  [title]="stateService.successModalTitle()"
+  [icon]="stateService.successModalIcon()"
+  [subtitle]="stateService.successModalSubtitle()"
+  [description]="stateService.successModalDescription()"
+  [redirectOnOk]="ordersRedirectPath"
+  [okExternalUrl]="pendingAmazonPayUrl()"
+  (close)="onSuccessModalClose()">
+</app-booking-success-modal>

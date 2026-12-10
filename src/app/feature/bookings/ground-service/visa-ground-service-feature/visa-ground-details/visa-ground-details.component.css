@@ -1,0 +1,14 @@
+.visa-ground-details {
+  padding: 1rem 0;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 1rem;
+}
+
+.no-data {
+  padding: 2rem;
+  text-align: center;
+  color: var(--main-text, #333);
+}

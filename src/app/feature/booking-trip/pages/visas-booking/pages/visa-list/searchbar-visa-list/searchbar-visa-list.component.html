@@ -1,0 +1,88 @@
+<div class="searchbar-container">
+  <form [formGroup]="visaSearchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-center gap-2">
+    <div class="search-field entry-type-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.VISAS.ENTRY_TYPE' | translate }}</label>
+      <app-select-input
+        formControlName="entryType"
+        [options]="entryTypeSelectOptions()"
+        [searchable]="false"
+        [clearable]="false"
+        [customStyle]="true"
+        placeholder="Entry Type">
+      </app-select-input>
+      @if (visaSearchForm.get('entryType')?.value) {
+        <div class="value-overlay">{{ getEntryTypeLabel() }}</div>
+      }
+    </div>
+
+    <div class="search-field destination-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.DESTINATION' | translate }}</label>
+      <app-select-input
+        formControlName="destination"
+        [options]="destinationOptions()"
+        [searchable]="true"
+        [customStyle]="true"
+        placeholder="Destination">
+      </app-select-input>
+      @if (visaSearchForm.get('destination')?.value) {
+        <div class="value-overlay">{{ getDestinationLabel() }}</div>
+      }
+    </div>
+
+    <div class="search-field visa-type-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.VISAS.VISA_TYPE' | translate }}</label>
+      <app-select-input
+        formControlName="visaType"
+        [options]="visaTypeOptions()"
+        [searchable]="true"
+        [customStyle]="true"
+        placeholder="Visa Type">
+      </app-select-input>
+      @if (visaSearchForm.get('visaType')?.value) {
+        <div class="value-overlay">{{ getVisaTypeLabel() }}</div>
+      }
+    </div>
+
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.DEPARTURE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="departureDate"
+        placeholder="Select Date"
+        [minDate]="todayDate()">
+      </app-custom-date-picker>
+      <div class="value-overlay">{{ getFormattedDate('departureDate') }}</div>
+    </div>
+
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.RETURN' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="returnDate"
+        [required]="true"
+        placeholder="Select Date"
+        [minDate]="returnMinDate()">
+      </app-custom-date-picker>
+      <div class="value-overlay">{{ getFormattedDate('returnDate') }}</div>
+    </div>
+
+    <div class="search-field travelers-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.BOOKING_FOR' | translate }}</label>
+      <app-select-input
+        formControlName="bookingFor"
+        [options]="bookingForOptions()"
+        [searchable]="true"
+        [multiple]="true"
+        [compactSelectedDisplay]="true"
+        [checkboxOptions]="true"
+        [customStyle]="true"
+        placeholder="Select Traveler">
+      </app-select-input>
+      @if (hasTravelerSelection()) {
+        <div class="value-overlay">{{ getSelectedTravelerLabel() }}</div>
+      }
+    </div>
+
+    <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>

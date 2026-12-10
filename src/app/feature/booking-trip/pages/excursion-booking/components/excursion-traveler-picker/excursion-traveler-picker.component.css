@@ -1,0 +1,162 @@
+.traveler-picker {
+  position: relative;
+  width: 100%;
+}
+
+.traveler-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: left;
+}
+
+.traveler-trigger.is-open {
+  border-color: var(--border-color);
+}
+
+.traveler-trigger-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.traveler-trigger-text.is-placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.traveler-trigger-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.traveler-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 16px;
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.counter-row + .counter-row {
+  margin-top: 16px;
+}
+
+.counter-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label-main {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.label-sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  background: var(--main-bg);
+}
+
+.btn-circle.minus {
+  border: none;
+  background: #f0f2f5;
+  color: #6b7280;
+}
+
+.btn-circle.minus:not(:disabled):hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.btn-circle.minus:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-circle.plus {
+  border: 1px solid #d32f2f;
+  color: #d32f2f;
+}
+
+.btn-circle.plus:hover:not(:disabled) {
+  background: #fff0f0;
+}
+
+.btn-circle.plus:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.counter-value {
+  min-width: 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+:host-context(.dark) .traveler-dropdown {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+:host-context(.dark) .btn-circle.minus {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+}
+
+:host-context(.dark) .label-sub,
+:host-context(.dark) .traveler-trigger-text.is-placeholder,
+:host-context(.dark) .traveler-trigger-icon {
+  color: #9ca3af;
+}

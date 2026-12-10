@@ -1,0 +1,20 @@
+<div class="e-ticket-page">
+  @if (loading()) {
+    <p class="loading-message">Loading e-ticket...</p>
+  } @else if (hasError()) {
+    <p class="error-message">{{ error() }}</p>
+  } @else if (hasData()) {
+    <div class="e-ticket-actions">
+      <app-custom-btn
+        [text]="'DOWNLOAD_TICKET' | translate"
+        variant="primary"
+        type="button"
+        (buttonClick)="onDownloadTicket()" />
+    </div>
+    <app-invoice-shared
+      [invoiceData]="invoiceData()!"
+      [showPrintButton]="true"
+
+      [showDownloadButton]="false" />
+  }
+</div>

@@ -1,0 +1,109 @@
+@if (message().type === 'system') {
+  <div class="message message-system">
+    <p class="message-text">{{ message().body }}</p>
+    <span class="message-time">{{ message().sent_at_label }}</span>
+  </div>
+} @else {
+  <div
+    class="message"
+    [class.message-from-me]="fromMe()"
+    [class.message-from-other]="!fromMe()"
+    [class.message-sending]="!!message().pending"
+  >
+    @if (!fromMe()) {
+      <div class="message-avatar">
+        @if (message().sender?.avatar) {
+          <img
+            [src]="resolveUrl(message().sender?.avatar)"
+            [alt]="message().sender_name || message().sender?.name || ''"
+            (error)="onImageError($event)"
+          />
+        } @else {
+          <div class="avatar-initials small">
+            {{ getInitials(message().sender_name || message().sender?.name || '') }}
+          </div>
+        }
+      </div>
+    }
+    <div class="message-content">
+      @if (!fromMe() && (message().sender_name || message().sender?.name)) {
+        <p class="message-sender-name">
+          {{ message().sender_name || message().sender?.name }}
+        </p>
+      }
+
+      <div class="message-bubble">
+        @for (attachment of message().attachments ?? []; track attachment.url) {
+          @if (isImageAttachment(attachment)) {
+            <div class="message-image">
+              <img
+                [src]="resolveUrl(attachment.url)"
+                [alt]="attachment.original_name"
+                (error)="onImageError($event)"
+              />
+            </div>
+          } @else {
+            <div class="message-file">
+              <div class="file-icon">{{ getFileIcon(attachment.mime || attachment.original_name) }}</div>
+              <div class="file-details">
+                <a
+                  class="file-name"
+                  [href]="resolveUrl(attachment.url)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ attachment.original_name }}
+                </a>
+              </div>
+            </div>
+          }
+        }
+
+        @if (message().body) {
+          <p class="message-text">{{ message().body }}</p>
+        }
+
+        @if ((message().links ?? []).length) {
+          <div class="message-links">
+            @for (link of message().links ?? []; track link.url) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.url }}</a>
+            }
+          </div>
+        }
+      </div>
+      <div class="message-meta">
+        @if (fromMe() && message().pending) {
+          <span class="message-pending" title="Sending">
+            <svg
+              class="pending-icon"
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+              <path
+                d="M8 2.5A5.5 5.5 0 1 1 2.5 8"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        }
+        @if (message().sent_at_label) {
+          <span class="message-time">{{ message().sent_at_label }}</span>
+        }
+      </div>
+    </div>
+    @if (fromMe()) {
+      <div class="message-avatar">
+        <div class="avatar-initials small">
+          {{ currentUserInitials() }}
+        </div>
+      </div>
+    }
+  </div>
+}

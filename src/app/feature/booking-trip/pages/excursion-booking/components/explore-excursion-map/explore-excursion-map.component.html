@@ -1,0 +1,53 @@
+<div class="explore-map-page">
+  <!-- Map Section - Background -->
+  <div class="map-section">
+    <form [formGroup]="mapControlsForm" class="map-controls ms-5">
+      <app-input-text
+        formControlName="filter"
+        placeholder="Filter"
+        icon="fa-solid fa-sliders"
+        iconPosition="right"
+        [padding]="'8px 16px'"
+        class="map-control-input"
+      />
+      <app-input-text
+        formControlName="search"
+        placeholder="Search"
+        icon="fa-solid fa-magnifying-glass"
+        iconPosition="right"
+        [padding]="'8px 16px'"
+        class="map-control-input"
+      />
+    </form>
+    <div id="excursion-map" class="excursion-map"></div>
+  </div>
+
+  <!-- Content Overlay - Above Map -->
+  <div class="content-overlay">
+    <app-searchbar-excursion-list class="searchbar-wrapper" />
+
+    <!-- Excursion List Section -->
+    <div class="excursion-list-section">
+      <div class="list-header">
+        <h2 class="list-title">
+          {{ 'HOTEL_LIST.EXPLORE_ON_MAP' | translate }}
+        </h2>
+        <button class="btn-close" (click)="goBack()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="list-content">
+        <app-excursion-card-list
+          [excursions]="excursionsForList()"
+          cardType="dining"
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          [itemsPerPage]="itemsPerPage"
+          [showPagination]="false"
+          (pageChange)="onPageChange($event)"
+          (selectExcursion)="onSelectExcursion($event)"
+        />
+      </div>
+    </div>
+  </div>
+</div>

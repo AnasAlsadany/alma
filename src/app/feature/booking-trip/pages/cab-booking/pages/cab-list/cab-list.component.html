@@ -1,0 +1,54 @@
+@if (cabType() === 'Rental') {
+  <app-searchbar-cab class="mb-4" />
+} @else {
+  <app-searchbar-transfer-cab class="mb-4" />
+}
+
+<section class="row">
+  <div class="col-md-3">
+    <app-sidebar-filters-cab class="sidebar" />
+  </div>
+  <div class="col-md-9">
+    @if (cabs().length > 0) {
+      <app-cab-list-card
+        [cabs]="cabs()"
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        [itemsPerPage]="itemsPerPage"
+        [showPagination]="true"
+        [bookingServiceType]="cabsBookingServiceType()"
+        (pageChange)="onPageChange($event)"
+      />
+    } @else {
+      <div class="no-cabs-container">
+        <app-no-data
+          [title]="'CAB_BOOKING.NO_CABS_TITLE' | translate"
+          [desc]="'CAB_BOOKING.NO_CABS_DESC' | translate"
+          [isBtn]="true"
+          [isBtn2]="true"
+          [btnText]="'CAB_BOOKING.OFFLINE_REQUEST' | translate"
+          [btnText2]="'CAB_BOOKING.BACK_TO_SEARCH' | translate"
+          [btnPadding]="'12px 24px'"
+          [btnPadding2]="'12px 24px'"
+          [btnFontSize]="'14px'"
+          [btnFontSize2]="'14px'"
+          [btnBorderRadius]="'8px'"
+          [btnBorderRadius2]="'8px'"
+          [btnFontWeight]="'600'"
+          [btnFontWeight2]="'600'"
+          icon=""
+          icon2=""
+          [svgComponent]="NoCabsDataComponent"
+          (buttonClick)="onOfflineRequest()"
+          (buttonClick2)="onBackToSearch()"
+        />
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Offline Request Drawer -->
+<app-offline-request-cab-drawer
+  [visible]="isOfflineRequestDrawerOpen()"
+  (visibleChange)="onOfflineRequestDrawerClose($event)"
+/>

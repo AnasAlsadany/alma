@@ -1,0 +1,95 @@
+<div class="drawer-content-inner">
+  <div class="p-4">
+    <!-- Header Title -->
+    <h1 class="main-title">{{ room().title }}</h1>
+
+    <!-- Gallery Section -->
+    <div class="gallery-container">
+      <!-- Left: Thumbnails -->
+      <div class="thumbnails-col">
+        @for (img of room().images | slice:0:4; track $index) {
+          <div class="thumbnail-wrapper" 
+               [class.active]="$index === currentImageIndex()"
+               (click)="selectImage($index)">
+            <img [src]="img" [alt]="room().title" class="thumbnail-img">
+            @if ($index === 3 && room().images.length > 4) {
+              <div class="more-overlay">+{{ room().images.length - 4 }}</div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Right: Main Image -->
+      <div class="main-image-col">
+        @if (room().images.length > 0) {
+          <div class="main-image-wrapper">
+            <img [src]="room().images[currentImageIndex()]" [alt]="room().title" class="main-image">
+            
+            <!-- Navigation Arrows -->
+            <div class="nav-controls">
+              <button class="nav-btn" (click)="prevImage()">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="nav-btn" (click)="nextImage()">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Room Details Section -->
+    <div class="section-container">
+      <h3 class="section-title">Room Details</h3>
+      <div class="details-card">
+        <div class="details-grid">
+          <!-- Occupancy -->
+          <div class="detail-item">
+            <span class="detail-label">Occupancy</span>
+            <span class="detail-value">{{ room().occupancy }}</span>
+          </div>
+          <!-- Room Size -->
+          <div class="detail-item">
+            <span class="detail-label">Room Size</span>
+            <span class="detail-value">{{ room().size }}</span>
+          </div>
+          <!-- Beds -->
+          <div class="detail-item">
+            <span class="detail-label">Beds</span>
+            <span class="detail-value">{{ room().beds }}</span>
+          </div>
+          <!-- Bathrooms -->
+          <div class="detail-item">
+            <span class="detail-label">Bathrooms</span>
+            <span class="detail-value">{{ room().bathrooms }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amenities Section -->
+    @if (room().amenities && room().amenities.length > 0) {
+      <div class="section-container">
+        <h3 class="section-title">Amenities</h3>
+        <div class="amenities-card">
+          <div class="amenities-grid">
+            @for (amenity of room().amenities; track amenity) {
+              <div class="amenity-item">
+                <i class="fas fa-check check-icon"></i>
+                <span class="amenity-text">{{ amenity }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Footer Actions (if needed, but design image usually doesn't show footer, keeping it for functionality) -->
+  <div class="drawer-footer">
+    <!-- <button class="btn-cancel" (click)="close.emit()">Close</button> -->
+    <!-- Keeping Select Room button as it's a booking flow -->
+    <!-- <button class="btn-book" (click)="book.emit()">Select Room</button> -->
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<section>
+  <div class="section-head">
+    <app-page-head [title]="'ACTIVITY_LOG' | translate" [description]="'ACTIVITY_LOG_DESCRIPTION' | translate"></app-page-head>
+    <div class="section-actions">
+      <app-custom-btn
+        [text]="'DOWNLOAD_CSV_FILE' | translate"
+        [variant]="'primary'"
+        [icon]="'fas fa-download'"
+        [disabled]="exporting()"
+        (buttonClick)="onDownloadCsv()"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="section-content">
+    <app-activity-log-filters
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions()"
+      [selectedPeriod]="selectedPeriod()"
+      [dateFrom]="dateFrom()"
+      [dateTo]="dateTo()"
+      [periodOptions]="periodOptions()"
+      [selectedActionType]="selectedActionType()"
+      [actionTypeOptions]="actionTypeOptions()"
+      [selectedModule]="selectedModule()"
+      [moduleOptions]="moduleOptions()"
+      [searchTerm]="searchTerm()"
+      [filtersLoading]="filtersLoading()"
+      [loading]="loading()"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (rangeChange)="onRangeChange($event)"
+      (actionTypeChange)="onActionTypeChange($event)"
+      (moduleChange)="onModuleChange($event)"
+      (searchChange)="onSearchChange($event)"
+    ></app-activity-log-filters>
+    <app-custom-table
+      [data]="logs()"
+      [columns]="activityLogColumns()"
+      [actions]="activityLogActions()"
+      [config]="activityLogConfig()"
+      [loading]="loading()"
+      [totalItemCount]="paginationData().total"
+    ></app-custom-table>
+    <app-pagination
+      [paginationData]="paginationData()"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+</section>

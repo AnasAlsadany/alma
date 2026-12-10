@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+:host(.cruise-summary-card--selectable) {
+  cursor: pointer;
+}
+
+:host(.cruise-summary-card--selectable) .cruise-summary-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:host(.cruise-summary-card--selectable:hover) .cruise-summary-card,
+:host(.cruise-summary-card--selected) .cruise-summary-card {
+  border-color: var(--third-bg, #f44336) !important;
+  box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.15);
+}
+
+:host(.cruise-summary-card--compact) {
+  min-width: 280px;
+  max-width: 320px;
+  flex-shrink: 0;
+}
+
+:host(.cruise-summary-card--compact) .cruise-summary-card {
+  margin-bottom: 0 !important;
+}
+
+:host(.cruise-summary-card--compact) .cruise-img {
+  width: 80px;
+  height: 56px;
+}
+
+:host(.cruise-summary-card--compact) .summary-name {
+  font-size: 0.95rem;
+}
+
+.cruise-summary-card {
+  background-color: var(--card-bg);
+  color: var(--main-text);
+  border: 1px solid var(--border-color) !important;
+}
+
+.cruise-img {
+  width: 120px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.summary-edit-link {
+  font-size: 14px;
+}
+
+.summary-meta {
+  font-size: 14px;
+}
+
+.summary-datetime {
+  font-size: 13px;
+}
+
+.card-title {
+  color: var(--secoundary-text);
+}
+
+.text-muted {
+  color: var(--forth-text) !important;
+}
+
+.text-danger {
+  color: var(--third-bg) !important; /* Adjust if needed, red usually stays red or uses a specific var */
+}
+
+/* Ensure icons inherit color or use specific var */
+i {
+  color: var(--svg-color);
+}
+
+.card {
+  background-color: #ffffff;
+  color: var(--main-text);
+  border-radius: 16px !important;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* Dark Mode Styles */
+:host-context(.dark) .card,
+:host-context(.dark-theme) .card,
+:host-context([data-theme="dark"]) .card,
+:host-context(.dark-mode) .card {
+  background-color: transparent;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}

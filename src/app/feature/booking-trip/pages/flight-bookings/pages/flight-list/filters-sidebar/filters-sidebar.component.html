@@ -1,0 +1,370 @@
+<div class="filters-container">
+
+
+  @if (hasSortOptions()) {
+  <label class="text-uppercase small check-text">{{
+    'FLIGHT_BOOKING.FILTERS_SIDEBAR.SORT_BY' | translate }}</label>
+
+  <div class="section pb-1 mb-1">
+    <div class="search-field-wrapper">
+      <app-select-input
+        [options]="sortOptions()"
+        [ngModel]="selectedSortBy()"
+        (ngModelChange)="onSortByChange($event)"
+        [searchable]="false"
+        [clearable]="false"
+        placeholder="Select"
+        [customStyle]="true"></app-select-input>
+    </div>
+  </div>
+  }
+
+
+  <div class="section section-toggle border-color-bottom mb-2" (click)="toggle('filters')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.FILTERS' |
+      translate }}@if (activeFiltersCount() > 0) { ({{ activeFiltersCount() }}) }
+    </h6>
+
+    <button class="btn-reset"
+      (click)="resetFilters(); $event.stopPropagation()">{{
+      'FLIGHT_BOOKING.FILTERS_SIDEBAR.RESET' | translate }}</button>
+  </div>
+
+
+  @if (showFilters() === 'Round Trip') {
+  <div class="section border-color border-color-bottom">
+    <h6 class="fw-medium mb-3 font-sm">{{
+      'FLIGHT_BOOKING.FILTERS_SIDEBAR.FLIGHT_SELECTION_VIEW' | translate }}</h6>
+    <app-radio-input
+      [options]="flightSelectionOptions"
+      [(ngModel)]="flightSelectionView"
+      name="flightSelectionView"
+      direction="horizontal"
+      (valueChange)="onFlightSelectionChange($event)"></app-radio-input>
+  </div>
+  }
+
+
+  @if (hasPriceRange()) {
+  <div class="section section-toggle" (click)="toggle('price')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.PRICE' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['price']">
+      <i [class.fa-minus]="expanded()['price']" [class.fa-plus]="!expanded()['price']"
+        class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['price'] && priceRange()) {
+  <div class="price-block">
+    <span class="price-chip">{{ priceRange()!.currency }} {{ priceMin() }}</span>
+  </div>
+  <div class="slider-wrapper">
+    <div class="slider-track"></div>
+    <div
+      class="slider-progress"
+      [style.width.%]="((priceMin() - priceRange()!.min) / (priceRange()!.max - priceRange()!.min)) * 100"></div>
+    <input
+      type="range"
+      [min]="priceRange()!.min"
+      [max]="priceRange()!.max"
+      [value]="priceMin()"
+      (input)="onPriceMinChange($any($event.target).value)"
+      class="slider-input" />
+  </div>
+  <div class="d-flex justify-content-between small theme-text-main mb-1">
+    <span>{{ priceRange()!.currency }} {{ priceRange()!.min }}</span>
+    <span>{{ priceRange()!.currency }} {{ priceRange()!.max }}</span>
+  </div>
+  }
+  }
+
+
+  @if (hasTimeRanges()) {
+  <div class="section section-toggle border-color" (click)="toggle('timings')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.TIMINGS' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['timings']">
+      <i [class.fa-minus]="expanded()['timings']"
+        [class.fa-plus]="!expanded()['timings']" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['timings']) {
+  <div class="mt-3">
+
+    @if (hasDepartureTimes()) {
+    <h6 class="subtitle">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.DEPARTURE' |
+      translate }}</h6>
+    <div class="grid-2">
+      @for (timeRange of timeRanges().departure; track timeRange.value) {
+      <button
+        type="button"
+        class="time-block"
+        [class.active]="isDepartureTimeSelected(timeRange.value)"
+        (click)="onDepartureTimeToggle(timeRange.value)">
+        <div class="d-flex gap-2">
+          <div class="svg-icon">
+            @if ($index === 0) {
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 5.07169C8.25888 5.07169 8.46875 4.86181 8.46875 4.60294V2.46875C8.46875 2.20987 8.25888 2 8 2C7.74112 2 7.53125 2.20987 7.53125 2.46875V4.60294C7.53125 4.86181 7.74112 5.07169 8 5.07169Z" fill="currentColor"/>
+              <path d="M15.5307 9.53125H13.3965C13.1376 9.53125 12.9277 9.74112 12.9277 10C12.9277 10.2589 13.1376 10.4688 13.3965 10.4688H15.5307C15.7895 10.4688 15.9994 10.2589 15.9994 10C15.9994 9.74112 15.7895 9.53125 15.5307 9.53125Z" fill="currentColor"/>
+              <path d="M3.07169 10C3.07169 9.74112 2.86181 9.53125 2.60294 9.53125H0.46875C0.209875 9.53125 0 9.74112 0 10C0 10.2589 0.209875 10.4688 0.46875 10.4688H2.60294C2.86181 10.4688 3.07169 10.2589 3.07169 10Z" fill="currentColor"/>
+              <path d="M12.3731 6.12039C12.493 6.12039 12.613 6.07461 12.7045 5.98308L13.8562 4.83145C14.0392 4.64842 14.0392 4.35161 13.8562 4.16855C13.6732 3.98548 13.3763 3.98548 13.1933 4.16855L12.0416 5.32017C11.8585 5.5032 11.8585 5.80002 12.0416 5.98308C12.1331 6.07461 12.2531 6.12039 12.3731 6.12039Z" fill="currentColor"/>
+              <path d="M3.29677 5.98308C3.3883 6.07461 3.50827 6.12039 3.6282 6.12039C3.74814 6.12039 3.86814 6.07464 3.95964 5.98308C4.1427 5.80002 4.1427 5.50323 3.95964 5.32017L2.80802 4.16855C2.62498 3.98548 2.32817 3.98548 2.14511 4.16855C1.96205 4.35161 1.96205 4.64839 2.14511 4.83145L3.29677 5.98308Z" fill="currentColor"/>
+              <path d="M13.7857 11.564H11.7327C11.9392 11.0714 12.0471 10.5404 12.0471 10C12.0471 7.76856 10.2317 5.95312 8.00028 5.95312C5.76884 5.95312 3.95341 7.76856 3.95341 10C3.95341 10.5393 4.06113 11.0712 4.26753 11.564H2.21484C1.95597 11.564 1.74609 11.7739 1.74609 12.0328C1.74609 12.2917 1.95597 12.5015 2.21484 12.5015H13.7857C14.0446 12.5015 14.2545 12.2917 14.2545 12.0328C14.2545 11.7739 14.0446 11.564 13.7857 11.564ZM4.89091 10C4.89091 8.2855 6.28578 6.89062 8.00028 6.89062C9.71478 6.89062 11.1096 8.28547 11.1096 10C11.1096 10.5518 10.9638 11.0906 10.6876 11.564H5.31281C5.03691 11.0912 4.89091 10.5508 4.89091 10Z" fill="currentColor"/>
+              <path d="M10.944 13.3945H5.05469C4.79581 13.3945 4.58594 13.6044 4.58594 13.8633C4.58594 14.1222 4.79581 14.332 5.05469 14.332H10.9441C11.2029 14.332 11.4128 14.1222 11.4128 13.8633C11.4128 13.6044 11.2029 13.3945 10.944 13.3945Z" fill="currentColor"/>
+              </svg>
+            }
+            @if ($index === 1) {
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.99922 12.6875C7.73538 12.6875 7.52148 12.9014 7.52148 13.1652V14.5235C7.52148 14.7874 7.73538 15.0013 7.99922 15.0013C8.26312 15.0013 8.47696 14.7874 8.47696 14.5235V13.1652C8.47696 12.9013 8.26306 12.6875 7.99922 12.6875Z" fill="currentColor"/>
+                <path d="M7.99922 3.31391C8.26312 3.31391 8.47696 3.10001 8.47696 2.83617V1.47774C8.47696 1.2139 8.26312 1 7.99922 1C7.73538 1 7.52148 1.2139 7.52148 1.47774V2.83617C7.52148 3.10001 7.73538 3.31391 7.99922 3.31391Z" fill="currentColor"/>
+                <path d="M4.01101 11.3117L3.05018 12.272C2.86355 12.4585 2.86348 12.761 3.04999 12.9476C3.14331 13.0409 3.26561 13.0876 3.38791 13.0876C3.51015 13.0876 3.63232 13.041 3.72564 12.9478L4.68646 11.9875C4.8731 11.801 4.87316 11.4984 4.68665 11.3119C4.50002 11.1252 4.19758 11.1252 4.01101 11.3117Z" fill="currentColor"/>
+                <path d="M11.6515 4.82601C11.7738 4.82601 11.896 4.77938 11.9893 4.68613L12.95 3.72581C13.1366 3.53924 13.1367 3.2368 12.9501 3.05017C12.7636 2.86353 12.4611 2.86347 12.2745 3.0501L11.3138 4.01042C11.1272 4.19693 11.1272 4.49943 11.3137 4.686C11.4069 4.77938 11.5292 4.82601 11.6515 4.82601Z" fill="currentColor"/>
+                <path d="M3.31378 7.99727C3.31378 7.73343 3.09988 7.51953 2.83604 7.51953H1.47774C1.2139 7.51953 1 7.73343 1 7.99727C1 8.26111 1.2139 8.47501 1.47774 8.47501H2.83604C3.09988 8.47501 3.31378 8.26111 3.31378 7.99727Z" fill="currentColor"/>
+                <path d="M14.5222 7.51953H13.1633C12.8994 7.51953 12.6855 7.73343 12.6855 7.99727C12.6855 8.26111 12.8994 8.47501 13.1633 8.47501H14.5222C14.7861 8.47501 15 8.26111 15 7.99727C15 7.73349 14.7861 7.51953 14.5222 7.51953Z" fill="currentColor"/>
+                <path d="M4.0104 4.68605C4.10366 4.7793 4.22596 4.82593 4.34819 4.82593C4.47043 4.82593 4.59273 4.7793 4.68599 4.68605C4.87256 4.49948 4.87256 4.19697 4.68599 4.0104L3.72567 3.05009C3.5391 2.86351 3.23659 2.86351 3.05009 3.05009C2.86351 3.23666 2.86351 3.53916 3.05009 3.72567L4.0104 4.68605Z" fill="currentColor"/>
+                <path d="M11.9895 11.3118C11.8029 11.1253 11.5004 11.1252 11.3138 11.3118C11.1272 11.4983 11.1272 11.8008 11.3137 11.9874L12.2739 12.9477C12.3673 13.041 12.4895 13.0876 12.6118 13.0876C12.734 13.0876 12.8563 13.041 12.9496 12.9477C13.1362 12.7612 13.1362 12.4587 12.9496 12.2722L11.9895 11.3118Z" fill="currentColor"/>
+                <path d="M7.99951 4.28125C5.94925 4.28125 4.28125 5.94938 4.28125 7.99977C4.28125 10.0501 5.94925 11.7182 7.99951 11.7182C10.05 11.7182 11.7181 10.0501 11.7181 7.99977C11.7181 5.94938 10.0499 4.28125 7.99951 4.28125ZM7.99951 10.7627C6.4761 10.7627 5.23672 9.52324 5.23672 7.99977C5.23672 6.47623 6.4761 5.23672 7.99951 5.23672C9.52311 5.23672 10.7626 6.47623 10.7626 7.99977C10.7626 9.52324 9.52311 10.7627 7.99951 10.7627Z" fill="currentColor"/>
+                </svg>
+
+            }
+            @if ($index === 2) {
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.1562 12.6875H2.84375C2.09219 12.6875 1.38144 12.396 0.842438 11.8667C0.299187 11.3333 0 10.626 0 9.875C0 9.12403 0.299187 8.41666 0.842438 7.88325C1.26787 7.4655 1.80031 7.19591 2.37538 7.10081C2.37512 7.08812 2.375 7.07534 2.375 7.0625C2.375 4.99475 4.05725 3.3125 6.125 3.3125C6.89181 3.3125 7.62872 3.54334 8.25606 3.98009C8.69769 4.28753 9.06434 4.68144 9.33691 5.13769C9.77688 4.86478 10.2843 4.71875 10.8125 4.71875C12.2152 4.71875 13.3813 5.75081 13.5913 7.0955C14.1791 7.1855 14.7239 7.45741 15.1576 7.88325C15.7008 8.41666 16 9.124 16 9.875C16 10.626 15.7008 11.3333 15.1576 11.8667C14.6186 12.396 13.9078 12.6875 13.1562 12.6875ZM2.84375 8C1.79262 8 0.9375 8.84113 0.9375 9.875C0.9375 10.9089 1.79262 11.75 2.84375 11.75H13.1562C14.2074 11.75 15.0625 10.9089 15.0625 9.875C15.0625 8.84113 14.2074 8 13.1562 8H12.6875V7.53125C12.6875 6.49738 11.8464 5.65625 10.8125 5.65625C10.3198 5.65625 9.85375 5.8475 9.50016 6.19478L8.99559 6.69034L8.73575 6.03256C8.30797 4.94972 7.28319 4.25 6.125 4.25C4.57419 4.25 3.3125 5.51169 3.3125 7.0625C3.3125 7.17325 3.32987 7.29216 3.34825 7.41806L3.43222 8H2.84375Z" fill="currentColor"/>
+                </svg>
+
+            }
+            @if ($index === 3) {
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.2598 10.6879C13.3672 10.4321 15.0004 8.62957 15.0004 6.4436C15.0004 6.349 14.9967 6.25529 14.9906 6.16224H14.9729C14.4856 7.10878 13.5025 7.75605 12.3685 7.75605C10.7499 7.75605 9.43777 6.43802 9.43777 4.81214C9.43777 3.67273 10.0825 2.68503 11.0251 2.19567V2.17789C10.9321 2.1717 10.8385 2.16797 10.7439 2.16797C8.3931 2.16797 6.4874 4.08224 6.4874 6.4436C6.4874 6.66597 6.50434 6.88434 6.53691 7.09752M3.06891 13.8333C1.92735 13.8333 1.00195 12.9037 1.00195 11.7571C1.00195 10.701 1.78704 9.82975 2.80282 9.6985C2.91402 8.17821 4.1771 6.97944 5.71899 6.97944C6.94793 6.97944 7.99966 7.74106 8.43233 8.81996C8.56044 8.79971 8.69177 8.78908 8.82554 8.78908C10.0026 8.78908 10.9904 9.60274 11.2621 10.7006C12.1097 10.7167 12.792 11.4114 12.792 12.2666C12.792 13.1319 12.0937 13.8333 11.2323 13.8333H3.06891Z" stroke="currentColor" stroke-width="0.8" stroke-miterlimit="10"/>
+                </svg>
+
+            }
+          </div>
+          <div class="d-flex flex-column">
+            <span class="label">{{ timeRange.label }}</span>
+            <span class="range">{{ timeRange.time_range }}</span>
+          </div>
+        </div>
+      </button>
+      }
+    </div>
+    }
+
+
+    @if (hasArrivalTimes()) {
+    <h6 class="subtitle mt-3">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.ARRIVAL' |
+      translate }}</h6>
+    <div class="grid-2 mb-2">
+      @for (timeRange of timeRanges().arrival; track timeRange.value) {
+      <button
+        type="button"
+        class="time-block"
+        [class.active]="isArrivalTimeSelected(timeRange.value)"
+        (click)="onArrivalTimeToggle(timeRange.value)">
+        <div class="d-flex gap-2">
+          <div class="svg-icon">
+            @if ($index === 0) {
+              <svg  width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5.07169C8.25888 5.07169 8.46875 4.86181 8.46875 4.60294V2.46875C8.46875 2.20987 8.25888 2 8 2C7.74112 2 7.53125 2.20987 7.53125 2.46875V4.60294C7.53125 4.86181 7.74112 5.07169 8 5.07169Z" fill="currentColor"/>
+                <path d="M15.5307 9.53125H13.3965C13.1376 9.53125 12.9277 9.74112 12.9277 10C12.9277 10.2589 13.1376 10.4688 13.3965 10.4688H15.5307C15.7895 10.4688 15.9994 10.2589 15.9994 10C15.9994 9.74112 15.7895 9.53125 15.5307 9.53125Z" fill="currentColor"/>
+                <path d="M3.07169 10C3.07169 9.74112 2.86181 9.53125 2.60294 9.53125H0.46875C0.209875 9.53125 0 9.74112 0 10C0 10.2589 0.209875 10.4688 0.46875 10.4688H2.60294C2.86181 10.4688 3.07169 10.2589 3.07169 10Z" fill="currentColor"/>
+                <path d="M12.3731 6.12039C12.493 6.12039 12.613 6.07461 12.7045 5.98308L13.8562 4.83145C14.0392 4.64842 14.0392 4.35161 13.8562 4.16855C13.6732 3.98548 13.3763 3.98548 13.1933 4.16855L12.0416 5.32017C11.8585 5.5032 11.8585 5.80002 12.0416 5.98308C12.1331 6.07461 12.2531 6.12039 12.3731 6.12039Z" fill="currentColor"/>
+                <path d="M3.29677 5.98308C3.3883 6.07461 3.50827 6.12039 3.6282 6.12039C3.74814 6.12039 3.86814 6.07464 3.95964 5.98308C4.1427 5.80002 4.1427 5.50323 3.95964 5.32017L2.80802 4.16855C2.62498 3.98548 2.32817 3.98548 2.14511 4.16855C1.96205 4.35161 1.96205 4.64839 2.14511 4.83145L3.29677 5.98308Z" fill="currentColor"/>
+                <path d="M13.7857 11.564H11.7327C11.9392 11.0714 12.0471 10.5404 12.0471 10C12.0471 7.76856 10.2317 5.95312 8.00028 5.95312C5.76884 5.95312 3.95341 7.76856 3.95341 10C3.95341 10.5393 4.06113 11.0712 4.26753 11.564H2.21484C1.95597 11.564 1.74609 11.7739 1.74609 12.0328C1.74609 12.2917 1.95597 12.5015 2.21484 12.5015H13.7857C14.0446 12.5015 14.2545 12.2917 14.2545 12.0328C14.2545 11.7739 14.0446 11.564 13.7857 11.564ZM4.89091 10C4.89091 8.2855 6.28578 6.89062 8.00028 6.89062C9.71478 6.89062 11.1096 8.28547 11.1096 10C11.1096 10.5518 10.9638 11.0906 10.6876 11.564H5.31281C5.03691 11.0912 4.89091 10.5508 4.89091 10Z" fill="currentColor"/>
+                <path d="M10.944 13.3945H5.05469C4.79581 13.3945 4.58594 13.6044 4.58594 13.8633C4.58594 14.1222 4.79581 14.332 5.05469 14.332H10.9441C11.2029 14.332 11.4128 14.1222 11.4128 13.8633C11.4128 13.6044 11.2029 13.3945 10.944 13.3945Z" fill="currentColor"/>
+                </svg>
+              }
+              @if ($index === 1) {
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7.99922 12.6875C7.73538 12.6875 7.52148 12.9014 7.52148 13.1652V14.5235C7.52148 14.7874 7.73538 15.0013 7.99922 15.0013C8.26312 15.0013 8.47696 14.7874 8.47696 14.5235V13.1652C8.47696 12.9013 8.26306 12.6875 7.99922 12.6875Z" fill="currentColor"/>
+                  <path d="M7.99922 3.31391C8.26312 3.31391 8.47696 3.10001 8.47696 2.83617V1.47774C8.47696 1.2139 8.26312 1 7.99922 1C7.73538 1 7.52148 1.2139 7.52148 1.47774V2.83617C7.52148 3.10001 7.73538 3.31391 7.99922 3.31391Z" fill="currentColor"/>
+                  <path d="M4.01101 11.3117L3.05018 12.272C2.86355 12.4585 2.86348 12.761 3.04999 12.9476C3.14331 13.0409 3.26561 13.0876 3.38791 13.0876C3.51015 13.0876 3.63232 13.041 3.72564 12.9478L4.68646 11.9875C4.8731 11.801 4.87316 11.4984 4.68665 11.3119C4.50002 11.1252 4.19758 11.1252 4.01101 11.3117Z" fill="currentColor"/>
+                  <path d="M11.6515 4.82601C11.7738 4.82601 11.896 4.77938 11.9893 4.68613L12.95 3.72581C13.1366 3.53924 13.1367 3.2368 12.9501 3.05017C12.7636 2.86353 12.4611 2.86347 12.2745 3.0501L11.3138 4.01042C11.1272 4.19693 11.1272 4.49943 11.3137 4.686C11.4069 4.77938 11.5292 4.82601 11.6515 4.82601Z" fill="currentColor"/>
+                  <path d="M3.31378 7.99727C3.31378 7.73343 3.09988 7.51953 2.83604 7.51953H1.47774C1.2139 7.51953 1 7.73343 1 7.99727C1 8.26111 1.2139 8.47501 1.47774 8.47501H2.83604C3.09988 8.47501 3.31378 8.26111 3.31378 7.99727Z" fill="currentColor"/>
+                  <path d="M14.5222 7.51953H13.1633C12.8994 7.51953 12.6855 7.73343 12.6855 7.99727C12.6855 8.26111 12.8994 8.47501 13.1633 8.47501H14.5222C14.7861 8.47501 15 8.26111 15 7.99727C15 7.73349 14.7861 7.51953 14.5222 7.51953Z" fill="currentColor"/>
+                  <path d="M4.0104 4.68605C4.10366 4.7793 4.22596 4.82593 4.34819 4.82593C4.47043 4.82593 4.59273 4.7793 4.68599 4.68605C4.87256 4.49948 4.87256 4.19697 4.68599 4.0104L3.72567 3.05009C3.5391 2.86351 3.23659 2.86351 3.05009 3.05009C2.86351 3.23666 2.86351 3.53916 3.05009 3.72567L4.0104 4.68605Z" fill="currentColor"/>
+                  <path d="M11.9895 11.3118C11.8029 11.1253 11.5004 11.1252 11.3138 11.3118C11.1272 11.4983 11.1272 11.8008 11.3137 11.9874L12.2739 12.9477C12.3673 13.041 12.4895 13.0876 12.6118 13.0876C12.734 13.0876 12.8563 13.041 12.9496 12.9477C13.1362 12.7612 13.1362 12.4587 12.9496 12.2722L11.9895 11.3118Z" fill="currentColor"/>
+                  <path d="M7.99951 4.28125C5.94925 4.28125 4.28125 5.94938 4.28125 7.99977C4.28125 10.0501 5.94925 11.7182 7.99951 11.7182C10.05 11.7182 11.7181 10.0501 11.7181 7.99977C11.7181 5.94938 10.0499 4.28125 7.99951 4.28125ZM7.99951 10.7627C6.4761 10.7627 5.23672 9.52324 5.23672 7.99977C5.23672 6.47623 6.4761 5.23672 7.99951 5.23672C9.52311 5.23672 10.7626 6.47623 10.7626 7.99977C10.7626 9.52324 9.52311 10.7627 7.99951 10.7627Z" fill="currentColor"/>
+                  </svg>
+
+              }
+              @if ($index === 2) {
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.1562 12.6875H2.84375C2.09219 12.6875 1.38144 12.396 0.842438 11.8667C0.299187 11.3333 0 10.626 0 9.875C0 9.12403 0.299187 8.41666 0.842438 7.88325C1.26787 7.4655 1.80031 7.19591 2.37538 7.10081C2.37512 7.08812 2.375 7.07534 2.375 7.0625C2.375 4.99475 4.05725 3.3125 6.125 3.3125C6.89181 3.3125 7.62872 3.54334 8.25606 3.98009C8.69769 4.28753 9.06434 4.68144 9.33691 5.13769C9.77688 4.86478 10.2843 4.71875 10.8125 4.71875C12.2152 4.71875 13.3813 5.75081 13.5913 7.0955C14.1791 7.1855 14.7239 7.45741 15.1576 7.88325C15.7008 8.41666 16 9.124 16 9.875C16 10.626 15.7008 11.3333 15.1576 11.8667C14.6186 12.396 13.9078 12.6875 13.1562 12.6875ZM2.84375 8C1.79262 8 0.9375 8.84113 0.9375 9.875C0.9375 10.9089 1.79262 11.75 2.84375 11.75H13.1562C14.2074 11.75 15.0625 10.9089 15.0625 9.875C15.0625 8.84113 14.2074 8 13.1562 8H12.6875V7.53125C12.6875 6.49738 11.8464 5.65625 10.8125 5.65625C10.3198 5.65625 9.85375 5.8475 9.50016 6.19478L8.99559 6.69034L8.73575 6.03256C8.30797 4.94972 7.28319 4.25 6.125 4.25C4.57419 4.25 3.3125 5.51169 3.3125 7.0625C3.3125 7.17325 3.32987 7.29216 3.34825 7.41806L3.43222 8H2.84375Z" fill="currentColor"/>
+                  </svg>
+
+              }
+              @if ($index === 3) {
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.2598 10.6879C13.3672 10.4321 15.0004 8.62957 15.0004 6.4436C15.0004 6.349 14.9967 6.25529 14.9906 6.16224H14.9729C14.4856 7.10878 13.5025 7.75605 12.3685 7.75605C10.7499 7.75605 9.43777 6.43802 9.43777 4.81214C9.43777 3.67273 10.0825 2.68503 11.0251 2.19567V2.17789C10.9321 2.1717 10.8385 2.16797 10.7439 2.16797C8.3931 2.16797 6.4874 4.08224 6.4874 6.4436C6.4874 6.66597 6.50434 6.88434 6.53691 7.09752M3.06891 13.8333C1.92735 13.8333 1.00195 12.9037 1.00195 11.7571C1.00195 10.701 1.78704 9.82975 2.80282 9.6985C2.91402 8.17821 4.1771 6.97944 5.71899 6.97944C6.94793 6.97944 7.99966 7.74106 8.43233 8.81996C8.56044 8.79971 8.69177 8.78908 8.82554 8.78908C10.0026 8.78908 10.9904 9.60274 11.2621 10.7006C12.1097 10.7167 12.792 11.4114 12.792 12.2666C12.792 13.1319 12.0937 13.8333 11.2323 13.8333H3.06891Z" stroke="currentColor" stroke-width="0.8" stroke-miterlimit="10"/>
+                  </svg>
+
+              }
+          </div>
+          <div class="d-flex flex-column">
+            <span class="label">{{ timeRange.label }}</span>
+            <span class="range">{{ timeRange.time_range }}</span>
+          </div>
+        </div>
+      </button>
+      }
+    </div>
+    }
+  </div>
+  }
+  }
+
+
+  @if (hasAirlines()) {
+  <div class="section section-toggle border-color" (click)="toggle('airlines')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.AIRLINES' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['airlines']">
+      <i [class.fa-minus]="expanded()['airlines']"
+        [class.fa-plus]="!expanded()['airlines']" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['airlines']) {
+  <div class="list-block">
+    <div class="d-flex gap-2 small text-uppercase fw-semibold mb-3">
+      <button type="button" class="link-btn theme-text-main"
+        (click)="$event.stopPropagation(); clearAirlines()">{{
+        'FLIGHT_BOOKING.FILTERS_SIDEBAR.SELECT_NONE' | translate }}</button>
+      <span>|</span>
+      <button type="button" class="link-btn theme-text-primary"
+        (click)="$event.stopPropagation(); selectAllAirlines()">{{
+        'FLIGHT_BOOKING.FILTERS_SIDEBAR.SELECT_ALL' | translate }}</button>
+    </div>
+
+    @for (airline of visibleAirlines(); track airline.id) {
+    <div class="d-flex justify-content-between mb-2 check-text">
+      <div class="d-flex gap-2 align-items-center">
+        <input type="checkbox"
+          [checked]="isAirlineSelected(airline.id)"
+          (change)="onAirlineToggle(airline.id, $any($event.target).checked)" />
+        <span class="theme-main-text">{{ airline.name }}</span>
+      </div>
+    </div>
+    }
+
+    @if (airlines().length > 3) {
+    <button type="button" class="view-more"
+      (click)="$event.stopPropagation(); toggleViewMoreAirlines()">
+      {{ viewAllAirlines() ? ('FLIGHT_BOOKING.FILTERS_SIDEBAR.VIEW_LESS' |
+      translate) : ('FLIGHT_BOOKING.FILTERS_SIDEBAR.VIEW_MORE' | translate) }}
+    </button>
+    }
+  </div>
+  }
+  }
+
+
+  @if (hasFareTypes()) {
+  <div class="section section-toggle border-color" (click)="toggle('fare')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.FARE_TYPE' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['fare']">
+      <i [class.fa-minus]="expanded()['fare']" [class.fa-plus]="!expanded()['fare']"
+        class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['fare']) {
+  <div class="list-block">
+    @for (item of fareTypes(); track item.value) {
+    <div class="d-flex justify-content-between mb-2 check-text">
+      <div class="d-flex gap-2 align-items-center">
+        <input type="checkbox"
+          [checked]="isFareTypeSelected(item.value)"
+          (change)="onFareTypeToggle(item.value, $any($event.target).checked)" />
+        <span class="theme-main-text">{{ item.label }}</span>
+      </div>
+    </div>
+    }
+  </div>
+  }
+  }
+
+
+  @if (hasBaggageOptions()) {
+  <div class="section section-toggle border-color" (click)="toggle('baggages')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.BAGGAGES' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['baggages']">
+      <i [class.fa-minus]="expanded()['baggages']"
+        [class.fa-plus]="!expanded()['baggages']" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['baggages']) {
+  <div class="list-block">
+    @for (item of baggageOptions(); track item.value + '-' + $index) {
+    <div class="d-flex justify-content-between mb-2 check-text">
+      <div class="d-flex gap-2 align-items-center">
+        <input type="checkbox"
+          [checked]="isBaggageSelected(item.value)"
+          (change)="onBaggageToggle(item.value, $any($event.target).checked)" />
+        <span class="theme-main-text">{{ item.label }}</span>
+      </div>
+    </div>
+    }
+  </div>
+  }
+  }
+
+
+  @if (hasStopsOptions()) {
+  <div class="section section-toggle border-color" (click)="toggle('stops')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.STOPS' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['stops']">
+      <i [class.fa-minus]="expanded()['stops']" [class.fa-plus]="!expanded()['stops']"
+        class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['stops']) {
+  <div class="list-block">
+    @for (item of stopsOptions(); track item.value) {
+    <div class="d-flex justify-content-between mb-2 check-text">
+      <div class="d-flex gap-2 align-items-center">
+        <input type="checkbox"
+          [checked]="isStopsSelected(item.value)"
+          (change)="onStopsToggle(item.value, $any($event.target).checked)" />
+        <span class="theme-main-text">{{ item.label }}</span>
+      </div>
+    </div>
+    }
+  </div>
+  }
+  }
+
+
+  @if (shouldShowPolicySection()) {
+  <div class="section section-toggle border-color" (click)="toggle('policy')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.POLICY' |
+      translate }}</h6>
+    <span class [class.expanded]="expanded()['policy']">
+      <i [class.fa-minus]="expanded()['policy']"
+        [class.fa-plus]="!expanded()['policy']" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded()['policy']) {
+  <div class="list-block">
+    @for (item of policyOptions(); track item.value) {
+    <label class="d-flex gap-2 align-items-center check-text">
+      <input type="checkbox" name="policy" [value]="item.value"
+        [checked]="selectedPolicy() === item.value"
+        (change)="onPolicyChange($any($event.target).value)" />
+      <span class="theme-main-text">{{ item.label }}</span>
+    </label>
+    }
+  </div>
+  }
+  }
+</div>

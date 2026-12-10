@@ -1,0 +1,170 @@
+<div class="detail-content detail-movie">
+  <!-- Header: same structure as ExcursionActivityContentComponent -->
+  <div class="header-top d-flex justify-content-between align-items-start mb-3">
+    <div class="title-block">
+      <a href="javascript:void(0)" (click)="goBack()" class="back-link mb-2 d-inline-block text-decoration-none">
+        <i class="fa-solid fa-chevron-left "></i> {{ 'BACK' | translate }}
+      </a>
+      <h1 class="activity-title mb-2">{{ data.title }}</h1>
+      <div class="movie-meta meta-row d-flex align-items-center gap-2 flex-wrap">
+        @for (tag of data.tags; track tag) {
+          <span class="movie-tag-pill">{{ tag }}</span>
+        }
+        <span class="movie-certification">{{ data.certification }}</span>
+        <span class="movie-meta-item">{{ data.releaseDate }}</span>
+
+      </div>
+     <div class="movie-meta-item-row d-flex align-items-center gap-2 flex-wrap  mt-2">
+      <span class="movie-meta-item"><span>{{ 'EXCURSION_MOVIE.LANGUAGE' | translate }}</span>: {{ data.language }}</span>
+      <span class="movie-meta-item"><span class="ps-1">{{ 'EXCURSION_MOVIE.DURATION' | translate }}</span>:{{ data.duration }}</span>
+      <div class="rating-badge">
+        <i class="fa-solid fa-star star-badge me-1"></i>
+        <span>{{ data.rating }}</span>
+        <span class="review-count-text">({{ data.reviewCount }})</span>
+      </div>
+     </div>
+    </div>
+    <div class="action-block d-flex align-items-center gap-2">
+      <button type="button" class="btn-icon" aria-label="Share">
+        <img src="assets/icons/ic_share.svg" alt="share" />
+      </button>
+      <button type="button" class="btn-icon" aria-label="More">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Poster + Trailer: grid row + col -->
+  <div class="movie-visuals row g-3 mt-3">
+    <div class="col-auto movie-poster-col">
+      <div class="movie-poster-wrap">
+        <img [src]="data.posterUrl" alt="" class="movie-poster" />
+      </div>
+    </div>
+    <div class="col movie-trailer-col">
+      <div class="movie-trailer-wrap">
+      @if (trailerPlaying()) {
+        <div class="movie-trailer-video">
+          <iframe
+            [src]="getEmbedUrl(data.trailerUrl!)"
+            title="{{ data.trailerTitle }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      } @else {
+        <div class="movie-trailer-thumb" (click)="data.trailerUrl && playTrailer()" role="button" [attr.aria-label]="'Play ' + data.trailerTitle" tabindex="0" (keydown.enter)="data.trailerUrl && playTrailer()" (keydown.space)="data.trailerUrl && playTrailer(); $event.preventDefault()">
+          <img [src]="data.trailerThumbnailUrl" alt="" class="movie-trailer-img" />
+          <div class="movie-trailer-overlay">
+            @if (data.trailerUrl) {
+              <span class="movie-play-btn" aria-hidden="true">
+                <i class="fa-solid fa-play"></i>
+              </span>
+            }
+            <span class="movie-trailer-title">{{ data.trailerTitle }}</span>
+          </div>
+        </div>
+      }
+      </div>
+    </div>
+  </div>
+
+  <!-- Two columns: same layout as activity (activity-layout / activity-main / activity-sidebar) -->
+  <div class="activity-layout">
+    <div class="activity-main">
+      <!-- Tabs -->
+      <div class="nav-tabs-wrapper d-flex align-items-center mt-4">
+        <div class="tabs d-flex gap-4 flex-wrap">
+          <a href="#" class="tab-link" [class.active]="activeSection() === 'about'" (click)="scrollToSection('about', $event)">{{ 'EXCURSION_MOVIE.ABOUT_MOVIE' | translate }}</a>
+          <a href="#" class="tab-link" [class.active]="activeSection() === 'cast'" (click)="scrollToSection('cast', $event)">{{ 'EXCURSION_MOVIE.CAST' | translate }}</a>
+          <a href="#" class="tab-link" [class.active]="activeSection() === 'crew'" (click)="scrollToSection('crew', $event)">{{ 'EXCURSION_MOVIE.CREW' | translate }}</a>
+        </div>
+      </div>
+
+      <!-- About the movie -->
+      <div id="about" class="section">
+        <h3 class="section-title">{{ 'EXCURSION_MOVIE.ABOUT_MOVIE' | translate }}</h3>
+        <div class="about-card">
+          <p class="movie-about-description">{{ data.about.description }}</p>
+          <div class="movie-details-table">
+            @for (row of data.about.details; track row.label) {
+              <div class="movie-detail-row">
+                <span class="movie-detail-label">{{ row.label }}:</span>
+                <span class="movie-detail-value">{{ row.value }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Cast -->
+      <div id="cast" class="section">
+        <h3 class="section-title">{{ 'EXCURSION_MOVIE.CAST' | translate }}</h3>
+        <div class="movie-cast-crew-scroll">
+          @for (member of data.cast; track member.name + member.role) {
+            <div class="movie-person-card">
+              <div class="movie-person-avatar">
+                <img [src]="member.imageUrl" alt="" />
+              </div>
+              <div class="movie-person-name">{{ member.name }} <span class="movie-person-as d-block">as {{ member.role }}</span> </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Crew -->
+      <div id="crew" class="section">
+        <h3 class="section-title">{{ 'EXCURSION_MOVIE.CREW' | translate }}</h3>
+        <div class="movie-cast-crew-scroll">
+          @for (member of data.crew; track member.name + member.role) {
+            <div class="movie-person-card">
+              <div class="movie-person-avatar">
+                <img [src]="member.imageUrl" alt="" />
+              </div>
+              <div class="movie-person-name">{{ member.name }}</div>
+              <div class="movie-person-role">{{ member.role }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar: same as activity (activity-sidebar) -->
+    @if (sidebar; as s) {
+      <aside class="activity-sidebar">
+        <div class="movie-booking-card mt-4">
+          <p class="movie-booking-price">
+            {{ 'EXCURSION_DETAIL.FROM' | translate }} <strong>{{ s.currency }} {{ s.fromPrice }}</strong> {{ 'EXCURSION_DETAIL.PER_PERSON_INCL_TAX' | translate }}
+          </p>
+          @if (s.nonRefundable) {
+            <p class="movie-booking-non-refundable">
+              <span class="non-refundable-dot"></span>{{ 'EXCURSION_DETAIL.NON_REFUNDABLE' | translate }}
+            </p>
+          }
+          <app-custom-btn
+            class="movie-sidebar-book-btn"
+            [text]="s.bookButtonLabel"
+            type="button"
+            variant="primary"
+            [padding]="'14px 24px'"
+            [borderRadius]="'8px'"
+            [fontWeight]="'700'"
+            [fontSize]="'14px'"
+            (buttonClick)="openShowtimePicker()"
+          />
+          <div class="cancellation-policy-box mt-3">
+            <p class="cancellation-policy-title">{{ 'EXCURSION_DETAIL.CANCELLATION_POLICY' | translate }}</p>
+            <p class="cancellation-policy-text">{{ s.cancellationPolicyText }}</p>
+            <a href="#" class="cancellation-policy-link">{{ 'EXCURSION_DETAIL.VIEW_POLICY' | translate }}</a>
+          </div>
+        </div>
+      </aside>
+    }
+  </div>
+
+  <!-- Footer -->
+  <div class="movie-footer mt-5">
+    <span class="movie-footer-text">2025 &#64;almatravels</span>
+  </div>
+</div>

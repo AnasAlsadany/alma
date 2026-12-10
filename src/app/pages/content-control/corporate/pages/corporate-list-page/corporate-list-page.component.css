@@ -1,0 +1,35 @@
+.corp-list-page { padding: 0; }
+
+.corp-list-page__loading {
+  font-size: 0.875rem;
+  color: var(--main-text);
+  margin: 1rem 0;
+}
+
+.corp-list-page__card {
+  border: 2px solid var(--main-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.corp-list-page__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.corp-list-page__filter-country { min-width: 150px; }
+.corp-list-page__filter-status  { min-width: 120px; }
+.corp-list-page__filter-search  { flex: 1; min-width: 200px; max-width: 280px; }
+
+.corp-list-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 1200px) { .corp-list-page__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .corp-list-page__grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,197 @@
+.import-result {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background: #f5f9ff;
+  border-radius: 6px;
+}
+
+.import-meta-form {
+  margin-bottom: 1rem;
+}
+
+.upload-popup-body {
+  padding-top: 0;
+}
+
+.upload-popup-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0 0 8px 0;
+}
+
+.upload-popup-description {
+  font-size: 0.875rem;
+  color: var(--main-text);
+  margin: 0 0 30px 0;
+}
+
+.upload-step {
+  margin-bottom: 1.5rem;
+}
+
+.upload-step-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--therdy-text);
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+
+}
+
+.upload-step-text {
+  font-size: 14px;
+  color: var(--therdy-text);
+  margin: 0 0 16px 0;
+}
+
+.download-template-btn {
+  margin-bottom: 0.25rem;
+}
+
+.file-upload-area {
+  border: 2px dashed var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: var(--main-bg, #fff);
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.file-upload-area:hover,
+.file-upload-area.drag-over {
+  border-color: var(--user-theme-color, #ef4137);
+  background-color: var(--forth-bg, #f3f4f6);
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.file-upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.upload-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--main-text, #374151);
+}
+
+.file-selected-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+
+.file-selected-content .btn-remove-file {
+  pointer-events: auto;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-icon {
+  font-size: 24px;
+  color: var(--user-theme-color, #ef4137);
+  flex-shrink: 0;
+}
+
+.file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name,
+.file-size {
+  margin: 0;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text, #374151);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  font-size: 12px;
+  color: var(--main-text, #6b7280);
+}
+
+.btn-remove-file {
+  background: none;
+  border: none;
+  color: var(--main-text, #6b7280);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-remove-file:hover {
+  background-color: var(--forth-bg, #f3f4f6);
+  color: var(--user-theme-color, #ef4137);
+}
+
+.btn-remove-file .btn-remove-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.upload-accepted-note {
+  font-size: 0.8125rem;
+  color: var(--therdy-text, #6b7280);
+  margin: 0.5rem 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.upload-accepted-note i {
+  color: var(--user-theme-color, #ef4137);
+}
+
+.upload-popup-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--main-border, #e5e7eb);
+}
+
+.upload-doc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+
+}

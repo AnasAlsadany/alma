@@ -1,0 +1,263 @@
+<div class="mb-6">
+  <button class="back-btn mb-3" (click)="goBack()">
+    <i class="fa-solid fa-chevron-left"></i>
+    <span>{{ "BACK" | translate }}</span>
+  </button>
+
+  <app-booking-page-head [title]="'Trip Details' | translate" [bookingDetails]="bookingDetails()"
+    [tripName]="tripNameDisplay()" [action]="'TRAIN_BOOKING.CHANGE_FARE' | translate" (actionClick)="onActionClick()">
+    <button icon class="btn p-0 border-0 bg-transparent" (click)="openUpdateName()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+          fill="#EF4137" />
+        <path
+          d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+          fill="#EF4137" />
+      </svg>
+    </button>
+  </app-booking-page-head>
+
+  <app-dialog [open]="openUpdateNameDialog()" (close)="openUpdateNameDialog.set(false)">
+    <div class>
+      <h5 class="mb-3 text-mid head-theme">
+        {{ "TRAIN_BOOKING.TRIP_NAME" | translate }}
+      </h5>
+
+      <p class="theme-text-main mb-4 dialog-description small-text">
+        {{ "TRAIN_BOOKING.ASSIGN_TRIP_NAME_DESC" | translate }}
+      </p>
+
+      <form [formGroup]="tripForm" (ngSubmit)="onSaveName()">
+        <div class="mb-4">
+          <app-input-text [label]="'TRAIN_BOOKING.TRIP_NAME' | translate"
+            [placeholder]="'TRAIN_BOOKING.ENTER_TRIP_NAME' | translate" [required]="true"
+            [errorMessage]="'TRAIN_BOOKING.TRIP_NAME_REQUIRED' | translate" [showError]="
+              (tripForm.get('tripName')?.invalid &&
+                tripForm.get('tripName')?.touched) ||
+              false
+            " [formControlName]="'tripName'"></app-input-text>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-center">
+          <div class="flex-fill">
+            <app-custom-btn [text]="'TRAIN_BOOKING.CANCEL' | translate" [variant]="'secondary'" [customClass]="'w-100'"
+              (buttonClick)="openUpdateNameDialog.set(false)"></app-custom-btn>
+          </div>
+
+          <div class="flex-fill">
+            <app-custom-btn [text]="'TRAIN_BOOKING.SAVE' | translate" [variant]="'primary'" [customClass]="'w-100'"
+              (buttonClick)="onSaveName()" [disabled]="tripForm.invalid"></app-custom-btn>
+          </div>
+        </div>
+      </form>
+    </div>
+  </app-dialog>
+
+  @if (detailsLoading()) {
+  <div class="text-center py-4 theme-text-main" role="status">
+    <div class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></div>
+    <span class="visually-hidden">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</span>
+  </div>
+  } @else if (detailsError()) {
+  <div class="alert alert-warning" role="alert">{{ detailsError() }}</div>
+  } @else {
+  @for (card of departureCards(); track card.segmentId; let i = $index) {
+  @let heading = departureCardHeading(i);
+  <h5 class="section-header mt-3 mb-3">
+    {{ heading.key | translate: (heading.params ?? {}) }}
+  </h5>
+  <app-train-departure-info [departure]="card" [dropdown]="departureCards().length > 1" />
+  } @empty {
+  <p class="theme-text-main small">{{ 'TRAIN_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+  }
+  }
+</div>
+
+<div class="my-3">
+  <h5 class="section-header mb-3">
+    {{ 'TRAIN_BOOKING.TRAVELER_DETAILS' | translate }}
+  </h5>
+  <app-travelar-details
+    [travelersDetails]="travelersDetails()"
+    [availableTravelers]="availableTravelers()"
+    [loading]="travelersLoading()"
+    [error]="travelersError()"
+    [apiMode]="false"
+    (travelersDetailsChange)="onTravelersDetailsChange($event)"
+  ></app-travelar-details>
+
+  <!-- ========== Seat-meal ========== -->
+  <section class="mb-3">
+    <h3 class="section-header head-theme mb-3 ms-2">
+      {{ "TRAIN_BOOKING.SEAT_MEAL" | translate }}
+    </h3>
+
+    <div class="card bg-theme-card  rounded-3 p-3 ">
+      <div class="d-flex justify-content-between align-items-center">
+        <!-- Icon + text -->
+        <div class="d-flex align-items-center gap-3 mb-1">
+          <div class>
+            <img src="assets/FakeImage/ic_meal_seat.svg" [alt]="'TRAIN_BOOKING.SEAT_MEAL' | translate" class="w-100" />
+          </div>
+          <h6 class="fw-medium mb-1 head-theme">
+            {{ "TRAIN_BOOKING.SEAT_MEAL" | translate }}
+          </h6>
+        </div>
+
+        <!-- Edit icon -->
+        <button type="button" class="border-0 bg-transparent" (click)="goToSeats()"
+          [attr.aria-label]="'TRAIN_BOOKING.EDIT_SEAT_MEAL' | translate">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+              fill="#EF4137"></path>
+            <path
+              d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+              fill="#EF4137"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="small theme-text-main mb-0 ms-2">
+        {{ "TRAIN_BOOKING.SEAT_MEAL_DESC" | translate }}
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== INSURANCE ========== -->
+  <section class="mb-3">
+    <h3 class="section-header head-theme mb-3 ms-2">
+      {{ "TRAIN_BOOKING.TRIP_PROTECTION" | translate }}
+    </h3>
+
+    <div class="card rounded-4 bg-theme-card">
+      <div class="card-body rounded-4">
+        <!-- Header -->
+        <div class="d-flex align-items-start gap-3 mb-4">
+          <div class="text-success fs-4">
+            <img src="/assets/icons/surface1.svg" alt="Insurance" class="insurance-icon" />
+          </div>
+          <div>
+            <h3 class="section-header fs-6">
+              {{ "TRAIN_BOOKING.INSURANCE_TITLE" | translate }}
+            </h3>
+            <p class="small theme-text-main mt-1">
+              {{ "TRAIN_BOOKING.INSURANCE_DESC" | translate }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Insurance Box -->
+        <div class="insurance-gradient-bg rounded-3 p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h4 class="h6 fw-bold mb-0 head-theme">
+              {{ "TRAIN_BOOKING.MEDICAL_INSURANCE" | translate }}
+            </h4>
+            <div class="d-flex align-items-center gap-2">
+              <span class="fw-bold theme-text-main">{{ tripCurrency() }}
+                {{ insuranceDisplayAmount() | number : '1.0-0' }}</span>
+              <input
+                type="checkbox"
+                class="form-check-input mt-0 rounded-4 border-muted"
+                checked
+                disabled
+                [attr.aria-label]="'TRAIN_BOOKING.MEDICAL_INSURANCE' | translate"
+                aria-disabled="true" />
+            </div>
+          </div>
+
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span><strong>{{ "TRAIN_BOOKING.TOTAL_COVERAGE" | translate }}:</strong>
+                {{ "TRAIN_BOOKING.TOTAL_COVERAGE_DESC" | translate }}</span>
+            </li>
+            <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span><strong>{{ "TRAIN_BOOKING.SUPPORT_24_7" | translate }}:</strong>
+                {{ "TRAIN_BOOKING.SUPPORT_24_7_DESC" | translate }}</span>
+            </li>
+            <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span>{{ "TRAIN_BOOKING.MEDICAL_COSTS_COVER" | translate }}</span>
+            </li>
+            <li class="d-flex align-items-start gap-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span>{{ "TRAIN_BOOKING.REFUND_POLICY_DESC" | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="understand d-flex align-items-center justify-content-between gap-2">
+          <p class="mb-0">{{ "TRAIN_BOOKING.INSURANCE_DISCLAIMER_ACK" | translate }}</p>
+          <input class="form-check-input m-0" type="checkbox" name="insuranceDisclaimer" />
+        </div>
+        <p class="small theme-text-main mt-3 mb-0 ps-1 padd">
+          {{ "TRAIN_BOOKING.INSURANCE_PROVIDER_NOTE" | translate }}
+        </p>
+
+
+
+      </div>
+    </div>
+  </section>
+  <!-- Cancellation & Change Policies (flight-style light card) -->
+  <section class="train-policies-section mb-3">
+    <h3 class="section-header mb-3 ms-2">
+      {{ 'FLIGHT_BOOKING.POLICIES_TITLE' | translate }}
+    </h3>
+
+    <div class="train-policies-card">
+      <div
+        class="train-policy-row cursor-pointer"
+        role="button"
+        tabindex="0"
+        (click)="openPoliciesDrawer('TRAIN_BOOKING.CANCELLATION')"
+        (keydown)="onPolicyRowKeydown($event, 'TRAIN_BOOKING.CANCELLATION')">
+        <div class="train-policy-row__text">
+          <h6 class="mb-1 train-policy-row__title head-theme">
+            {{ 'FLIGHT_BOOKING.CANCELLATION_FEE' | translate }}
+          </h6>
+          <p class="mb-0 train-policy-row__sub">
+            {{ 'FLIGHT_BOOKING.FROM' | translate }} {{ cancellationFeeDetail }}
+          </p>
+        </div>
+        <i class="fa-solid fa-chevron-right train-policy-row__chevron flip-rtl" aria-hidden="true"></i>
+      </div>
+
+      <div
+        class="train-policy-row train-policy-row--divider cursor-pointer"
+        role="button"
+        tabindex="0"
+        (click)="openPoliciesDrawer('TRAIN_BOOKING.MODIFICATION')"
+        (keydown)="onPolicyRowKeydown($event, 'TRAIN_BOOKING.MODIFICATION')">
+        <div class="train-policy-row__text">
+          <h6 class="mb-1 train-policy-row__title head-theme">
+            {{ 'FLIGHT_BOOKING.CHANGE_FEE' | translate }}
+          </h6>
+          <p class="mb-0 train-policy-row__sub">{{ changeFeeDetail }}</p>
+        </div>
+        <i class="fa-solid fa-chevron-right train-policy-row__chevron flip-rtl" aria-hidden="true"></i>
+      </div>
+    </div>
+
+
+  </section>
+  <!-- Add Preferences -->
+  <app-dialog [open]="openPreferencesDialog()" (close)="openPreferencesDialog.set(false)">
+    <app-add-preferences-dialog (closeDialog)="openPreferencesDialog.set(false)"></app-add-preferences-dialog>
+  </app-dialog>
+
+  <app-drawer
+    [visible]="policiesDrawerVisible()"
+    (visibleChange)="policiesDrawerVisible.set($event)"
+    [header]="'TRAIN_BOOKING.TRAIN_DETAILS' | translate"
+    width="1100px"
+    styleClass="flight-details-drawer">
+    <app-train-details-drawer
+      [trainInput]="null"
+      [drawerVisible]="policiesDrawerVisible()"
+      [openTab]="policiesDrawerOpenTab()"
+      (close)="policiesDrawerVisible.set(false)" />
+  </app-drawer>
+</div>

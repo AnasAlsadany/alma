@@ -1,0 +1,1 @@
+import"./chunk-C6Q5SG76.js";var e=[{path:"",loadComponent:()=>import("./chunk-SVZB5AKC.js").then(t=>t.AnnouncementFeatureComponent),title:"Announcement"},{path:"details",pathMatch:"full",redirectTo:""},{path:"details/:id",loadComponent:()=>import("./chunk-4YNQCHVM.js").then(t=>t.AnnouncementDetailsComponent),title:"Announcement Details"}];export{e as ANNOUNCEMENT_ROUTES};

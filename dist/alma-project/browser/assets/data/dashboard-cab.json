@@ -1,0 +1,32 @@
+{
+  "service": "cab",
+  "metrics": {
+    "totalBookings": 567,
+    "totalRevenue": 15000,
+    "totalUsers": 289,
+    "growthRate": 22.1
+  },
+  "recentBookings": [
+    {
+      "id": "CB1001",
+      "customer": "Mike Johnson",
+      "amount": 120,
+      "date": "2024-01-13",
+      "status": "Completed"
+    },
+    {
+      "id": "CB1002",
+      "customer": "Sarah Wilson",
+      "amount": 85,
+      "date": "2024-01-12",
+      "status": "Confirmed"
+    },
+    {
+      "id": "CB1003",
+      "customer": "David Brown",
+      "amount": 45,
+      "date": "2024-01-11",
+      "status": "Pending"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+.announcement-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.announcement-feature-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.announcement-feature-header app-page-head {
+  flex: 1;
+  min-width: 200px;
+}
+
+.announcement-feature-pagination {
+  margin-top: 1.5rem;
+}
+
+
+
+.announcement-feature-filters {
+  margin-bottom: 0;
+}
+
+.announcement-feature-filters.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.announcement-feature-filters .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.announcement-feature-filters .date-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+}
+
+.announcement-feature-filters .date-filter > app-select-input {
+  display: block;
+  flex: 0 0 220px;
+  width: 220px;
+  min-width: 200px;
+  max-width: 240px;
+}
+
+.announcement-feature-filters .search-filter {
+  min-width: 405px;
+  width: auto;
+}
+
+.announcement-feature-filters .search-filter app-input-text {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .announcement-feature-filters.filter-container {
+    gap: 12px;
+  }
+
+  .announcement-feature-filters .filter-group {
+    width: 100%;
+  }
+
+  .announcement-feature-filters .date-filter {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .announcement-feature-filters .date-filter > app-select-input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .announcement-feature-filters .search-filter {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.announcement-feature-filters ::ng-deep .custom-select-display {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--main-border, #e5e7eb);
+  background: var(--main-bg, #fff);
+  padding-inline: 14px 12px;
+}
+
+.announcement-feature-filters ::ng-deep .form-input {
+  border-radius: 8px;
+  border: 1px solid var(--main-border, #e5e7eb);
+  background: var(--main-bg, #fff);
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.announcement-feature-filters ::ng-deep .date-picker-input {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--main-border, #e5e7eb);
+  background: var(--main-bg, #fff);
+  box-sizing: border-box;
+}
+
+.announcement-feature-filters .date-filter ::ng-deep .custom-select-arrow svg {
+  display: none;
+}
+
+.announcement-feature-filters .date-filter ::ng-deep .custom-select-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--svg-color, #9ca3af);
+}
+
+.announcement-feature-filters .date-filter ::ng-deep .custom-select-arrow::before {
+  font-family: 'Font Awesome 7 Free', 'Font Awesome 6 Free', sans-serif;
+  font-weight: 400;
+  content: '\f133';
+  font-size: 14px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.announcement-feature-grid {
+  margin-top: 0.25rem;
+}
+
+.announcement-feature-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 200px;
+  padding: 2rem 1rem;
+}
+
+.announcement-feature-state--error {
+  color: var(--third-bg, #b91c1c);
+  text-align: center;
+}
+
+.announcement-feature-retry {
+  border: 1px solid var(--main-border, #e5e7eb);
+  background: var(--main-bg, #fff);
+  color: var(--secoundary-text, #374151);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.announcement-feature-retry:hover {
+  background: var(--forth-bg, #f3f4f6);
+}
+
+.announcement-feature-empty-filter {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--main-text, #6b7280);
+}
+
+.announcement-card-link {
+  cursor: pointer;
+}

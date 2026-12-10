@@ -1,0 +1,14 @@
+@if (delegated.isTmc() && delegated.state().active && delegated.state().corporate) {
+  <div class="delegated-banner">
+    <div class="identity">
+      <span class="avatar" aria-hidden="true">{{ tmcInitials() }}</span>
+      <div class="copy">
+        <span class="eyebrow">{{ 'DELEGATED.TMC_LABEL' | translate }}</span>
+        <span class="name">{{ tmcName() }}</span>
+      </div>
+    </div>
+    <button type="button" class="exit" (click)="exit()" [disabled]="exiting">
+      {{ 'DELEGATED.EXIT' | translate }}
+    </button>
+  </div>
+}

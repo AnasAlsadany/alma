@@ -1,0 +1,15 @@
+<div class="travel-insurance-feature">
+  <app-page-head
+    [title]="'TRAVEL_INSURANCE.TITLE' | translate"
+    [description]="'TRAVEL_INSURANCE.DESCRIPTION' | translate"
+  />
+
+  <div class="plans-grid">
+    @for (plan of plans; track plan.id) {
+      <app-travel-insurance-card
+        [plan]="plan"
+        (selectClick)="onSelectPlan($event)"
+      />
+    }
+  </div>
+</div>

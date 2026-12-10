@@ -1,0 +1,25 @@
+{
+  "service": "holidays",
+  "metrics": {
+    "totalBookings": 156,
+    "totalRevenue": 25000,
+    "totalUsers": 98,
+    "growthRate": 25.3
+  },
+  "recentBookings": [
+    {
+      "id": "HL1001",
+      "customer": "Lisa Garcia",
+      "amount": 3200,
+      "date": "2024-01-10",
+      "status": "Confirmed"
+    },
+    {
+      "id": "HL1002",
+      "customer": "Tom Wilson",
+      "amount": 2800,
+      "date": "2024-01-09",
+      "status": "Pending"
+    }
+  ]
+}

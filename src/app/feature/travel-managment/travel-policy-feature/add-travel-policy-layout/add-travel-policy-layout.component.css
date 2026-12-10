@@ -1,0 +1,12 @@
+.travel-policy-layout {
+  min-height: 100%;
+}
+
+
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 1rem   0;
+}

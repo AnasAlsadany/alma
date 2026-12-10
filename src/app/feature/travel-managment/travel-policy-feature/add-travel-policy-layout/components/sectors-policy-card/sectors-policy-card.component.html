@@ -1,0 +1,34 @@
+<form [formGroup]="form" class="policy-card">
+  <div class="row align-items-center policy-card-head">
+    <div class="col">
+      <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.SECTORS.TITLE' | translate }}</span>
+    </div>
+    <div class="col-auto">
+      <app-toggle-input formControlName="enabled" />
+    </div>
+  </div>
+  <div class="policy-card-body">
+    <div class="row align-items-center g-3 justify-content-between">
+      <div class="col-md-6">
+        <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.SECTORS.NO_OF_SECTORS_ALLOWED' | translate }}</h4>
+        <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.SECTORS.SECTORS_ALLOWED_DESC' | translate }}</span>
+      </div>
+      <div class="col-md-6 d-flex gap-2 flex-wrap justify-content-md-end align-items-end">
+        <div class="col-md-2">
+          <app-select-input
+            formControlName="lta_sectors_allowed"
+            [options]="ltaSectorsAllowedOptions()"
+            [customStyle]="true"
+          />
+        </div>
+        <div class="col-md-5">
+          <app-select-input
+            formControlName="lta_period"
+            [options]="ltaPeriodOptions()"
+            [customStyle]="true"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

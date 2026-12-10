@@ -1,0 +1,136 @@
+export interface ExcursionBooking {
+  trip_id: string;
+  excursion_name: string;
+  excursion_type: string;
+  corporate_name: string;
+  booking_type: string;
+  supplier_code: string;
+  traveler_name: string;
+  start_date: string;
+  duration: string;
+  status: string;
+}
+
+export const EXCURSION_BOOKINGS_MOCK: ExcursionBooking[] = [
+ 
+  {
+    trip_id: '101664',
+    excursion_name: 'Sky Lounge Dinner',
+    excursion_type: 'Dining',
+    corporate_name: 'Avanta Energy Services',
+    booking_type: 'Personal',
+    supplier_code: '101664',
+    traveler_name: 'Ahmed Saadi',
+    start_date: '15-07-2025',
+    duration: '2 hrs',
+    status: 'Booked',
+  },
+  {
+    trip_id: '101797',
+    excursion_name: 'City Sightseeing Bus Tour',
+    excursion_type: 'All Activity',
+    corporate_name: 'Axton Global Solutions',
+    booking_type: 'Personal',
+    supplier_code: '101797',
+    traveler_name: 'Tariq Dossary',
+    start_date: '01-08-2025',
+    duration: '4 hrs',
+    status: 'In Progress',
+  },
+  {
+    trip_id: '101790',
+    excursion_name: 'Gold Class Movie Experience',
+    excursion_type: 'Movie',
+    corporate_name: 'BrightPath Technologies',
+    booking_type: 'Guest',
+    supplier_code: '101790',
+    traveler_name: 'Reem Qahtani',
+    start_date: '22-06-2025',
+    duration: '2.5 hrs',
+    status: 'Cancelled',
+  },
+   {
+    trip_id: '101839',
+    excursion_name: 'Desert Safari & BBQ Night',
+    excursion_type: 'All Activity',
+    corporate_name: 'Aurex Consulting Group',
+    booking_type: 'Business',
+    supplier_code: '101839',
+    traveler_name: 'Lina Badran',
+    start_date: '10-06-2025',
+    duration: '6 hrs',
+    status: 'Draft',
+  },
+  {
+    trip_id: '101701',
+    excursion_name: 'Beachfront Seafood Dinner',
+    excursion_type: 'Dining',
+    corporate_name: 'BlueOrbit Travel Solutions',
+    booking_type: 'Business',
+    supplier_code: '101701',
+    traveler_name: 'Omar Harbi',
+    start_date: '05-09-2025',
+    duration: '2 hrs',
+    status: 'In Progress',
+  },
+  {
+    trip_id: '101667',
+    excursion_name: 'Hot Air Balloon Adventure',
+    excursion_type: 'All Activity',
+    corporate_name: 'BrightEdge Technologies LLC',
+    booking_type: 'LTA',
+    supplier_code: '101667',
+    traveler_name: 'Hala Mutairi',
+    start_date: '18-07-2025',
+    duration: '3 hrs',
+    status: 'Cancelled',
+  },
+  {
+    trip_id: '101666',
+    excursion_name: 'Cinema Plus – VIP Lounge',
+    excursion_type: 'Movie',
+    corporate_name: 'BrightEdge Technologies GmbH',
+    booking_type: 'Business',
+    supplier_code: '101666',
+    traveler_name: 'Khalid Shehri',
+    start_date: '02-07-2025',
+    duration: '2 hrs',
+    status: 'Draft',
+  },
+  {
+    trip_id: '101667',
+    excursion_name: 'Dinner at The Cliff',
+    excursion_type: 'Dining',
+    corporate_name: 'BrightEdge Technologies Inc.',
+    booking_type: 'Guest',
+    supplier_code: '101667',
+    traveler_name: 'Mariam Ghamdi',
+    start_date: '10-10-2025',
+    duration: '1.5 hrs',
+    status: 'Draft',
+  },
+  {
+    trip_id: '101568',
+    excursion_name: 'Cultural Walking Tour',
+    excursion_type: 'All Activity',
+    corporate_name: 'BrightEdge Technologies Ltd',
+    booking_type: 'Business',
+    supplier_code: '101568',
+    traveler_name: 'Noura Rashid',
+    start_date: '12-06-2025',
+    duration: '2 hrs',
+    status: 'Booked',
+  },
+  {
+    trip_id: '101558',
+    excursion_name: 'Open Air Movie Night',
+    excursion_type: 'Movie',
+    corporate_name: 'BrightEdge Technologies GmbH',
+    booking_type: 'Business',
+    supplier_code: '101558',
+    traveler_name: 'Samir Nasser',
+    start_date: '01-12-2025',
+    duration: '2 hrs',
+    status: 'In Progress',
+  },
+];

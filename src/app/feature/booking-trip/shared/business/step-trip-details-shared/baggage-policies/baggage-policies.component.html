@@ -1,0 +1,107 @@
+<div class="container">
+  <h4 class="mb-4 text-main-text fw-medium">
+    {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.TITLE' | translate }}
+  </h4>
+
+  <div class="card border rounded-4 mb-4">
+    <div class="card-body">
+      <h6 class="text-main-text ms-2">
+        {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ADDITIONAL_BAGGAGE' | translate }}
+      </h6>
+      <ul class="list-disc ps-4 text-main-text">
+        <li class="text-size">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.CANCELLATION_CHANGE_POLICY' | translate }}
+        </li>
+      </ul>
+    </div>
+    <hr class="m-0 text-fifth-text" />
+    <div class="card-body ms-2">
+      <div class="mb-4 mt-3">
+        <h6 class="mb-2 text-main-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.CHECKED_BAGGAGE' | translate }}
+        </h6>
+        <p class="text-main-text text-size mb-3">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.POLICY_NOTE' | translate }}
+        </p>
+
+        @for (segmentPolicy of segmentBaggagePolicies(); track segmentPolicy.segment.id || $index; let isFirst = $first) {
+          <div [class.mt-4]="!isFirst">
+            <!-- Airline Logo and Route -->
+            <div class="d-flex align-items-center mb-3">
+              <img
+                [src]="segmentPolicy.airlineLogo"
+                [alt]="segmentPolicy.airlineName"
+                class="airline-logo me-3"
+                onerror="this.style.display='none'">
+              <div class="fw-medium h6 d-flex align-items-center text-main-text">
+                {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.ROUTE' | translate }}: {{ segmentPolicy.route }}
+              </div>
+            </div>
+
+            <!-- Baggage Policies Table for this segment -->
+            @for (policy of segmentPolicy.policies; track $index) {
+              @if (policy.table) {
+                <div class="mb-4">
+                  <div class="table-responsive rounded-3">
+                    <table class="table table-color mb-0 text-sm">
+                      <colgroup>
+                        <col style="width: 40%">
+                        <col style="width: 60%">
+                      </colgroup>
+
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="fw-medium">
+                            {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.TIME' | translate }}
+                          </th>
+                          <th scope="col" class="fw-medium">
+                            {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.POLICY' | translate }}
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        @for (row of policy.table.rows; track $index) {
+                          <tr>
+                            <td class="p-4 border-0">
+                              {{ row.time }}
+                            </td>
+                            <td class=" p-4 text-danger border-0">
+                              {{ row.policy }}
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        } @empty {
+          <div class="alert alert-info">
+            <p class="mb-0">{{ 'FLIGHT_BOOKING.BAGGAGE_POLICY_NOT_AVAILABLE' | translate }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="mb-4 text-size">
+        <h3 class="h6 mb-2 text-fifth-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.PURCHASE_CONFIRMATION_TITLE' | translate }}
+        </h3>
+        <p class="small text-muted-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.PURCHASE_CONFIRMATION_DESC' | translate }}
+        </p>
+      </div>
+
+      <div class="text-size">
+        <h3 class="h6 mb-2 text-fifth-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.GUIDELINES_TITLE' | translate }}
+        </h3>
+        <p class="small text-muted-text">
+          {{ 'FLIGHT_BOOKING.BAGGAGE_POLICIES_BAG.GUIDELINES_DESC' | translate }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

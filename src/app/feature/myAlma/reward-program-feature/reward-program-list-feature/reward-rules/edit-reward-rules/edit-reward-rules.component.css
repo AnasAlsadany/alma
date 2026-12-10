@@ -1,0 +1,95 @@
+.edit-reward-rules-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.edit-reward-rules-breadcrumb-link {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.edit-reward-rules-breadcrumb-link:hover {
+  color: var(--main-text);
+  text-decoration: none;
+}
+
+.edit-reward-rules-breadcrumb-sep {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+}
+
+.edit-reward-rules-breadcrumb-current {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.edit-reward-rules-title {
+  margin: 0;
+  color: var(--secoundary-text);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.form-header {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.create-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-content {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-head {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+hr{
+  border: 1px solid var(--secondary-border-color);
+}
+
+.select-component {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}

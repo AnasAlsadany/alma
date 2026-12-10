@@ -1,0 +1,64 @@
+<div class="faq-create-container">
+  <div class="faq-create-content">
+    <form [formGroup]="privacyForm" (ngSubmit)="onSubmit()" class="faq-form">
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">{{ "Name" | translate }} *</label>
+            <app-input-text
+              formControlName="name"
+              [placeholder]="'Enter privacy policy title' | translate"
+            ></app-input-text>
+            <div class="error-message" *ngIf="getFieldError('name')">
+              {{ getFieldError("name") }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">{{ "Description" | translate }} *</label>
+            <app-textarea-input
+              formControlName="description"
+              [placeholder]="'Enter privacy policy content' | translate"
+              [rows]="8"
+            ></app-textarea-input>
+            <div class="error-message" *ngIf="getFieldError('description')">
+              {{ getFieldError("description") }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-select-row">
+          <div class="form-field">
+            <app-select-input
+              #statusDropdown
+              formControlName="is_active"
+              [label]="'Status'"
+              [options]="status"
+              [customStyle]="true"
+            ></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          [customClass]="'cancel-btn'"
+          (click)="onCancel()"
+          type="button"
+        ></app-custom-btn>
+
+        <app-custom-btn
+          [text]="isSubmitting ? ('SAVING' | translate) : ('SAVE' | translate)"
+          [variant]="'primary'"
+          [disabled]="isSubmitting"
+          [customClass]="'save-btn'"
+          type="submit"
+        ></app-custom-btn>
+      </div>
+    </form>
+  </div>
+</div>

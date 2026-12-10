@@ -1,0 +1,110 @@
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.approval-wallet-group {
+  flex-direction: row;
+  gap: 16px;
+}
+
+.approval-wallet-group .approval-dropdowns {
+  flex: 2;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+
+}
+
+app-select-input {
+  flex: 2;
+}
+
+.wallet-allowed-group {
+  flex-direction: row;
+}
+
+.wallet-allowed-group .left {
+  flex: 1;
+}
+
+.out-of-policy-payment-group {
+  flex-direction: row;
+}
+
+.out-of-policy-payment-group .left {
+  flex: 1;
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.field-description {
+  font-size: 13px;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.approval-dropdowns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.dropdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.dropdown-group label {
+  font-size: 13px;
+  color: var(--secoundary-text);
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}

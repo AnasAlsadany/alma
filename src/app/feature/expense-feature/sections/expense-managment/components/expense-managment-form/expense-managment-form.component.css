@@ -1,0 +1,158 @@
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.file-upload-area {
+  border: 1px dashed var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: var(--main-bg);
+}
+
+.file-upload-area:hover,
+.file-upload-area.drag-over {
+  border-color: var(--user-theme-color, #ff0000);
+  background-color: rgba(255, 0, 0, 0.02);
+}
+
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-icon {
+  font-size: 28px;
+  color: var(--user-theme-color, #ff0000);
+}
+
+.upload-text {
+  font-size: 14px;
+  color: var(--main-text, #575757);
+  margin: 0;
+}
+
+.file-info-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--main-text, #575757);
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.file-info-text i {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.uploaded-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 0, 0, 0.25);
+  border-radius: 8px;
+  background: var(--main-bg);
+}
+
+.uploaded-file-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.uploaded-file-icon {
+  font-size: 18px;
+  color: var(--user-theme-color, #ff0000);
+  flex-shrink: 0;
+}
+
+.uploaded-file-name {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uploaded-file-remove {
+  background: transparent;
+  border: none;
+  color: var(--main-text, #575757);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uploaded-file-remove:hover {
+  color: var(--user-theme-color, #ff0000);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+::ng-deep .expense-form-drawer .drawer-content {
+  padding: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions app-custom-btn {
+    width: 100%;
+  }
+}

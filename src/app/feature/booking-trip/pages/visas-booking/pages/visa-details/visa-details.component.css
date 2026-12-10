@@ -1,0 +1,251 @@
+.back-btn {
+  background: transparent;
+  border: none;
+  color: var(--user-theme-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-block: 16px;
+  padding-left: 2px;
+}
+
+::ng-deep .page-trip-name-text {
+  color: var(--secoundary-text) !important;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.head-theme {
+  color: var(--secoundary-text) !important;
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+  border-radius: 12px !important;
+}
+
+.border-color {
+  border-top: 1px solid var(--border-color);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+}
+
+.bullet {
+  color: var(--user-theme-color);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.sticky-top {
+  position: sticky;
+  z-index: 10;
+}
+
+.text-theme {
+  color: var(--user-theme-color);
+}
+
+.link {
+  color: var(--user-theme-color);
+}
+
+.green-color {
+  color: #00b652;
+}
+
+/* Visa card: flag in green box | Tourist | Saudi Arabia | Non-Refundable */
+.visa-card-container {
+  background-color: var(--main-bg) !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  box-shadow: 0 4px 12px var(--card-shadow) !important;
+  border: 1px solid var(--main-border) !important;
+}
+
+.visa-flag-wrap {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background-color: var(--visa-flag-bg, #006c35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.visa-flag-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.visa-type-heading {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.visa-type-label {
+  font-weight: 400;
+}
+
+.visa-type-separator {
+  margin: 0 8px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.visa-type-country {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.non-refundable-block {
+  flex-shrink: 0;
+}
+
+.non-refundable-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--user-theme-color);
+  flex-shrink: 0;
+}
+
+.non-refundable-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--user-theme-color);
+}
+
+/* E-VISA process box (same as insurance gradient in hotel/cab) */
+.insurance-icon {
+  width: 35px;
+  height: 40px;
+}
+
+.insurance-gradient-bg {
+  background: linear-gradient(135deg, #f0fdfa 0%, #e2f6f1 50%, #d6f5ef 100%);
+}
+
+.insurance-gradient-bg h4 {
+  color: #030514 !important;
+}
+
+:host-context(.dark) .insurance-gradient-bg,
+:host-context(.dark-theme) .insurance-gradient-bg,
+:host-context([data-theme='dark']) .insurance-gradient-bg {
+  background: var(--card-bg, var(--secondary-bg, var(--main-bg)));
+  border: 1px solid var(--border-color, var(--main-border));
+}
+
+:host-context(.dark) .insurance-gradient-bg h4,
+:host-context(.dark-theme) .insurance-gradient-bg h4,
+:host-context([data-theme='dark']) .insurance-gradient-bg h4 {
+  color: var(--secoundary-text) !important;
+}
+
+:host-context(.dark) .insurance-gradient-bg .theme-text-main,
+:host-context(.dark-theme) .insurance-gradient-bg .theme-text-main,
+:host-context([data-theme='dark']) .insurance-gradient-bg .theme-text-main {
+  color: var(--main-text, var(--secoundary-text));
+}
+
+:host-context(.dark) .insurance-gradient-bg .green-color,
+:host-context(.dark-theme) .insurance-gradient-bg .green-color,
+:host-context([data-theme='dark']) .insurance-gradient-bg .green-color {
+  color: #34d399;
+}
+
+.padd {
+  padding-right: 10rem !important;
+}
+
+/* Traveler form container (same as cab) */
+::ng-deep .traveler-form-container {
+  background-color: var(--main-bg) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+
+::ng-deep .form-check-input:checked {
+  background-color: var(--user-theme-color) !important;
+  border-color: var(--user-theme-color) !important;
+}
+
+/* E-VISA Plans section (match image) */
+.container-wrapper {
+  margin-bottom: 2rem;
+}
+
+.main-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 12px 0;
+}
+
+.card-wrapper {
+  margin-top: 0;
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0 0 12px 0;
+}
+
+.section-title-mt,
+.section-title.mt {
+  margin-top: 24px;
+}
+
+.plan-card-spacer {
+  margin-top: 12px;
+}
+
+.plan-card-spacer:first-of-type {
+  margin-top: 0;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 992px) {
+  .sticky-top {
+    position: relative;
+    top: 0;
+  }
+}

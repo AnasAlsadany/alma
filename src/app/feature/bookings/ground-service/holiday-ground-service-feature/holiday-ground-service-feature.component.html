@@ -1,0 +1,79 @@
+<div class="holiday-ground-service-component">
+  <app-page-head
+    [title]="'GROUND_SERVICE.HOLIDAY_TITLE' | translate"
+    [description]="'GROUND_SERVICE.HOLIDAY_DESCRIPTION' | translate"
+  />
+
+  @if(userRole() === 'super_admin'){
+  <app-tabs
+    [tabs]="tabLabels"
+    [(activeTab)]="activeTab"
+  />
+}
+  @if (displayData().length === 0) {
+    <div class="holiday-ground-service-body-no-data">
+      <app-no-data
+        [svgComponent]="noDataSvg"
+        [title]="'NO_BOOKINGS_YET' | translate"
+        [desc]="'NO_BOOKINGS_YET_DESCRIPTION' | translate"
+        [isBtn]="true"
+        [btnText]="'BOOK_A_TRIP' | translate"
+      />
+    </div>
+  }
+
+  @if (displayData().length > 0) {
+    <div class="holiday-ground-service-body-data">
+      <div class="filter-container">
+        <div class="filter-group">
+          <span>{{ 'SHOW' | translate }}</span>
+          <app-select-input
+            [options]="showOptions()"
+            [(ngModel)]="selectedShowEntries"
+            (valueChange)="onShowEntriesChange($event)"
+            [customStyle]="true"
+          />
+          <span>{{ 'ENTRIES' | translate }}</span>
+        </div>
+        <div class="filter-group">
+          <app-select-input
+            [options]="bookingTypeOptions()"
+            [placeholder]="'ALL_BOOKING_TYPE' | translate"
+            (valueChange)="onBookingTypeChange($event)"
+            [customStyle]="true"
+
+          />
+
+          <app-select-input
+            [options]="tripStatusOptions()"
+            [placeholder]="'ALL_TRIP_STATUS' | translate"
+            (valueChange)="onTripStatusChange($event)"
+            [customStyle]="true"
+          />
+          <app-input-text
+            [placeholder]="'SEARCH' | translate"
+            [(ngModel)]="searchTerm"
+            [icon]="'fa-solid fa-magnifying-glass'"
+            [iconPosition]="'right'"
+            (ngModelChange)="onSearchChange()"
+          />
+        </div>
+      </div>
+      <app-custom-table
+        [data]="displayData()"
+        [config]="tableConfig()"
+        [columns]="tableColumns()"
+        [actions]="actions()"
+        (pageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+</div>
+
+<ng-template #statusBadgeTemplate let-row="$implicit">
+  @if (row) {
+    <span [class]="'status-badge ' + getStatusClass(row.status)">
+      {{ row.status }}
+    </span>
+  }
+</ng-template>

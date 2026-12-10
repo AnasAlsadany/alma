@@ -1,0 +1,158 @@
+.service-section {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.service-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  text-align: start;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.service-indicator {
+  width: 2px;
+  height: 50%;
+  background-color: var(--user-theme-color);
+  border-radius: 20px;
+  flex-shrink: 0;
+  position: absolute;
+  inset-inline-start: -16px;
+}
+
+.service-label {
+  color: var(--user-theme-color);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.service-separator {
+  color: var(--main-text);
+  font-weight: 900;
+  font-size: 35px;
+}
+
+.service-text {
+  color: var(--secoundary-text);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.flight-route {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-inline-start: 19px;
+  gap: 0;
+  min-height: 120px;
+}
+
+.route-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  text-align: start;
+  z-index: 2;
+}
+
+.route-point.origin {
+  padding-bottom: 16px;
+}
+
+.route-point.destination {
+  padding-top: 16px;
+}
+
+.point-circle {
+  width: 12px;
+  height: 12px;
+  background: #16A34A;
+  border-radius: 50%;
+  border: 2px solid var(--main-bg);
+  flex-shrink: 0;
+  position: absolute;
+  inset-inline-start: -24px;
+  top: 4px;
+  z-index: 3;
+  margin-top: 0;
+}
+
+.route-point.destination .point-circle {
+  top: 21px;
+  margin-top: 0;
+}
+
+.point-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.point-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.point-detail {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+  margin: 0;
+}
+
+.route-line {
+  width: 2px;
+  background: #16A34A;
+  position: absolute;
+  inset-inline-start: 0px;
+  top: 14px;
+  bottom: 66px;
+  z-index: 1;
+  min-height: 90px;
+}
+
+.line-duration {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+
+}
+
+@media (max-width: 768px) {
+  .flight-route {
+    padding-inline-start: 28px;
+  }
+
+  .point-circle {
+    inset-inline-start: -20px;
+  }
+
+  .route-line {
+    inset-inline-start: -14px;
+  }
+
+  .line-duration {
+    inset-inline-start: 4px;
+  }
+}

@@ -1,0 +1,47 @@
+<div class="filter-container">
+  <div class="filter-group filter-group--entries">
+    <span class="filter-group-label">{{ 'SHOW' | translate }}</span>
+    <app-select-input
+      class="filter-control filter-control--entries"
+      [options]="showOptions()"
+      [(ngModel)]="selectedShowEntries"
+      (valueChange)="onShowEntriesChange($event)"
+      [customStyle]="true"
+    ></app-select-input>
+    <span class="filter-group-label">{{ 'ENTRIES' | translate }}</span>
+  </div>
+
+  <div class="filter-group filter-group--filters">
+    <app-select-input
+      class="filter-control filter-control--select"
+      [options]="bookingTypeOptions()"
+      placeholder="ALL_BOOKING_TYPE"
+      [(ngModel)]="selectedBookingType"
+      (valueChange)="onBookingTypeChange($event)"
+      [customStyle]="true"
+    ></app-select-input>
+    <app-select-input
+      class="filter-control filter-control--select"
+      [options]="tripStatusOptions()"
+      placeholder="ALL_TRIP_STATUS"
+      [(ngModel)]="selectedStatus"
+      (valueChange)="onStatusChange($event)"
+      [customStyle]="true"
+    ></app-select-input>
+    <app-select-input
+      class="filter-control filter-control--select"
+      [options]="serviceOptions()"
+      placeholder="ALL_SERVICES"
+      [(ngModel)]="selectedServiceType"
+      (valueChange)="onServiceChange($event)"
+      [customStyle]="true"
+    ></app-select-input>
+    <app-input-text
+      class="filter-control filter-control--search"
+      [placeholder]="'SEARCH' | translate"
+      [icon]="'fas fa-search'"
+      [iconPosition]="'right'"
+      (input)="onSearchInput($event)"
+    ></app-input-text>
+  </div>
+</div>

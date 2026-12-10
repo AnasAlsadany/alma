@@ -1,0 +1,106 @@
+<section class="payment-feature-container">
+  <!-- Header -->
+  <div class="payment-header">
+    <app-page-head [title]="'PAYMENTS' | translate"></app-page-head>
+    @if(hasCards()){
+    <div class="header-actions">
+      <app-custom-btn [text]="'CREDIT_REQUEST' | translate" [variant]="'secondary'" [type]="'button'"
+        (buttonClick)="onCreditRequest()">
+      </app-custom-btn>
+      <app-custom-btn [text]="'ADD_CARD' | translate" [variant]="'primary'" [type]="'button'" [icon]="'fas fa-plus'"
+        (buttonClick)="onAddCard()">
+      </app-custom-btn>
+    </div>
+    }
+  </div>
+
+  <!-- Content -->
+  @if (hasCards()) {
+  <div class="payment-cards-grid">
+    <!-- Company Card Section -->
+    <div class="card-section">
+      <h3 class="section-title">{{ 'COMPANY_CARD' | translate }}</h3>
+      <div class="cards-list">
+        @for (card of companyCards(); track card.id) {
+        <div class="payment-card">
+          <div class="left">
+            <div class="card-logo">
+              <i [class]="getCardIcon(card.cardType)" [style.color]="getCardIconColor(card.cardType)"></i>
+            </div>
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-name">{{ card.cardholderName }}</div>
+                <div class="seperator">|</div>
+                <div class="card-number">XXXX {{ card.lastFourDigits }}</div>
+                @if (card.isDefault) {
+                <span class="default-badge">{{ 'DEFAULT' | translate }}</span>
+                }
+              </div>
+              <div class="card-expiry">
+                <span class="expiry-label">{{ 'EXPIRY' | translate }}:</span>
+                <span class="expiry-value">{{ card.expiryMonth }}/{{ card.expiryYear }}</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="delete-btn" (click)="onDeleteCard(card.id)" type="button" aria-label="Delete card">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- CTA Card Section -->
+    <div class="card-section">
+      <h3 class="section-title">{{ 'CTA_CARD' | translate }}</h3>
+      <div class="cards-list">
+        @for (card of ctaCards(); track card.id) {
+        <div class="payment-card">
+          <div class="left">
+            <div class="card-logo">
+              <i [class]="getCardIcon(card.cardType)" [style.color]="getCardIconColor(card.cardType)"></i>
+            </div>
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-name">{{ card.cardholderName }}</div>
+                <div class="seperator">|</div>
+                <div class="card-number">XXXX {{ card.lastFourDigits }}</div>
+                @if (card.isDefault) {
+                <span class="default-badge">{{ 'DEFAULT' | translate }}</span>
+                }
+              </div>
+              <div class="card-expiry">
+                <span class="expiry-label">{{ 'EXPIRY' | translate }}:</span>
+                <span class="expiry-value">{{ card.expiryMonth }}/{{ card.expiryYear }}</span>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="delete-btn" (click)="onDeleteCard(card.id)" type="button" aria-label="Delete card">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="section-no-data">
+    <app-no-data [svgComponent]="noPaymentMethods" [title]="'NO_CARD_ADDED' | translate"
+      [desc]="'NO_CARD_DESCRIPTION' | translate" [isBtn]="true" [btnText]="'ADD_A_CREDIT_CARD' | translate"
+      (buttonClick)="onAddCard()">
+    </app-no-data>
+  </div>
+  }
+
+  <!-- Add Credit Card Modal -->
+  <app-add-credit-card [open]="showAddCardModal()" (close)="onCloseAddCard()" (save)="onSaveCard($event)">
+  </app-add-credit-card>
+
+  <!-- Credit Request Modal -->
+  <app-add-credit-request [open]="showCreditRequestModal()" (close)="onCloseCreditRequest()"
+    (save)="onSaveCreditRequest($event)">
+  </app-add-credit-request>
+</section>

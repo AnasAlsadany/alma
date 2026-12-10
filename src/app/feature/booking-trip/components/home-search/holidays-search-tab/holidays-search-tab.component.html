@@ -1,0 +1,96 @@
+<form class="search-section home-search mb-5" [formGroup]="holidaySearchForm"
+  (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <div class="search-bar">
+      <div class="search-fields">
+        <div class="search-field position-relative" (click)="openFromDropdown($event)">
+          <app-select-input
+            #fromSelect
+            formControlName="from"
+            [label]="'HOME_SEARCH.FROM' | translate"
+            [placeholder]="'HOME_SEARCH.FROM' | translate"
+            [options]="fromCityOptions()"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          <div class="sub-text">{{ getLocationDetail('from') }}</div>
+
+          <div class="swap-wrap">
+            <button type="button" class="swap-btn" (click)="swapFromTo(); $event.stopPropagation()"
+              [attr.aria-label]="'HOME_SEARCH.SWAP' | translate">
+              <img src="/assets/icons/ic_switch.svg" alt="swap"
+                class="swap-icon" />
+            </button>
+          </div>
+        </div>
+        <div class="search-field" (click)="openToDropdown($event)">
+          <app-select-input
+            #toSelect
+            formControlName="to"
+            [label]="'HOME_SEARCH.TO' | translate"
+            [placeholder]="'HOME_SEARCH.TO' | translate"
+            [options]="toCityOptions()"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          <div class="sub-text">{{ getLocationDetail('to') }}</div>
+        </div>
+      </div>
+
+      <div class="search-field position-relative" (click)="openCheckInDatePicker($event)">
+        <app-custom-date-picker
+          #checkInDatePicker
+          formControlName="checkInDate"
+          [label]="'HOME_SEARCH.CHECK_IN_DATE' | translate"
+          [placeholder]="'HOME_SEARCH.CHECK_IN_DATE' | translate"
+          [minDate]="todayDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('checkInDate') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('checkInDate') }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <div class="search-field position-relative" (click)="openCheckOutDatePicker($event)">
+        <app-custom-date-picker
+          #checkOutDatePicker
+          formControlName="checkOutDate"
+          [label]="'HOME_SEARCH.CHECK_OUT_DATE' | translate"
+          [placeholder]="'HOME_SEARCH.ADD_END_DATE' | translate"
+          [minDate]="checkOutMinDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('checkOutDate') || ('HOME_SEARCH.ADD_END_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('checkOutDate') || '' }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <div class="search-field position-relative">
+        <app-dropdown-treavelers-select
+          formControlName="roomAndGuest"
+          [enableRooms]="true"
+          [label]="'HOME_SEARCH.ROOM_GUEST' | translate">
+        </app-dropdown-treavelers-select>
+      </div>
+
+      <div class="search-field position-relative" (click)="openBookingForDropdown($event)">
+        <app-select-input
+          #bookingForSelect
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"
+          ></app-select-input>
+        <div class="sub-text">{{ getBookingForDetail() }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+
+    <div class="search-actions">
+      <app-custom-btn type="submit" [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+  </div>
+</form>

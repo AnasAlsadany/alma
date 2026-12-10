@@ -1,0 +1,88 @@
+.flight-card {
+  background-color: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.title-info{
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--secoundary-text) !important;
+}
+.flight-details-box {
+  background-color: var(--forth-bg);
+  border-radius: 6px;
+}
+
+.text-small {
+  font-size: 0.85rem;
+  font-weight: 400 !important;
+}
+
+.airline-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.airline-box {
+  width: 60px;
+  height: 60px;
+}
+
+.stat-separator {
+  border-inline-start: 1px solid var(--border-color);
+  height: 16px;
+  display: inline-block;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+.border-start-custom {
+    border-inline-start: 1px solid var(--border-color);
+}
+
+.flip-rtl {
+    transition: transform 0.3s ease;
+}
+
+[dir="rtl"] .flip-rtl {
+    transform: scaleX(-1);
+}
+
+
+
+.plain-icon{
+    margin-top: 7px;
+}
+
+/* Theme-based color classes */
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.theme-text-secondary {
+  color: var(--secoundary-text);
+}
+
+.theme-text-primary {
+  color: var(--user-theme-color);
+}
+
+.theme-bg-main {
+  background-color: var(--main-bg);
+}
+
+.airline-box {
+  background-color: var(--main-bg);
+}
+
+.size-text{
+  font-size: 14px !important;
+}
+
+
+.centr{
+  text-align: end;
+}

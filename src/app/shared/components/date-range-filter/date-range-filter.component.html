@@ -1,0 +1,24 @@
+<div class="date-range-filter">
+  <app-select-input
+    [ngModel]="selected"
+    [options]="options"
+    [placeholder]="placeholder"
+    [customStyle]="true"
+    (valueChange)="onPresetChange($event)"
+  ></app-select-input>
+
+  <ng-container *ngIf="showCustomRange">
+    <app-custom-date-picker
+      [ngModel]="from"
+      [placeholder]="'FROM' | translate"
+      (dateChange)="onFromChange($event)"
+    ></app-custom-date-picker>
+
+    <app-custom-date-picker
+      [ngModel]="to"
+      [placeholder]="'TO' | translate"
+      (dateChange)="onToChange($event)"
+    ></app-custom-date-picker>
+  </ng-container>
+</div>
+

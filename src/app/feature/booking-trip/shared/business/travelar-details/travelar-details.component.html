@@ -1,0 +1,235 @@
+<section class="traveler-details mb-3" aria-label="Traveler Details">
+  <div class="td-card" role="group" [class.is-editing]="hasEditingRow()">
+    <div class="td-header-section">
+      <div class="td-header-icon" aria-hidden>
+        <img src="/assets/icons/ic_traveler.svg" alt="traveler" class="td-header-icon-img" />
+      </div>
+      <div class="td-header-content">
+        <h6 class="td-heading">{{ headerTitle() | translate }}</h6>
+        <p class="td-subtitle">{{ headerSubtitle() | translate }}</p>
+      </div>
+
+      @if (isParentMode() && !readOnly() && travelerOptions().length > 0) {
+        <button
+          type="button"
+          class="td-picker-btn"
+          (click)="openTravelerPicker()"
+          [attr.aria-label]="'Select Travelers'">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+
+    @if (isParentMode() && !readOnly() && travelerOptions().length > 0 && isTravelerPickerOpen()) {
+      <div class="td-modal-backdrop" (click)="closeTravelerPicker()" role="presentation">
+        <div class="td-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+          <div class="td-modal-header">
+            <div class="td-modal-title">Select Travelers</div>
+            <button
+              type="button"
+              class="td-modal-close"
+              (click)="closeTravelerPicker()"
+              aria-label="Close">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="td-modal-body">
+            <app-select-input
+              [label]="'Select Travelers'"
+              [placeholder]="'Choose from available travelers...'"
+              [options]="travelerOptions()"
+              [multiple]="true"
+              [searchable]="true"
+              [clearable]="true"
+              [checkboxOptions]="true"
+              [ngModel]="selectedTravelerIds()"
+              (valueChange)="onTravelerSelectionChange($event)">
+            </app-select-input>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (isParentMode()) {
+      @if (loading()) {
+        <div class="text-center py-3">
+          <div class="spinner-border spinner-border-sm text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      } @else if (error()) {
+        <div class="alert alert-warning m-3" role="alert">
+          {{ error() }}
+        </div>
+      } @else if (isEmptyState()) {
+        <div class="text-center py-3 theme-text-main" role="status">
+          {{ 'TRAVELER_DETAILSS.NO_TRAVELERS_ADDED' | translate }}
+        </div>
+      } @else {
+        <div class="td-accordion-scroll">
+          <div class="td-accordion-container">
+            @for (item of travelers(); track $index) {
+              @let num = $index + 1;
+              <div
+                #accordionItem
+                class="td-accordion-item"
+                [class.expanded]="isTravelerExpanded($index)"
+                [class.row-editing]="isRowEditing($index)">
+                <div
+                  class="td-accordion-header"
+                  (click)="toggleTraveler($index)"
+                  [attr.aria-expanded]="isTravelerExpanded($index)">
+                  <span class="td-traveler-label">{{ getTravelerDisplayName(item, num) }}</span>
+                  <div class="td-accordion-actions">
+                    @if (isRowEditing($index)) {
+                      <button
+                        type="button"
+                        class="td-action-btn td-action-btn--muted td-action-btn--sm"
+                        [disabled]="isRowSaving($index)"
+                        (click)="cancelRowEdit($index); $event.stopPropagation()">
+                        {{ 'TRAVELER_DETAILSS.CANCEL' | translate }}
+                      </button>
+                      <button
+                        type="button"
+                        class="td-action-btn td-action-btn--primary td-action-btn--sm"
+                        [disabled]="isRowSaving($index)"
+                        (click)="saveRowEdit($index); $event.stopPropagation()">
+                        @if (isRowSaving($index)) {
+                          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        }
+                        {{ 'TRAVELER_DETAILSS.SAVE' | translate }}
+                      </button>
+                    } @else if (canEdit()) {
+                      <button
+                        type="button"
+                        class="td-icon-btn"
+                        [attr.aria-label]="'TRAVELER_DETAILSS.EDIT' | translate"
+                        (click)="enterRowEdit($index); $event.stopPropagation()">
+                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                      </button>
+                    }
+                    <i class="fa-solid fa-chevron-down td-accordion-chevron" [class.expanded]="isTravelerExpanded($index)" aria-hidden="true"></i>
+                    <button
+                      type="button"
+                      class="td-icon-btn td-icon-btn--danger"
+                      [attr.aria-label]="'TRAVELER_DETAILSS.DELETE_TRAVELER' | translate"
+                      (click)="requestDeleteAt($index); $event.stopPropagation()">
+                      <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="td-traveler-form-wrapper"
+                  [class.expanded]="isTravelerExpanded($index)"
+                  (click)="$event.stopPropagation()">
+                  <div class="td-detail-block">
+                    <app-traveler-details-form
+                      [travelerData]="item"
+                      [formDisabled]="!isRowEditing($index)" />
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="td-accordion-scroll">
+        <div class="td-accordion-container">
+          @for (traveler of travelers(); track $index) {
+            <div
+              #accordionItem
+              class="td-accordion-item"
+              [class.expanded]="isTravelerExpanded($index)"
+              [class.row-editing]="isRowEditing($index)">
+              <div
+                class="td-accordion-header"
+                (click)="toggleTraveler($index)"
+                [attr.aria-expanded]="isTravelerExpanded($index)">
+                <span class="td-traveler-label">{{ getTravelerDisplayName(traveler, $index + 1) }}</span>
+                <div class="td-accordion-actions">
+                  @if (isRowEditing($index)) {
+                    <button
+                      type="button"
+                      class="td-action-btn td-action-btn--muted td-action-btn--sm"
+                      [disabled]="isRowSaving($index)"
+                      (click)="cancelRowEdit($index); $event.stopPropagation()">
+                      {{ 'TRAVELER_DETAILSS.CANCEL' | translate }}
+                    </button>
+                    <button
+                      type="button"
+                      class="td-action-btn td-action-btn--primary td-action-btn--sm"
+                      [disabled]="isRowSaving($index)"
+                      (click)="saveRowEdit($index); $event.stopPropagation()">
+                      @if (isRowSaving($index)) {
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                      }
+                      {{ 'TRAVELER_DETAILSS.SAVE' | translate }}
+                    </button>
+                  } @else if (canEdit()) {
+                    <button
+                      type="button"
+                      class="td-icon-btn"
+                      [attr.aria-label]="'TRAVELER_DETAILSS.EDIT' | translate"
+                      (click)="enterRowEdit($index); $event.stopPropagation()">
+                      <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                    </button>
+                  }
+                  <i class="fa-solid fa-chevron-down td-accordion-chevron" [class.expanded]="isTravelerExpanded($index)" aria-hidden="true"></i>
+                  @if (!readOnly()) {
+                    <button
+                      type="button"
+                      class="td-icon-btn td-icon-btn--danger"
+                      [attr.aria-label]="'TRAVELER_DETAILSS.DELETE_TRAVELER' | translate"
+                      (click)="requestDeleteAt($index); $event.stopPropagation()">
+                      <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                  }
+                </div>
+              </div>
+              <div
+                class="td-traveler-form-wrapper"
+                [class.expanded]="isTravelerExpanded($index)"
+                (click)="$event.stopPropagation()">
+                @if (loading()) {
+                  <div class="text-center py-3">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+                  </div>
+                } @else if (error()) {
+                  <div class="alert alert-warning m-3" role="alert">
+                    {{ error() }}
+                  </div>
+                } @else {
+                  <div class="td-detail-block">
+                    <app-traveler-details-form
+                      [travelerData]="traveler"
+                      [formDisabled]="!isRowEditing($index)" />
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+  </div>
+</section>
+
+<!-- Delete confirmation -->
+<app-confirm-card
+  [showBackdrop]="pendingDeleteIndex() !== null"
+  [icon]="'fa-solid fa-trash-can'"
+  [title]="'TRAVELER_DETAILSS.DELETE_CONFIRM' | translate"
+  [description]="'TRAVELER_DETAILSS.DELETE_CONFIRM_DESC' | translate"
+  [confirmText]="'TRAVELER_DETAILSS.DELETE_YES' | translate"
+  [cancelText]="'TRAVELER_DETAILSS.CANCEL' | translate"
+  confirmClass="btn-danger"
+  cancelClass="btn-secondary"
+  (confirmClick)="confirmDeleteAt(pendingDeleteIndex()!)"
+  (cancelClick)="cancelDelete()"
+  (backdropClick)="cancelDelete()">
+</app-confirm-card>

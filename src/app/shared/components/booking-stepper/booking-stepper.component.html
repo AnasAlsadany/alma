@@ -1,0 +1,29 @@
+<div class="stepper-container mt-4">
+  <div class="d-flex align-items-center justify-content-between">
+    <ng-container *ngFor="let step of steps(); let i = index; let isLast = last">
+      
+      <!-- Step Item -->
+      <div class="step-item" 
+           [class.active]="currentStep() >= step.number"
+           [class.current]="currentStep() === step.number">
+        
+        <div class="step-content">
+          <span class="step-circle">
+            <i class="fa-solid fa-check" *ngIf="currentStep() > step.number"></i>
+            <span *ngIf="currentStep() <= step.number">{{ step.number }}</span>
+          </span>
+        <span class="step-label ms-2" [class.fw-bold]="currentStep() === step.number">
+            {{ step.label }}
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Connector Line -->
+      <div *ngIf="!isLast" class="step-line flex-grow-1 mx-3" 
+           [class.completed]="currentStep() > step.number">
+      </div>
+
+    </ng-container>
+  </div>
+</div>

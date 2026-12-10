@@ -1,0 +1,1 @@
+function g(n,a){if(!n.length)return"";let i=new Map(a.map(r=>[String(r.id),r])),e=n.map(r=>i.get(String(r))).filter(r=>r!=null);if(!e.length){let r=n[0];return n.length===1?`#${r}`:`#${r} +${n.length-1}`}let t=(e[0].name||e[0].displayName||"").trim()||`#${n[0]}`;return n.length===1?t:`${t} +${n.length-1}`}export{g as a};

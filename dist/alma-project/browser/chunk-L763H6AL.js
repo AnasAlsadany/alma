@@ -1,0 +1,1 @@
+import{d as o}from"./chunk-FGESUXJQ.js";import{Ub as a,rb as t}from"./chunk-LQPEZAPJ.js";var n=class r{static \u0275fac=function(e){return new(e||r)};static \u0275cmp=t({type:r,selectors:[["app-reward-program-feature"]],decls:1,vars:0,template:function(e,p){e&1&&a(0,"router-outlet")},dependencies:[o],encapsulation:2})};export{n as a};

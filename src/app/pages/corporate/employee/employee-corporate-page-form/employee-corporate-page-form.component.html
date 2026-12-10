@@ -1,0 +1,21 @@
+<div class="header">
+  <app-page-head
+    [title]="'MENU.EMPLOYEE.ADD_EMPLOYEE' | translate"
+    [description]="'MENU.EMPLOYEE.ADD_EMPLOYEE_DESCRIPTION' | translate"
+  ></app-page-head>
+  <div class="action-btn">
+    <app-custom-btn
+      [text]="'Cancel' | translate"
+      [variant]="'secondary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="onCancel()"
+    ></app-custom-btn>
+    <app-custom-btn
+      [text]="'Save' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="addEmployeeCorporate.onSubmit()"
+    ></app-custom-btn>
+  </div>
+</div>
+<app-add-employee-corporate #addEmployeeCorporate></app-add-employee-corporate>

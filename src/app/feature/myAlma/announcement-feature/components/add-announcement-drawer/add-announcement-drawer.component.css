@@ -1,0 +1,149 @@
+.announcement-drawer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.radio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.radio-field-label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--main-text);
+}
+
+.radio-option input[type='radio'] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--secondary-border-color, #d1d5db);
+  border-radius: 50%;
+  margin: 0;
+  margin-inline-end: 8px;
+  position: relative;
+  cursor: pointer;
+  background: var(--main-bg, #fff);
+  flex-shrink: 0;
+}
+
+.radio-option input[type='radio']:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--user-theme-color, #1e3a5f);
+}
+
+.radio-label {
+  font-weight: 500;
+}
+
+.attachment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.attachment-label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.required-asterisk {
+  color: var(--third-bg, #dc2626);
+  margin-inline-start: 2px;
+}
+
+.attachment-row {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--main-bg, #fff);
+  min-height: 44px;
+}
+
+.attachment-row--error {
+  border-color: var(--third-bg, #dc2626);
+}
+
+.attachment-filename {
+  flex: 0 0 83%;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-browse {
+  flex-shrink: 0;
+  border: none;
+  padding: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: #1e3a5f;
+border-radius:4px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.attachment-browse:hover {
+  opacity: 0.92;
+}
+
+.attachment-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attachment-error {
+  font-size: 0.75rem;
+  color: var(--third-bg, #dc2626);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}

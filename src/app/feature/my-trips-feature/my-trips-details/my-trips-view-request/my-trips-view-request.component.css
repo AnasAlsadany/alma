@@ -1,0 +1,79 @@
+.view-request-body {
+  padding-bottom: 1.5rem;
+}
+
+.view-request-subtitle {
+  font-size: 14px;
+  color: var(--therdy-text, #6b7280);
+  margin: 0 0 1rem;
+  font-weight: 400;
+}
+
+.view-request-table-wrap {
+  border-radius: 10px;
+  border: 1px solid var(--secondary-border-color, #e5e7eb);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.view-request-table-header,
+.view-request-table-row {
+  display: grid;
+  grid-template-columns: 1.4fr 2fr 1.2fr 80px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 8px;
+  align-items: center;
+}
+
+.view-request-table-header {
+  font-weight: 400;
+  color: var(--main-text);
+  background: var(--card-bg, #f9fafb);
+  border-bottom: 1px solid var(--secondary-border-color, #e5e7eb);
+}
+
+.view-request-table-row {
+  border-top: 1px solid var(--main-border);
+  color: var(--secoundary-text);
+}
+
+.col-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.view-request-eye-btn {
+  border:none;
+  background: none;
+
+}
+
+
+.view-request-section {
+  margin-top: 1.125rem;
+}
+
+.view-request-section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0 0 8px;
+}
+
+.view-request-remark-label {
+  margin-top: 4px;
+}
+
+.required {
+  color: #ef4444;
+}
+
+/* Shared inputs provide checkbox + textarea styles */
+
+
+::ng-deep .form-textarea.textarea-readonly {
+  background: var(--card-bg) !important;
+}
+

@@ -1,0 +1,309 @@
+<div class="page-container">
+  <header class="header">
+    <app-page-head
+      [title]="pageTitleKey() | translate"
+      [description]="'EXPENSE_POLICY_DESCRIPTION' | translate"
+    ></app-page-head>
+
+    <div class="actions" role="group" [attr.aria-label]="'FORM_ACTIONS' | translate">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        [disabled]="isSubmitting()"
+        (buttonClick)="onCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="saveButtonKey() | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="isSubmitting() || policyForm.invalid"
+        (buttonClick)="onSubmit()"
+      ></app-custom-btn>
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <div class="loading-container" role="status" aria-live="polite">
+      <p>{{ 'LOADING' | translate }}...</p>
+    </div>
+  } @else {
+    <div class="form-container">
+      <form
+        [formGroup]="policyForm"
+        class="policy-form"
+        [attr.aria-label]="pageTitleKey() | translate"
+        (ngSubmit)="onSubmit()"
+      >
+        <section class="form-section" aria-labelledby="policy-section-title">
+          <div class="form-group">
+            <p id="policy-section-title" class="form-label-head">
+              {{ 'EXPENSE_POLICY' | translate }}
+            </p>
+            <app-toggle-input
+              [formControlName]="formFields.STATUS_TOGGLE"
+              [attr.aria-label]="'EXPENSE_POLICY' | translate"
+              [attr.aria-expanded]="isPolicySectionOpen()"
+              [attr.aria-controls]="'policy-section-content'"
+            ></app-toggle-input>
+          </div>
+
+          @if (isPolicySectionOpen()) {
+            <div id="policy-section-content" class="section-content">
+              @if (isAdminUser()) {
+                <div class="form-group">
+                  <div class="label-container">
+                    <p class="form-label" id="corporate-label">
+                      {{ 'CORPORATE' | translate }}
+                      <span class="required" aria-hidden="true">*</span>
+                    </p>
+                    <span class="sub-label">{{ 'SELECT_CORPORATE' | translate }}</span>
+                  </div>
+                  <app-select-input
+                    [placeholder]="'SELECT_CORPORATE' | translate"
+                    [options]="corporateOptions()"
+                    [required]="true"
+                    [customStyle]="true"
+                    [errorMessage]="getFieldError(formFields.CORPORATE)"
+                    [showError]="shouldShowError(formFields.CORPORATE)"
+                    [formControlName]="formFields.CORPORATE"
+                    [attr.aria-labelledby]="'corporate-label'"
+                  ></app-select-input>
+                </div>
+              }
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="policy-name-label">
+                    {{ 'EXPENSE_POLICY_NAME' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label">Add expense policy name</span>
+                </div>
+                <app-input-text
+                  [placeholder]="'ENTER_POLICY_NAME' | translate"
+                  [required]="true"
+                  [errorMessage]="getFieldError(formFields.NAME)"
+                  [showError]="shouldShowError(formFields.NAME)"
+                  [formControlName]="formFields.NAME"
+                  [attr.aria-labelledby]="'policy-name-label'"
+                ></app-input-text>
+              </div>
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="policy-category-label">
+                    {{ 'EXPENSE_POLICY_CATEGORY' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label">Select expense policy categroy</span>
+                </div>
+                <app-select-input
+                  [placeholder]="'SELECT_POLICY_CATEGORY' | translate"
+                  [options]="categoryOptions()"
+                  [required]="true"
+                  [customStyle]="true"
+                  [errorMessage]="getFieldError(formFields.CATEGORY)"
+                  [showError]="shouldShowError(formFields.CATEGORY)"
+                  [formControlName]="formFields.CATEGORY"
+                  [attr.aria-labelledby]="'policy-category-label'"
+                ></app-select-input>
+              </div>
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="receipt-required-label">
+                    {{ 'RECEIPT_REQUIRED' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label">Select expense policy categroy</span>
+                </div>
+                <app-toggle-input
+                  [formControlName]="formFields.RECEIPT_REQUIRED"
+                  [attr.aria-labelledby]="'receipt-required-label'"
+                ></app-toggle-input>
+              </div>
+            </div>
+          }
+        </section>
+
+        <section class="form-section" aria-labelledby="approval-section-title">
+          <div class="form-group">
+            <p id="approval-section-title" class="form-label-head">
+              {{ 'APPROVAL_SETTINGS' | translate }}
+            </p>
+            <app-toggle-input
+              [formControlName]="formFields.APPROVAL_SETTINGS"
+              [attr.aria-label]="'APPROVAL_SETTINGS' | translate"
+              [attr.aria-expanded]="isApprovalSectionOpen()"
+              [attr.aria-controls]="'approval-section-content'"
+            ></app-toggle-input>
+          </div>
+
+          @if (isApprovalSectionOpen()) {
+            <div id="approval-section-content" class="section-content">
+              <div class="form-group">
+                <div class="toggle-with-input">
+                  <div class="label-container">
+                    <p class="form-label" id="auto-approval-label">
+                      {{ 'AUTO_APPROVAL_THRESHOLD_AMOUNT' | translate }}
+                      <span class="required" aria-hidden="true">*</span>
+                    </p>
+                    <span class="sub-label"
+                      >Set a predefined amount limit for automatic approval of
+                      expense claims.</span
+                    >
+                  </div>
+                  <div class="input-with-suffix">
+                    <app-input-text
+                      [placeholder]="'ENTER_AMOUNT' | translate"
+                      [type]="'text'"
+                      [required]="true"
+                      [errorMessage]="
+                        getFieldError(formFields.AUTO_APPROVAL_THRESHOLD)
+                      "
+                      [showError]="
+                        shouldShowError(formFields.AUTO_APPROVAL_THRESHOLD)
+                      "
+                      [formControlName]="formFields.AUTO_APPROVAL_THRESHOLD"
+                      [attr.aria-labelledby]="'auto-approval-label'"
+                    ></app-input-text>
+                    <span
+                      class="suffix-text"
+                      [class.ar-suffix]="isArabic()"
+                      aria-hidden="true"
+                      >SAR</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="approval-timeline-label">
+                    {{ 'APPROVAL_TIMELINE' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label">Set a approval timeline</span>
+                </div>
+                <app-input-text
+                  [placeholder]="'ENTER_APPROVAL_TIMELINE' | translate"
+                  [type]="'number'"
+                  [required]="true"
+                  [errorMessage]="getFieldError(formFields.APPROVAL_TIMELINE)"
+                  [showError]="shouldShowError(formFields.APPROVAL_TIMELINE)"
+                  [formControlName]="formFields.APPROVAL_TIMELINE"
+                  [attr.aria-labelledby]="'approval-timeline-label'"
+                ></app-input-text>
+              </div>
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="approval-flow-label">
+                    {{ 'APPROVAL_FLOW_TYPE' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label">Select approval method</span>
+                </div>
+                <app-select-input
+                  [placeholder]="'SELECT_FLOW_TYPE' | translate"
+                  [options]="approvalFlowTypeOptions()"
+                  [required]="true"
+                  [customStyle]="true"
+                  [errorMessage]="getFieldError(formFields.APPROVAL_FLOW_TYPE)"
+                  [showError]="shouldShowError(formFields.APPROVAL_FLOW_TYPE)"
+                  [formControlName]="formFields.APPROVAL_FLOW_TYPE"
+                  [attr.aria-labelledby]="'approval-flow-label'"
+                ></app-select-input>
+              </div>
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="approver-label">
+                    {{ 'APPROVER_ASSIGNMENT' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label"
+                    >Add approver by name or email address</span
+                  >
+                </div>
+                <app-select-input
+                  [placeholder]="'SELECT_APPROVER' | translate"
+                  [options]="approverOptions()"
+                  [customStyle]="true"
+                  [required]="true"
+                  [errorMessage]="getFieldError(formFields.APPROVER_ASSIGNMENT)"
+                  [showError]="shouldShowError(formFields.APPROVER_ASSIGNMENT)"
+                  [formControlName]="formFields.APPROVER_ASSIGNMENT"
+                  [attr.aria-labelledby]="'approver-label'"
+                ></app-select-input>
+              </div>
+            </div>
+          }
+        </section>
+
+        <section
+          class="form-section"
+          aria-labelledby="reimbursement-section-title"
+        >
+          <div class="form-group">
+            <p id="reimbursement-section-title" class="form-label-head">
+              {{ 'REIMBURSEMENT_SETTINGS' | translate }}
+            </p>
+            <app-toggle-input
+              [formControlName]="formFields.REIMBURSEMENT_SETTINGS"
+              [attr.aria-label]="'REIMBURSEMENT_SETTINGS' | translate"
+              [attr.aria-expanded]="isReimbursementSectionOpen()"
+              [attr.aria-controls]="'reimbursement-section-content'"
+            ></app-toggle-input>
+          </div>
+
+          @if (isReimbursementSectionOpen()) {
+            <div id="reimbursement-section-content" class="section-content">
+              <div class="form-group">
+                <div class="toggle-with-input">
+                  <div class="label-container">
+                    <p class="form-label" id="reimbursement-mode-label">
+                      {{ 'REIMBURSEMENT_MODE' | translate }}
+                      <span class="required" aria-hidden="true">*</span>
+                    </p>
+                    <span class="sub-label">Select reimbursement mode</span>
+                  </div>
+                  <app-select-input
+                    [placeholder]="'SELECT_REIMBURSEMENT_MODE' | translate"
+                    [options]="reimbursementModeOptions()"
+                    [required]="true"
+                    [customStyle]="true"
+                    [errorMessage]="getFieldError(formFields.REIMBURSEMENT_MODE)"
+                    [showError]="shouldShowError(formFields.REIMBURSEMENT_MODE)"
+                    [formControlName]="formFields.REIMBURSEMENT_MODE"
+                    [attr.aria-labelledby]="'reimbursement-mode-label'"
+                  ></app-select-input>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-container">
+                  <p class="form-label" id="reimbursement-timeline-label">
+                    {{ 'REIMBURSEMENT_TIMELINE' | translate }}
+                    <span class="required" aria-hidden="true">*</span>
+                  </p>
+                  <span class="sub-label">Add reimbursement timeline</span>
+                </div>
+                <app-input-text
+                  [placeholder]="'ENTER_REIMBURSEMENT_TIMELINE' | translate"
+                  [type]="'number'"
+                  [required]="true"
+                  [errorMessage]="getFieldError(formFields.REIMBURSEMENT_TIMELINE)"
+                  [showError]="shouldShowError(formFields.REIMBURSEMENT_TIMELINE)"
+                  [formControlName]="formFields.REIMBURSEMENT_TIMELINE"
+                  [attr.aria-labelledby]="'reimbursement-timeline-label'"
+                ></app-input-text>
+              </div>
+            </div>
+          }
+        </section>
+      </form>
+    </div>
+  }
+</div>

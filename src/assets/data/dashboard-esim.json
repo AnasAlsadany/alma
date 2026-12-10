@@ -1,0 +1,25 @@
+{
+  "service": "esim",
+  "metrics": {
+    "totalBookings": 67,
+    "totalRevenue": 2000,
+    "totalUsers": 54,
+    "growthRate": 35.2
+  },
+  "recentBookings": [
+    {
+      "id": "ES1001",
+      "customer": "John Doe",
+      "amount": 85,
+      "date": "2024-01-07",
+      "status": "Completed"
+    },
+    {
+      "id": "ES1002",
+      "customer": "Jane Smith",
+      "amount": 75,
+      "date": "2024-01-06",
+      "status": "Confirmed"
+    }
+  ]
+}

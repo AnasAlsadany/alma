@@ -1,0 +1,64 @@
+@if (isStandaloneRoute()) {
+  <!-- Standalone pages: add/edit vendor, vendor details, corporate details -->
+  <div class="content-control content-control--standalone">
+    <router-outlet />
+  </div>
+} @else {
+  <div class="content-control">
+    <!-- Page Header -->
+    <header class="content-control__header">
+      <app-page-head
+        [title]="'CONTENT_CONTROL.TITLE' | translate"
+        [description]="'CONTENT_CONTROL.PAGE_DESCRIPTION' | translate"
+      />
+    </header>
+
+    <!-- Tabs row + Action buttons -->
+    <div class="content-control__tabs-row">
+      <div class="content-control__tabs-wrap">
+        <app-tabs
+          [tabs]="tabLabels"
+          [activeTab]="activeTabValue()"
+          (activeTabChange)="onTabChange($event)"
+        />
+      </div>
+
+      <!-- Vendor actions -->
+      @if (activeTabValue() === 'CONTENT_CONTROL.VENDORS' && isVendorsListRoute() && showVendorToolbar()) {
+        <div class="content-control__actions">
+          <app-custom-btn type="button" variant="primary"
+            [text]="'VENDORS.ADD_NEW_VENDOR' | translate"
+            [icon]="'fa-solid fa-plus'"
+            (buttonClick)="onAddVendor()"
+          />
+        </div>
+      }
+
+    </div>
+
+    <!-- Body: sidebar (vendors only) + main -->
+    <div class="content-control__body">
+      @if (activeTabValue() === 'CONTENT_CONTROL.VENDORS' && isVendorsListRoute()) {
+        <aside class="content-control__sidebar">
+          <nav class="content-control__nav" aria-label="Content categories">
+            @for (category of categories(); track category.id) {
+              <app-selectable-card
+                [label]="getCategoryLabel(category)"
+                [icon]="category.icon"
+                [selected]="selectedId() === category.id"
+                (selectedChange)="selectCategory(category.id)"
+              />
+            }
+          </nav>
+        </aside>
+      }
+      <main class="content-control__main">
+        @if (activeTabValue() === 'CONTENT_CONTROL.VENDORS') {
+          <router-outlet />
+        } @else {
+          <app-corporate-list-page />
+        }
+      </main>
+    </div>
+  </div>
+}

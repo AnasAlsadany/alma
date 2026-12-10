@@ -1,0 +1,383 @@
+<ul class="list">
+  <!-- Dashboard -->
+  <li
+    class="list-item"
+    [class.is-locked]="locked('reports.view')"
+    routerLink="/corporate/dashboard"
+    routerLinkActive="active"
+    (click)="onNavigationClick()"
+  >
+    <div>{{ "MENU.DASHBOARD" | translate }}</div>
+  </li>
+
+  <!-- Employee -->
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('employee')"
+    [class.active]="isMenuOpen('employee')"
+    [class.is-locked]="locked('departments.manage')"
+    (click)="toggleMenu('employee', 'departments.manage'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.EMPLOYEE.TITLE" | translate }}</div>
+    <span>
+      <app-dropdown-arrow
+        [isOpen]="isMenuOpen('employee')"
+      ></app-dropdown-arrow>
+    </span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('employee')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('departments.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/classification"
+          >{{ "MENU.EMPLOYEE.CLASSIFICATION" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('departments.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/employee"
+          >{{ "MENU.EMPLOYEE.EMPLOYEE" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('departments.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/cost-center"
+          >{{ "MENU.EMPLOYEE.COST_CENTER" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('departments.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/role"
+          >{{ "MENU.EMPLOYEE.ROLES" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('departments.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/hierarchy"
+          >{{ "MENU.EMPLOYEE.HIERARCHY" | translate }}</a
+        >
+      </div>
+    </div>
+  </li>
+
+  <!-- Travel Management -->
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('travel')"
+    [class.active]="isMenuOpen('travel')"
+    (click)="toggleMenu('travel'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.TRAVEL.TITLE" | translate }}</div>
+    <span>
+      <app-dropdown-arrow [isOpen]="isMenuOpen('travel')"></app-dropdown-arrow>
+    </span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('travel')"
+    >
+      <div class="menu-col">
+        <a class="menu-link" [class.is-locked]="locked('policies.manage')" routerLinkActive="active" routerLink="/corporate/travel-policy">{{ "MENU.TRAVEL.POLICY" | translate }}</a>
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('approvals.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/approval-flow"
+          >{{ "MENU.TRAVEL.APPROVAL_FLOW" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('approvals.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/approval-queue"
+          >{{ "APPROVAL_QUEUE" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('departments.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/trip-purpose"
+          >{{ "MENU.TRAVEL.PURPOSE" | translate }}</a
+        >
+        <a class="menu-link" [class.is-locked]="locked('reports.view')" routerLinkActive="active" routerLink="/corporate/invoice">{{
+          "MENU.TRAVEL.INVOICES" | translate
+        }}</a>
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('policies.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/reward-program"
+          >{{ "MENU.TRAVEL.CUSTOM_FIELD" | translate }}</a
+        >
+        <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="travel-insurance">{{
+          "MENU.TRAVEL.INSURANCE" | translate
+        }}</a>
+      </div>
+    </div>
+  </li>
+
+  <!-- Company -->
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('company')"
+    [class.active]="isMenuOpen('company')"
+    (click)="toggleMenu('company'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.COMPANY.TITLE" | translate }}</div>
+    <span>
+      <app-dropdown-arrow [isOpen]="isMenuOpen('company')"></app-dropdown-arrow>
+    </span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('company')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          [class.is-locked]="locked(null)"
+          routerLinkActive="active"
+          routerLink="/corporate/company-profile"
+          >{{ "MENU.COMPANY.PROFILE" | translate }}</a
+        >
+        <a class="menu-link" [class.is-locked]="locked('reports.view')" routerLinkActive="active" routerLink="/corporate/invoice-profile">{{
+          "MENU.COMPANY.INVOICE_PROFILE" | translate
+        }}</a>
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('reports.view')"
+          routerLinkActive="active"
+          routerLink="/corporate/budget"
+          >{{ "MENU.COMPANY.BUDGET" | translate }}</a
+        >
+        <a class="menu-link" [class.is-locked]="locked('wallet.view')" routerLinkActive="active" routerLink="/corporate/payment">{{
+          "MENU.COMPANY.PAYMENTS" | translate
+        }}</a>
+        <a class="menu-link" [class.is-locked]="locked('reports.view')" routerLinkActive="active" routerLink="/corporate/reports">{{
+          "MENU.COMPANY.REPORTS" | translate
+        }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/corporate/help-center">{{
+          "MENU.COMPANY.HELP_CENTER" | translate
+        }}</a>
+      </div>
+    </div>
+  </li>
+
+  <!-- Bookings -->
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('bookings')"
+    [class.active]="isMenuOpen('bookings')"
+    [class.is-locked]="locked('bookings.manage')"
+    (click)="toggleMenu('bookings', 'bookings.manage'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.BOOKINGS.TITLE" | translate }}</div>
+    <span>
+      <app-dropdown-arrow
+        [isOpen]="isMenuOpen('bookings')"
+      ></app-dropdown-arrow>
+    </span>
+    <div
+      class="mega-menu-part"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('bookings')"
+    >
+      <div class="mega-menu-top">
+        <div class="menu-col">
+          <span class="list-head text-uppercase">{{
+            "MENU.BOOKINGS.AIR" | translate
+          }}</span>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="tickets">{{
+            "MENU.BOOKINGS.TICKETS" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="active-bookings">{{
+            "MENU.BOOKINGS.ACTIVE" | translate
+          }}</a>
+        </div>
+        <div class="menu-col">
+          <span class="list-head text-uppercase">{{
+            "MENU.BOOKINGS.GROUND" | translate
+          }}</span>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/hotel">{{
+            "MENU.BOOKINGS.HOTEL" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/cab">{{
+            "MENU.BOOKINGS.CABS" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/train">{{
+            "MENU.BOOKINGS.TRAIN" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/cruise">{{
+            "MENU.BOOKINGS.CRUISES" | translate
+          }}</a>
+        </div>
+        <div class="menu-col">
+          <span class="list-head text-uppercase">{{
+            "MENU.BOOKINGS.OTHER" | translate
+          }}</span>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/holiday">{{
+            "MENU.BOOKINGS.HOLIDAYS" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/insurance">{{
+            "MENU.BOOKINGS.INSURANCE" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/visa">{{
+            "MENU.BOOKINGS.VISA" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/esim">{{
+            "MENU.BOOKINGS.ESIM" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLink="ground-service/excursion">{{
+            "MENU.BOOKINGS.EXCURSION" | translate
+          }}</a>
+          <a class="menu-link" [class.is-locked]="locked('bookings.manage')" routerLinkActive="active" routerLink="/corporate/offline-booking">{{
+            "MENU.BOOKINGS.OFFLINE" | translate
+          }}</a>
+        </div>
+      </div>
+      <div class="menu-divider"></div>
+      <div class="mega-menu-bottom">
+        <div class="menu-footer">
+          <a
+            class="menu-link strong"
+            [class.is-locked]="locked('bookings.manage')"
+            routerLinkActive="active"
+            routerLink="/corporate/allbooking"
+            >{{ "MENU.BOOKINGS.ALL" | translate }}</a
+          >
+          <a class="menu-link strong" [class.is-locked]="locked('approvals.manage')" routerLinkActive="active" routerLink="/corporate/approval-queue">{{
+            "MENU.BOOKINGS.APPROVAL_QUEUE" | translate
+          }}</a>
+        </div>
+      </div>
+    </div>
+  </li>
+
+  <!-- Wallet -->
+  <li
+    class="list-item"
+    [class.is-locked]="locked('wallet.view')"
+    routerLink="/corporate/wallet"
+    routerLinkActive="active"
+    (click)="onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.WALLET" | translate }}</div>
+  </li>
+
+  <!-- Expense Management -->
+  <li
+    *ngIf="!delegated.isTmc()"
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('expense')"
+    [class.active]="isMenuOpen('expense')"
+    (click)="toggleMenu('expense'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.EXPENSE.TITLE" | translate }}</div>
+    <span
+      ><app-dropdown-arrow [isOpen]="isMenuOpen('expense')"></app-dropdown-arrow
+    ></span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('expense')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('reports.view')"
+          routerLinkActive="active"
+          routerLink="/corporate/expense/managment"
+          >{{ "EXPENSE_MANAGEMENT" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('policies.manage')"
+          routerLinkActive="active"
+          routerLink="/corporate/expense/policy"
+          >{{ "MENU.EXPENSE.POLICY" | translate }}</a
+        >
+
+        <a
+          class="menu-link"
+          [class.is-locked]="locked('reports.view')"
+          routerLinkActive="active"
+          routerLink="/corporate/expense/report"
+          >{{ "MENU.EXPENSE.REPORTS" | translate }}</a
+        >
+        <a
+        class="menu-link"
+        [class.is-locked]="locked('reports.view')"
+        routerLinkActive="active"
+        routerLink="/corporate/expense/reimbursement"
+        >{{ "EXPENSE_REIMBURSEMENT" | translate }}</a
+      >
+      </div>
+    </div>
+  </li>
+
+  <!-- Support -->
+  <li
+    class="list-item has-menu"
+    [class.open]="isMenuOpen('support')"
+    [class.active]="isMenuOpen('support')"
+    [class.is-locked]="supportLocked()"
+    (click)="toggleMenu('support', 'concierge.manage'); onNavigationClick()"
+  >
+    <div class="title">{{ "MENU.SUPPORT.TITLE" | translate }}</div>
+    <span>
+      <app-dropdown-arrow [isOpen]="isMenuOpen('support')"></app-dropdown-arrow>
+    </span>
+    <div
+      class="mega-menu"
+      (clickOutside)="closeDropdown()"
+      *ngIf="isMenuOpen('support')"
+    >
+      <div class="menu-col">
+        <a
+          class="menu-link"
+          [class.is-locked]="supportContactLocked()"
+          routerLinkActive="active"
+          routerLink="/corporate/customer-support"
+          >{{ "CUSTOMER_SUPPORT" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="supportLocked()"
+          routerLinkActive="active"
+          routerLink="/corporate/concierge-chat"
+          >{{ "CONCIERGE_QUEUE" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="supportContactLocked()"
+          routerLinkActive="active"
+          routerLink="/corporate/contact-us"
+          >{{ "MENU.SUPPORT.CONTACT" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="supportLocked()"
+          routerLinkActive="active"
+          routerLink="/corporate/sos"
+          >{{ "MENU.SUPPORT.SOS" | translate }}</a
+        >
+        <a
+          class="menu-link"
+          [class.is-locked]="supportContactLocked()"
+          routerLinkActive="active"
+          routerLink="/corporate/chat"
+          >{{ "MENU.SUPPORT.CHAT" | translate }}</a
+        >
+      </div>
+    </div>
+  </li>
+</ul>

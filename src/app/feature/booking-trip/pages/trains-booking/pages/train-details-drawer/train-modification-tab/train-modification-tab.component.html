@@ -1,0 +1,75 @@
+<div class="modification-card p-4">
+  <h5 class="card-title mb-4">{{ 'TRAIN_BOOKING.TRAIN_MODIFICATION_POLICIES' | translate }}</h5>
+
+  <div class="d-flex align-items-center gap-3 mb-3">
+    <img
+      [src]="segment()?.operator?.logo_url || train()?.image || 'assets/FakeImage/Trains.svg'"
+      [alt]="segment()?.operator?.name || train()?.operator || 'train'"
+      class="train-logo" />
+    <div>
+      <div class="fare-title">
+        {{ (segment()?.price ?? train()?.price ?? 0) | number:'1.0-0' }}.
+        {{ segment()?.currency ?? train()?.currency ?? 'SAR' }}
+      </div>
+      <div class="route-line">
+        <span>{{ segment()?.from_station?.name ?? train()?.from ?? '-' }}</span>
+        <i class="fa-solid fa-arrow-right-long route-arrow"></i>
+        <span>
+          {{ segment()?.to_station?.name ?? train()?.to ?? '-' }}
+          ({{ segment()?.to_station?.code ?? train()?.arrivalCode ?? '-' }})
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <h6 class="section-title mb-2">{{ 'TRAIN_BOOKING.FEE_FOR_CHANGES_WITHIN_SAME_CLASS' | translate }}</h6>
+
+  <div class="table-wrap mb-4">
+    <table class="table mb-0 modification-table">
+      <thead>
+        <tr>
+          <th>{{ 'TRAIN_BOOKING.REQUEST' | translate }}</th>
+          <th>{{ 'TRAIN_BOOKING.MODIFICATION_FEE' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div>{{ segment()?.available_from | date:'dd MMM yyyy' }}</div>
+            <div class="sub-row">{{ segment()?.departure_time?.slice(0, 5) }}</div>
+          </td>
+          <td class="fee-text">
+            {{ segment()?.class ?? '-' }} | {{ segment()?.stops_text ?? '-' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mb-4">
+    <h6 class="section-title mb-2">{{ 'TRAIN_BOOKING.KEY_INFORMATION' | translate }}</h6>
+    <ul class="info-list ps-3">
+      <li class="mb-2">
+        If your train is rescheduled due to external factors (such as delays or cancellations)
+        and you need to make changes, please refer to the latest train policies for guidance.
+      </li>
+      <li>
+        If you make changes to your tickets, there will be no additional booking fee charged by
+        <span class="fee-text">almatravel.co</span>
+      </li>
+    </ul>
+  </div>
+
+  <div>
+    <h6 class="section-title mb-2">{{ 'TRAIN_BOOKING.WHY_FEES_VARY_TITLE' | translate }}</h6>
+    <p class="section-note">
+      The fees for changes and cancellations depend on factors such as the timing of the request,
+      whether the ticket was discounted, and the cabin class. Typically, the policies and fees are
+      stricter for lower-priced tickets and for requests made closer to the departure date. For
+      certain regions or routes, additional service fees may apply. Please check the specific
+      policies related to your train.
+    </p>
+  </div>
+</div>

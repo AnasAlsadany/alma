@@ -1,0 +1,257 @@
+.search-section {
+  margin-bottom: 20px;
+}
+
+.search-main-bar {
+  border: 1px solid var(--main-border);
+  border-radius: 16px;
+  padding: 20px;
+  padding-bottom: 50px;
+  box-shadow: 0 2px 2px rgba(177, 177, 177, 0.1);
+}
+
+.insurance-search-header {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text, #111);
+  margin: 0 0 16px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0;
+}
+
+.search-field {
+  border: 1px solid var(--main-border, #d1d5db);
+  border-radius: 10px;
+  background: var(--main-bg, #fff);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  flex: 1;
+  min-width: 140px;
+  min-height: 92px;
+  cursor: pointer;
+  position: relative;
+}
+
+.search-field-destination {
+  flex: 2.2;
+  min-width: 220px;
+}
+
+.search-field .sub-text,
+.search-field .date-formatted,
+.search-field .date-day-name,
+.search-field .travelers-count-overlay {
+  pointer-events: none;
+}
+
+.sub-text {
+  font-size: 12px;
+  color: var(--svg-color, #6b7280);
+  padding-left: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 8px);
+}
+
+.search-field:not(.search-field-destination) .sub-text {
+  position: absolute;
+  top: 62px;
+  left: 14px;
+  margin-top: 0;
+  max-width: calc(100% - 28px);
+}
+
+:host-context([dir='rtl']) .search-field:not(.search-field-destination) .sub-text {
+  left: auto;
+  right: 14px;
+}
+
+.search-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.search-btn {
+  background: var(--user-theme-color, #ef4137);
+  color: #fff;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.calender-icon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: var(--user-theme-color, #ef4137);
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.calender-icon.fa-angle-down {
+  color: var(--main-text, #6b7280);
+}
+
+:host-context([dir='rtl']) .calender-icon {
+  right: auto;
+  left: 14px;
+}
+
+::ng-deep app-custom-date-picker .date-picker-icon {
+  display: none !important;
+}
+
+::ng-deep app-custom-date-picker .date-display {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+::ng-deep app-custom-date-picker .date-picker-wrapper {
+  position: relative;
+}
+
+.search-field .date-formatted {
+  position: absolute;
+  top: 38px;
+  left: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text, #111);
+  line-height: 1.2;
+  z-index: 1;
+}
+
+.search-field .date-day-name {
+  position: absolute;
+  top: 62px;
+  left: 14px;
+  font-size: 12px;
+  color: var(--forth-text, #6b7280);
+  line-height: 1.2;
+  z-index: 1;
+}
+
+.search-field .travelers-count-overlay {
+  position: absolute;
+  top: 38px;
+  left: 14px;
+  right: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text, #111);
+  line-height: 1.2;
+  z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:host-context([dir='rtl']) .search-field .date-formatted,
+:host-context([dir='rtl']) .search-field .date-day-name {
+  left: auto;
+  right: 14px;
+}
+
+:host-context([dir='rtl']) .search-field .travelers-count-overlay {
+  left: 28px;
+  right: 14px;
+}
+
+::ng-deep .search-bar .search-field app-select-input .select-wrapper,
+::ng-deep .search-bar .search-field app-select-input .custom-select-display {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  max-height: 10px !important;
+}
+
+::ng-deep .search-bar .search-field-destination app-select-input .select-wrapper,
+::ng-deep .search-bar .search-field-destination app-select-input .custom-select-display {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+::ng-deep .search-bar .search-field app-select-input .clear-button,
+::ng-deep .search-bar .search-field app-select-input .custom-clear-button,
+::ng-deep .search-field app-select-input .custom-select-arrow {
+  display: none !important;
+}
+
+::ng-deep .search-field app-select-input .select-label,
+::ng-deep .home-search app-custom-date-picker .date-picker-label {
+  font-size: 12px;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  padding-bottom: 0;
+}
+
+::ng-deep .search-field.app-travelers-hide-value app-select-input .custom-select-value,
+::ng-deep .search-field app-select-input .custom-select-value,
+::ng-deep .search-field app-select-input .compact-value,
+::ng-deep .search-field app-select-input .selected-tags {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+::ng-deep .search-field-destination app-select-input .custom-select-value {
+  opacity: 1 !important;
+  visibility: visible !important;
+  height: auto !important;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--secoundary-text, #111);
+  display: block;
+  margin-top: 4px;
+}
+
+::ng-deep .home-search app-custom-date-picker .date-picker-input {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 6px 12px !important;
+  min-height: 64px;
+  cursor: pointer;
+}
+
+::ng-deep .home-search app-custom-date-picker .date-picker-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 992px) {
+  .search-field-destination {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-field,
+  .search-field-destination {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+}

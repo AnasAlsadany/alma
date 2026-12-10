@@ -1,0 +1,65 @@
+.explore-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin-bottom: 1rem;
+}
+
+.pagination-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.page-arrow {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  background: var(--main-bg);
+  color: var(--secoundary-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+.page-arrow:hover:not(:disabled) {
+  background: var(--forth-bg);
+}
+
+.page-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-num {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  background: var(--main-bg);
+  color: var(--secoundary-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.page-num:hover {
+  background: var(--forth-bg);
+}
+
+.page-num.active {
+  background: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+  color: var(--main-bg);
+}
+
+:host-context(.dark) .page-num.active {
+  color: #fff;
+}

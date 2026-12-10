@@ -1,0 +1,173 @@
+<app-drawer
+  [(visible)]="open"
+  [header]="headerTitle() | translate"
+  [width]="'730px'">
+  <div class="cancellation-drawer-body">
+    <!-- Subtitle -->
+    <p class="subtitle theme-text-main mb-3">{{ headerSubtitle() | translate }}</p>
+
+    <!-- Service Summary Card (projected - each service provides its own card: booking-summary-card, cab-compleate-card, etc.) -->
+    <div class="section mb-3">
+      <ng-content select="[cardContent]" />
+    </div>
+
+    <!-- Select Passenger(s) -->
+    <div class="section mb-3">
+      <h6 class="section-title head-theme mb-2">{{ 'GROUND_SERVICE.SELECT_PASSENGERS' | translate }}</h6>
+      @for (p of $any(data())?.travellerDetails ?? []; track $index) {
+        <div
+          class="checkbox-row d-flex align-items-center gap-2 mb-2 cursor-pointer"
+          (click)="handlePassengerRowClick($any($index), $event)"
+        >
+          <app-checkbox-input
+            [label]="p.name"
+            [ngModel]="isPassengerSelected($any($index))"
+            [ngModelOptions]="{standalone: true}"
+            (ngModelChange)="togglePassenger($any($index))"
+          />
+        </div>
+      }
+    </div>
+
+    <!-- Refund Sector -->
+    <div class="section mb-3">
+      <h6 class="section-title head-theme mb-2">{{ 'GROUND_SERVICE.REFUND_SECTOR' | translate }}</h6>
+      @for (s of $any(data())?.refundSectors ?? []; track s.id) {
+        <div
+          class="checkbox-row d-flex align-items-center gap-2 mb-2 cursor-pointer"
+          (click)="handleSectorRowClick(s.id, $event)"
+        >
+          <app-checkbox-input
+            [label]="s.label"
+            [ngModel]="isSectorSelected(s.id)"
+            [ngModelOptions]="{standalone: true}"
+            (ngModelChange)="toggleSector(s.id)"
+            [disabled]="true"
+
+
+          />
+        </div>
+      }
+    </div>
+
+    <!-- Remark -->
+    <form [formGroup]="form" class="cancellation-form">
+      <div class="section mb-3">
+        <app-textarea-input
+          formControlName="remark"
+          [label]="'GROUND_SERVICE.REMARK' | translate"
+          [placeholder]="'GROUND_SERVICE.REMARK_PLACEHOLDER' | translate"
+          [required]="true"
+        />
+      </div>
+
+      <!-- Cancellation Date / Charge Table -->
+      <div class="section mb-3 cancellation-table-card">
+        <table class="cancellation-table">
+          <thead>
+            <tr>
+              <th>
+                <span>{{ 'GROUND_SERVICE.CANCELLATION_DATE' | translate }}</span>
+                <span class="sort-icon" aria-hidden="true">▲▼</span>
+              </th>
+              <th>
+                <span>{{ 'GROUND_SERVICE.CANCELLATION_CHARGE' | translate }}</span>
+                <span class="sort-icon" aria-hidden="true">▲▼</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of cancellationTableRows; track $index) {
+              <tr>
+                <td>{{ row.date }}</td>
+                <td>{{ row.charge }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cancellation Charges Card -->
+      <div class="section mb-3 card-section">
+        <div class="charges-header d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <h6 class="section-title head-theme mb-0">{{ 'GROUND_SERVICE.CANCELLATION_CHARGES' | translate }}</h6>
+            <p class="charges-subtitle theme-text-main small mb-0 mt-1">
+              ({{ 'GROUND_SERVICE.CHARGES_SUBTITLE' | translate }})
+            </p>
+          </div>
+          @if ($any(data())?.cancellationChargesAmount; as amount) {
+            <span class="price-text">
+              {{ $any(data())?.fareSummary?.currency ?? 'SAR' }} {{ amount }}
+            </span>
+          }
+        </div>
+        <div class="row g-2">
+          <div class="col-4">
+            <app-input-text
+              formControlName="supplierFee"
+              [label]="'GROUND_SERVICE.SUPPLIER_FEE' | translate"
+              [placeholder]="'GROUND_SERVICE.SUPPLIER_FEE_PLACEHOLDER' | translate"
+              [required]="true"
+              type="text"
+            />
+          </div>
+          <div class="col-4">
+            <app-input-text
+              formControlName="markUp"
+              [label]="'GROUND_SERVICE.MARK_UP' | translate"
+              [placeholder]="'GROUND_SERVICE.MARK_UP_PLACEHOLDER' | translate"
+              [required]="true"
+              type="text"
+            />
+          </div>
+          <div class="col-4">
+            <app-input-text
+              formControlName="cancellationServiceFee"
+              [label]="'GROUND_SERVICE.CANCELLATION_SERVICE_FEE' | translate"
+              [placeholder]="'GROUND_SERVICE.CANCELLATION_SERVICE_FEE_PLACEHOLDER' | translate"
+              [required]="true"
+              type="text"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Important -->
+      <div class="section mb-3">
+        <h6 class="section-title head-theme mb-2">{{ 'GROUND_SERVICE.IMPORTANT' | translate }}</h6>
+        <p class="subtitle mb-2">{{ 'GROUND_SERVICE.IMPORTANT_QUESTION' | translate }}</p>
+        <app-select-input
+          formControlName="importantOption"
+          [options]="importantOptions"
+          [customStyle]="true"
+        />
+      </div>
+
+      <!-- TMC Remarks -->
+      <div class="section mb-3">
+        <app-textarea-input
+          formControlName="tmcRemarks"
+          [label]="'GROUND_SERVICE.REMARK' | translate"
+          [placeholder]="'GROUND_SERVICE.TMC_REMARKS_PLACEHOLDER' | translate"
+          [required]="true"
+          [readonly]="true"
+        />
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="drawer-footer d-flex justify-content-start gap-2 pt-3 mb-3">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          (buttonClick)="onClose()"
+        />
+        <app-custom-btn
+          [text]="'GROUND_SERVICE.SEND_REQUEST' | translate"
+          [variant]="'primary'"
+          (buttonClick)="onSendRequest()"
+        />
+      </div>
+    </form>
+  </div>
+</app-drawer>

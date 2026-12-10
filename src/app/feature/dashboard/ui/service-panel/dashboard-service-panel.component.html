@@ -1,0 +1,105 @@
+<div class="service-container">
+  @if (loading()) {
+    <p class="service-loading">{{ 'LOADING...' | translate }}</p>
+  }
+
+  <div class="service-top" [class.service-top--compact]="!showAdvanceBooking()">
+    <app-custom-card
+      [title]="bookingsTitleKey() | translate"
+      [value]="data().bookings.totalBookings.value"
+      [trend]="data().bookings.totalBookings.change ?? ''"
+      [showTrend]="data().bookings.totalBookings.hasChange"
+      [timePeriod]="'from last month'"
+      [trendType]="trendType(data().bookings.totalBookings.direction, data().bookings.totalBookings.change)"
+      [icon]="'fas fa-arrow-trend-up'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_SPENDS' | translate"
+      [value]="data().bookings.totalSpends.value"
+      [trend]="data().bookings.totalSpends.change ?? ''"
+      [showTrend]="data().bookings.totalSpends.hasChange"
+      [timePeriod]="'from last month'"
+      [trendType]="trendType(data().bookings.totalSpends.direction, data().bookings.totalSpends.change)"
+      [icon]="'fas fa-wallet'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'DASHBOARD.AVG_RATE_PER_BOOKING' | translate"
+      [value]="data().bookings.avgRatePerBooking.value"
+      [trend]="data().bookings.avgRatePerBooking.change ?? ''"
+      [showTrend]="data().bookings.avgRatePerBooking.hasChange"
+      [timePeriod]="'from last month'"
+      [trendType]="trendType(data().bookings.avgRatePerBooking.direction, data().bookings.avgRatePerBooking.change)"
+      [icon]="'fas fa-chart-line'"
+    ></app-custom-card>
+
+    @if (showAdvanceBooking()) {
+      <app-custom-card
+        [title]="'DASHBOARD.AVG_ADV_BOOK_SHORTHAUL' | translate"
+        [value]="data().bookings.avgAdvanceBookingShort.value"
+        [trend]="data().bookings.avgAdvanceBookingShort.change ?? ''"
+        [showTrend]="data().bookings.avgAdvanceBookingShort.hasChange"
+        [timePeriod]="'from last month'"
+        [trendType]="trendType(data().bookings.avgAdvanceBookingShort.direction, data().bookings.avgAdvanceBookingShort.change)"
+        [icon]="'fas fa-arrow-trend-up'"
+      ></app-custom-card>
+
+      <app-custom-card
+        [title]="'DASHBOARD.AVG_ADV_BOOK_LONGHAUL' | translate"
+        [value]="data().bookings.avgAdvanceBookingLong.value"
+        [trend]="data().bookings.avgAdvanceBookingLong.change ?? ''"
+        [showTrend]="data().bookings.avgAdvanceBookingLong.hasChange"
+        [timePeriod]="'from last month'"
+        [trendType]="trendType(data().bookings.avgAdvanceBookingLong.direction, data().bookings.avgAdvanceBookingLong.change)"
+        [icon]="'fas fa-arrow-trend-up'"
+      ></app-custom-card>
+    }
+
+    <app-custom-card
+      [class.service-card--oop]="showAdvanceBooking()"
+      [title]="'DASHBOARD.TOTAL_OUT_OF_POLICY' | translate"
+      [value]="data().bookings.totalOutOfPolicy.value"
+      [trend]="data().bookings.totalOutOfPolicy.change ?? ''"
+      [showTrend]="data().bookings.totalOutOfPolicy.hasChange"
+      [timePeriod]="'from last month'"
+      [trendType]="trendType(data().bookings.totalOutOfPolicy.direction, data().bookings.totalOutOfPolicy.change)"
+      [icon]="'fas fa-shield-alt'"
+    ></app-custom-card>
+  </div>
+
+  <div class="service-content">
+    <div class="top-chart-card">
+      <h3>{{ chartTitleKey() | translate }}</h3>
+      @if (data().chartItems.length === 0) {
+        <p class="empty-state">{{ 'NO_DATA_FOUND' | translate }}</p>
+      } @else {
+        <div class="top-chart-layout">
+          <ul class="top-chart-labels">
+            @for (item of data().chartItems; track item.name) {
+              <li [style.height.px]="rowHeight" [title]="item.name + ' (' + item.value + '%)'">
+                {{ item.name }} ({{ item.value }}%)
+              </li>
+            }
+          </ul>
+          <div class="top-chart" [style.height.px]="chartHeight()">
+            <canvas #topChart></canvas>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="top-table-card">
+      <h3>{{ tableTitleKey() | translate }}</h3>
+      @if (data().tableRows.length === 0) {
+        <p class="empty-state">{{ 'NO_DATA_FOUND' | translate }}</p>
+      } @else {
+        <app-custom-table
+          [data]="data().tableRows"
+          [columns]="tableColumns()"
+          [config]="tableConfig"
+        ></app-custom-table>
+      }
+    </div>
+  </div>
+</div>

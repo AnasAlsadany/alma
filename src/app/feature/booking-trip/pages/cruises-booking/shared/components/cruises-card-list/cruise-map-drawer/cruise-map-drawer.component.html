@@ -1,0 +1,61 @@
+<app-drawer [(visible)]="visible" [header]="drawerTitle()" width="952px">
+  @if (cruise()) {
+    @if (loading()) {
+      <div class="map-loading d-flex justify-content-center align-items-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'COMMON.LOADING' | translate }}</span>
+        </div>
+      </div>
+    } @else if (error()) {
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+    } @else {
+      <!-- Ship row -->
+      <div class="ship-row">
+        <img src="/assets/FakeImage/seas.svg" alt="ship" class="ship-icon" />
+        <span class="ship-name">{{ shipName() }}</span>
+      </div>
+
+      <!-- Route info -->
+      <div class="route-block">
+        <div class="route-line">
+          <span class="route-key">ROUND TRIP:</span>
+          <span class="route-val">{{ roundTripLocation() }}</span>
+        </div>
+        <div class="route-line">
+          <span class="route-key">VISITING:</span>
+          <span class="route-val">
+            @for (port of visitingPorts(); track port; let last = $last) {
+              {{ port }}{{ !last ? ' • ' : '' }}
+            }
+          </span>
+        </div>
+      </div>
+
+      <!-- Leaflet map -->
+      <div class="map-wrap">
+        <div id="cruise-map-drawer-leaflet" class="leaflet-map"></div>
+      </div>
+
+      <!-- Itinerary grid -->
+      @if (itineraryDays().length) {
+        <div class="itinerary-grid">
+          @for (day of itineraryDays(); track day.day + day.label) {
+            <div class="day-card">
+              <span class="day-label">{{ day.label }}</span>
+              <p class="day-location">{{ day.location }}</p>
+              <p class="day-time">
+                @if (day.status === 'depart') {
+                  Departs&nbsp;|&nbsp;{{ day.date }}&nbsp;|&nbsp;{{ day.time }}
+                } @else if (day.status === 'arrive') {
+                  Arrival&nbsp;|&nbsp;{{ day.date }}&nbsp;|&nbsp;{{ day.time }}
+                } @else {
+                  {{ day.date }}&nbsp;|&nbsp;{{ day.time }}
+                }
+              </p>
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</app-drawer>

@@ -1,0 +1,229 @@
+/* Card Container */
+.discount-card {
+  width: 100%;
+  min-height: 134px;
+}
+
+.card-container {
+  width: 100%;
+  min-height: 134px;
+  background: #1F2B46;
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Flight Segment (Departure & Return) */
+.flight-segment {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.segment-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.segment-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Logo */
+.logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.logo-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.logo-label {
+  font-size: 10px;
+  font-weight: 400;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+/* Time Info */
+.time-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.time-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.time-line {
+  width: 161px;
+  height: 2px;
+  background: #0A8A37;
+  flex-shrink: 0;
+}
+
+.fare-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* Separator */
+.separator-line {
+  width: 1px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+/* Pricing Segment */
+.pricing-segment {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 280px;
+}
+
+.price-wrapper {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+  justify-content: center;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.price-strikethrough {
+  font-size: 14px !important;
+  font-weight: 400;
+  color: #8B92A8;
+  text-decoration: line-through;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.price-current {
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1;
+  letter-spacing: 0.3px;
+}
+
+.discount-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: #00B652;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.view-link {
+  font-size: 14px;
+  font-weight: 400;
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+
+.view-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+.button-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+/* Button Styling */
+::ng-deep .action-btn {
+  width: 103px !important;
+  height: 44px !important;
+  background: var(--user-theme-color) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 13px 16px !important;
+  gap: 10px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+::ng-deep .action-btn:hover {
+  opacity: 0.92;
+}
+
+::ng-deep .action-btn:active {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .discount-card {
+    width: 100%;
+    max-width: 970px;
+    height: auto;
+  }
+
+  .card-container {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 134px;
+  }
+
+  .separator-line {
+    display: none;
+  }
+
+  .pricing-segment {
+    width: 100%;
+    align-items: center;
+    padding-left: 0;
+  }
+}

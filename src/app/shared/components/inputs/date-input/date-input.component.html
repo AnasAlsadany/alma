@@ -1,0 +1,39 @@
+<div class="date-container">
+  <!-- Label -->
+  <label *ngIf="label" class="date-label" [for]="'date-' + label">
+    {{ label }}
+    <span *ngIf="required" class="required-asterisk">*</span>
+  </label>
+
+  <!-- Date Input Field -->
+  <div class="date-wrapper">
+    <input
+      [id]="'date-' + label"
+      [type]="format"
+      [placeholder]="placeholder"
+      [min]="minDate"
+      [max]="maxDate"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [class]="inputClasses"
+      [value]="formattedValue"
+      (input)="onDateInput($event)"
+      (blur)="onBlur()"
+      [attr.aria-describedby]="helpText ? 'help-' + label : null"
+      [attr.aria-invalid]="hasError"
+    />
+
+    <!-- Calendar Icon -->
+    <i *ngIf="showCalendarIcon" class="calendar-icon fas fa-calendar-alt"></i>
+  </div>
+
+  <!-- Help Text -->
+  <div *ngIf="helpText" class="help-text" [id]="'help-' + label">
+    {{ helpText }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="hasError" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+</div>

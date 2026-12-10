@@ -1,0 +1,51 @@
+<div class="employee-policy-container">
+  <div class="policy-header">
+    <h2 class="policy-title">{{ 'EMPLOYEE_POLICY' | translate }}</h2>
+    <div class="policy-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        (buttonClick)="onCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'SAVE' | translate"
+        [variant]="'primary'"
+        [disabled]="loading() || !policyForm.valid"
+        (buttonClick)="onSave()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <form [formGroup]="policyForm" class="policy-form">
+    <div class="section">
+      <h3 class="section-title">{{ 'BOOKING_AND_ELIGIBILITY' | translate }}</h3>
+      <p class="section-description">
+        {{ 'ALL_EMPLOYEES_PART_OF_DEFAULT_POLICY' | translate }}
+      </p>
+      
+      <div class="field-group">
+        <label class="field-label">{{ 'EMPLOYEE_ELIGIBILITY' | translate }}</label>
+        <p class="field-description">{{ 'SELECT_ASSIGNED_EMPLOYEE' | translate }}</p>
+        <app-select-input
+          formControlName="employeeEligibility"
+          [options]="[]"
+          [placeholder]="'SELECT_EMPLOYEE' | translate"
+        ></app-select-input>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 class="section-title">{{ 'CLASSIFICATION' | translate }}</h3>
+      
+      <div class="field-group">
+        <label class="field-label">{{ 'GRADES_DESIGNATION' | translate }}</label>
+        <p class="field-description">{{ 'SELECT_ASSIGNED_GRADES' | translate }}</p>
+        <app-select-input
+          formControlName="gradesDesignation"
+          [options]="[]"
+          [placeholder]="'SELECT_CLASSIFICATION' | translate"
+        ></app-select-input>
+      </div>
+    </div>
+  </form>
+</div>

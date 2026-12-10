@@ -1,0 +1,128 @@
+@if (data(); as d) {
+  <div class="travel-insurance-details">
+    <div class="row g-4">
+      <div class="col-12 col-lg-9">
+        <h1 class="plan-title">{{ d.planName }}</h1>
+
+        <section class="mb-3">
+          <div class="summary-card summary-card-container">
+            <h3 class="summary-card-header">{{ 'TRAVEL_INSURANCE.INSURANCE_SUMMARY' | translate }}</h3>
+            <div class="summary-content d-flex">
+              <img [src]="d.providerLogo" [alt]="d.providerName" class="summary-logo" />
+              <div class="summary-text px-3 flex-grow-1">
+                <h4 class="summary-provider head-theme m-0">{{ d.providerName }}</h4>
+                <p class="summary-plan theme-text-main m-0 mt-1">{{ d.planName }}</p>
+                <a href="#" class="view-details-link">{{ 'TRAVEL_INSURANCE.VIEW_DETAILS' | translate }}</a>
+              </div>
+              <button type="button" class="edit-icon summary-edit-icon" aria-label="Edit">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="edit-icon">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z" fill="#EF4137"></path>
+                  <path d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z" fill="#EF4137"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="benefits-section">
+          <h2 class="section-title">{{ 'TRAVEL_INSURANCE.PLAN_BENEFITS' | translate }}</h2>
+          <div class="benefits-list">
+            @for (benefit of d.planBenefits; track benefit.id) {
+              <div class="benefit-item">
+                <button
+                  type="button"
+                  class="benefit-header"
+                  (click)="toggleBenefit(benefit.id)"
+                  [attr.aria-expanded]="isExpanded(benefit.id)"
+                >
+                  <span class="benefit-title">{{ benefit.title }} <span class="benefit-amount">{{ benefit.amount }}</span></span>
+                  <svg
+                    class="benefit-chevron"
+                    [class.rotated]="!isExpanded(benefit.id)"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 30 30"
+                    fill="currentColor"
+                    xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21.7 18.702C21.3 19.102 20.7 19.102 20.3 18.702L15 13.402L9.7 18.702C9.3 19.102 8.7 19.102 8.3 18.702C7.9 18.302 7.9 17.702 8.3 17.302L14.3 11.302C14.5 11.102 14.8 11.002 15 11.002C15.2 11.002 15.5 11.102 15.7 11.302L21.7 17.302C22.1 17.702 22.1 18.302 21.7 18.702Z" fill="currentColor"/>
+                </svg>
+                </button>
+                @if (isExpanded(benefit.id)) {
+                  <div class="benefit-body">
+                    <p class="benefit-description">{{ benefit.description }}</p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="activate-section">
+          <div class="section-card">
+          <h2 class="section-title ">{{ 'TRAVEL_INSURANCE.ACTIVATE_SERVICES' | translate }}</h2>
+
+            <div class="radio-wrapper">
+              <app-radio-input
+                [(ngModel)]="activateService"
+                [options]="activateOptions"
+                name="activateService"
+                direction="horizontal"
+              />
+            </div>
+            @if (activateService === 'specific_country') {
+              <div class="country-select-wrapper">
+                <app-select-input
+                  [(ngModel)]="selectedCountry"
+                  [options]="countryOptions"
+                  [placeholder]="'TRAVEL_INSURANCE.SELECT_COUNTRY' | translate"
+                  [customStyle]="true"
+                />
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="blocked-section">
+          <div class="section-card">
+          <h2 class="section-title">{{ 'TRAVEL_INSURANCE.BLOCKED_COUNTRY' | translate }}</h2>
+          <p class="blocked-description pb-3 border-bottom">
+            {{ 'TRAVEL_INSURANCE.BLOCKED_COUNTRY_DESCRIPTION' | translate }}
+          </p>
+          <div class="section-card blocked-select-wrapper">
+            <app-select-input
+              [(ngModel)]="selectedBlockedCountries"
+              [options]="blockedCountryOptions"
+              [multiple]="true"
+              [customStyle]="true"
+              [searchable]="true"
+              [placeholder]="'TRAVEL_INSURANCE.SELECT_COUNTRY' | translate"
+            />
+          </div>
+        </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <div class="fare-summary-sticky">
+          <app-fars-card-details
+            [titleKey]="'INSURANCE'"
+            [baseFare]="{ insurance: d.fareSummary.baseFare, adult: 0 }"
+            [otherServices]="[]"
+            [totalTaxes]="d.fareSummary.taxesAndFees"
+            [platformFees]="d.fareSummary.platformFees"
+            [totalCost]="d.fareSummary.totalFare"
+            [currency]="d.fareSummary.currency"
+            [showActionButtons]="true"
+            [primaryButtonKey]="'TRAVEL_INSURANCE.ACTIVATE'"
+            [secondaryButtonKey]="'TRAVEL_INSURANCE.ACTIVATE'"
+            (acceptClick)="onAccept()"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="no-data">
+    <p>{{ 'TRAVEL_INSURANCE.NO_PLAN' | translate }}</p>
+  </div>
+}

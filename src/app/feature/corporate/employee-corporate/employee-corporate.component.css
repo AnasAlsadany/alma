@@ -1,0 +1,229 @@
+.employee-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--main-bg);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--secondary-border-color);
+  padding: 20px;
+  gap: 24px;
+
+}
+::ng-deep .custom-table-container {
+  border : none !important;
+  gap: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.employees-grid{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.filters {
+  display: flex;
+  flex-direction: row;
+  flex-wrap:wrap;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.filters .show-items-dropdown {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+.filters .show-bulk-actions-dropdown {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  flex-wrap:wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.filter-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.search-input {
+  padding: 16.5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+  background-color: var(--secondary-bg);
+  color: var(--secoundary-text);
+}
+
+.search-input::placeholder {
+  color: var(--secondary-text);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.custom-dropdown {
+  position: relative;
+  min-width: 200px;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16.5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--secondary-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 38px;
+}
+
+.selected-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-arrow {
+  color: var(--secoundary-text);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 2px;
+  min-height: 50px;
+  display: block !important;
+}
+
+.dropdown-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--border-color);
+  text-align: justify;
+}
+
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: var(--main-bg);
+}
+
+.dropdown-item.selected {
+  background-color: var(--secondary-bg);
+  color: var(--user-theme-color);
+  font-weight: 500;
+}
+
+.dropdown-item.selected:hover {
+  background-color: var(--secondary-bg);
+}
+
+.loading,
+.error-message {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.error-message {
+  color: #e74c3c;
+  background-color: #fdf2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.clear {
+  background-color: var(--user-theme-color);
+  color: white;
+  border: 1px solid var(--user-theme-color);
+}
+
+
+@media (max-width: 768px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .search-input {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .custom-dropdown {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}

@@ -1,0 +1,130 @@
+@if (isFlightService()) {
+  @for (segment of flightSegments(); track trackFlightSegment($index, segment); let i = $index) {
+    <div class="flight-summary-section">
+      @if (flightSegmentTitle(i); as sectionTitle) {
+        <h3 class="flight-section-title">{{ sectionTitle | translate }}</h3>
+      }
+      <div class="flight-summary-wrap">
+        <app-personal-tip-details-card
+          [flightData]="segment"
+          [titleInBody]="true"
+          [flagTitle]="flightSegments().length === 1"
+        />
+      </div>
+    </div>
+  }
+} @else if (isHotelService()) {
+  @if (hotelSummary(); as hotel) {
+    <div class="hotel-summary-section">
+      <app-hotel-ground-service-card
+        [name]="hotel.hotelName"
+        [location]="hotel.location"
+        [image]="hotel.image"
+        [bedType]="hotel.bedType"
+        [mealPlan]="hotel.mealPlan"
+        [checkIn]="hotel.checkIn"
+        [checkOut]="hotel.checkOut"
+        [policy]="hotel.refundPolicy"
+        [policyStatus]="hotel.policyStatus"
+      />
+    </div>
+  }
+} @else if (isCabService()) {
+  @if (cabSummary(); as cab) {
+    <div class="cab-summary-section">
+      <app-cab-compleate-card
+        [cabData]="cab"
+        [refundable]="cab.refundable"
+        [cabType]="cabServiceSubtype()"
+      />
+    </div>
+  }
+} @else if (isTrainService()) {
+  @if (trainSummary(); as train) {
+    <div class="train-summary-section">
+      <app-train-ground-service-card
+        [from]="train.from"
+        [to]="train.to"
+        [trainNumber]="train.trainNumber"
+        [currency]="train.currency"
+        [travelClass]="train.travelClass"
+        [cabinBagIncluded]="train.cabinBagIncluded"
+        [checkInBaggageIncluded]="train.checkInBaggageIncluded"
+        [lastTicketDateUtc]="train.lastTicketDateUtc"
+        [refundable]="train.refundable"
+        [inPolicy]="train.inPolicy"
+      />
+    </div>
+  }
+} @else if (isCruiseService()) {
+  @if (cruiseSummary(); as cruise) {
+    <div class="cruise-summary-section">
+      <app-cruise-ground-service-card
+        [title]="cruise.title"
+        [shipName]="cruise.shipName"
+        [location]="cruise.location"
+        [image]="cruise.image"
+        [deck]="cruise.deck"
+        [roomType]="cruise.roomType"
+        [bedType]="cruise.bedType"
+        [mealPlan]="cruise.mealPlan"
+        [departure]="cruise.departure"
+        [arrival]="cruise.arrival"
+        [policy]="cruise.refundPolicy"
+        [policyStatus]="cruise.policyStatus"
+      />
+    </div>
+  }
+} @else if (isHolidayService()) {
+  @if (holidaySummary(); as holiday) {
+    <div class="package-summary-section">
+      <app-booking-summary-card
+        [holiday]="true"
+        [title]="holidayTitleKey"
+        [hotelData]="holiday"
+        [editIcon]="false"
+      />
+    </div>
+  }
+} @else if (isVisaService()) {
+  @if (visaSummary(); as visa) {
+    <div class="package-summary-section">
+      <app-booking-summary-card
+        [type]="'visa'"
+        [title]="visaTitleKey"
+        [hotelData]="visa"
+        [editIcon]="false"
+      />
+    </div>
+  }
+} @else if (isInsuranceService()) {
+  @if (insuranceSummary(); as insurance) {
+    <div class="package-summary-section">
+      <app-booking-summary-card
+        [type]="'insurance'"
+        [title]="insuranceTitleKey"
+        [hotelData]="insurance"
+        [editIcon]="false"
+      />
+    </div>
+  }
+} @else if (isExcursionService()) {
+  @if (excursionSummary(); as excursion) {
+    <div class="package-summary-section">
+      <app-booking-summary-card
+        [type]="'excursion'"
+        [title]="excursionTitleKey"
+        [hotelData]="excursion"
+        [editIcon]="false"
+      />
+    </div>
+  }
+} @else {
+  <div class="service-summary-section">
+    <app-service-booking-card
+      [booking]="fallbackBooking()"
+      [serviceType]="fallbackServiceType()"
+      [showCorporateTag]="false"
+    />
+  </div>
+}

@@ -1,0 +1,267 @@
+<header class="mb-3 mt-3">
+  <app-booking-page-head
+    [title]="'FLIGHT_BOOKING.SEAT_MEAL' | translate"
+    [bookingDetails]="bookingDetails()"
+    [action]="'FLIGHT_BOOKING.CHANGE_FARE' | translate"
+    [tripName]="bookingData().trip_name"
+    (actionClick)="backToFlightList()"></app-booking-page-head>
+</header>
+
+
+@if (isLoading()) {
+  <div class="text-center py-5">
+    <p>{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+  </div>
+} @else if (flightDetails()) {
+  @if (flightType() === 'One Way') {
+
+    @if (transformedFlightSegments()[0]) {
+      <app-trip-details-card
+        [flight]="transformedFlightSegments()[0]"
+        [dropdown]="false"
+        (backClick)="backToFlightList()"></app-trip-details-card>
+    }
+  } @else if (flightType() === 'Round Trip') {
+
+    @if (transformedFlightSegments()[0]) {
+      <app-trip-details-card
+        [flight]="transformedFlightSegments()[0]"
+        [dropdown]="false"
+        [isRoundTrip]="true"
+        [index]="0"
+        (backClick)="backToFlightList()"></app-trip-details-card>
+    }
+    @if (transformedFlightSegments()[1]) {
+      <app-trip-details-card
+        [flight]="transformedFlightSegments()[1]"
+        [dropdown]="false"
+        [isRoundTrip]="true"
+        [index]="1"
+        (backClick)="backToFlightList()"></app-trip-details-card>
+    }
+  } @else if (flightType() === 'Multi City') {
+
+    @for (segment of transformedFlightSegments(); track segment?.id ?? $index; let index = $index) {
+      <app-trip-details-card
+        [flight]="segment"
+        [dropdown]="false"
+        [index]="index"
+        (backClick)="backToFlightList()"></app-trip-details-card>
+    }
+  }
+
+  <div class="mb-4">
+    <app-line-details-card
+      [titleKey]="'TRAIN_BOOKING.TRAVELER_DETAILS'"
+      [lineDetails]="travelerLine()"
+      [editable]="true"
+      (editClick)="onTravelerEditClick()"
+    ></app-line-details-card>
+  </div>
+}
+
+
+<section class="seat-meal-card shadow-soft rounded-4 overflow-hidden mb-5 ">
+
+
+  <div class="pe-4 ps-2  pb-0 d-flex align-items-center justify-content-between ">
+    <h2 class="fs-5 fw-medium theme-text-primary mb-0">{{
+      'FLIGHT_BOOKING.SEAT_MEALS' | translate }}</h2>
+    <div class="d-flex align-items-center gap-3">
+      <button (click)="skipForNow()" class="btn btn-link theme-main text-decoration-underline">
+        {{ 'FLIGHT_BOOKING.SKIP_FOR_NOW' | translate }}
+      </button>
+    </div>
+  </div>
+
+
+
+
+  <div class="px-4 px-md-3 border-title mb-3">
+    <nav class="d-flex gap-4">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'seat'"
+        (click)="setTab('seat')">
+        {{ 'FLIGHT_BOOKING.SEAT' | translate }}
+      </button>
+
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'meal'"
+        (click)="setTab('meal')">
+        {{ 'FLIGHT_BOOKING.MEAL' | translate }}
+      </button>
+    </nav>
+  </div>
+
+
+  @if (activeTab() === 'seat') {
+    <div class="p-4 p-md-4 seat-content border-0 rounded-4">
+
+      <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
+        <div>
+          <div class="seat-route-title mb-1">
+            {{ seatRouteTitle().from }}
+            <i class="fa-solid fa-arrow-right theme-main mx-2"></i>
+            {{ seatRouteTitle().to }}@if (seatRouteTitle().toCode) {
+            <span> ({{ seatRouteTitle().toCode }})</span>
+            }
+          </div>
+          <div class="seat-route-subtitle">
+            @if (totalFlights() > 1) {
+              {{ currentFlightLabel() | translate }}:
+            }
+            {{ selectedSeatsCount() }} / {{ maxSeatsForCurrentFlight() }}
+            {{ 'FLIGHT_BOOKING.SEATS' | translate }}
+            —
+            {{ 'FLIGHT_BOOKING.SELECTED' | translate }}
+          </div>
+        </div>
+        @if (totalFlights() > 1) {
+          <div class="d-flex align-items-center gap-3">
+            <div class="page-pill">{{ currentFlightIndex() + 1 }}/{{ totalFlights() }}</div>
+            @if (canGoPrevious()) {
+              <button type="button" class="arrow-next border-0 bg-transparent" (click)="goToPreviousFlight()">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            }
+            @if (canGoNext()) {
+              <button type="button" class="arrow-next border-0 bg-transparent" (click)="goToNextFlight()">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      @if (hasSeatMapData()) {
+        <app-seat-map
+          [from]="routeInfo().from"
+          [to]="routeInfo().to"
+          [rows]="seatMapLayout().rows"
+          [cols]="seatMapLayout().cols"
+          [aisleIndex]="seatMapLayout().aisleIndex"
+          [seatData]="transformedSeatData()"
+          [initialSelectedSeats]="allSelectedSeatIds()"
+          [maxSelectableSeats]="maxSeatsForCurrentFlight()"
+          (seatChanged)="onSeatChange($event)">
+        </app-seat-map>
+      } @else {
+        <div class="alert alert-info">
+          {{ 'FLIGHT_BOOKING.SEAT_MAP_NOT_AVAILABLE' | translate }}
+        </div>
+      }
+    </div>
+  }
+
+  @if (activeTab() === 'meal') {
+    <div>
+
+    <div class="card rounded-4 shadow-sm p-0 overflow-hidden">
+
+
+      <div class="d-flex align-items-start justify-content-between p-4">
+        <div>
+          <div class="seat-route-title mb-1">
+            {{ seatRouteTitle().from }}
+            <i class="fa-solid fa-arrow-right theme-main mx-2"></i>
+            {{ seatRouteTitle().to }}@if (seatRouteTitle().toCode) {
+            <span> ({{ seatRouteTitle().toCode }})</span>
+            }
+          </div>
+          <div class="seat-route-subtitle mt-2">
+            @if (totalFlights() > 1) {
+              {{ currentFlightLabel() | translate }}:
+            }
+            {{ selectedSharedMealTypesCount() }} meal type(s) for all {{ totalTravelers() }} travelers
+          </div>
+        </div>
+
+
+        @if (totalFlights() > 1) {
+          <div class="d-flex align-items-center gap-3">
+            <div class="page-pill">{{ currentFlightIndex() + 1 }}/{{ totalFlights() }}</div>
+            @if (canGoPrevious()) {
+              <button class="arrow-next border-0 bg-transparent" (click)="goToPreviousFlight()">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            }
+            @if (canGoNext()) {
+              <button class="arrow-next border-0 bg-transparent" (click)="goToNextFlight()">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="d-flex align-items-center gap-3">
+            <div class="page-pill">1/1</div>
+          </div>
+        }
+      </div>
+
+      <div class="px-4 ">
+        <div class="d-flex gap-4 align-items-center mb-3 pt-3  border-top">
+          <label class="d-flex align-items-center gap-2 mb-0">
+            <input type="checkbox" class="me-2 custom-checkbox">
+            <span class="meal-filter">Veg</span>
+          </label>
+          <label class="d-flex align-items-center gap-2 mb-0">
+            <input type="checkbox" class="me-2 custom-checkbox">
+            <span class="meal-filter">Non-Veg</span>
+          </label>
+        </div>
+
+
+        <div class=" list-group-flush list-group-bg">
+          @for (meal of mealItems(); track meal.id) {
+            <div
+              class="list-group-item border-0 p-0 py-3 meal-row d-flex align-items-center">
+              <div
+                class="d-flex border-end  align-items-center col-8 col-md-3 p-0">
+                <div
+                  class="meal-thumb me-4 d-flex align-items-center justify-content-center">
+                  <img src="/assets/FakeImage/ic_meal_seat.svg" alt="meal"
+                    class="img-fluid">
+                  <div class="veg-dot"
+                    [class.veg]="meal.veg"
+                    [class.nonveg]="!meal.veg"></div>
+                </div>
+                <div>
+                  <div class=" item-title ">{{ meal.name }}</div>
+                </div>
+
+              </div>
+              <div class="price col-md-2 ps-5">{{ selectedFlightDetails()?.currency ?? 'SAR' }} {{ meal.price }}</div>
+
+              <div
+                class="d-flex align-items-center justify-content-end col-md-7 p-0">
+
+                @if (sharedMealUnits(meal.id) > 0) {
+                  <div class="qty-control">
+                    <button
+                      type="button"
+                      class="qty-btn"
+                      (click)="decrementMeal(meal.id)">−</button>
+                    <span class="qty-num">{{ sharedMealUnits(meal.id) }}</span>
+                    <button type="button" class="qty-btn" (click)="onAddMeal(meal.id)">+</button>
+                  </div>
+                } @else {
+                  <button type="button" class="btn add-btn" (click)="onAddMeal(meal.id)">ADD</button>
+                }
+              </div>
+            </div>
+          } @empty {
+            <div class="alert alert-info">
+              {{ 'FLIGHT_BOOKING.NO_MEALS_AVAILABLE' | translate }}
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+  }
+
+</section>

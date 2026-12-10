@@ -1,0 +1,311 @@
+/* Permission Table Container */
+.permission-table-container {
+  background: var(--main-bg);
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  overflow: hidden;
+}
+
+/* No Data State */
+.no-permissions-message {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--secoundary-text);
+  background: var(--main-bg);
+}
+
+.no-permissions-message p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.permission-table {
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.permission-table:last-child {
+  border-bottom: none;
+}
+
+/* Section Header */
+.section-header {
+  background: var(--forth-bg);
+  padding: 16px;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+}
+
+.section-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  font-size: 16px;
+}
+
+.section-title-text {
+  user-select: none;
+}
+
+/* Permission Table Content */
+.permission-table-content {
+  background: var(--main-bg);
+}
+
+.permission-table-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+
+}
+
+/* Table Header */
+.permission-table-table thead th {
+  background: var(--forth-bg);
+  padding-block: 16px ;
+  text-align:start;
+  padding-inline-start: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  border-bottom: 1px solid var(--secondary-border-color);
+  /* border-right: 1px solid var(--secondary-border-color); */
+}
+
+.permission-table-table thead th:last-child {
+  border-right: none;
+}
+
+.feature-column {
+  width: 70%;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.permission-column {
+  width: 10%;
+  text-align: center;
+}
+
+.column-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.column-title {
+  user-select: none;
+}
+
+/* Table Body */
+.permission-row {
+  border-bottom: 1px solid var(--main-border);
+  transition: background-color 0.2s ease;
+}
+
+.permission-row:hover {
+  background: var(--forth-bg);
+}
+
+.permission-row:last-child {
+  border-bottom: none;
+}
+
+.permission-table-table tbody td {
+  padding: 16px 20px;
+  vertical-align: top;
+}
+
+.permission-table-table tbody td:last-child {
+  border-right: none;
+}
+
+/* Feature Cell */
+.feature-cell {
+  width: 70%;
+}
+
+.feature-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feature-name {
+  font-weight: 500;
+  color: var(--secoundary-text);
+  font-size: 14px;
+}
+
+.feature-description {
+  color: var(--therdy-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Permission Cell */
+.permission-cell {
+  width: 10%;
+  text-align: center;
+}
+
+.permission-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Custom Checkbox Styles */
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkbox-custom {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: var(--main-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-custom::after {
+  content: '';
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Checkbox States */
+.checkbox-input:checked ~ .checkbox-custom {
+  background: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+}
+
+.checkbox-input:checked ~ .checkbox-custom::after {
+  display: block;
+}
+
+.checkbox-input:indeterminate ~ .checkbox-custom {
+  background: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+}
+
+.checkbox-input:indeterminate ~ .checkbox-custom::after {
+  display: block;
+  left: 3px;
+  top: 6px;
+  width: 8px;
+  height: 2px;
+  border: none;
+  background: white;
+  transform: none;
+}
+
+.checkbox-input:disabled ~ .checkbox-custom {
+  background: var(--forth-bg);
+  border-color: var(--border-color);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.checkbox-input:disabled:checked ~ .checkbox-custom {
+  background: var(--therdy-text);
+  border-color: var(--therdy-text);
+}
+
+/* Hover Effects */
+.checkbox-input:not(:disabled):hover ~ .checkbox-custom {
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+.section-checkbox:hover .checkbox-custom,
+.column-checkbox:hover .checkbox-custom,
+.permission-checkbox:hover .checkbox-custom {
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .permission-table-container {
+    border-radius: 8px;
+  }
+
+  .permission-table-table {
+    font-size: 12px;
+  }
+
+  .permission-table-table thead th,
+  .permission-table-table tbody td {
+    padding: 12px 16px;
+  }
+
+
+
+  .feature-name {
+    font-size: 13px;
+  }
+
+  .feature-description {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .permission-table-table thead th,
+  .permission-table-table tbody td {
+    padding: 8px 12px;
+  }
+
+  .feature-column {
+    min-width: 150px;
+  }
+
+  .checkbox-custom {
+    width: 16px;
+    height: 16px;
+  }
+
+  .checkbox-custom::after {
+    left: 4px;
+    top: 1px;
+    width: 3px;
+    height: 6px;
+  }
+
+  .checkbox-input:indeterminate ~ .checkbox-custom::after {
+    left: 2px;
+    top: 5px;
+    width: 6px;
+    height: 2px;
+  }
+}
+

@@ -1,0 +1,232 @@
+.filters-container {
+  padding: 1.25rem 1.5rem;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border) !important;
+  border-radius: 12px;
+}
+
+.section {
+  padding: 12px 0;
+  color: var(--secoundary-text);
+}
+
+/* Labels and Headers */
+.section-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+}
+
+.filter-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.btn-reset {
+  border: none;
+  background: none;
+  color: var(--user-theme-color);
+  font-size: 13px;
+  text-transform: capitalize;
+  text-decoration: underline;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Accordion */
+.accordion-item {
+  padding: 0.55rem 0;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.25rem 0;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.accordion-header span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.accordion-header i {
+  font-size: 16px;
+  color: var(--main-text);
+  transition: transform 0.2s ease;
+}
+
+.accordion-content {
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Check Items */
+.check-item {
+  display: block;
+}
+
+/* Policy Rules Section */
+.policy-rules-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.policy-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.policy-rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.policy-rule-item {
+  font-size: 13px;
+  color: var(--main-text);
+  font-weight: 400;
+  padding-left: 1rem;
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.policy-rule-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--main-text);
+}
+
+.price-label {
+  font-size: 12px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+/* Price Slider */
+.price-chip-container {
+  display: flex;
+  justify-content: center;
+}
+
+.price-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #f7f7fa;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--main-text);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.slider-container {
+  position: relative;
+  height: 12px;
+  margin-bottom: 10px;
+}
+
+.slider-track-bg {
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  background: var(--secondary-border);
+  border-radius: 4px;
+}
+
+.slider-track-fill {
+  position: absolute;
+  height: 6px;
+  background: var(--user-theme-color);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.slider-input {
+  position: absolute;
+  top: -6px;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  appearance: none;
+}
+
+.slider-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  border: 2px solid var(--main-bg);
+  box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.2);
+}
+
+.slider-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  border: 2px solid var(--main-bg);
+  box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.2);
+}
+
+.price-range-labels {
+  font-size: 13px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+/* Utility and Component Overrides */
+.border-top {
+  border-top: 1px solid var(--main-border) !important;
+}
+
+
+::ng-deep .filters-container app-select-input .form-select-container {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 0.75rem !important;
+}
+
+/* Adjust checkbox styles to match design if needed */
+::ng-deep .filters-container app-checkbox-input .checkbox-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+::ng-deep .filters-container app-checkbox-input .checkbox-wrapper {
+  width: 16px !important;
+  height: 16px !important;
+
+}
+
+
+
+/* Theme-based color classes */
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.theme-text-secondary {
+  color: var(--secoundary-text);
+}
+
+.theme-text-primary {
+  color: var(--user-theme-color);
+}

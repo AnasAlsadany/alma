@@ -1,0 +1,21 @@
+<nav class="sidebar-nav">
+  @for (item of navItems; track item.path) {
+    @if (!isSelectable(item.path)) {
+      <span class="sidebar-nav-item sidebar-nav-item--disabled" aria-disabled="true">
+        <img [src]="item.icon" class="sidebar-nav-icon" aria-hidden="true" />
+        <span class="sidebar-nav-label">{{ item.labelKey | translate }}</span>
+      </span>
+    } @else {
+      <a
+        [routerLink]="item.path"
+        queryParamsHandling="preserve"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.path === 'flights' ? false : true }"
+        class="sidebar-nav-item"
+      >
+        <img [src]="item.icon" class="sidebar-nav-icon" aria-hidden="true" />
+        <span class="sidebar-nav-label">{{ item.labelKey | translate }}</span>
+      </a>
+    }
+  }
+</nav>

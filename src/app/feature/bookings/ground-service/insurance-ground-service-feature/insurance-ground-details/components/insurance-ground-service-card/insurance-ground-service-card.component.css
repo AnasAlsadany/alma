@@ -1,0 +1,103 @@
+/* Same font size and color as booking-summary-card */
+.insurance-card-container {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 12px #0000000F;
+  border: 1px solid var(--main-border);
+}
+
+.insurance-provider-logo {
+  flex: 0 0 98.56521606445312px;
+  height: 36px;
+  object-fit: contain;
+  margin-top: 12px;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.head-theme {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.text-theme {
+  color: var(--user-theme-color);
+}
+
+.text-muted-theme {
+  color: var(--main-text);
+  font-size: 14px;
+}
+
+.theme-text-main {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+}
+
+.policy-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--user-theme-color);
+  display: inline-block;
+}
+
+.policy-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--user-theme-color);
+}
+
+.policy-status {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.green-color {
+  color: #00B652;
+}
+
+.insurance-price {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.view-details-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+}
+
+.view-details-link:hover {
+  color: var(--user-theme-color);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .insurance-card-container .d-flex {
+    flex-direction: column;
+  }
+
+  .insurance-provider-logo {
+    flex: none;
+    width: 100%;
+    max-width: 89.56px;
+    border-radius: 12px 12px 0 0;
+  }
+}

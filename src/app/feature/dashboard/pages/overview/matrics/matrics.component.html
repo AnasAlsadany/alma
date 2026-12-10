@@ -1,0 +1,105 @@
+<div class="matrics-container">
+  <h3 class="matrics-title">{{ 'DASHBOARD.MATRICS' | translate }}</h3>
+  <div class="matrics-content">
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_SAVINGS' | translate"
+      [value]="data().metrics.totalSavings.value"
+      [trend]="data().metrics.totalSavings.change ?? ''"
+      [showTrend]="data().metrics.totalSavings.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.totalSavings.direction, data().metrics.totalSavings.change)"
+      [icon]="'fas fa-wallet'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_TRANSACTION' | translate"
+      [value]="data().metrics.totalTransaction.value"
+      [trend]="data().metrics.totalTransaction.change ?? ''"
+      [showTrend]="data().metrics.totalTransaction.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.totalTransaction.direction, data().metrics.totalTransaction.change)"
+      [icon]="'fas fa-wallet'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.PENDING_APPROVAL' | translate"
+      [value]="data().metrics.pendingApproval.value"
+      [trend]="data().metrics.pendingApproval.change ?? ''"
+      [showTrend]="data().metrics.pendingApproval.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.pendingApproval.direction, data().metrics.pendingApproval.change)"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.ALL_AVG_ADVANCE_BOOKING' | translate"
+      [value]="data().metrics.avgAdvanceBooking.value"
+      [trend]="data().metrics.avgAdvanceBooking.change ?? ''"
+      [showTrend]="data().metrics.avgAdvanceBooking.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.avgAdvanceBooking.direction, data().metrics.avgAdvanceBooking.change)"
+      [icon]="
+        data().metrics.avgAdvanceBooking.direction === 'down'
+          ? 'fas fa-arrow-trend-down'
+          : 'fas fa-arrow-trend-up'
+      "
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'DASHBOARD.TRIP_DECLINE' | translate"
+      [value]="data().metrics.tripDecline.value"
+      [trend]="data().metrics.tripDecline.change ?? ''"
+      [showTrend]="data().metrics.tripDecline.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.tripDecline.direction, data().metrics.tripDecline.change)"
+      [icon]="
+        data().metrics.tripDecline.direction === 'down'
+          ? 'fas fa-arrow-trend-down'
+          : 'fas fa-arrow-trend-up'
+      "
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.CANCELLED' | translate"
+      [value]="data().metrics.cancelled.value"
+      [trend]="data().metrics.cancelled.change ?? ''"
+      [showTrend]="data().metrics.cancelled.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.cancelled.direction, data().metrics.cancelled.change)"
+      [icon]="'fas fa-ban'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.POLICY_COMPLIANCE' | translate"
+      [value]="data().metrics.policyCompliance.value"
+      [trend]="data().metrics.policyCompliance.change ?? ''"
+      [showTrend]="data().metrics.policyCompliance.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.policyCompliance.direction, data().metrics.policyCompliance.change)"
+      [icon]="'fas fa-shield-halved'"
+    ></app-custom-card>
+
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_OUT_OF_POLICY' | translate"
+      [value]="data().metrics.totalOutOfPolicy.value"
+      [trend]="data().metrics.totalOutOfPolicy.change ?? ''"
+      [showTrend]="data().metrics.totalOutOfPolicy.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.totalOutOfPolicy.direction, data().metrics.totalOutOfPolicy.change)"
+      [icon]="'fas fa-shield-halved'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.TOTAL_CARBON_EMISSION' | translate"
+      [value]="data().metrics.totalCarbonEmission.value"
+      [trend]="data().metrics.totalCarbonEmission.change ?? ''"
+      [showTrend]="data().metrics.totalCarbonEmission.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.totalCarbonEmission.direction, data().metrics.totalCarbonEmission.change)"
+      [icon]="'fas fa-leaf'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.AVG_APPROVAL_TIME' | translate"
+      [value]="data().metrics.avgApprovalTime.value"
+      [trend]="data().metrics.avgApprovalTime.change ?? ''"
+      [showTrend]="data().metrics.avgApprovalTime.hasChange"
+      [timePeriod]="timePeriod"
+      [trendType]="trendType(data().metrics.avgApprovalTime.direction, data().metrics.avgApprovalTime.change)"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+  </div>
+</div>

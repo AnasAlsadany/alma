@@ -1,0 +1,1 @@
+function t(r,n,i){let e=n??"one_way";return e==="multi_city"?{key:"TRAIN_BOOKING.DESTINATION_NUMBERED",params:{n:r+1}}:e==="round_trip"&&i>=2?r===0?{key:"TRAIN_BOOKING.DEPARTURE_INFORMATION"}:r===1?{key:"TRAIN_BOOKING.RETURN_INFORMATION"}:{key:"TRAIN_BOOKING.DESTINATION_NUMBERED",params:{n:r+1}}:{key:"TRAIN_BOOKING.DEPARTURE_INFORMATION"}}export{t as a};

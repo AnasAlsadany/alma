@@ -1,0 +1,2 @@
+/* Import the existing styles from add-client component */
+@import '../add-client/add-client.component.css';

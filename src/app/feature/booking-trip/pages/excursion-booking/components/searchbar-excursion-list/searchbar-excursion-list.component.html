@@ -1,0 +1,98 @@
+<div class="searchbar-container">
+  <form
+    [formGroup]="excursionSearchForm"
+    (ngSubmit)="onSubmit()"
+    class="search-form d-flex align-items-center gap-2">
+    <div class="search-field location-field d-flex flex-column">
+      <label class="field-label">{{ 'EXCURSION_SEARCH.WHERE_TO' | translate }}</label>
+      <app-select-input
+        formControlName="location"
+        [options]="locationOptions()"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        [placeholder]="'EXCURSION_SEARCH.SEARCH_PLACE_OR_ACTIVITY' | translate"
+        (searchChange)="onLocationSearch($event)">
+      </app-select-input>
+      @if (excursionSearchForm.get('location')?.value) {
+        <div class="value-overlay">
+          {{ getSelectedLocationLabel() }}
+        </div>
+      }
+    </div>
+
+    @if (showCategory()) {
+      <div class="search-field category-field d-flex flex-column">
+        <label class="field-label">{{ 'EXCURSION_SEARCH.CATEGORY' | translate }}</label>
+        <app-select-input
+          formControlName="category"
+          [options]="categoryOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          [customStyle]="true"
+          [placeholder]="'EXCURSION_SEARCH.SELECT_CATEGORY' | translate">
+        </app-select-input>
+        @if (excursionSearchForm.get('category')?.value) {
+          <div class="value-overlay">
+            {{ getSelectedCategoryLabel() }}
+          </div>
+        }
+      </div>
+    }
+
+    @if (showTime()) {
+      <div
+        class="search-field time-field d-flex flex-column"
+        (click)="openTimePicker($event)">
+        <label class="field-label">{{ 'EXCURSION_SEARCH.TIME' | translate }}</label>
+        <app-input-text
+          formControlName="time"
+          [placeholder]="'EXCURSION_SEARCH.SELECT_TIME' | translate"
+          type="time"
+          [padding]="'0'">
+        </app-input-text>
+        @if (excursionSearchForm.get('time')?.value) {
+          <div class="value-overlay">
+            {{ excursionSearchForm.get('time')?.value }}
+          </div>
+        }
+      </div>
+    }
+
+    <div class="search-field traveler-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.BOOKING_FOR' | translate }}</label>
+      <app-select-input
+        formControlName="bookingFor"
+        [options]="bookingForOptions()"
+        [searchable]="true"
+        [clearable]="true"
+        [customStyle]="true"
+        [multiple]="true"
+        [compactSelectedDisplay]="true"
+        [checkboxOptions]="true"
+        [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate">
+      </app-select-input>
+      @if (hasTravelerSelection()) {
+        <div class="value-overlay">
+          {{ getSelectedTravelerLabel() }}
+        </div>
+      }
+    </div>
+
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'EXCURSION_SEARCH.ADD_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="date"
+        [placeholder]="'EXCURSION_SEARCH.SELECT_DATE' | translate"
+        [minDate]="todayDate()">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('date') }}
+      </div>
+    </div>
+
+    <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>

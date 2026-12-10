@@ -1,0 +1,209 @@
+<form [formGroup]="form" class="policy-card">
+  <div class="row align-items-center policy-card-head">
+    <div class="col">
+      <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_AND_PAYMENT' | translate }}</span>
+    </div>
+    <div class="col-auto">
+      <app-toggle-input formControlName="enabled" />
+    </div>
+  </div>
+
+  <div class="policy-card-body">
+    @if (layout() === 'flexibilityOnly') {
+      <div class="row align-items-center g-3 mb-3">
+        <div class="col-md-6">
+          <h4 class="budget-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY' | translate }}</h4>
+          <p class="budget-desc mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY_DESC' | translate }}</p>
+        </div>
+        <div class="col-md-6">
+          <div class="input-unit-group input-unit-group-wide">
+            <input type="number" class="input-field input-field-flex" formControlName="budget_flexibility_budget" placeholder="0" />
+            @for (unitOption of budgetUnitOptions(); track unitOption.value) {
+              <button
+                type="button"
+                class="unit-btn"
+                [class.unit-btn-active]="isFlexibilityUnitActive(unitOption.value)"
+                [disabled]="!isCardEnabled"
+                (click)="setBudgetFlexibilityUnit(unitOption.value)"
+              >{{ budgetUnitButtonLabel(unitOption.value, unitOption.label) }}</button>
+            }
+          </div>
+        </div>
+      </div>
+    } @else if (layout() === 'singleBudget') {
+      <div class="budget-subsection">
+        <h4 class="budget-subtitle">{{ simpleBudgetTitleKey() | translate }}</h4>
+        <p class="budget-desc">{{ simpleBudgetDescKey() | translate }}</p>
+        <div class="budget-controls-row">
+          <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.MAXIMUM_BUDGET_IS' | translate }}</span>
+          <div class="input-unit-group input-unit-group-sm">
+            <input type="number" class="input-field" formControlName="return_first_budget" placeholder="0" />
+            <span class="unit-badge">%</span>
+          </div>
+          <div class="select-wrap">
+            <app-select-input formControlName="return_first_comparison" [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CHOOSE_OPTION' | translate" [options]="budgetOptions()" [customStyle]="true" />
+          </div>
+          <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.THE' | translate }}</span>
+          <div class="select-wrap">
+            <app-select-input formControlName="return_second_comparison" [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CHOOSE_OPTION' | translate" [options]="budgetOptions()" [customStyle]="true" />
+          </div>
+          <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPTO_MAXIMUM_OF' | translate }}</span>
+          <div class="input-unit-group input-unit-group-sm">
+            <input type="number" class="input-field" formControlName="return_second_budget" placeholder="0" />
+            <span class="unit-badge">%</span>
+          </div>
+        </div>
+        <p class="budget-info">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10.625 9.16663C10.625 8.82146 10.3452 8.54163 10 8.54163C9.65483 8.54163 9.375 8.82146 9.375 9.16663V14.1666C9.375 14.5118 9.65483 14.7916 10 14.7916C10.3452 14.7916 10.625 14.5118 10.625 14.1666V9.16663Z" fill="#818181"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99935 1.04163C5.0518 1.04163 1.04102 5.05241 1.04102 9.99996C1.04102 14.9475 5.0518 18.9583 9.99935 18.9583C14.9469 18.9583 18.9577 14.9475 18.9577 9.99996C18.9577 5.05241 14.9469 1.04163 9.99935 1.04163ZM2.29102 9.99996C2.29102 5.74277 5.74216 2.29163 9.99935 2.29163C14.2565 2.29163 17.7077 5.74277 17.7077 9.99996C17.7077 14.2571 14.2565 17.7083 9.99935 17.7083C5.74216 17.7083 2.29102 14.2571 2.29102 9.99996Z" fill="#818181"/>
+            <path d="M10.8327 6.66659C10.8327 7.12682 10.4596 7.49992 9.99935 7.49992C9.5391 7.49992 9.16602 7.12682 9.16602 6.66659C9.16602 6.20635 9.5391 5.83325 9.99935 5.83325C10.4596 5.83325 10.8327 6.20635 10.8327 6.66659Z" fill="#818181"/>
+          </svg>
+          {{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.VALUE_BETWEEN_0_100' | translate }}
+        </p>
+      </div>
+      <div class="budget-subsection">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <h4 class="budget-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY' | translate }}</h4>
+            <p class="budget-desc mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY_DESC' | translate }}</p>
+          </div>
+          <div class="col-md-6 m-0">
+            <div class="input-unit-group input-unit-group-wide">
+              <input type="number" class="input-field input-field-flex" formControlName="budget_flexibility_budget" placeholder="0" />
+              @for (unitOption of budgetUnitOptions(); track unitOption.value) {
+                <button
+                  type="button"
+                  class="unit-btn"
+                  [class.unit-btn-active]="isFlexibilityUnitActive(unitOption.value)"
+                  [disabled]="!isCardEnabled"
+                  (click)="setBudgetFlexibilityUnit(unitOption.value)"
+                >{{ budgetUnitButtonLabel(unitOption.value, unitOption.label) }}</button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else if (layout() === 'simple') {
+      <div class="row align-items-center g-3 mb-3">
+        <div class="col-md-6">
+          <h4 class="budget-subtitle">{{ simpleBudgetTitleKey() | translate }}</h4>
+          <p class="budget-desc mb-0">{{ simpleBudgetDescKey() | translate }}</p>
+        </div>
+        <div class="col-md-6">
+          <div class="input-unit-group input-unit-group-wide">
+            <input type="number" class="input-field input-field-flex" formControlName="global_budget" placeholder="0" />
+            <span class="unit-badge">SAR</span>
+          </div>
+        </div>
+      </div>
+      <div class="row align-items-center g-3 mb-3">
+        <div class="col-md-6">
+          <h4 class="budget-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY' | translate }}</h4>
+          <p class="budget-desc mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY_DESC' | translate }}</p>
+        </div>
+        <div class="col-md-6">
+          <div class="input-unit-group input-unit-group-wide">
+            <input type="number" class="input-field input-field-flex" formControlName="budget_flexibility_budget" placeholder="0" />
+            @for (unitOption of budgetUnitOptions(); track unitOption.value) {
+              <button
+                type="button"
+                class="unit-btn"
+                [class.unit-btn-active]="isFlexibilityUnitActive(unitOption.value)"
+                [disabled]="!isCardEnabled"
+                (click)="setBudgetFlexibilityUnit(unitOption.value)"
+              >{{ budgetUnitButtonLabel(unitOption.value, unitOption.label) }}</button>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+    <div class="budget-subsection">
+      <h4 class="budget-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.RETURN' | translate }}</h4>
+      <p class="budget-desc">{{ returnDescKey() | translate }}</p>
+      <div class="budget-controls-row">
+        <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.MAXIMUM_BUDGET_IS' | translate }}</span>
+        <div class="input-unit-group input-unit-group-sm">
+          <input type="number" class="input-field" formControlName="return_first_budget" placeholder="0" />
+          <span class="unit-badge">%</span>
+        </div>
+        <div class="select-wrap">
+          <app-select-input formControlName="return_first_comparison" [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CHOOSE_OPTION' | translate" [options]="budgetOptions()" [customStyle]="true" />
+        </div>
+        <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.THE' | translate }}</span>
+        <div class="select-wrap">
+          <app-select-input formControlName="return_second_comparison" [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CHOOSE_OPTION' | translate" [options]="budgetOptions()" [customStyle]="true" />
+        </div>
+        <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPTO_MAXIMUM_OF' | translate }}</span>
+        <div class="input-unit-group input-unit-group-sm">
+          <input type="number" class="input-field" formControlName="return_second_budget" placeholder="0" />
+          <span class="unit-badge">%</span>
+        </div>
+      </div>
+      <p class="budget-info">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10.625 9.16663C10.625 8.82146 10.3452 8.54163 10 8.54163C9.65483 8.54163 9.375 8.82146 9.375 9.16663V14.1666C9.375 14.5118 9.65483 14.7916 10 14.7916C10.3452 14.7916 10.625 14.5118 10.625 14.1666V9.16663Z" fill="#818181"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99935 1.04163C5.0518 1.04163 1.04102 5.05241 1.04102 9.99996C1.04102 14.9475 5.0518 18.9583 9.99935 18.9583C14.9469 18.9583 18.9577 14.9475 18.9577 9.99996C18.9577 5.05241 14.9469 1.04163 9.99935 1.04163ZM2.29102 9.99996C2.29102 5.74277 5.74216 2.29163 9.99935 2.29163C14.2565 2.29163 17.7077 5.74277 17.7077 9.99996C17.7077 14.2571 14.2565 17.7083 9.99935 17.7083C5.74216 17.7083 2.29102 14.2571 2.29102 9.99996Z" fill="#818181"/>
+          <path d="M10.8327 6.66659C10.8327 7.12682 10.4596 7.49992 9.99935 7.49992C9.5391 7.49992 9.16602 7.12682 9.16602 6.66659C9.16602 6.20635 9.5391 5.83325 9.99935 5.83325C10.4596 5.83325 10.8327 6.20635 10.8327 6.66659Z" fill="#818181"/>
+        </svg>
+        {{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.VALUE_BETWEEN_0_100' | translate }}
+      </p>
+    </div>
+
+    <div class="budget-subsection">
+      <h4 class="budget-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ONEWAY' | translate }}</h4>
+      <p class="budget-desc">{{ onewayDescKey() | translate }}</p>
+      <div class="budget-controls-row">
+        <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.MAXIMUM_BUDGET_IS' | translate }}</span>
+        <div class="input-unit-group input-unit-group-sm">
+          <input type="number" class="input-field" formControlName="one_way_first_budget" placeholder="0" />
+          <span class="unit-badge">%</span>
+        </div>
+        <div class="select-wrap">
+          <app-select-input formControlName="one_way_first_comparison" [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CHOOSE_OPTION' | translate" [options]="budgetOptions()" [customStyle]="true" />
+        </div>
+        <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.THE' | translate }}</span>
+        <div class="select-wrap">
+          <app-select-input formControlName="one_way_second_comparison" [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CHOOSE_OPTION' | translate" [options]="budgetOptions()" [customStyle]="true" />
+        </div>
+        <span class="budget-text">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPTO_MAXIMUM_OF' | translate }}</span>
+        <div class="input-unit-group input-unit-group-sm">
+          <input type="number" class="input-field" formControlName="one_way_second_budget" placeholder="0" />
+          <span class="unit-badge">%</span>
+        </div>
+      </div>
+      <p class="budget-info">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10.625 9.16663C10.625 8.82146 10.3452 8.54163 10 8.54163C9.65483 8.54163 9.375 8.82146 9.375 9.16663V14.1666C9.375 14.5118 9.65483 14.7916 10 14.7916C10.3452 14.7916 10.625 14.5118 10.625 14.1666V9.16663Z" fill="#818181"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.99935 1.04163C5.0518 1.04163 1.04102 5.05241 1.04102 9.99996C1.04102 14.9475 5.0518 18.9583 9.99935 18.9583C14.9469 18.9583 18.9577 14.9475 18.9577 9.99996C18.9577 5.05241 14.9469 1.04163 9.99935 1.04163ZM2.29102 9.99996C2.29102 5.74277 5.74216 2.29163 9.99935 2.29163C14.2565 2.29163 17.7077 5.74277 17.7077 9.99996C17.7077 14.2571 14.2565 17.7083 9.99935 17.7083C5.74216 17.7083 2.29102 14.2571 2.29102 9.99996Z" fill="#818181"/>
+          <path d="M10.8327 6.66659C10.8327 7.12682 10.4596 7.49992 9.99935 7.49992C9.5391 7.49992 9.16602 7.12682 9.16602 6.66659C9.16602 6.20635 9.5391 5.83325 9.99935 5.83325C10.4596 5.83325 10.8327 6.20635 10.8327 6.66659Z" fill="#818181"/>
+        </svg>
+        {{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.VALUE_BETWEEN_0_100' | translate }}
+      </p>
+    </div>
+
+    <div class="budget-subsection">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+          <h4 class="budget-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY' | translate }}</h4>
+          <p class="budget-desc mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET_FLEXIBILITY_DESC' | translate }}</p>
+        </div>
+        <div class="col-md-6 m-0">
+          <div class="input-unit-group input-unit-group-wide">
+            <input type="number" class="input-field input-field-flex" formControlName="budget_flexibility_budget" placeholder="0" />
+            @for (unitOption of budgetUnitOptions(); track unitOption.value) {
+              <button
+                type="button"
+                class="unit-btn"
+                [class.unit-btn-active]="isFlexibilityUnitActive(unitOption.value)"
+                [disabled]="!isCardEnabled"
+                (click)="setBudgetFlexibilityUnit(unitOption.value)"
+              >{{ budgetUnitButtonLabel(unitOption.value, unitOption.label) }}</button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</form>

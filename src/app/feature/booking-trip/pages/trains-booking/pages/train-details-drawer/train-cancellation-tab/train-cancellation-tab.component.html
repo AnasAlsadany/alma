@@ -1,0 +1,53 @@
+<div class="cancellation-card p-4">
+  <h5 class="card-title mb-4">{{ 'TRAIN_BOOKING.TRAIN_CANCELLATION_POLICY' | translate }}</h5>
+
+  <div class="d-flex align-items-center gap-3 mb-3">
+    <img
+      [src]="segment()?.operator?.logo_url || train()?.image || 'assets/FakeImage/Trains.svg'"
+      [alt]="segment()?.operator?.name || train()?.operator || 'train'"
+      class="train-logo" />
+    <div>
+      <div class="fare-title">
+        {{ (segment()?.price ?? train()?.price ?? 76) | number:'1.0-0' }}.
+        {{ segment()?.currency ?? train()?.currency ?? 'SAR' }}
+      </div>
+      <div class="route-line">
+        <span>{{ segment()?.from_station?.name ?? train()?.from ?? 'Riyadh' }}</span>
+        <i class="fa-solid fa-arrow-right-long route-arrow"></i>
+        <span>
+          {{ segment()?.to_station?.name ?? train()?.to ?? 'Qurayyat' }}
+          ({{ segment()?.to_station?.code ?? train()?.arrivalCode ?? 'QUR' }})
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <h6 class="section-title mb-2">{{ 'TRAIN_BOOKING.CANCELLATION_FEE_PER_PASSENGER' | translate }}</h6>
+  <p class="section-note mb-3">{{ 'TRAIN_BOOKING.CANCELLATION_FEE_NOTE' | translate }}</p>
+
+  <div class="table-wrap">
+    <table class="table mb-0 cancellation-table">
+      <thead>
+        <tr>
+          <th>{{ 'TRAIN_BOOKING.REQUEST_TIME' | translate }}</th>
+          <th>{{ 'FLIGHT_BOOKING.CANCELLATION_FEE' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div>24 Hours</div>
+            <div class="sub-row">Before departure</div>
+          </td>
+          <td class="fee-text">15% Charge</td>
+        </tr>
+        <tr>
+          <td>No Show</td>
+          <td class="fee-text">30% Charge</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

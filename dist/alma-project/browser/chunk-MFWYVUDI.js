@@ -1,0 +1,1 @@
+function a(t){if(!t)return"";let n=t instanceof Date?t:new Date(t);if(isNaN(n.getTime()))return"";let e=n.getFullYear(),r=String(n.getMonth()+1).padStart(2,"0"),i=String(n.getDate()).padStart(2,"0");return`${e}-${r}-${i}`}export{a};

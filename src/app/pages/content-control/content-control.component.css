@@ -1,0 +1,128 @@
+.content-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* Form-only page (add / edit vendor): no header, tabs or sidebar — form fills the area */
+.content-control--form-only {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-control--form-only router-outlet + * {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-control__header {
+  margin-bottom: 1.25rem;
+}
+
+.content-control__header h1 {
+  color: var(--main-text, #1a1a1a);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  margin: 0 0 0.25rem 0;
+}
+
+.content-control__header p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--therdy-text, #6b7280);
+  line-height: 1.4;
+}
+
+.content-control__tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.content-control__tabs-wrap {
+  flex-shrink: 0;
+}
+
+.content-control__tabs-wrap .tabs-container {
+  margin-bottom: 0;
+}
+
+.content-control__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-start: auto;
+}
+
+.content-control__body {
+  display: flex;
+  gap: 1.25rem;
+  flex: 1;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.content-control__sidebar {
+  width: 240px;
+  min-width: 240px;
+  flex-shrink: 0;
+  padding: 1rem;
+  background: var(--forth-bg, #f5f5f5);
+  border: 1px solid var(--secondary-border-color, #e5e7eb);
+  border-radius: 8px;
+  overflow-y: auto;
+}
+
+.content-control__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.content-control__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Active sidebar item: light red background to match screenshot */
+:host-context(.content-control) ::ng-deep .selectable-card--selected,
+.content-control__nav ::ng-deep .selectable-card--selected {
+  background: rgba(255, 0, 0, 0.08) !important;
+  color: var(--user-theme-color, #ff0000) !important;
+}
+
+.content-control__nav ::ng-deep .selectable-card--selected .selectable-card-icon {
+  color: var(--user-theme-color, #ff0000) !important;
+}
+
+@media (max-width: 1024px) {
+  .content-control__sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-control__body {
+    flex-direction: column;
+  }
+
+  .content-control__sidebar {
+    width: 100%;
+    min-width: unset;
+    max-height: 280px;
+  }
+}

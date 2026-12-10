@@ -1,0 +1,60 @@
+<div class="lm-container">
+
+  <div class="lm-header">
+    <app-page-head
+      [title]="'LABEL_MANAGEMENT.TITLE' | translate"
+      [description]="'LABEL_MANAGEMENT.SUBTITLE' | translate"
+    ></app-page-head>
+    <button class="btn-add" type="button" (click)="onAddLabel()">
+      <i class="fa-solid fa-plus"></i>
+      {{ "LABEL_MANAGEMENT.ADD_LABEL" | translate }}
+    </button>
+  </div>
+
+  <div class="lm-body">
+
+    <div class="filter-bar">
+      <div class="show-entries">
+        <span>{{ "SHOW" | translate }}</span>
+        <div class="page-size-select">
+          <app-select-input
+            [ngModel]="pageSize()"
+            [options]="pageSizeOptions"
+            [customStyle]="true"
+            [clearable]="false"
+            (valueChange)="onPageSizeChange($event)"
+          ></app-select-input>
+        </div>
+        <span>{{ "ENTRIES" | translate }}</span>
+      </div>
+
+      <div class="search-box">
+        <app-input-text
+          [ngModel]="searchTerm()"
+          [placeholder]="'SEARCH' | translate"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+          (ngModelChange)="onSearchChange($event)"
+        ></app-input-text>
+      </div>
+    </div>
+
+    <app-custom-table
+      [data]="data()"
+      [columns]="columns"
+      [actions]="actions"
+      [config]="config"
+      [emptyMessage]="'NO_DATA_FOUND' | translate"
+    ></app-custom-table>
+
+    @if (showPagination()) {
+      <app-pagination
+        [paginationData]="paginationData()"
+        [showInfo]="true"
+        [showControls]="true"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
+    }
+
+  </div>
+</div>

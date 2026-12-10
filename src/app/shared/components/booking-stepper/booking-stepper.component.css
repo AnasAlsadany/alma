@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.stepper-container {
+  width: 100%;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.step-content {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+/* --- Inactive State (Default) --- */
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--muted-bg, #e9ecef); /* Fallback for dark mode variable */
+  color: var(--forth-text, #6c757d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.step-label {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--main-text);
+}
+
+/* --- Current Active State (Pill) --- */
+.step-item.current .step-content {
+  background-color: rgba(25, 135, 84, 0.1); /* Light Green BG */
+  padding-right: 16px; /* Space for label */
+}
+
+.step-item.current .step-circle {
+  background-color: #198754; /* Success Green */
+  color: #fff;
+}
+
+.step-item.current .step-label {
+  color: #198754; /* Success Green Text */
+}
+
+/* --- Completed State (Past Steps) --- */
+.step-item.active:not(.current) .step-circle {
+  background-color: #198754;
+  color: #fff;
+}
+
+/* --- Connector Line --- */
+.step-line {
+  height: 2px;
+  background-color: var(--border-color, #dee2e6);
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+.step-line.completed {
+  background-color: #198754;
+}
+
+/* --- Dark Mode Adjustments --- */
+:host-context(.dark) .step-item.current .step-content {
+  background-color: rgba(117, 183, 152, 0.2);
+}
+
+:host-context(.dark) .step-item.current .step-circle {
+  background-color: #75b798;
+  color: #000;
+}
+
+:host-context(.dark) .step-item.current .step-label {
+  color: #75b798;
+}
+
+:host-context(.dark) .step-item.active:not(.current) .step-circle {
+  background-color: #75b798;
+  color: #000;
+}
+
+:host-context(.dark) .step-line.completed {
+  background-color: #75b798;
+}

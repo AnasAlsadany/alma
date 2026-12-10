@@ -1,0 +1,16 @@
+<div class="budget-container">
+  <div class="budget-header">
+    <app-page-head [title]="'Budget Management' | translate" [description]="'budget_dashboard_desc' | translate" ></app-page-head>
+    <app-custom-btn [text]="'Add New Budget' | translate" [icon]="'fas fa-plus'" (buttonClick)="navigateToAddBudget()" ></app-custom-btn>
+  </div>
+  <div class="page-content">
+    <ul class="sidebar-nav col-12 col-md-3 col-lg-2">
+      <li routerLinkActive="active" routerLink="/corporate/budget/dashboard"> {{'Dashboard' | translate}} </li>
+      <li routerLinkActive="active" routerLink="/corporate/budget/reports"> {{'Reports' | translate}} </li>
+      <li routerLinkActive="active" routerLink="/corporate/budget/policies"> {{'Policies' | translate}} </li>
+    </ul>
+    <div class="sidebar-result col-12 col-md-9 col-lg-9">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

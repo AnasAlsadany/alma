@@ -1,0 +1,109 @@
+.policy-card {
+  border-bottom: 1px solid var(--main-border, #e5e7eb);
+  padding: 16px 0px;
+  margin-bottom: 1rem;
+}
+
+.policy-card-head {
+  margin-bottom: 1rem;
+}
+
+.policy-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--main-text);
+}
+
+::ng-deep .toggle-container {
+  justify-content: flex-end;
+}
+
+.policy-card-body {
+  padding: 0;
+}
+
+
+.approval-section {
+  margin-bottom: 1.5rem;
+}
+
+.approval-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+  margin-bottom: 4px;
+}
+
+.section-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  line-height: 1.5;
+}
+
+
+.stacked-selects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.prefixed-select {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 6px;
+  background: var(--main-bg, #fff);
+  height: 44px;
+  position: relative;
+}
+
+.select-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secoundary-text, #1f2937);
+  background: var(--forth-bg, #f3f4f6);
+  border-radius: 5px 0 0 5px;
+  border-right: 1px solid var(--main-border, #e5e7eb);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.prefixed-select ::ng-deep app-select-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.prefixed-select ::ng-deep .custom-select-display {
+  border: none !important;
+  border-radius: 0 5px 5px 0 !important;
+  box-shadow: none !important;
+  height: 100%;
+  min-height: unset;
+  background: transparent;
+}
+
+.prefixed-select ::ng-deep .select-container {
+  height: 100%;
+}
+
+.prefixed-select ::ng-deep .custom-select-wrapper {
+  height: 100%;
+}
+
+.checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}

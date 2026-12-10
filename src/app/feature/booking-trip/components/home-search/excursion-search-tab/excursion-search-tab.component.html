@@ -1,0 +1,101 @@
+<form class="search-section home-search mb-5" [formGroup]="excursionSearchForm"
+  (ngSubmit)="onSubmit()">
+  <!-- Excursion type radio group (All Activity / Dining / Movie) -->
+  <div class="search-main-bar">
+    <div class="trip-type">
+      <app-radio-input
+        formControlName="excursionType"
+        [options]="excursionTypeOptions"
+        name="excursionType"
+        direction="horizontal">
+      </app-radio-input>
+    </div>
+
+    <!-- Main search bar -->
+    <div class="search-bar">
+      <!-- Location field - always visible, takes more space -->
+      <div class="search-field search-field-large position-relative" (click)="openLocationDropdown($event)">
+        <app-select-input
+          #locationSelect
+          formControlName="location"
+          [label]="'EXCURSION_SEARCH.WHERE_TO' | translate"
+          [placeholder]="'EXCURSION_SEARCH.SEARCH_PLACE_OR_ACTIVITY' | translate"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          (searchChange)="onLocationSearch($event)">
+        </app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+
+      <!-- Category field - only visible for "All Activity" -->
+      @if (showCategory()) {
+      <div class="search-field position-relative" (click)="openCategoryDropdown($event)">
+        <app-select-input
+          #categorySelect
+          formControlName="category"
+          [label]="'EXCURSION_SEARCH.CATEGORY' | translate"
+          [placeholder]="'EXCURSION_SEARCH.SELECT_CATEGORY' | translate"
+          [options]="categoryOptions()"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+      }
+
+      <!-- Date field - always visible -->
+      <div class="search-field position-relative" (click)="openDatePicker($event)">
+        <app-custom-date-picker
+          #datePicker
+          formControlName="date"
+          [label]="'EXCURSION_SEARCH.ADD_DATE' | translate"
+          [placeholder]="'EXCURSION_SEARCH.SELECT_DATE' | translate"
+          [minDate]="todayDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('date') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('date') }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <!-- Time field - only visible for "Dining" or "Movie" -->
+      @if (showTime()) {
+      <div class="search-field position-relative" (click)="openTimePicker($event)">
+        <app-input-text
+          formControlName="time"
+          [label]="'EXCURSION_SEARCH.TIME' | translate"
+          [placeholder]="'EXCURSION_SEARCH.SELECT_TIME' | translate"
+          type="time"
+          [padding]="'0'">
+        </app-input-text>
+        <i class="calender-icon fa-regular fa-clock"></i>
+      </div>
+      }
+
+      <!-- Traveler field - always visible -->
+      <div class="search-field position-relative" (click)="openBookingForDropdown($event)">
+        <app-select-input
+          #bookingForSelect
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"></app-select-input>
+        <div class="sub-text">{{ getBookingForDetail() || '' }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+
+    <!-- Search button -->
+    <div class="search-actions">
+      <app-custom-btn 
+        type="submit" 
+        [text]="'EXCURSION_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,23 @@
+<div class="row g-2 mb-5">
+  <!-- Large Image (Left) -->
+  <div class="col-md-6">
+    <div class="gallery-item large h-100 rounded-3 overflow-hidden">
+      @if (images.length > 0) {
+        <img [src]="images[0]" class="w-100 h-100 object-fit-cover" alt="Gallery Image 1">
+      }
+    </div>
+  </div>
+  
+  <!-- Grid Images (Right) -->
+  <div class="col-md-6">
+    <div class="row g-2 h-100">
+      @for (img of images.slice(1, 5); track $index) {
+        <div class="col-6">
+          <div class="gallery-item small rounded-3 overflow-hidden h-100">
+            <img [src]="img" class="w-100 h-100 object-fit-cover" [alt]="'Gallery Image ' + ($index + 2)">
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

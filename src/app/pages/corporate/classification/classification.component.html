@@ -1,0 +1,30 @@
+<div class="pages-section">
+  <div class="pages-section-header">
+    <div class="header">
+      <app-page-head [title]="'MENU.CORPORATE.CLASSIFICATION' | translate"
+        [description]="'MENU.CORPORATE.MANAGE_GRADES' | translate"></app-page-head>
+      <app-custom-btn [text]="'MENU.CORPORATE.ADD_CLASSIFICATION' | translate" [icon]="'add'"
+        (buttonClick)="addClassification()"></app-custom-btn>
+    </div>
+
+    <div class="choise">
+      <div class="right">
+        <a routerLink="/corporate/classification/distination" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" #rla2="routerLinkActive">
+          <app-custom-btn [text]="'MENU.CORPORATE.DESTINATION' | translate"
+            [customClass]="'segmented-btn'" [padding]="'8px 20px'"
+            [borderRadius]="'4px'" [variant]="rla2.isActive ? 'primary' : 'custom'"></app-custom-btn>
+        </a>
+
+        <a routerLink="/corporate/classification/grade" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" #rla="routerLinkActive">
+          <app-custom-btn [text]="'MENU.CORPORATE.GRADE' | translate"
+            [customClass]="'segmented-btn'" [padding]="'8px 20px'" [borderRadius]="'4px'"
+            [variant]="rla.isActive ? 'primary' : 'custom'"></app-custom-btn>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

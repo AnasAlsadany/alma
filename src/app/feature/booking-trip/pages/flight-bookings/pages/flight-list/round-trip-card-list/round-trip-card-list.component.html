@@ -1,0 +1,150 @@
+  <div class="round-trip-card position-relative mb-3">
+  <div class="row gx-3 card-header-top align-items-center ">
+    <div class="col-md-6"><span class="segment-label">Departure</span>, {{ departureDate() }}</div>
+    <div class="col-md-3"><span class="segment-label">Return</span>, {{ returnDate() }}</div>
+
+      <div class="col-md-3 price ms-auto d-flex flex-column align-items-end">
+        <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-flag price-icon"></i>
+      <span class="price-amount">{{ totalPrice() }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-header">
+
+    
+    <div class="flight-segment">
+      <div class="flight-row">
+        <div class="airline-info">
+          <div class="">
+            
+            <img src="./assets/FakeImage/Logo_of_Saudia 1.png" [alt]="departureFlight.airline.name" width="46" height="46">
+
+          </div>
+          <div>
+            <div class="airline-title">{{ departureFlight.airline.name }}</div>
+            <div class="airline-code">{{ departureFlight.airline.code || departureFlight.airline.iata_code }}</div>
+          </div>
+        </div>
+        <div class="flight-timeline">
+          <div class="time-row">
+            <span class="time">{{ departureTime() }}</span>
+            <div class="progress-bar"></div>
+            <span class="time">{{ departureArrivalTime() }}</span>
+          </div>
+          <div class="route-text">{{ departureRoute() }}</div>
+        </div>
+        <div class="flight-meta">
+          <div class="duration">{{ departureDuration() }}</div>
+          <div class="stops">{{ departureStops }}</div>
+        </div>
+      </div>
+    </div>
+
+    
+    @if (returnFlight) {
+    <div class="flight-segment">
+      <div class="flight-row">
+        <div class="airline-info">
+          <div class="">
+            
+            <img src="./assets/FakeImage/Logo_of_Saudia 1.png" [alt]="returnFlight.airline.name" width="46" height="46">
+          </div>
+          <div>
+            <div class="airline-title">{{ returnFlight.airline.name }}</div>
+            @if (returnBadges().length > 0) {
+            <div class="airline-badges">
+              @for (badge of returnBadges(); track badge) {
+              <span class="badge">{{ badge }}</span>
+              }
+            </div>
+            } @else {
+            <div class="airline-code">{{ returnFlight.airline.code || returnFlight.airline.iata_code || '' }}</div>
+            }
+          </div>
+        </div>
+        <div class="flight-timeline">
+          <div class="time-row">
+            <span class="time">{{ returnTime() }}</span>
+            <div class="progress-bar"></div>
+            <span class="time">{{ returnArrivalTime() }}</span>
+          </div>
+          <div class="route-text">{{ returnRoute() }}</div>
+        </div>
+        <div class="flight-meta">
+          <div class="duration">{{ returnDuration() }}</div>
+          <div class="stops">{{ returnStops }}</div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+
+  
+  <div class="card-footer">
+    <div class="footer-left">
+      <span class="seats-info">{{ seatsLeft() }} Seats Left</span>
+      <span class="refundable-status" [class.refundable]="refundable()" [class.non-refundable]="!refundable()">
+        <span class="status-dot"></span>
+        {{ refundable() ? 'Refundable' : 'Non-Refundable' }}
+      </span>
+      <span class="view-details" (click)="onViewDetails()">{{ 'VIEW_DETAILS' | translate }}</span>
+    </div>
+    <div class="footer-right">
+      <button class="btn-share" (click)="onShare()">
+        <svg width="30" height="30" stroke="#666" fill="none" stroke-width="2" stroke-linecap="round">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      </button>
+      <button class="btn-select" (click)="onSelect()">{{ 'SELECT' | translate }}</button>
+    </div>
+  </div>
+
+  
+  @if (corporateMessage()) {
+  <div class="corporate-message text-center p-2 mb-4">
+    
+    A corporate fare is available for this route. Switching to the recommended flight could save SAR 100 on this booking.
+  </div>
+  }
+
+  
+  @if (expanded) {
+  <div class="options-grid row g-3">
+    @for(opt of options; track opt.id) {
+    <div class="col-md-4">
+      <flight-option-card
+        [option]="opt"
+        [mainDepartureCode]="mainDepartureCode"
+        [mainArrivalCode]="mainArrivalCode"
+        (clickSelect)="onSelectOption($event)">
+      </flight-option-card>
+    </div>
+    }
+  </div>
+  }
+
+  
+  @if (options.length > 1) {
+  <div class="d-flex justify-content-end toggle-btn-main">
+    <button class="toggle-btn d-flex align-items-center gap-2" (click)="toggle()">
+      @if (options.length > 10) {
+        <span>10 </span>
+      }
+      {{ expanded ? ('FLIGHT_BOOKING.HIDE_OPTIONS' | translate) : ('FLIGHT_BOOKING.SHOW_OPTIONS' | translate) }}
+      <svg width="20" height="20"
+        [style.transform]="expanded ? 'rotate(0deg)' : 'rotate(180deg)'"
+        fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+        <path d="M5 9l5-5 5 5" />
+      </svg>
+    </button>
+  </div>
+  }
+</div>
+
+
+

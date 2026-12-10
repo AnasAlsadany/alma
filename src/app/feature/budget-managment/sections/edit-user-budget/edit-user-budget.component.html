@@ -1,0 +1,154 @@
+<div class="edit-user-budget-container">
+  <div class="edit-user-budget-header">
+    <app-page-head
+      [title]="'Edit User Budget' | translate"
+      [description]="'Edit_user_budget_description' | translate"
+    ></app-page-head>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'Cancel' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (click)="onFormCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'Update' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onFormSubmit()"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="edit-user-budget-body">
+    <form [formGroup]="editUserBudgetForm" class="budget-form">
+      <div class="form-left">
+        <!-- Budget Allocation To Section -->
+        <div class="form-section">
+          <h3 class="section-title">
+            {{ "BUDGET_ALLOCATION_TO" | translate }}
+          </h3>
+          <div class="form-group">
+            <app-radio-input
+              [options]="allocationTypeOptions"
+              [name]="'allocationType'"
+              [direction]="'horizontal'"
+              formControlName="allocationType"
+            >
+            </app-radio-input>
+          </div>
+          <div class="form-group" *ngIf="editUserBudgetForm.get('allocationType')?.value === 'user'">
+            <app-select-input
+              [label]="'EMPLOYEE_NAME' | translate"
+              [placeholder]="'SELECT_NAME' | translate"
+              [required]="true"
+              [options]="employeeOptions"
+              [customStyle]="true"
+              formControlName="employeeName"
+            >
+            </app-select-input>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <app-select-input
+                [label]="'ROLE' | translate"
+                [placeholder]="'SELECT' | translate"
+                [required]="true"
+                [options]="roleOptions"
+                [customStyle]="true"
+                formControlName="role"
+              >
+              </app-select-input>
+            </div>
+            <div class="form-group">
+              <app-select-input
+                [label]="'DEPARTMENT' | translate"
+                [placeholder]="'SELECT' | translate"
+                [required]="true"
+                [options]="departmentOptions"
+                [customStyle]="true"
+                formControlName="department"
+              >
+              </app-select-input>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+        <!-- Budget Details Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ "BUDGET_DETAILS" | translate }}</h3>
+          <div class="form-group">
+            <app-input-text
+              [label]="'BUDGET_NAME' | translate"
+              [placeholder]="'ENTER_BUDGET_NAME' | translate"
+              [required]="true"
+              formControlName="budgetName"
+            >
+            </app-input-text>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <app-select-input
+                [label]="'POLICY' | translate"
+                [placeholder]="'SELECT' | translate"
+                [options]="policyOptions"
+                [customStyle]="true"
+                formControlName="policy"
+              >
+              </app-select-input>
+            </div>
+            <div class="form-group">
+              <app-select-input
+                [label]="'BUDGET_PERIOD' | translate"
+                [placeholder]="'SELECT' | translate"
+                [required]="true"
+                [options]="budgetPeriodOptions"
+                [customStyle]="true"
+                formControlName="budgetPeriod"
+              >
+              </app-select-input>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <app-custom-date-picker
+                [label]="'START_DATE' | translate"
+                [placeholder]="'SELECT_DATE' | translate"
+                [required]="true"
+                formControlName="startDate"
+              >
+              </app-custom-date-picker>
+            </div>
+            <div class="form-group">
+              <app-custom-date-picker
+                [label]="'END_DATE' | translate"
+                [placeholder]="'SELECT_DATE' | translate"
+                [required]="true"
+                formControlName="endDate"
+              >
+              </app-custom-date-picker>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Budget Amount Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ "BUDGET_AMOUNT" | translate }}</h3>
+          <div class="form-group amount-container">
+            <app-input-text
+              [label]="'TOTAL_AMOUNT' | translate"
+              [placeholder]="'ENTER_AMOUNT' | translate"
+              [required]="true"
+              type="number"
+              formControlName="totalAmount"
+            >
+            </app-input-text>
+            <div class="currency-suffix">SAR</div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

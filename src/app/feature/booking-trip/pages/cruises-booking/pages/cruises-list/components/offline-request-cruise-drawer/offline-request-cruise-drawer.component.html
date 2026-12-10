@@ -1,0 +1,108 @@
+<app-drawer
+  [visible]="internalVisible()"
+  (visibleChange)="onDrawerVisibleChange($event)"
+  [header]="'OFFLINE_REQUEST.TITLE' | translate"
+  width="500px">
+
+  <form [formGroup]="offlineRequestForm" class="offline-request-form">
+    <!-- Service Type Selection -->
+    <div class="form-section">
+      <label class="section-label">{{ 'OFFLINE_REQUEST.SERVICE_TYPE' | translate }}</label>
+      <app-radio-input
+        formControlName="serviceType"
+        [options]="serviceTypeOptions"
+        name="serviceType"
+        [direction]="'horizontal'">
+      </app-radio-input>
+    </div>
+
+    <!-- Reason for offline request -->
+    <div class="form-section">
+      <app-select-input
+        formControlName="reason"
+        [label]="'OFFLINE_REQUEST.REASON_LABEL' | translate"
+        [placeholder]="'OFFLINE_REQUEST.SELECT_PLACEHOLDER' | translate"
+        [customStyle]="true"
+        [options]="reasonOptions"
+        [required]="true">
+      </app-select-input>
+    </div>
+
+    <!-- Destination -->
+    <div class="form-section">
+      <app-input-text
+        formControlName="destination"
+        [label]="'FLIGHT_BOOKING.DESTINATION' | translate"
+        [placeholder]="'FLIGHT_BOOKING.DESTINATION' | translate"
+        [required]="true">
+      </app-input-text>
+    </div>
+
+    <!-- Departure date -->
+    <div class="form-section">
+      <app-custom-date-picker
+        formControlName="departureDate"
+        [label]="'OFFLINE_REQUEST.DEPARTURE_DATE_LABEL' | translate"
+        [placeholder]="'OFFLINE_REQUEST.SELECT_DATE_PLACEHOLDER' | translate"
+        [required]="true">
+      </app-custom-date-picker>
+    </div>
+
+    <!-- Return date -->
+    <div class="form-section">
+      <app-custom-date-picker
+        formControlName="returnDate"
+        [label]="'OFFLINE_REQUEST.RETURN_DATE_LABEL' | translate"
+        [placeholder]="'OFFLINE_REQUEST.SELECT_DATE_PLACEHOLDER' | translate"
+        [required]="true">
+      </app-custom-date-picker>
+    </div>
+
+    <!-- Traveler name -->
+    <div class="form-section">
+      <app-select-input
+        formControlName="travelerName"
+        [label]="'OFFLINE_REQUEST.TRAVELER_NAME_LABEL' | translate"
+        [placeholder]="'OFFLINE_REQUEST.SELECT_PLACEHOLDER' | translate"
+        [options]="travelerOptions"
+        [required]="true"
+        [customStyle]="true">
+      </app-select-input>
+    </div>
+
+    <!-- Description -->
+    <div class="form-section">
+      <app-textarea-input
+        formControlName="description"
+        [label]="'OFFLINE_REQUEST.DESCRIPTION_LABEL' | translate"
+        [placeholder]="'OFFLINE_REQUEST.DESCRIPTION_PLACEHOLDER' | translate"
+        [required]="true"
+        [rows]="4">
+      </app-textarea-input>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <app-custom-btn
+        [text]="'OFFLINE_REQUEST.CANCEL' | translate"
+        [variant]="'secondary'"
+        [padding]="'12px 24px'"
+        [borderRadius]="'8px'"
+        [fontWeight]="'600'"
+        type="button"
+        (buttonClick)="onCancel()">
+      </app-custom-btn>
+
+      <app-custom-btn
+        [text]="'OFFLINE_REQUEST.SUBMIT' | translate"
+        [variant]="'primary'"
+        [padding]="'12px 24px'"
+        [borderRadius]="'8px'"
+        [fontWeight]="'600'"
+        type="submit"
+        [disabled]="offlineRequestForm.invalid"
+        (buttonClick)="onSubmit()">
+      </app-custom-btn>
+    </div>
+  </form>
+</app-drawer>

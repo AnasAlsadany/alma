@@ -1,0 +1,53 @@
+<form class="search-section home-search mb-5" [formGroup]="esimSearchForm" (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <h3 class="search-title mb-3">Where are you travelling?</h3>
+    
+    <div class="search-bar">
+      <!-- Country Box -->
+      <div class="search-box">
+        <label class="box-label">Country</label>
+        <app-select-input
+          formControlName="country"
+          [placeholder]="'Select Country'"
+          [options]="countryOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          class="custom-input-style">
+        </app-select-input>
+        @if (getCountryDetail(); as detail) {
+          <div class="sub-text">{{ detail }}</div>
+        }
+      </div>
+
+      <!-- Booking For Box -->
+      <div class="search-box">
+        <label class="box-label">{{ 'HOME_SEARCH.BOOKING_FOR' | translate }}</label>
+        <app-select-input
+          formControlName="bookingFor"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR'"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"
+          class="custom-input-style">
+        </app-select-input>
+        @if (getBookingForDetail(); as email) {
+          <div class="sub-text">{{ email }}</div>
+        }
+      </div>
+    </div>
+
+    <!-- Search Button -->
+    <div class="search-actions">
+      <app-custom-btn
+        type="submit"
+        [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"
+        [disabled]="isSubmitting()">
+      </app-custom-btn>
+    </div>
+  </div>
+</form>

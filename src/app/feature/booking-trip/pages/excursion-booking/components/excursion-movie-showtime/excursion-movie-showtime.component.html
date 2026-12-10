@@ -1,0 +1,181 @@
+<div class="showtime-picker">
+  <header class="showtime-header">
+    <div class="showtime-header-left">
+      <a href="javascript:void(0)" (click)="close()" class="back-link">
+        <i class="fa-solid fa-chevron-left back-chevron"></i>
+        <span>{{ 'EXCURSION_MOVIE_SHOWTIME.BACK' | translate }}</span>
+      </a>
+      @if (header(); as h) {
+        <h1 class="movie-title">{{ h.title }}</h1>
+        <div class="genre-tags genre-tags--header">
+          @for (tag of h.tags; track tag; let i = $index) {
+            @if (i === 1) {
+              <span class="genre-sep">|</span>
+            }
+            <span class="genre-pill">{{ tag }}</span>
+          }
+          @if (h.certification) {
+            @if (h.tags.length > 0) {
+              <span class="genre-sep">|</span>
+            }
+            <span class="genre-pill">{{ h.certification }}</span>
+          }
+          @if (h.releaseDate) {
+            @if (h.tags.length > 0 || h.certification) {
+              <span class="genre-sep2">|</span>
+            }
+            <span class="genre-pill2">{{ h.releaseDate }}</span>
+          }
+        </div>
+        <div class="movie-info-line">
+          <span>{{ 'EXCURSION_MOVIE.LANGUAGE' | translate }}: <strong>{{ h.language }}</strong></span>
+          <span>{{ 'EXCURSION_MOVIE.DURATION' | translate }}: <strong>{{ h.duration }}</strong></span>
+        <div class="rating-badge">
+          <i class="fa-regular fa-star rating-star"></i>
+          <span class="rating-value">{{ h.rating }}</span>
+          <span class="reviews-count">({{ h.reviewCount }})</span>
+        </div>
+      </div>
+
+      }
+    </div>
+    <div class="showtime-header-right">
+      <button type="button" class="btn-share" aria-label="Share" (click)="onBookNowClick()">
+        <i class="fa-solid fa-share-nodes share-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="date-filters-row">
+    <div class="date-pills">
+      @for (opt of dateOptions(); track trackByDateOption($index, opt)) {
+        <button
+          type="button"
+          class="date-pill"
+          [class.date-pill-selected]="selectedDate()?.id === opt.id"
+          (click)="selectDate(opt)">
+          <span class="date-pill-day">{{ opt.dayLabel }}</span>
+          <span class="date-pill-num">{{ opt.dayNum }}</span>
+          <span class="date-pill-month">{{ opt.monthLabel }}</span>
+        </button>
+      }
+    </div>
+    <div class="filters-group">
+      <div class="filter-wrap">
+        <app-select-input
+          [options]="cinemaOptions()"
+          [placeholder]="'EXCURSION_MOVIE_SHOWTIME.SELECT_CINEMA'"
+          [ngModel]="selectedCinema() ?? ''"
+          (valueChange)="onCinemaChange($event)"
+          [customStyle]="true"
+        ></app-select-input>
+      </div>
+      <div class="filter-wrap">
+        <app-select-input
+          [options]="formatOptions()"
+          [placeholder]="'EXCURSION_MOVIE_SHOWTIME.SELECT_FORMAT'"
+          [ngModel]="selectedFormat() ?? ''"
+          (valueChange)="onFormatChange($event)"
+          [customStyle]="true"
+        ></app-select-input>
+      </div>
+      <div class="filter-wrap">
+        <app-select-input
+          [options]="dayPartOptions()"
+          [placeholder]="'EXCURSION_MOVIE_SHOWTIME.SELECT_SHOWTIME'"
+          [ngModel]="selectedDayPart() ?? ''"
+          (valueChange)="onDayPartChange($event)"
+          [customStyle]="true"
+        ></app-select-input>
+      </div>
+    </div>
+  </div>
+
+  <div class="cinema-list">
+    @for (cinema of filteredCinemas(); track trackByCinemaId($index, cinema)) {
+      <article class="cinema-card">
+        <div class="cinema-card-header">
+          <h3 class="cinema-name">
+            {{ cinema.location ? cinema.name + ' - ' + cinema.location : cinema.name }}
+          </h3>
+          @if (cinema.nonRefundable) {
+            <span class="cinema-non-refundable">
+              <span class="non-refundable-bullet"></span>
+              {{ 'EXCURSION_DETAIL.NON_REFUNDABLE' | translate }}
+            </span>
+          }
+        </div>
+        @for (format of getFormatsToShow(cinema); track trackByFormatName($index, format)) {
+          <div class="format-block">
+            <div class="genre-tags">
+              <span class="genre-pill mb-2">{{ format.name }}</span>
+            </div>
+            <div class="showtime-buttons">
+              @for (time of format.times; track trackByTime($index, time)) {
+                <button
+                  type="button"
+                  class="showtime-btn"
+                  [class.showtime-btn-selected]="isShowtimeSelected(cinema.id, format.name, time)"
+                  [class.showtime-btn-disabled]="isShowtimeDisabled(format, time)"
+                  [disabled]="isShowtimeDisabled(format, time)"
+                  (click)="toggleShowtime(cinema.id, format.name, time)">
+                  {{ time.time }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </article>
+    }
+  </div>
+
+  <div id="book-now" class="book-now-section">
+    <button
+      type="button"
+      class="btn-book-now"
+      [disabled]="!canBookNow()"
+      (click)="onBookNowClick()">
+      {{ 'EXCURSION_MOVIE_SHOWTIME.BOOK_NOW' | translate }}
+    </button>
+  </div>
+
+  <!-- Cinema Entry Terms & Conditions -->
+  <app-cinema-terms-dialog
+    [open]="openTermsDialog()"
+    [termsData]="terms()"
+    (closed)="openTermsDialog.set(false)"
+    (changeShowtime)="onTermsChangeShowtime()"
+    (agree)="onTermsAgree()">
+  </app-cinema-terms-dialog>
+
+  <footer class="showtime-footer">
+    <div class="pagination">
+      <button
+        type="button"
+        class="pagination-arrow"
+        aria-label="Previous"
+        [disabled]="currentPage() <= 1"
+        (click)="setPage(currentPage() - 1)">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      @for (p of [1]; track p) {
+        <button
+          type="button"
+          class="pagination-num"
+          [class.pagination-num-active]="currentPage() === p"
+          (click)="setPage(p)">
+          {{ p }}
+        </button>
+      }
+      <button
+        type="button"
+        class="pagination-arrow"
+        aria-label="Next"
+        [disabled]="currentPage() >= totalPages"
+        (click)="setPage(currentPage() + 1)">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+    <p class="footer-copy">2025 &#64;almatravels</p>
+  </footer>
+</div>

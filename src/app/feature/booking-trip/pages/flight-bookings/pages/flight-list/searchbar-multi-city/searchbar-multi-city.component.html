@@ -1,0 +1,167 @@
+<div class="d-flex flex-column align-items-center mb-2">
+
+  
+  <div class="py-3 rounded w-100 search-box">
+
+    <div class="row align-items-center g-3">
+
+      
+      <div class="col-12 col-lg-auto">
+        <div class="search-field trip-type-field d-flex flex-column">
+          <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TYPE' | translate }}</label>
+          <app-select-input
+            [(ngModel)]="search_type"
+            [options]="tripTypeOptions()"
+            [customStyle]="true"
+            [searchable]="false"
+            [clearable]="false"
+            [disabled]="true"
+            (valueChange)="onFieldChange('search_type',$event)">
+          </app-select-input>
+          @if (search_type) {
+            <div class="value-overlay">
+              {{ getTripTypeLabel() }}
+            </div>
+          }
+        </div>
+      </div>
+
+      
+      <div class="col-12 col-lg-6 position-relative">
+        <div class="search-field d-flex flex-column" (click)="toggleSegmentsDropdown()">
+          <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.FROM' | translate }}</label>
+          <div class="value-overlay">
+            {{ getRouteSummary() || 'Select cities...' }}
+          </div>
+          <i class="fa-solid fa-chevron-up toggle-icon" [class.fa-chevron-down]="!showSegmentsDropdown()"></i>
+        </div>
+
+        
+        @if (showSegmentsDropdown()) {
+        <div class="segments-dropdown-panel" [formGroup]="segmentsForm">
+          @for (segment of segments.controls; let i = $index; track i) {
+            <div class="segment-row d-flex align-items-center gap-2 mb-2" [formGroup]="$any(segment)">
+
+              
+              <div class="trip-label">
+                <span class="trip-number">Trips {{ i + 1 }}</span>
+              </div>
+
+              
+              <div class="flex-grow-1">
+                <div class="search-field d-flex flex-column">
+                  <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.FROM' | translate }}</label>
+                  <app-select-input
+                    formControlName="from_city_id"
+                    [options]="airportOptions()"
+                    [searchable]="true"
+                    [clearable]="false"
+                    [customStyle]="true"
+                    (valueChange)="onSegmentFieldChange(i, 'from_city_id', $event)">
+                  </app-select-input>
+                  @if (segment.get('from_city_id')?.value) {
+                    <div class="value-overlay">
+                      {{ getSegmentCityName(i, 'from_city_id') }}
+                    </div>
+                  }
+                </div>
+              </div>
+
+              
+              <div class="swap-wrapper-segment">
+                <button type="button" class="swap-btn-segment" (click)="swapSegmentCities(i)">
+                  <i class="fa-solid fa-right-left"></i>
+                </button>
+              </div>
+
+              
+              <div class="flex-grow-1">
+                <div class="search-field d-flex flex-column">
+                  <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TO' | translate }}</label>
+                  <app-select-input
+                    formControlName="to_city_id"
+                    [options]="airportOptions()"
+                    [searchable]="true"
+                    [clearable]="false"
+                    [customStyle]="true"
+                    (valueChange)="onSegmentFieldChange(i, 'to_city_id', $event)">
+                  </app-select-input>
+                  @if (segment.get('to_city_id')?.value) {
+                    <div class="value-overlay">
+                      {{ getSegmentCityName(i, 'to_city_id') }}
+                    </div>
+                  }
+                </div>
+              </div>
+
+              
+              <div class="flex-grow-1">
+                <div class="search-field date-field d-flex flex-column position-relative">
+                  <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.DEPARTURE' | translate }}</label>
+                  <app-custom-date-picker
+                    [ngModel]="segment.get('departure_date')?.value"
+                    (ngModelChange)="onSegmentFieldChange(i, 'departure_date', $event)"
+                    [ngModelOptions]="{standalone: true}"
+                    [minDate]="todayDate()"
+                    [placeholder]="'Select date'">
+                  </app-custom-date-picker>
+                  <div class="value-overlay">
+                    {{ segment.get('departure_date')?.value ? getFormattedDateFull(segment.get('departure_date')?.value) : 'Select date' }}
+                  </div>
+                </div>
+              </div>
+
+              
+              
+
+            </div>
+          }
+
+          
+          @if (segments.length < 6) {
+            <div class="add-city-link-wrapper">
+              <button type="button" class="add-city-link" (click)="addSegment()">
+                {{ 'HOME_SEARCH.ADD_ANOTHER_CITY' | translate }}
+              </button>
+            </div>
+          }
+
+        </div>
+        }
+      </div>
+
+      
+      <div class="col-12 col-lg-2">
+        <div class="search-field d-flex flex-column">
+          <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TRAVELERS_CLASS' | translate }}</label>
+          <app-select-input
+            [(ngModel)]="travelClass"
+            [options]="classOptions()"
+            [customStyle]="true"
+            [searchable]="false"
+            [clearable]="false"
+            (valueChange)="onFieldChange('travelClass',$event)"
+            [ngModelOptions]="{standalone: true}">
+          </app-select-input>
+          @if (travelClass) {
+            <div class="value-overlay">
+              {{ getClassLabel() }}
+            </div>
+          }
+        </div>
+      </div>
+
+
+      
+      <div class="col-12 col-lg-1 btn-search-margin">
+        <button class="btn search-btn " (click)="onSearchClick()">
+          <i class="fa-solid fa-magnifying-glass fs-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+

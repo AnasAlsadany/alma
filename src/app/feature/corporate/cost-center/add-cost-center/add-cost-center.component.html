@@ -1,0 +1,31 @@
+<div class="add-cost-center-container">
+  <div class="add-cost-center-header">
+    <app-page-head
+      [title]="'ADD_COST_CENTER' | translate"
+      [description]="'ADD_COST_CENTER_DESCRIPTION' | translate"
+    />
+    <div class="actions">
+      <app-custom-btn
+        [text]="'Cancel' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (click)="onFormCancel()"
+      />
+      <app-custom-btn
+        [text]="'Save' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="formFacade.saving()"
+        (click)="onFormSubmit()"
+      />
+    </div>
+  </div>
+
+  <div class="add-cost-center-body">
+    <app-cost-center-form
+      mode="add"
+      (cancel)="onFormCancel()"
+      (save)="onSave($event)"
+    />
+  </div>
+</div>

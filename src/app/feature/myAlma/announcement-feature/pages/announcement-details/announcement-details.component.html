@@ -1,0 +1,142 @@
+<div class="announcement-details">
+  <header class="announcement-details-header">
+    <app-page-head
+      [title]="'ANNOUNCEMENT' | translate"
+      [description]="'ANNOUNCEMENT_DESCRIPTION' | translate"
+    />
+    @if (detailFacade.announcement(); as ann) {
+      <div class="announcement-details-actions">
+        <app-custom-btn
+          type="button"
+          [text]="'ANNOUNCEMENT_DETAILS.EDIT' | translate"
+          variant="secondary"
+          padding="10px 16px"
+          fontSize="12px"
+          fontWeight="600"
+          (buttonClick)="onEdit()"
+        />
+        <app-custom-btn
+          type="button"
+          [text]="'ANNOUNCEMENT_DETAILS.DELETE' | translate"
+          variant="primary"
+          padding="10px 16px"
+          fontSize="12px"
+          fontWeight="600"
+          [disabled]="detailFacade.deleting()"
+          (buttonClick)="onDelete()"
+        />
+      </div>
+    }
+  </header>
+
+  @if (detailFacade.loading()) {
+    <div class="announcement-details-state">
+      <app-loading-spinner size="medium" />
+    </div>
+  } @else if (detailFacade.notFound()) {
+    <div class="announcement-details-state announcement-details-state--not-found">
+      <p>{{ 'ANNOUNCEMENT_DETAILS.NOT_FOUND' | translate }}</p>
+      <a routerLink=".." class="announcement-details-back">{{
+        'ANNOUNCEMENT_DETAILS.BACK' | translate
+      }}</a>
+    </div>
+  } @else {
+    @if (detailFacade.announcement(); as ann) {
+      <div class="announcement-details-layout">
+        <div class="announcement-details-media">
+          @if (ann.imageUrl) {
+            <img
+              [src]="ann.imageUrl"
+              [alt]="ann.title"
+              width="640"
+              height="480"
+              loading="eager"
+              decoding="async"
+            />
+          } @else {
+            <div class="announcement-details-media-placeholder" aria-hidden="true"></div>
+          }
+        </div>
+        <article class="announcement-details-card">
+          <span
+            [class]="'announcement-details-badge ' + statusBadgeClass(ann.status)"
+          >
+            @if (ann.statusLabel) {
+              {{ ann.statusLabel }}
+            } @else {
+              {{
+                ('ANNOUNCEMENT_PAGE.STATUS_' + ann.status.toUpperCase())
+                  | translate
+              }}
+            }
+          </span>
+          <h1 class="announcement-details-title">{{ ann.title }}</h1>
+          <p class="announcement-details-meta">
+            <span class="organization-name">
+              {{ 'ANNOUNCEMENT_PAGE.BY' | translate }}
+              {{ ann.createdBy?.name || '—' }} |
+            </span>
+            <span>{{ ann.date | date: 'dd MMM yyyy - hh:mm a' }}</span>
+          </p>
+
+          <dl class="announcement-details-facts">
+            @if (ann.typeLabel || ann.type) {
+              <div class="fact">
+                <dt>{{ 'ANNOUNCEMENT_FORM.TYPE' | translate }}</dt>
+                <dd>{{ ann.typeLabel || ann.type }}</dd>
+              </div>
+            }
+            @if (ann.targetAudienceLabel || ann.targetAudience) {
+              <div class="fact">
+                <dt>{{ 'ANNOUNCEMENT_FORM.AUDIENCE' | translate }}</dt>
+                <dd>{{ ann.targetAudienceLabel || ann.targetAudience }}</dd>
+              </div>
+            }
+            @if (ann.corporates.length) {
+              <div class="fact">
+                <dt>{{ 'ANNOUNCEMENT_FORM.CORPORATES' | translate }}</dt>
+                <dd>{{ personNames(ann.corporates) }}</dd>
+              </div>
+            }
+            @if (ann.travelers.length) {
+              <div class="fact">
+                <dt>{{ 'ANNOUNCEMENT_FORM.TRAVELERS' | translate }}</dt>
+                <dd>{{ personNames(ann.travelers) }}</dd>
+              </div>
+            }
+            @if (ann.notifyState) {
+              <div class="fact">
+                <dt>{{ 'ANNOUNCEMENT_DETAILS.NOTIFY_STATE' | translate }}</dt>
+                <dd>{{ ann.notifyState }}@if (ann.notifiedCount) {
+                  ({{ ann.notifiedCount }})
+                }</dd>
+              </div>
+            }
+            @if (ann.attachment) {
+              <div class="fact">
+                <dt>{{ 'ANNOUNCEMENT_FORM.ATTACHMENT' | translate }}</dt>
+                <dd>
+                  <a [href]="ann.attachment.url" target="_blank" rel="noopener noreferrer">
+                    {{ ann.attachment.name }}
+                  </a>
+                </dd>
+              </div>
+            }
+          </dl>
+
+          <div class="announcement-details-body">{{ ann.description }}</div>
+
+          <a routerLink=".." class="announcement-details-back">{{
+            'ANNOUNCEMENT_DETAILS.BACK' | translate
+          }}</a>
+        </article>
+      </div>
+    }
+  }
+
+  <app-add-announcement-drawer
+    [(openAddAnnouncementDrawer)]="openEditDrawer"
+    [announcement]="editingAnnouncement()"
+    (submitted)="onEditSubmitted()"
+  />
+</div>

@@ -1,0 +1,38 @@
+<div class="content-empty-state">
+  <div class="content-empty-state__illus" aria-hidden="true">
+    @if (variant() === 'corporate') {
+      <svg class="content-empty-state__svg content-empty-state__svg--corporate" width="120" height="110" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="80" height="60" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+        <rect x="15" y="32" width="90" height="14" rx="3" fill="#e5e7eb" stroke="#d1d5db" stroke-width="1.5"/>
+        <line x1="28" y1="32" x2="28" y2="46" stroke="#d1d5db" stroke-width="1"/>
+        <line x1="42" y1="32" x2="42" y2="46" stroke="#d1d5db" stroke-width="1"/>
+        <line x1="56" y1="32" x2="56" y2="46" stroke="#d1d5db" stroke-width="1"/>
+        <line x1="70" y1="32" x2="70" y2="46" stroke="#d1d5db" stroke-width="1"/>
+        <line x1="84" y1="32" x2="84" y2="46" stroke="#d1d5db" stroke-width="1"/>
+        <rect x="48" y="72" width="24" height="28" rx="2" fill="#e5e7eb" stroke="#d1d5db" stroke-width="1.5"/>
+        <rect x="28" y="54" width="16" height="12" rx="2" fill="#dbeafe"/>
+        <rect x="76" y="54" width="16" height="12" rx="2" fill="#dbeafe"/>
+        <rect x="4" y="72" width="16" height="16" rx="2" fill="#ef4444" opacity="0.85"/>
+        <circle cx="100" cy="28" r="12" fill="#fee2e2"/>
+        <line x1="100" y1="22" x2="100" y2="34" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="94" y1="28" x2="106" y2="28" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    } @else {
+     <img src="/assets/FakeImage/Vendors_empty.png" alt="content-empty">
+    }
+  </div>
+
+  <app-no-data
+    [title]="titleKey | translate"
+    [desc]="descKey | translate"
+    [isBtn]="true"
+    [btnVariant]="'primary'"
+    [btnText]="btnTextKey | translate"
+    [btnPadding]="'12px 20px'"
+    [btnBorderRadius]="'8px'"
+    [btnFontSize]="'14px'"
+    [btnFontWeight]="'600'"
+    [icon]="'fa-solid fa-plus'"
+    (buttonClick)="addVendor.emit()"
+  />
+</div>

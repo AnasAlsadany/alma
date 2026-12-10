@@ -1,0 +1,471 @@
+@import 'grid-layout.css';
+
+.hotels-list-container {
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-bottom: 20px;
+}
+
+.hotels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hotel-card {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 16px;
+  gap: 20px;
+  transition: all 0.2s ease;
+}
+
+.hotel-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Image */
+.hotel-image {
+  flex: 0 0 250px;
+  height: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hotel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info Column */
+.hotel-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hotel-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+/* Location Icon */
+.theme-main-icon {
+  color: var(--user-theme-color);
+  display: flex;
+  align-items: center;
+}
+
+.theme-main-icon svg {
+  fill: currentColor; /* Ensure fill uses the text color */
+}
+
+/* Ratings */
+.ratings-group {
+  display: flex;
+  gap: 8px;
+}
+
+.rating-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.star-badge {
+  background: #DFFFE6;
+  color: #00B652;
+}
+
+.user-badge {
+  background: #E8E5E5;
+  color: #030514;
+}
+
+/* Features */
+.features-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.feature-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--main-text);
+}
+
+.check-icon {
+  color: var(--feature-icon-color, #16A34A); /* Default to green check */
+  width: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.amenities-link {
+  color: var(--user-theme-color);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+.amenities-link:hover {
+  text-decoration: underline;
+}
+
+/* Divider */
+.card-divider {
+  height: 1px;
+  background: #f1f1f1;
+  margin: 12px 0;
+}
+
+/* Footer */
+.info-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.price-flag {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--main-text);
+}
+
+.price-flag.flag-green {
+  color: #16a34a;
+}
+
+.price-flag.flag-red {
+  color: #dc2626;
+}
+
+.price-flag.flag-green {
+  color: #16A34A;
+}
+
+.price-flag.flag-red {
+  color: #ef4137;
+}
+
+.price-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.price-tax {
+  font-size: 12px;
+  color: #666;
+}
+
+.actions-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.share-btn img {
+  filter: invert(30%) sepia(0%) saturate(0%) brightness(50%);
+}
+
+:host-context(.dark-mode) .share-btn img,
+:host-context([data-theme="dark"]) .share-btn img {
+  filter: none;
+}
+
+.btn-book {
+  background: var(--main-bg);
+  color: var(--secoundary-text);
+  border: 1px solid var(--secoundary-text);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+/* .btn-book:hover {
+  background: var(--secoundary-text);
+  color: #fff;
+} */
+
+/* Pagination — aligned with app-hotel-card-list */
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn.active {
+  background-color: transparent;
+}
+
+.pagination-btn:not(.page-number) {
+  width: 27px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+.pagination-btn:not(.page-number) i {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.pagination-btn.page-number {
+  background: transparent;
+  border: none;
+  min-width: auto;
+  padding: 0;
+  font-size: 16px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.pagination-btn.page-number.active {
+  color: var(--user-theme-color);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .pagination-container {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination-btn:not(.page-number) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pagination-btn.page-number {
+    font-size: 18px;
+  }
+}
+
+/* Cruise Variant Styles */
+.cruise-card .nights-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--main-text);
+  margin-bottom: 4px;
+}
+
+.cruise-card .ship-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.cruise-card .theme-color {
+  color: var(--user-theme-color);
+}
+
+.cruise-card .cruise-route-info {
+  font-size: 13px;
+  color: var(--main-text);
+  margin-top: 12px;
+}
+
+.cruise-card .route-row {
+  line-height: 1.5;
+}
+
+.cruise-card .route-text {
+  color: var(--secoundary-text);
+}
+
+.cruise-card .corporate-banner {
+  flex: 0 0 100%;
+  background-color: #E8F5E9;
+  color: #2E7D32;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Adjustments for layout */
+.cruise-card .hotel-info {
+  justify-content: space-between;
+}
+
+/* Cruise Slider */
+.cruise-slider .slider-btn {
+  position: absolute;
+  bottom: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #333;
+  font-size: 10px;
+  transition: background 0.2s;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cruise-slider .slider-btn:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+.cruise-slider .prev-btn {
+  right: 40px;
+}
+
+.cruise-slider .next-btn {
+  right: 10px;
+}
+
+/* ── Recommended / Other Cruises Section Headers ── */
+.cruise-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.other-cruises-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+.show-options-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #E53935;
+  padding: 0;
+}
+
+.show-options-toggle:hover {
+  opacity: 0.85;
+}
+
+.show-options-toggle .toggle-icon {
+  font-size: 16px;
+  color: #E53935;
+}

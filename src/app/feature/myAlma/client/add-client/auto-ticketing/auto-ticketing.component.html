@@ -1,0 +1,33 @@
+<div class="form-section">
+  <h3 class="section-title">{{ 'AUTO_TICKETING' | translate }}</h3>
+  <div class="service-cards">
+    <div class="service-card" *ngFor="let service of autoTicketingServices; let i = index">
+      <div class="card-header">
+        <h4 class="service-name">{{ service.name }}</h4>
+        <app-toggle-input
+          [(ngModel)]="service.enabled"
+        ></app-toggle-input>
+      </div>
+      <div class="card-content">
+        <a
+          href="#"
+          class="add-exception-link"
+          [class.disabled]="!service.enabled"
+          (click)="addException(service, $event)">
+          {{ 'ADD_EXCEPTION' | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="form-section-note" [formGroup]="displayPricingForm">
+    <div class="restriction-header">
+      <span class="restriction-text"
+        >{{ 'DISPLAY_PRICING_ETICKET' | translate }}</span
+      >
+      <app-toggle-input
+        formControlName="displayPricing"
+      ></app-toggle-input>
+    </div>
+
+  </div>
+</div>

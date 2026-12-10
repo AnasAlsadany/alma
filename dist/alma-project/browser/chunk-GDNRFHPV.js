@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-C6Q5SG76.js";function e(n){if(!n)return"";let i=n.code?.trim(),t=n.name?.trim();return i&&t?`${i} - ${t}`:t||i||""}function l(n){if(!n)return null;let i=n.invoice_profile?.billing_entity_name?.trim()||n.invoice_profile?.display_name?.trim(),t=e(n.cost_center);return!i&&!t?null:r(r({},i?{billingEntity:i}:{}),t?{costCenter:t}:{})}export{e as a,l as b};

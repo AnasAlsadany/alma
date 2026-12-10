@@ -1,0 +1,26 @@
+@if (facade.overviewLoading()) {
+  <p class="dashboard-loading">{{ 'LOADING...' | translate }}</p>
+} @else {
+  <div class="overview-layout">
+    <section class="overview-top">
+      <div class="overview-spends">
+        <app-chart-round ngSkipHydration></app-chart-round>
+      </div>
+      <div class="overview-bookings">
+        <app-booking></app-booking>
+      </div>
+    </section>
+
+    <section class="overview-metrics">
+      <app-matrics></app-matrics>
+    </section>
+
+    <section class="overview-support">
+      <app-support></app-support>
+    </section>
+
+    <section class="overview-employee">
+      <app-employee></app-employee>
+    </section>
+  </div>
+}

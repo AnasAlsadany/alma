@@ -1,0 +1,24 @@
+<div class="lang-toggle-container">
+  <!-- Language Toggle Button -->
+  <div class="lang-toggle-button" (click)="toggleDropdown()">
+    <div class="appear-flag">
+    <span class="current-flag">{{ currentLanguage.flag }} </span>
+</div>
+  </div>
+
+  <!-- Language Dropdown Menu -->
+  <div class="lang-dropdown" *ngIf="isDropdownOpen" (clickOutside)="closeDropdown()">
+    <div
+      class="lang-option"
+      *ngFor="let language of languages"
+      (click)="selectLanguage(language)"
+      [class.active]="language.code === currentLanguage.code">
+      <span class="lang-flag">{{ language.flag }}</span>
+      <span class="lang-name">{{ language.name }}</span>
+      <span class="selected" *ngIf="currentLanguage.code === language.code">
+
+        <i class="fas fa-check"></i>
+      </span>
+    </div>
+  </div>
+</div>

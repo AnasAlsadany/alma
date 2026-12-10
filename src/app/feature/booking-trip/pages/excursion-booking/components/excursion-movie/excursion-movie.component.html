@@ -1,0 +1,131 @@
+<div class="explore-movies-page">
+  @if (loading()) {
+    <p class="p-4">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+  } @else if (movies().length === 0) {
+    <div class="no-excursions-container">
+      <app-no-data
+        [title]="'EXCURSION_LIST.NO_MOVIE_TITLE' | translate"
+        [desc]="'EXCURSION_LIST.NO_MOVIE_DESC' | translate"
+        [isBtn]="true"
+        [isBtn2]="true"
+        [btnText]="'EXCURSION_LIST.BACK_TO_SEARCH' | translate"
+        [btnText2]="'EXCURSION_LIST.OFFLINE_REQUEST' | translate"
+        [btnPadding]="'12px 24px'"
+        [btnPadding2]="'12px 24px'"
+        [btnFontSize]="'14px'"
+        [btnFontSize2]="'14px'"
+        [btnBorderRadius]="'8px'"
+        [btnBorderRadius2]="'8px'"
+        [btnFontWeight]="'600'"
+        [btnFontWeight2]="'600'"
+        icon=""
+        icon2=""
+        [svgComponent]="NoDataExcursionComponent"
+        (buttonClick)="onBackToSearch()"
+        (buttonClick2)="onOfflineRequest()"
+      />
+    </div>
+  } @else {
+    <h1 class="page-title">{{ 'EXCURSION_LIST.EXPLORE_MOVIES' | translate }}</h1>
+    <div class="movies-grid">
+    @for (movie of paginatedMovies(); track movie.id) {
+      <article
+        class="movie-card"
+        (click)="onSelectMovie(movie.id)"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="onSelectMovie(movie.id)"
+        (keydown.space)="onSelectMovie(movie.id)">
+
+        <!-- Poster — edge-to-edge, portrait aspect-ratio -->
+        <div class="poster-wrap">
+          <img [src]="movie.poster" [alt]="movie.title" class="poster-img" />
+          <div class="rating-badge">
+            <i class="fa-regular fa-star rating-star"></i>
+            <span class="rating-value">{{ movie.rating }}</span>
+            <span class="reviews-count">({{ movie.reviewsCount }})</span>
+          </div>
+        </div>
+
+        <!-- Content below poster -->
+        <div class="card-content">
+          <h3 class="movie-title">{{ movie.title }}</h3>
+
+          <div class="genre-tags">
+            @for (genre of movie.genres; track genre; let i = $index) {
+              @if (i === 1) {
+                <span class="genre-sep">|</span>
+              }
+              <span class="genre-pill">{{ genre }}</span>
+            }
+          </div>
+
+          <p class="meta-line">
+            <span class="meta-label">{{ 'EXCURSION_LIST.LANGUAGE' | translate }}:</span>
+            <span class="meta-value"> {{ movie.language }}</span>
+            <span class="meta-sep">|</span>
+            <span class="meta-label">{{ 'EXCURSION_LIST.DURATION' | translate }}:</span>
+            <span class="meta-value"> {{ movie.duration }}</span>
+          </p>
+
+          <div class="price-share-row">
+            <div class="price-line">
+              <span class="price-label">{{ 'FROM' | translate }}</span>
+              <span class="price-val">SAR {{ movie.price }}</span>
+              <span class="price-suffix">{{ 'EXCURSION_LIST.PER_PERSON_INCL_TAX' | translate }}</span>
+            </div>
+            <button
+              type="button"
+              class="share-btn"
+              (click)="$event.stopPropagation()"
+              aria-label="Share">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_21283_182269)">
+                <path d="M18.76 16.8988C17.8572 16.8988 17.0489 17.3107 16.5126 17.9563L13.0239 15.9756C13.1324 15.6703 13.192 15.342 13.192 15C13.192 14.6579 13.1324 14.3297 13.0239 14.0244L16.5123 12.0432C17.0486 12.689 17.857 13.101 18.7599 13.101C20.3705 13.101 21.6808 11.7902 21.6808 10.179C21.6809 8.56819 20.3706 7.25781 18.76 7.25781C17.1493 7.25781 15.8388 8.56819 15.8388 10.1789C15.8388 10.521 15.8984 10.8493 16.0069 11.1547L12.5183 13.136C11.9821 12.4905 11.1739 12.0787 10.2712 12.0787C8.66026 12.0787 7.34961 13.3891 7.34961 14.9999C7.34961 16.6106 8.66026 17.921 10.2712 17.921C11.1739 17.921 11.982 17.5092 12.5183 16.8638L16.0069 18.8446C15.8984 19.15 15.8388 19.4784 15.8388 19.8205C15.8388 21.4312 17.1492 22.7416 18.76 22.7416C20.3705 22.7416 21.6809 21.4312 21.6809 19.8205C21.6809 18.2096 20.3706 16.8988 18.76 16.8988ZM18.76 8.28C19.807 8.28 20.6587 9.13183 20.6587 10.1789C20.6587 11.2265 19.807 12.0787 18.76 12.0787C17.7129 12.0787 16.861 11.2265 16.861 10.1789C16.861 9.13183 17.7129 8.28 18.76 8.28ZM10.2713 16.8988C9.22397 16.8988 8.37187 16.0469 8.37187 15C8.37187 13.9528 9.22397 13.101 10.2713 13.101C11.3182 13.101 12.1699 13.9528 12.1699 15C12.1699 16.0469 11.3182 16.8988 10.2713 16.8988ZM18.76 21.7195C17.7129 21.7195 16.861 20.8676 16.861 19.8206C16.861 18.7732 17.7129 17.921 18.76 17.921C19.807 17.921 20.6587 18.7732 20.6587 19.8206C20.6587 20.8676 19.807 21.7195 18.76 21.7195Z" fill="#030514"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_21283_182269">
+                <rect width="15.4839" height="15.4839" fill="white" transform="translate(6.77344 7.25781)"/>
+                </clipPath>
+                </defs>
+                </svg>
+
+                            </button>
+          </div>
+        </div>
+
+      </article>
+    }
+  </div>
+
+  <div class="pagination-wrap">
+    <div class="pagination-controls">
+      <button
+        type="button"
+        class="pagination-btn"
+        [disabled]="currentPage() === 1"
+        (click)="onPageChange(currentPage() - 1)"
+        aria-label="Previous">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      @for (page of getPageNumbers(); track page) {
+        <button
+          type="button"
+          class="pagination-btn page-num"
+          [class.active]="page === currentPage()"
+          (click)="onPageChange(page)">
+          {{ page }}
+        </button>
+      }
+      <button
+        type="button"
+        class="pagination-btn"
+        [disabled]="currentPage() === totalPages()"
+        (click)="onPageChange(currentPage() + 1)"
+        aria-label="Next">
+        <i class="fas fa-chevron-right">        </i>
+      </button>
+    </div>
+  </div>
+  }
+</div>

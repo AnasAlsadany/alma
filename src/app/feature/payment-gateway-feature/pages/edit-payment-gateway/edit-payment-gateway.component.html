@@ -1,0 +1,10 @@
+@if (gateway(); as value) {
+  <app-payment-gateway-form
+    mode="edit"
+    [initialValue]="value"
+    (cancel)="onCancel()"
+    (save)="onSave($event)"
+  ></app-payment-gateway-form>
+} @else {
+  <p>Payment gateway not found.</p>
+}

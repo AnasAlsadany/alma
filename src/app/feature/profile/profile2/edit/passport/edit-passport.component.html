@@ -1,0 +1,230 @@
+<div class="staff-container">
+  <form [formGroup]="passportForm">
+
+    <div class="form-section">
+      <div class="section-header">
+        <h3>{{ 'BASIC_DETAILS' | translate }}</h3>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input [label]="'TITLE' | translate" [placeholder]="'SELECT_TITLE' | translate"
+            [options]="titleOptions()" [clearable]="true" [searchable]="true" [customStyle]="true"
+            [errorMessage]="getErrorMessage('title')" [showError]="hasError('title')"
+            formControlName="title"></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text [label]="'FIRST_NAME' | translate" [placeholder]="'ENTER_FIRST_NAME' | translate"
+            [required]="true" [errorMessage]="getErrorMessage('firstName')" [showError]="hasError('firstName')"
+            formControlName="firstName"></app-input-text>
+        </div>
+
+
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text [label]="'MIDDLE_NAME' | translate" [placeholder]="'ENTER_MIDDLE_NAME' | translate"
+            [errorMessage]="getErrorMessage('middleName')" [showError]="hasError('middleName')"
+            formControlName="middleName"></app-input-text>
+
+        </div>
+
+        <div class="form-group">
+          <app-input-text [label]="'LAST_NAME' | translate" [placeholder]="'ENTER_LAST_NAME' | translate"
+            [required]="true" [errorMessage]="getErrorMessage('lastName')" [showError]="hasError('lastName')"
+            formControlName="lastName"></app-input-text>
+        </div>
+
+        <div class="form-group" *ngIf="isMember">
+          <app-select-input [label]="'GENDER' | translate" [placeholder]="'SELECT_GENDER' | translate"
+            [options]="genderOptions" [searchable]="true" [clearable]="true" [customStyle]="true" [required]="true"
+            [errorMessage]="getErrorMessage('gender')" [showError]="hasError('gender')"
+            formControlName="gender"></app-select-input>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input [label]="'NATIONALITY' | translate" [placeholder]="'SELECT_NATIONALITY' | translate"
+            [options]="nationalityOptions" [searchable]="true" [clearable]="true" [customStyle]="true" [required]="true"
+            [errorMessage]="getErrorMessage('nationality')" [showError]="hasError('nationality')"
+            [disabled]="isMember && isEditMode()"
+            formControlName="nationality"></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-select-input [label]="'COUNTRY_OF_RESIDENCE' | translate"
+            [placeholder]="'SELECT_COUNTRY_OF_RESIDENCE' | translate" [options]="countryOptions()" [searchable]="true"
+            [clearable]="true" [customStyle]="true" [required]="true"
+            [errorMessage]="getErrorMessage('countryOfResidence')" [showError]="hasError('countryOfResidence')"
+            formControlName="countryOfResidence"></app-select-input>
+        </div>
+
+
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <app-custom-date-picker [label]="'DATE_OF_BIRTH' | translate"
+            [placeholder]="'ENTER_DATE_OF_BIRTH' | translate" [required]="true"
+            [errorMessage]="getErrorMessage('dateOfBirth')" [showError]="hasError('dateOfBirth')"
+            formControlName="dateOfBirth"></app-custom-date-picker>
+        </div>
+
+        <div class="form-group">
+          <app-input-text [label]="'EMAIL_ADDRESS' | translate" [placeholder]="'ENTER_EMAIL_ADDRESS' | translate"
+            [errorMessage]="getErrorMessage('emailAddress')" [showError]="hasError('emailAddress')"
+            formControlName="emailAddress"></app-input-text>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group two-columns ">
+          <label class="form-label">{{ 'MOBILE_NUMBER' | translate }} *</label>
+          <div class="mobile-input-container">
+            <app-select-input [placeholder]="'SELECT_CODE' | translate" [options]="countryCodeOptions"
+              [searchable]="true" [customStyle]="true" [errorMessage]="getErrorMessage('countryCode')"
+              [showError]="hasError('countryCode')" formControlName="countryCode"></app-select-input>
+            <app-input-text [placeholder]="'000-000-0000'" [required]="true"
+              [errorMessage]="getErrorMessage('mobileNumber')" [showError]="hasError('mobileNumber')"
+              formControlName="mobileNumber"></app-input-text>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="form-section" *ngIf="isMember">
+      <div class="section-header">
+        <h3>{{ 'RELATIONSHIP' | translate }}</h3>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-select-input [label]="'RELATIONSHIP' | translate" [placeholder]="'RELATIONSHIP_SELECT' | translate"
+            [options]="relationshipOptions" [clearable]="true" [searchable]="true" [customStyle]="true"
+            [required]="true" [errorMessage]="getErrorMessage('relationship')" [showError]="hasError('relationship')"
+            formControlName="relationship" (valueChange)="onRelationshipChange($event)"></app-select-input>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="form-section">
+      <div class="section-header">
+        <h3>{{ 'IDENTITY_PROOF' | translate }}</h3>
+      </div>
+
+
+      <div
+        *ngIf="passportForm.get('nationality')?.value === 'Saudi Arabia' || passportForm.get('nationality')?.value === 'Saudi'">
+        <div class="form-row">
+          <div class="form-group">
+            <app-input-text [label]="'NATIONAL_ID_NAME' | translate"
+              [placeholder]="'ENTER_NATIONAL_ID_NAME' | translate" [errorMessage]="getErrorMessage('national_name')"
+              [showError]="hasError('national_name')" formControlName="national_name"></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-input-text [label]="'NATIONAL_ID_NUMBER' | translate"
+              [placeholder]="'ENTER_NATIONAL_ID_NUMBER' | translate" [errorMessage]="getErrorMessage('national_number')"
+              [showError]="hasError('national_number')" formControlName="national_number"></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker [label]="'NATIONAL_ID_ISSUE_DATE' | translate"
+              [placeholder]="'SELECT_NATIONAL_ID_ISSUE_DATE' | translate"
+              [errorMessage]="getErrorMessage('national_issue_date')" [showError]="hasError('national_issue_date')"
+              formControlName="national_issue_date"></app-custom-date-picker>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker [label]="'NATIONAL_ID_EXPIRY_DATE' | translate"
+              [placeholder]="'SELECT_NATIONAL_ID_EXPIRY_DATE' | translate"
+              [errorMessage]="getErrorMessage('national_expiry_date')" [showError]="hasError('national_expiry_date')"
+              formControlName="national_expiry_date"></app-custom-date-picker>
+          </div>
+        </div>
+      </div>
+
+
+      <div
+        *ngIf="passportForm.get('nationality')?.value !== 'Saudi Arabia' && passportForm.get('nationality')?.value !== 'Saudi'">
+        <div class="form-row">
+          <div class="form-group">
+            <app-input-text [label]="'IQAMA_NAME' | translate" [placeholder]="'ENTER_IQAMA_NAME' | translate"
+              [errorMessage]="getErrorMessage('iqama_name')" [showError]="hasError('iqama_name')"
+              formControlName="iqama_name"></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-input-text [label]="'IQAMA_NUMBER' | translate" [placeholder]="'ENTER_IQAMA_NUMBER' | translate"
+              [errorMessage]="getErrorMessage('iqama_number')" [showError]="hasError('iqama_number')"
+              formControlName="iqama_number"></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker [label]="'IQAMA_ISSUE_DATE' | translate"
+              [placeholder]="'SELECT_IQAMA_ISSUE_DATE' | translate" [errorMessage]="getErrorMessage('iqama_issue_date')"
+              [showError]="hasError('iqama_issue_date')" formControlName="iqama_issue_date"></app-custom-date-picker>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker [label]="'IQAMA_EXPIRY_DATE' | translate"
+              [placeholder]="'SELECT_IQAMA_EXPIRY_DATE' | translate"
+              [errorMessage]="getErrorMessage('iqama_expiry_date')" [showError]="hasError('iqama_expiry_date')"
+              formControlName="iqama_expiry_date"></app-custom-date-picker>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="form-row">
+        <div class="form-group">
+          <app-input-text [label]="'PASSPORT_NAME' | translate" [placeholder]="'ENTER_PASSPORT_NAME' | translate"
+            [errorMessage]="getErrorMessage('passport_name')" [showError]="hasError('passport_name')"
+            formControlName="passport_name"></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text [label]="'PASSPORT_NUMBER' | translate" [placeholder]="'ENTER_PASSPORT_NUMBER' | translate"
+            [errorMessage]="getErrorMessage('passport_number')" [showError]="hasError('passport_number')"
+            formControlName="passport_number"></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker [label]="'PASSPORT_ISSUE_DATE' | translate"
+            [placeholder]="'SELECT_PASSPORT_ISSUE_DATE' | translate" [errorMessage]="getErrorMessage('issue_date')"
+            [showError]="hasError('issue_date')" formControlName="issue_date"></app-custom-date-picker>
+        </div>
+
+        <div class="form-group">
+          <app-custom-date-picker [label]="'PASSPORT_EXPIRY_DATE' | translate"
+            [placeholder]="'SELECT_PASSPORT_EXPIRY_DATE' | translate"
+            [errorMessage]="getErrorMessage('passport_expiry_date')" [showError]="hasError('passport_expiry_date')"
+            formControlName="passport_expiry_date"></app-custom-date-picker>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="form-section">
+      <div class="checkbox-container">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="confirmation" class="checkbox-input">
+          <span class="checkbox-text">{{ 'CONFIRM_DETAILS' | translate }}</span>
+        </label>
+        <span class="error" *ngIf="hasError('confirmation')">{{getErrorMessage('confirmation')}}</span>
+      </div>
+    </div>
+  </form>
+
+
+  @if (!isMember) {
+  <div class="action-buttons">
+    <button class="cancel-btn" type="button" (click)="cancelEditAction()">{{'CANCEL' | translate}}</button>
+    <button class="update-btn" type="button" (click)="updatePassportDetails()">{{'UPDATE' | translate}}</button>
+  </div>
+  }
+</div>

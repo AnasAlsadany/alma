@@ -1,0 +1,32 @@
+<section class="mb-5 mt-4">
+  <h3 class="section-header mb-3">{{ sectionTitleKey() | translate }}</h3>
+  <div class="important-info-container">
+    @for (group of visibleGroups(); track group.id) {
+      <div class="mb-3">
+        <h6 class="head">{{ group.title }}</h6>
+        @if (group.summary) {
+          <p class="theme-text-main mb-2">{{ group.summary }}</p>
+        }
+        @if (bodyItems(group).length) {
+          <ul class="list-unstyled ms-1">
+            @for (item of bodyItems(group); track $index) {
+              <li class="d-flex align-items-start gap-2 mb-2 theme-text-main">
+                <span class="bullet">•</span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+    @if (sortedGroups().length > 1) {
+      <button
+        type="button"
+        class="text-theme view-more-less-btn"
+        (click)="toggleExpanded()"
+      >
+        {{ expanded() ? (viewLessKey() | translate) : (viewMoreKey() | translate) }}
+      </button>
+    }
+  </div>
+</section>

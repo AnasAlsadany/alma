@@ -1,0 +1,450 @@
+:host {
+  display: block;
+}
+
+.showtime-picker {
+  min-height: 100%;
+}
+
+.showtime-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.showtime-header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--user-theme-color);
+  text-decoration: none;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.back-chevron {
+  color: var(--user-theme-color);
+  font-size: 12px;
+}
+
+.movie-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 12px 0;
+}
+
+.movie-info-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.movie-info-line strong {
+  color: var(--secoundary-text);
+}
+
+/* Same treatment as excursion-movie card rating (inline in header, not on poster) */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: #dfffe6;
+  color: #16a34a;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rating-badge .rating-star {
+  font-size: 11px;
+  color: #16a34a;
+}
+
+.rating-badge .rating-value {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.rating-badge .reviews-count {
+  color: #16a34a;
+  font-weight: 400;
+}
+
+:host-context(.dark) .rating-badge {
+  background: rgba(22, 163, 74, 0.25);
+  color: #dfffe6;
+}
+
+:host-context(.dark) .rating-badge .rating-star,
+:host-context(.dark) .rating-badge .rating-value,
+:host-context(.dark) .rating-badge .reviews-count {
+  color: #dfffe6;
+}
+
+.showtime-header-right {
+  flex-shrink: 0;
+}
+
+.btn-share {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-share:hover {
+  background: #f5f5f5;
+  border-color: #d1d5db;
+}
+
+.share-icon {
+  font-size: 18px;
+}
+
+.date-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.date-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.date-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 12px 16px;
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.date-pill:hover {
+  background: #f8f8f8;
+  border-color: #d1d5db;
+}
+
+.date-pill-selected {
+  background: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+  color: #ffffff;
+}
+
+.date-pill-day {
+  font-size: 11px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+  letter-spacing: 0.02em;
+}
+
+.date-pill-num {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.date-pill-month {
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+}
+
+.filters-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.filter-wrap {
+  position: relative;
+  min-width: 180px;
+}
+
+.cinema-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cinema-card {
+  background: var(--main-bg);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+.cinema-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cinema-name {
+  font-size: 16px;
+  font-weight:600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.cinema-non-refundable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+}
+
+.non-refundable-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+  flex-shrink: 0;
+}
+
+.format-block {
+  margin-bottom: 18px;
+}
+
+.format-block:last-child {
+  margin-bottom: 0;
+}
+
+/* Same as excursion-movie card genre tags */
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.genre-tags--header {
+  margin-bottom: 10px;
+}
+
+.genre-pill {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--main-text);
+  background: var(--forth-bg);
+  border: 1px solid var(--border-color);
+}
+
+
+
+
+:host-context(.dark) .genre-pill {
+  border-color: var(--border-color);
+  color: var(--main-text);
+}
+
+.genre-sep {
+  display: inline-flex;
+  align-items: center;
+  color: var(--border-color);
+  font-size: 14px;
+  font-weight: 300;
+  margin: 0 2px;
+  line-height: 1;
+  align-self: center;
+}
+
+.showtime-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showtime-btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.showtime-btn:hover:not(:disabled) {
+  background: #f8f8f8;
+  border-color: #e0e0e0;
+}
+
+.showtime-btn-selected {
+  background: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+  color: #fff;
+}
+
+.showtime-btn-disabled,
+.showtime-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.book-now-section {
+  margin-top: 32px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.btn-book-now {
+  background: var(--user-theme-color);
+  color: #ffffff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+}
+
+.btn-book-now:hover {
+  background: #c82333;
+}
+
+.showtime-footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-arrow {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pagination-arrow:hover:not(:disabled) {
+  background: #f5f5f5;
+  color: #6b7280;
+}
+
+.pagination-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-num {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  cursor: pointer;
+}
+
+.pagination-num:hover {
+  background: #f5f5f5;
+}
+
+.pagination-num-active {
+  color: var(--user-theme-color);
+  font-weight: 600;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .showtime-picker {
+    padding: 16px 16px 32px;
+  }
+
+  .date-filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-group {
+    margin-left: 0;
+  }
+
+  .filter-wrap {
+    min-width: 0;
+  }
+}
+
+/* ── Cinema Entry Terms & Conditions Dialog ────────── */
+/* Terms & Conditions styles live in cinema-terms-dialog.component.css */

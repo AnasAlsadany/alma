@@ -1,0 +1,168 @@
+<div class="cab-booking-details-container">
+  <div class="mb-6">
+    <button class="back-btn mb-3" type="button" (click)="goBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+  </div>
+
+  @if (detailsLoading()) {
+    <div class="d-flex justify-content-center py-5">
+      <span>{{ 'VISAS_BOOKING.LOADING' | translate }}</span>
+    </div>
+  } @else {
+    <div class="row">
+      <div class="col-lg-9">
+        <app-booking-page-head
+          [title]="'VISAS_BOOKING.VISA_DETAILS' | translate"
+          [bookingDetails]="bookingDetails()"
+          [status]="''"
+        />
+
+        <section class="mb-3">
+          <div class="card rounded-4 bg-theme-card border-0">
+            <div class="card-body p-0">
+              <div class="visa-card-container">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="visa-flag-wrap">
+                    @if (visaHeader().flagImagePath) {
+                      <img
+                        [src]="visaHeader().flagImagePath"
+                        [alt]="visaHeader().country"
+                        class="visa-flag-icon"
+                      />
+                    }
+                  </div>
+                  <div class="flex-grow-1">
+                    <h4 class="visa-type-heading mb-1">
+                      <span class="visa-type-label">{{ visaHeader().visaType }}</span>
+                      <span class="visa-type-separator">|</span>
+                      <span class="visa-type-country">{{ visaHeader().country }}</span>
+                    </h4>
+                    <p class="small theme-text-main mb-0">
+                      {{ 'VISAS_BOOKING.APPLY_NOW_GET_VISA_BY' | translate }}
+                      {{ visaHeader().applyDate }}
+                    </p>
+                  </div>
+                  @if (visaHeader().isNonRefundable) {
+                    <div class="d-flex align-items-center gap-1 non-refundable-block">
+                      <span class="non-refundable-bullet"></span>
+                      <span class="non-refundable-text">{{ 'CAB_BOOKING.NON_REFUNDABLE' | translate }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <app-important-info-visa-details [groups]="importantInfoGroups()" />
+
+        <section class="mb-3">
+          <h3 class="section-header head-theme mb-3">
+            {{ 'VISAS_BOOKING.E_VISA_PROCESS' | translate }}
+          </h3>
+
+          <div class="card rounded-4 bg-theme-card">
+            <div class="card-body">
+              <h3 class="section-header fs-6 mb-3">
+                {{ 'VISAS_BOOKING.E_VISA_PROCESS' | translate }}
+              </h3>
+
+              <div class="insurance-gradient-bg rounded-3 p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <h4 class="h6 fw-bold mb-0 head-theme">
+                    {{ 'VISAS_BOOKING.START_E_VISA_APPLICATION' | translate }}
+                  </h4>
+                </div>
+
+                <ul class="list-unstyled mb-0">
+                  @for (step of evisaProcessSteps(); track step.number) {
+                    <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+                      <i class="fa-solid fa-check green-color mt-1"></i>
+                      <span>
+                        <strong>Step {{ step.number }}:</strong> {{ step.title }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-3">
+          <h3 class="section-header mb-3">
+            {{ 'TRAVELER_DETAILSS.TITLE' | translate }}
+          </h3>
+          <app-travelar-details
+            [travelersDetails]="travelersDetails()"
+            [availableTravelers]="availableTravelers()"
+            [loading]="travelersDetailsLoading()"
+            [error]="travelersDetailsError()"
+            [readOnly]="false"
+            [apiMode]="true"
+            (travelerDelete)="onTravelerDelete($event)"
+            (travelersDetailsChange)="onTravelersDetailsChange($event)">
+          </app-travelar-details>
+        </section>
+
+        <div class="container-wrapper">
+          <h1 class="main-title">{{ 'VISAS_BOOKING.E_VISA_PLANS' | translate }}</h1>
+          <div class="card-wrapper">
+            @if (selectedUiPlan()) {
+              <h2 class="section-title">{{ 'VISAS_BOOKING.CURRENTLY_SELECTED_PLAN' | translate }}</h2>
+              <app-plan-card
+                [plan]="selectedUiPlan()"
+                [selectedPlanId]="selectedPlanId()?.toString()"
+                [isSelected]="true"
+              />
+            }
+
+            @if (isExpanded()) {
+              <h2 class="section-title mt">{{ 'VISAS_BOOKING.OTHER_PLANS' | translate }}</h2>
+              @for (plan of otherUiPlans(); track plan.id) {
+                <div class="plan-card-spacer">
+                  <app-plan-card
+                    [plan]="plan"
+                    [selectedPlanId]="selectedPlanId()?.toString()"
+                    [isSelected]="false"
+                    (select)="selectPlan($event)"
+                  />
+                </div>
+              }
+            }
+
+            @if (otherUiPlans().length) {
+              <button type="button" class="toggle-btn" (click)="toggleExpand()">
+                @if (isExpanded()) {
+                  {{ 'VISAS_BOOKING.VIEW_LESS_PLANS' | translate }}
+                } @else {
+                  {{ 'VISAS_BOOKING.VIEW_MORE_PLANS' | translate }}
+                }
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="sticky-top" style="top: 30px">
+          <app-fare-summary
+            [titleKey]="'VISAS_BOOKING.E_VISA'"
+            [baseFare]="fareSummary().baseFare"
+            [baseFareTranslateParams]="fareSummary().baseFareTranslateParams"
+            [otherServices]="fareSummary().otherServices"
+            [discounts]="fareSummary().discounts"
+            [totalCost]="fareSummary().totalCost"
+            [currency]="fareSummary().currency"
+            [currentStep]="1"
+            [bookingType]="'visa'"
+            [isLoading]="fareLoading()"
+            (action)="onFareAction($event)"
+          />
+        </div>
+      </div>
+    </div>
+  }
+</div>

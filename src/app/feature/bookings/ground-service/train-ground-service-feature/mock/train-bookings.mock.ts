@@ -1,0 +1,136 @@
+export interface TrainBooking {
+  trip_id: string;
+  booking_type: string;
+  train_name: string;
+  from: string;
+  to: string;
+  traveler_name: string;
+  price: string;
+  travel_date: string;
+  status: string;
+  corporate_name?: string;
+}
+
+export const TRAIN_BOOKINGS_MOCK: TrainBooking[] = [
+
+  {
+    trip_id: '101664',
+    booking_type: 'Personal',
+    train_name: '#6112 TGV Duplex',
+    from: 'Paris Gare de Lyon, France',
+    to: 'Lyon Part-Dieu, France',
+    traveler_name: 'Amani Al Zahrani',
+    price: 'SAR 210',
+    travel_date: '11-06-2025',
+    status: 'Booked',
+    corporate_name: 'Avanta Energy Services',
+  },
+  {
+    trip_id: '101797',
+    booking_type: 'Guest',
+    train_name: '#9016 Eurostar',
+    from: 'London St. Pancras, UK',
+    to: 'Brussels Midi, Belgium',
+    traveler_name: 'Ahmed Al Faisal',
+    price: 'SAR 350',
+    travel_date: '14-06-2025',
+    status: 'In Progress',
+    corporate_name: 'Axton Global Solutions',
+  },
+  {
+    trip_id: '101667',
+    booking_type: 'Business',
+    train_name: '#4521 ICE',
+    from: 'Frankfurt Hbf, Germany',
+    to: 'Cologne Hbf, Germany',
+    traveler_name: 'Noura Al Rashid',
+    price: 'SAR 295.75',
+    travel_date: '18-06-2025',
+    status: 'Cancelled',
+    corporate_name: 'BrightEdge Technologies LLC',
+  },
+  {
+    trip_id: '101839',
+    booking_type: 'Business',
+    train_name: '#238 DB InterCity',
+    from: 'Berlin Hbf, Germany',
+    to: 'Munich Hbf, Germany',
+    traveler_name: 'Ahmed Raisi',
+    price: 'SAR 285',
+    travel_date: '10-06-2025',
+    status: 'Draft',
+    corporate_name: 'Aurex Consulting Group',
+  },
+  {
+    trip_id: '101923',
+    booking_type: 'Personal',
+    train_name: '#1123 Thalys',
+    from: 'Amsterdam Centraal, Netherlands',
+    to: 'Paris Nord, France',
+    traveler_name: 'Faisal Al Harbi',
+    price: 'SAR 320',
+    travel_date: '15-06-2025',
+    status: 'Booked',
+    corporate_name: 'BrightPath Technologies',
+  },
+  {
+    trip_id: '102045',
+    booking_type: 'Business',
+    train_name: '#789 AVE',
+    from: 'Madrid Atocha, Spain',
+    to: 'Barcelona Sants, Spain',
+    traveler_name: 'Yasir Mohammed',
+    price: 'SAR 198.25',
+    travel_date: '16-06-2025',
+    status: 'Draft',
+    corporate_name: 'BlueOrbit Travel Solutions',
+  },
+  {
+    trip_id: '102156',
+    booking_type: 'Guest',
+    train_name: '#3345 Frecciarossa',
+    from: 'Milan Centrale, Italy',
+    to: 'Rome Termini, Italy',
+    traveler_name: 'Noura Al Rashid',
+    price: 'SAR 275',
+    travel_date: '17-06-2025',
+    status: 'Booked',
+    corporate_name: 'BrightEdge Technologies LLC',
+  },
+  {
+    trip_id: '102267',
+    booking_type: 'Personal',
+    train_name: '#5566 Renfe',
+    from: 'Seville Santa Justa, Spain',
+    to: 'Valencia Joaquín Sorolla, Spain',
+    traveler_name: 'Khalid Al Nasser',
+    price: 'SAR 180',
+    travel_date: '19-06-2025',
+    status: 'Cancelled',
+    corporate_name: 'BrightEdge Technologies GmbH',
+  },
+  {
+    trip_id: '102378',
+    booking_type: 'Business',
+    train_name: '#8890 ÖBB',
+    from: 'Vienna Hbf, Austria',
+    to: 'Salzburg Hbf, Austria',
+    traveler_name: 'Rami Al Dossari',
+    price: 'SAR 295.25',
+    travel_date: '20-06-2025',
+    status: 'In Progress',
+    corporate_name: 'BrightEdge Technologies Inc',
+  },
+  {
+    trip_id: '102489',
+    booking_type: 'Personal',
+    train_name: '#4455 SBB',
+    from: 'Zurich HB, Switzerland',
+    to: 'Geneva Cornavin, Switzerland',
+    traveler_name: 'Laila Al Otaibi',
+    price: 'SAR 271',
+    travel_date: '21-06-2025',
+    status: 'Booked',
+    corporate_name: 'BrightEdge Technologies Ltd',
+  },
+];

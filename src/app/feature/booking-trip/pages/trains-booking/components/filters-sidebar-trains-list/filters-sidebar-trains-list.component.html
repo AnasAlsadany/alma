@@ -1,0 +1,292 @@
+<div class="filters-container">
+
+  <!-- Sort -->
+  <label class="text-uppercase small check-text">{{
+    'FLIGHT_BOOKING.FILTERS_SIDEBAR.SORT_BY' | translate }}</label>
+
+  <div class="section pb-1 mb-1">
+    <div class="search-field-wrapper">
+      <app-select-input [options]="sortOptions()" [(ngModel)]="sortBy"
+        (valueChange)="onSortChange($event)" [searchable]="false" [clearable]="false" placeholder="Select"
+        [customStyle]="true"></app-select-input>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="section section-toggle border-color-bottom mb-2" (click)="toggle('filters')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.FILTERS' |
+      translate }}</h6>
+    <button class="btn-reset" (click)="resetFilters(); $event.stopPropagation()">{{
+      'FLIGHT_BOOKING.FILTERS_SIDEBAR.RESET' | translate }}</button>
+  </div>
+
+  @if (expanded().filters) {
+  <div class="search-container">
+    <input [value]="searchQuery()" (input)="onSearchInput($any($event.target).value)" type="text"
+      placeholder="{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.SEARCH_BY_FLIGHT_NO' | translate }}"
+      class="search-input form-input" />
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+  </div>
+  }
+
+  <!-- Price -->
+  <div class="section section-toggle" (click)="toggle('price')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.PRICE' |
+      translate }}</h6>
+    <span [class.expanded]="expanded().price">
+      <i [class.fa-minus]="expanded().price" [class.fa-plus]="!expanded().price" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded().price) {
+  <div class="price-block">
+    <span class="price-chip">{{ priceRange().currency }} {{ effectivePrice() | number }}</span>
+
+    <div class="slider-wrapper" [class.rtl]="isRtl()">
+      <div class="slider-track"></div>
+      <div class="slider-progress"
+        [style.width.%]="priceRange().max > priceRange().min ? ((effectivePrice() - priceRange().min) / (priceRange().max - priceRange().min)) * 100 : 100">
+      </div>
+      <input type="range"
+        [min]="priceRange().min"
+        [max]="priceRange().max"
+        [value]="effectivePrice()"
+        (input)="onPriceChange($any($event.target).value)"
+        [attr.dir]="isRtl() ? 'rtl' : 'ltr'"
+        class="slider-input" />
+    </div>
+
+    <div class="d-flex justify-content-between small theme-text-main" [class.flex-row-reverse]="isRtl()">
+      <span>{{ priceRange().currency }} {{ priceRange().min | number }}</span>
+      <span>{{ priceRange().currency }} {{ priceRange().max | number }}</span>
+    </div>
+  </div>
+  }
+
+  <!-- Timings -->
+  <div class="section section-toggle border-color" (click)="toggle('timings')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.TIMINGS' |
+      translate }}</h6>
+    <span [class.expanded]="expanded().timings">
+      <i [class.fa-minus]="expanded().timings" [class.fa-plus]="!expanded().timings" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded().timings) {
+  <div class="mt-3">
+
+    <!-- Departure -->
+    <h6 class="subtitle">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.DEPARTURE' | translate }}</h6>
+    <div class="grid-2">
+
+      <button type="button" class="time-block" [class.active]="departureTimeRange() === 'early_morning'"
+        (click)="selectDepartureTime('early_morning')">
+        <div class="d-flex gap-2">
+          <div class="svg-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-brightness-alt-high" viewBox="0 0 16 16">
+              <path d="M8 3a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 3m8 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5m-13.5.5a.5.5 0 0 0 0-1h-2a.5.5 0 0 0 0 1zm11.157-6.157a.5.5 0 0 1 0 .707l-1.414 1.414a.5.5 0 1 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m-9.9 2.121a.5.5 0 0 0 .707-.707L3.05 5.343a.5.5 0 1 0-.707.707zM8 7a4 4 0 0 0-4 4 .5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5 4 4 0 0 0-4-4m0 1a3 3 0 0 1 2.959 2.5H5.04A3 3 0 0 1 8 8" />
+            </svg>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.EARLY_MORNING' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_EARLY' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="time-block" [class.active]="departureTimeRange() === 'morning'"
+        (click)="selectDepartureTime('morning')">
+        <div class="d-flex gap-2">
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-brightness-high" viewBox="0 0 16 16">
+              <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
+            </svg>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.MORNING' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_MORNING' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="time-block" [class.active]="departureTimeRange() === 'afternoon'"
+        (click)="selectDepartureTime('afternoon')">
+        <div class="d-flex gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud"
+            viewBox="0 0 16 16">
+            <path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383m.653.757c-.757.653-1.153 1.44-1.153 2.056v.448l-.445.049C2.064 6.805 1 7.952 1 9.318 1 10.785 2.23 12 3.781 12h8.906C13.98 12 15 10.988 15 9.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 4.825 10.328 3 8 3a4.53 4.53 0 0 0-2.941 1.1z" />
+          </svg>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.AFTERNOON' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_AFTERNOON' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="time-block" [class.active]="departureTimeRange() === 'evening'"
+        (click)="selectDepartureTime('evening')">
+        <div class="d-flex gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-moon"
+            viewBox="0 0 16 16">
+            <path d="M7 8a3.5 3.5 0 0 1 3.5 3.555.5.5 0 0 0 .625.492A1.503 1.503 0 0 1 13 13.5a1.5 1.5 0 0 1-1.5 1.5H3a2 2 0 1 1 .1-3.998.5.5 0 0 0 .509-.375A3.5 3.5 0 0 1 7 8m4.473 3a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z" />
+            <path d="M11.286 1.778a.5.5 0 0 0-.565-.755 4.595 4.595 0 0 0-3.18 5.003 5.5 5.5 0 0 1 1.055.209A3.6 3.6 0 0 1 9.83 2.617a4.593 4.593 0 0 0 4.31 5.744 3.58 3.58 0 0 1-2.241.634q.244.477.394 1a4.59 4.59 0 0 0 3.624-2.04.5.5 0 0 0-.565-.755 3.593 3.593 0 0 1-4.065-5.422z" />
+          </svg>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.EVENING' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_EVENING' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- Arrival -->
+    <h6 class="subtitle mt-3">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.ARRIVAL' | translate }}</h6>
+    <div class="grid-2 mb-2">
+
+      <button type="button" class="time-block" [class.active]="arrivalTimeRange() === 'early_morning'"
+        (click)="selectArrivalTime('early_morning')">
+        <div class="d-flex gap-2">
+          <div class="svg-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-brightness-alt-high" viewBox="0 0 16 16">
+              <path d="M8 3a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 3m8 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5m-13.5.5a.5.5 0 0 0 0-1h-2a.5.5 0 0 0 0 1zm11.157-6.157a.5.5 0 0 1 0 .707l-1.414 1.414a.5.5 0 1 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m-9.9 2.121a.5.5 0 0 0 .707-.707L3.05 5.343a.5.5 0 1 0-.707.707zM8 7a4 4 0 0 0-4 4 .5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5 4 4 0 0 0-4-4m0 1a3 3 0 0 1 2.959 2.5H5.04A3 3 0 0 1 8 8" />
+            </svg>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.EARLY_MORNING' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_EARLY' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="time-block" [class.active]="arrivalTimeRange() === 'morning'"
+        (click)="selectArrivalTime('morning')">
+        <div class="d-flex gap-2">
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-brightness-high" viewBox="0 0 16 16">
+              <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
+            </svg>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.MORNING' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_MORNING' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="time-block" [class.active]="arrivalTimeRange() === 'afternoon'"
+        (click)="selectArrivalTime('afternoon')">
+        <div class="d-flex gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud"
+            viewBox="0 0 16 16">
+            <path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383m.653.757c-.757.653-1.153 1.44-1.153 2.056v.448l-.445.049C2.064 6.805 1 7.952 1 9.318 1 10.785 2.23 12 3.781 12h8.906C13.98 12 15 10.988 15 9.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 4.825 10.328 3 8 3a4.53 4.53 0 0 0-2.941 1.1z" />
+          </svg>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.AFTERNOON' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_AFTERNOON' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="time-block" [class.active]="arrivalTimeRange() === 'evening'"
+        (click)="selectArrivalTime('evening')">
+        <div class="d-flex gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-moon"
+            viewBox="0 0 16 16">
+            <path d="M7 8a3.5 3.5 0 0 1 3.5 3.555.5.5 0 0 0 .625.492A1.503 1.503 0 0 1 13 13.5a1.5 1.5 0 0 1-1.5 1.5H3a2 2 0 1 1 .1-3.998.5.5 0 0 0 .509-.375A3.5 3.5 0 0 1 7 8m4.473 3a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z" />
+            <path d="M11.286 1.778a.5.5 0 0 0-.565-.755 4.595 4.595 0 0 0-3.18 5.003 5.5 5.5 0 0 1 1.055.209A3.6 3.6 0 0 1 9.83 2.617a4.593 4.593 0 0 0 4.31 5.744 3.58 3.58 0 0 1-2.241.634q.244.477.394 1a4.59 4.59 0 0 0 3.624-2.04.5.5 0 0 0-.565-.755 3.593 3.593 0 0 1-4.065-5.422z" />
+          </svg>
+          <div class="d-flex flex-column">
+            <span class="label">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.EVENING' | translate }}</span>
+            <span class="range">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.RANGE_EVENING' | translate }}</span>
+          </div>
+        </div>
+      </button>
+
+    </div>
+  </div>
+  }
+
+  <!-- Train Operators -->
+  <div class="section section-toggle border-color" (click)="toggle('operators')">
+    <h6 class="fw-medium mb-0">Train Operators</h6>
+    <span [class.expanded]="expanded().operators">
+      <i [class.fa-minus]="expanded().operators" [class.fa-plus]="!expanded().operators" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded().operators) {
+  <div class="list-block">
+    <div class="d-flex gap-2 small text-uppercase fw-semibold mb-3">
+      <button type="button" class="link-btn theme-text-main" (click)="$event.stopPropagation(); clearOperators()">{{
+        'FLIGHT_BOOKING.FILTERS_SIDEBAR.SELECT_NONE' | translate }}</button>
+      <span>|</span>
+      <button type="button" class="link-btn theme-text-primary"
+        (click)="$event.stopPropagation(); selectAllOperators()">{{
+        'FLIGHT_BOOKING.FILTERS_SIDEBAR.SELECT_ALL' | translate }}</button>
+    </div>
+
+    @for (item of visibleOperators(); track item.id) {
+    <div class="d-flex justify-content-between mb-2 check-text">
+      <div class="d-flex gap-2 align-items-center">
+        <input type="checkbox" [checked]="isOperatorChecked(item.id)"
+          (change)="onOperatorToggle(item.id, $any($event.target).checked)" />
+        <span class="theme-main-text">{{ item.name }}</span>
+      </div>
+      <span class="theme-text-secondary">{{ item.code }}</span>
+    </div>
+    }
+
+    @if (operatorsList().length > 3) {
+    <button type="button" class="view-more" (click)="$event.stopPropagation(); toggleViewMoreOperators()">
+      {{ viewAllOperators() ? ('FLIGHT_BOOKING.FILTERS_SIDEBAR.VIEW_LESS' |
+      translate) : ('FLIGHT_BOOKING.FILTERS_SIDEBAR.VIEW_MORE' | translate) }}
+    </button>
+    }
+  </div>
+  }
+
+  <!-- Stops -->
+  <div class="section section-toggle border-color" (click)="toggle('stops')">
+    <h6 class="fw-medium mb-0">{{ 'FLIGHT_BOOKING.FILTERS_SIDEBAR.STOPS' | translate }}</h6>
+    <span [class.expanded]="expanded().stops">
+      <i [class.fa-minus]="expanded().stops" [class.fa-plus]="!expanded().stops" class="fa theme-text-main"></i>
+    </span>
+  </div>
+
+  @if (expanded().stops) {
+  <div class="list-block">
+    @for (stop of stopOptions(); track stop.value) {
+    <label class="d-flex gap-2 align-items-center check-text mb-2">
+      <input type="checkbox" [checked]="selectedStop() === stop.value"
+        (change)="onStopSelect(stop.value)" />
+      <span class="theme-main-text">{{ stop.label }}</span>
+    </label>
+    }
+  </div>
+  }
+
+  <!-- Quick Toggles -->
+  <div class="section border-color">
+    <label class="d-flex gap-2 align-items-center check-text mb-2">
+      <input type="checkbox" [checked]="refundableOnly()"
+        (change)="onRefundableChange($any($event.target).checked)" />
+      <span class="theme-main-text">Refundable Only</span>
+    </label>
+    <label class="d-flex gap-2 align-items-center check-text mb-2">
+      <input type="checkbox" [checked]="inPolicyOnly()"
+        (change)="onPolicyChange($any($event.target).checked)" />
+      <span class="theme-main-text">In Policy Only</span>
+    </label>
+    <label class="d-flex gap-2 align-items-center check-text mb-2">
+      <input type="checkbox" [checked]="baggageIncluded()"
+        (change)="onBaggageChange($any($event.target).checked)" />
+      <span class="theme-main-text">Baggage Included</span>
+    </label>
+  </div>
+
+</div>

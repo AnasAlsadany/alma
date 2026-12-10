@@ -1,0 +1,31 @@
+<section class="invoice-profile-page">
+  <div class="header">
+    <app-page-head
+      [title]="'ADD_INVOICE_PROFILE' | translate"
+      [description]="'ADD_INVOICE_PROFILE_DESCRIPTION' | translate"
+    />
+    <div class="action">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (buttonClick)="onClose()"
+      />
+      <app-custom-btn
+        [text]="'SAVE' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="!(invoiceProfileForm()?.isFormValid ?? false) || formFacade.saving()"
+        (buttonClick)="onSubmit()"
+      />
+    </div>
+  </div>
+
+  <div class="form-container">
+    <app-invoice-profile-form
+      mode="add"
+      (cancel)="onClose()"
+      (save)="onSave($event)"
+    />
+  </div>
+</section>

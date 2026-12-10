@@ -1,0 +1,99 @@
+<section>
+  <!-- Navigation Links -->
+  <div class="menu-section">
+    <div class="menu-item" [class.is-locked]="delegated.pageLocked(null)" (click)="myProfile()" >
+      <span>{{ 'MENU.MY_PROFILE' | translate }}</span>
+    </div>
+    <div class="menu-item" [class.is-locked]="delegated.pageLocked('wallet.view')" (click)="myWallet()">
+      <span>{{ 'MENU.MY_WALLET' | translate }}</span>
+    </div>
+    <div class="menu-item" [class.is-locked]="delegated.pageLocked('bookings.manage')" (click)="myTrips()" >
+      <span>{{ 'MENU.MY_TRIPS' | translate }}</span>
+    </div>
+    <div class="menu-item" (click)="logout()">
+      <span>{{ 'MENU.LOGOUT' | translate }}</span>
+    </div>
+    <div class="menu-item switch-corporate" *ngIf="canSwitchAccount()" (click)="openSwitchModal(); $event.stopPropagation()">
+      <span>{{ (user.role === 'employee' ? 'MENU.SWITCH_TO_CORPORATE' : 'MENU.SWITCH_TO_ADMIN') | translate }}</span>
+    </div>
+  </div>
+
+  <!-- Separator -->
+  <div class="separator"></div>
+
+  <div class="menu-option">
+    <!-- Theme Colors -->
+      <div class="theme-colors" *ngIf="user.role !== 'employee'">
+        <div
+          class="color-swatch"
+          *ngFor="let color of themeColors"
+          [style.background-color]="color.color"
+          [class.selected]="selectedThemeColor() === color.id"
+          (click)="selectThemeColor(color.id)"
+          [title]="color.name"
+        ></div>
+      </div>
+
+    <!-- Light/Dark Mode Toggle -->
+     <app-theme-toggle></app-theme-toggle>
+  </div>
+</section>
+
+<!-- Switch to Corporate Modal -->
+<div class="modal-overlay" *ngIf="showSwitchModal()" (click)="closeSwitchModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">{{ (user.role === 'employee' ? 'MENU.SWITCH_TO_CORPORATE' : 'MENU.SWITCH_TO_ADMIN') | translate }}</h2>
+      <button class="close-btn" (click)="closeSwitchModal()">×</button>
+    </div>
+    
+    <div class="modal-body">
+      <form [formGroup]="switchForm" (ngSubmit)="onSwitchSubmit()">
+        <div class="form-group">
+          <label class="form-label">
+            {{
+              user?.role === 'corporate_admin'
+                ? ('EMAIL' | translate)
+                : ('COMMERCIAL_REGISTER_NUMBER' | translate)
+            }}
+          </label>
+          <app-input-text
+            formControlName="email"
+            [placeholder]="
+              user?.role === 'corporate_admin'
+                ? ('ENTER_EMAIL_ADDRESS' | translate)
+                : ('ENTER_COMMERCIAL_REGISTER_NUMBER' | translate)
+            "
+            [required]="true"
+            [showError]="!!(switchForm.get('email')?.invalid && switchForm.get('email')?.touched)"
+            [errorMessage]="
+              (user?.role === 'corporate_admin'
+                ? 'INVALID_EMAIL'
+                : 'FIELD_REQUIRED') | translate
+            "
+          ></app-input-text>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">{{ 'PASSWORD' | translate }}</label>
+          <app-input-text
+            formControlName="password"
+            [placeholder]="'ENTER_PASSWORD' | translate"
+            [type]="'password'"
+            [required]="true"
+            [showError]="!!(switchForm.get('password')?.invalid && switchForm.get('password')?.touched)"
+            [errorMessage]="'FIELD_REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" (click)="closeSwitchModal()">{{ 'CANCEL' | translate }}</button>
+          <button type="submit" class="btn-submit" [disabled]="switchForm.invalid || isSwitching()">
+            <span *ngIf="!isSwitching()">{{ 'LOGIN' | translate }}</span>
+            <span *ngIf="isSwitching()">{{ 'LOADING' | translate }}...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

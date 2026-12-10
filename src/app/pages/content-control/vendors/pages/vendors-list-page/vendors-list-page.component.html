@@ -1,0 +1,41 @@
+<div class="vendors-list-page">
+  @if (!loaded() && loading()) {
+    <p class="vendors-list-page__loading">{{ 'VENDORS.LOADING' | translate }}</p>
+  } @else if (isEmpty()) {
+    <app-content-empty-state (addVendor)="onAddVendor()" />
+  } @else {
+    <div class="vendors-list-page__card">
+      <app-vendor-filter
+        [searchTerm]="searchTerm()"
+        [statusFilter]="statusFilter()"
+        (searchChange)="onSearchChange($event)"
+        (statusChange)="onStatusChange($event)"
+      />
+      <div class="vendors-list-page__grid">
+        @for (item of vendorServices(); track trackByVendorServiceId($index, item)) {
+          <app-content-card
+            [item]="{ type: 'vendor-service', data: item }"
+            [actions]="vendorActions"
+            (viewDetails)="onViewDetails($any($event))"
+            (actionSelected)="onVendorAction($event, item)"
+          />
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Unassign Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="!!unassignTarget()"
+  [icon]="'fa-solid fa-triangle-exclamation'"
+  [title]="unassignTitle"
+  [description]="unassignDescription"
+  [confirmText]="'VENDORS.ACTION_UNASSIGN' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-danger'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="onUnassignConfirm()"
+  (cancelClick)="onUnassignCancel()"
+  (backdropClick)="onUnassignCancel()"
+/>

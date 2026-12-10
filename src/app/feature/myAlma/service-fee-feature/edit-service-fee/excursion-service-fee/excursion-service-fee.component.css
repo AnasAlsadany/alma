@@ -1,0 +1,314 @@
+.flight-service-fee-container {
+display: flex;
+flex-direction: column;
+gap: 24px;
+}
+
+.haeder-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.service-fee-form{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.form-section{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Radio Group Styles */
+.radio-group {
+  display: flex;
+  gap: 24px;
+
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.radio-option input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--secondary-border-color);
+  border-radius: 50%;
+  margin-right: 8px;
+  position: relative;
+  cursor: pointer;
+  background: var(--main-bg);
+}
+
+
+
+.radio-option input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+
+}
+
+.radio-label {
+  font-weight: 500;
+}
+
+/* Currency Toggle Styles */
+.form-field-currency {
+  position: relative;
+  overflow: hidden;
+}
+
+.form-field-currency ::ng-deep .input-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.form-field-currency ::ng-deep .input-wrapper input {
+  padding-inline-end: 80px !important;
+  overflow: hidden;
+}
+
+.currency-toggle {
+  position: absolute;
+  inset-inline-end: 1px;
+  bottom: 1px;
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  background: var(--main-bg);
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  border: none;
+  overflow: hidden;
+  z-index: 2;
+  height: 37px;
+  margin-top: 20px;
+}
+
+.currency-btn {
+  padding: 8px 16px;
+  border: none;
+  color: var(--main-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-inline-end: 1px solid var(--secondary-border-color);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FDCBC8;
+  color: black;
+}
+
+.currency-btn:last-child {
+  border-inline-end: none;
+}
+
+
+.currency-btn.active {
+  background: var(--user-theme-color);
+  color: white;
+  font-weight: 600;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .currency-toggle {
+    height: 44px;
+  }
+}
+
+/* Range Fee Section */
+.range-fee-section {
+
+}
+
+.range-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.range-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 16px;
+  align-items: end;
+  /* padding: 16px; */
+
+}
+
+.range-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+}
+
+.action-btn {
+  height: 100%;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  font-size: 12px;
+}
+
+.delete-btn{
+  background-color: #FDCBC8;
+  color: red;
+}
+
+hr{
+  border: 1px solid var(--secondary-border-color);
+}
+
+
+.exception-item{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.exception-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.exception-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.remove-exception-btn {
+  background: var(--user-theme-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+
+
+.add-exception-link {
+  text-align: left;
+}
+
+.add-exception-link a {
+  color: var(--user-theme-color, #007bff);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.add-exception-link a:hover {
+  text-decoration: underline;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .flight-service-fee-container {
+    padding: 16px;
+  }
+
+
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* .range-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  */
+
+  .range-actions {
+    justify-content: center;
+  }
+
+  /* .radio-group {
+    flex-direction: column;
+    gap: 12px;
+  } */
+
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-actions app-custom-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .flight-service-fee-container {
+    padding: 12px;
+  }
+
+
+
+  .section-title {
+    font-size: 16px;
+  }
+}

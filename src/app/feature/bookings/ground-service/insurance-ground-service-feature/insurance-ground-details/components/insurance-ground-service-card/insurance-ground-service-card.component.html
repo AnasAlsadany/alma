@@ -1,0 +1,54 @@
+<section class="mb-3">
+  <div class="card rounded-4 bg-theme-card border-0 mt-3">
+    <div class="insurance-card-container">
+      <h3 class="section-header">{{ title() | translate }}</h3>
+
+      <div class="d-flex">
+        @if (insuranceData().providerLogo) {
+          <img
+            [src]="insuranceData().providerLogo"
+            [alt]="insuranceData().providerName"
+            class="insurance-provider-logo"
+          />
+        }
+        <div class="px-2 flex-grow-1">
+          <!-- Top row: Provider name (left) | Policy statuses (right) -->
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <h4 class="m-0 head-theme">{{ insuranceData().providerName }}</h4>
+              <div class="d-flex align-items-center gap-1  flex-column">
+                @if (cancellationRequest()) {
+                <span class="policy-text">SAR {{ insuranceData().price }}</span>
+
+                }@else{
+                <span class="policy-text"> <span class="policy-bullet"></span> {{ insuranceData().refundPolicy }}</span>
+
+                <span class="policy-status green-color"> <i class="fa-solid fa-circle-check green-color"></i> {{ insuranceData().policyStatus }}</span>
+                }
+              </div>
+          </div>
+
+          <!-- Dates with calendar icons -->
+          <div [class]="{'mt-2': cancellationRequest()}" class="d-flex align-items-center gap-2 flex-wrap ">
+            <div class="d-flex align-items-center gap-1">
+              <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
+              <span class="theme-text-main small">{{ insuranceData().startDate }}</span>
+            </div>
+            <span class="text-theme small">{{ 'TO' | translate }}</span>
+            <div class="d-flex align-items-center gap-1">
+              <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
+              <span class="theme-text-main small">{{ insuranceData().endDate }}</span>
+            </div>
+          </div>
+
+          <!-- View Details link -->
+          @if (cancellationRequest()) {}@else{
+          @if (viewDetailsLink(); as link) {
+            <a [routerLink]="link" class="view-details-link">{{ 'VIEW_DETAILS' | translate }}</a>
+          } @else {
+            <a href="#" class="view-details-link">{{ 'VIEW_DETAILS' | translate }}</a>
+          }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

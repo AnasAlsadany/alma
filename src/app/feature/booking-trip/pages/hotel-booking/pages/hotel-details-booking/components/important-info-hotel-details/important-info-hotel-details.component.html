@@ -1,0 +1,27 @@
+<section 
+  class="mb-5 mt-4"
+  role="region"
+  [attr.aria-label]="ariaLabels.IMPORTANT_INFO">
+  <h3 class="section-header mb-3">{{ translationKeys.IMPORTANT_INFORMATION | translate }}</h3>
+  
+  <div class="important-info-container">
+    <h6 class="head">{{ translationKeys.CHECK_IN_OUT | translate }}</h6>
+    
+    <ul class="list-unstyled ms-1" role="list">
+      @for (item of infoItems(); track trackByItem($index, item)) {
+        <li class="d-flex align-items-start gap-2 mb-2 theme-text-main" role="listitem">
+          <span class="bullet" aria-hidden="true">•</span>
+          <span>{{ item }}</span>
+        </li>
+      }
+    </ul>
+    
+    <a 
+      href="javascript:void(0)" 
+      class="text-theme"
+      role="button"
+      [attr.aria-label]="translationKeys.VIEW_MORE | translate">
+      {{ translationKeys.VIEW_MORE | translate }}
+    </a>
+  </div>
+</section>

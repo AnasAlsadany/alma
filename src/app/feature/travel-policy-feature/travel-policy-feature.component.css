@@ -1,0 +1,131 @@
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.travel-policy-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.travel-policy-item {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.travel-policy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.travel-policy-item-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+.config-button {
+  background-color: transparent;
+  cursor: pointer;
+  width: fit-content;
+  padding: 13px 14px;
+  border: 1px solid var(--main-text);
+  border-radius: 4px;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 500;
+
+}
+
+.travel-policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  background-color: var(--card-bg);
+}
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+.action {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.action ::ng-deep .custom-btn {
+  background-color: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  color: var(--svg-color) !important;
+}
+.action ::ng-deep .custom-btn:hover {
+  background-color: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  color: var(--svg-color) !important;
+}
+.content-body{
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+.customize-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.config-content li{
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+.hint {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 768px) {
+  .travel-policy-content {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .travel-policy-content {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 320px) {
+  .travel-policy-content {
+    grid-template-columns: 1fr;
+  }
+}

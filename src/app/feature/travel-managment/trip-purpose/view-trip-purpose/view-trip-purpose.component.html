@@ -1,0 +1,72 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="header-content">
+      <h1>{{ 'VIEW_TRIP_PURPOSE' | translate }}</h1>
+      <p>{{ 'VIEW_TRIP_PURPOSE_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="view-content">
+      <div class="field-group">
+        <label class="field-label">{{ 'TRIP_FOR' | translate }}</label>
+        <div class="field-value">{{ getTripForLabel(tripPurposeData?.trip_for) }}</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'TRIP_CODE' | translate }}</label>
+        <div class="field-value">{{ tripPurposeData?.trip_code || 'N/A' }}</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'TRIP_PURPOSE_TYPE' | translate }}</label>
+        <div class="field-value">{{ getTripPurposeTypeLabel(tripPurposeData?.trip_purpose_type) }}</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'TRIP_PURPOSE_DESCRIPTION' | translate }}</label>
+        <div class="field-value description-text">{{ tripPurposeData?.trip_purpose_description || 'N/A' }}</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'MANDATORY_FOR_ALL_TRIPS' | translate }}</label>
+        <div class="field-value">
+          <span class="status-badge" [class.active]="tripPurposeData?.mandatory_for_all_trips">
+            {{ tripPurposeData?.mandatory_for_all_trips ? ('YES' | translate) : ('NO' | translate) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">{{ 'STATUS' | translate }}</label>
+        <div class="field-value">
+          <span class="status-badge" [class.active]="tripPurposeData?.is_active">
+            {{ tripPurposeData?.is_active ? ('ACTIVE' | translate) : ('INACTIVE' | translate) }}
+          </span>
+        </div>
+      </div>
+
+      @if (tripPurposeData?.created_at) {
+        <div class="field-group">
+          <label class="field-label">{{ 'CREATED_AT' | translate }}</label>
+          <div class="field-value">{{ tripPurposeData.created_at | date:'medium' }}</div>
+        </div>
+      }
+    </div>
+
+    <div class="btn-action">
+      <app-custom-btn
+        [text]="'CLOSE' | translate"
+        [variant]="'secondary'"
+        (click)="onClose()">
+      </app-custom-btn>
+      <app-custom-btn
+        [text]="'EDIT' | translate"
+        [variant]="'primary'"
+        (click)="onEdit()">
+      </app-custom-btn>
+    </div>
+
+    <span class="close-icon" (click)="onClose()">
+      <i class="fas fa-close"></i>
+    </span>
+  </div>
+</div>

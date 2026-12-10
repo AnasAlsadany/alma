@@ -1,0 +1,180 @@
+.create-module {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.create-module .modal-content {
+  background: var(--main-bg);
+  border-radius: 12px;
+  padding: 24px;
+  width: 520px;
+  max-width: 90%;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.create-module .modal-content {
+  display: flex;
+  padding: 20px;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal-content .header-content h1,
+.content h2 {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-content .header-content p,
+.content p {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.modal-content .inputs {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-content .inputs div {
+  width: 100%;
+}
+
+::ng-deep select {
+  padding: 10px 14px !important;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.check-choise {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+input[type="radio"] {
+  width: 20px;
+  cursor: pointer;
+}
+
+.check-choise div {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.check-choise div label {
+  cursor: pointer;
+}
+
+input[type="radio"]:checked {
+  accent-color: var(--user-theme-color);
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.check-choise label {
+  color: var(--main-text);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.trip-purpose-text label {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.select-section-create div {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.select-section-create input {
+  display: none;
+}
+
+.select-section-create span {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #888;
+  border-radius: 5px;
+  vertical-align: middle;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  color: transparent;
+}
+
+.select-section-create input:checked+span {
+  background-color: red;
+  border-color: red;
+  color: white;
+}
+
+.select-section-create label {
+  color: var(--main-text);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.btn-action {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.btn-action app-custom-btn {
+  width: 100%;
+}
+
+::ng-deep app-custom-btn button {
+  width: 100%;
+}
+
+.close-icon {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  cursor: pointer;
+}

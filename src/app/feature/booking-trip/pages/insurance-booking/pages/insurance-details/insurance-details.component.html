@@ -1,0 +1,145 @@
+<div class="insurance-details-booking-container">
+  <div class="mb-4">
+    <button class="back-btn mb-3" (click)="goBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+    <h1 class="insurance-details-page-title">{{ 'INSURANCE_DETAILS.PAGE_TITLE' | translate }}</h1>
+  </div>
+
+  @if (detailsLoading()) {
+    <div class="py-5 text-center text-muted">{{ 'LOADING' | translate }}</div>
+  } @else if (detailsError()) {
+    <div class="py-5 text-center text-danger">{{ detailsError() }}</div>
+  } @else {
+    <div class="row">
+      <div class="col-lg-9">
+        @if (planSummary(); as p) {
+          <section class="mb-4">
+            <div class="card insurance-summary-card">
+              <div class="card-body insurance-summary-body">
+                <h3 class="insurance-summary-title">{{ 'INSURANCE_DETAILS.INSURANCE_SUMMARY' | translate }}</h3>
+
+                <div class="insurance-summary-content">
+                  <div class="insurance-summary-left">
+                    <div class="insurer-logo-name">
+                      <div class="insurance-plan-icon small">
+                        <img
+                          [src]="p.logo || 'assets/FakeImage/insturance.svg'"
+                          [alt]="p.insurerName || 'Insurance'"
+                          class="insurance-plan-icon-img" />
+                      </div>
+                      <span class="insurer-name">{{ p.insurerName || p.planName }}</span>
+                    </div>
+                    <div class="date-range-row">
+                      <span class="date-with-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                        {{ p.startDate }}
+                      </span>
+                      <span class="date-to-label">{{ 'INSURANCE_DETAILS.TO' | translate }}</span>
+                      <span class="date-with-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                        {{ p.endDate }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="insurance-summary-right">
+                    <div class="insurance-summary-policies">
+                      <div class="status-badge non-refundable">
+                        <span
+                          class="policy-bullet"
+                          [class.policy-bullet-refundable]="p.isRefundable === true"
+                          [class.policy-bullet-non-refundable]="p.isRefundable !== true">
+                        </span>
+                        <span class="policy-text">
+                          {{ p.refundableLabel || (p.isRefundable ? ('REFUNDABLE' | translate) : ('INSURANCE_DETAILS.NON_REFUNDABLE' | translate)) }}
+                        </span>
+                      </div>
+                      @if (p.isInPolicy) {
+                        <div class="status-badge in-policy">
+                          <i class="fa-solid fa-circle-check"></i>
+                          <span>{{ p.policyLabel || ('INSURANCE_DETAILS.IN_POLICY' | translate) }}</span>
+                        </div>
+                      }
+                    </div>
+
+                    <span class="policy-divider" aria-hidden="true"></span>
+                    <button type="button" class="summary-edit-btn" (click)="goBack()" [attr.aria-label]="'EDIT' | translate">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z" fill="#EF4137"></path>
+                        <path d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z" fill="#EF4137"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        }
+
+        <section class="mb-5">
+          <h3 class="section-header mb-3">{{ 'HOTEL_BOOKING.TRAVELER_DETAILS' | translate }}</h3>
+          <app-travelar-details
+            [travelersDetails]="travelersDetails()"
+            [availableTravelers]="availableTravelers()"
+            [loading]="travelersDetailsLoading()"
+            [error]="travelersDetailsError()"
+            [readOnly]="false"
+            [apiMode]="true"
+            (travelerDelete)="onTravelerDelete($event)"
+            (travelersDetailsChange)="onTravelersDetailsChange($event)">
+          </app-travelar-details>
+        </section>
+
+        <section class="mb-4 plan-benefits-section">
+          <h3 class="section-header mb-3">{{ 'INSURANCE_DETAILS.PLAN_BENEFITS' | translate }}</h3>
+          <div class="card plan-benefits-card">
+            <div class="plan-benefits-list">
+              @for (benefit of planBenefits(); track $index) {
+                <div class="benefit-item" [class.expanded]="isBenefitExpanded($index)">
+                  <button type="button" class="benefit-item-header" (click)="toggleBenefit($index)">
+                    <span class="benefit-title">{{ benefit.title }}</span>
+                    <span class="benefit-amount">
+                      @if (benefit.coverageLabel) {
+                        {{ benefit.coverageLabel }}
+                      } @else if (benefit.isIncluded) {
+                        {{ 'INSURANCE_DETAILS.INCLUDED' | translate }}
+                      } @else if (benefit.amount) {
+                        {{ 'INSURANCE_DETAILS.UP_TO' | translate }} {{ benefit.amount }}
+                      }
+                    </span>
+                    <i class="fa-solid fa-chevron-down benefit-chevron" [class.rotated]="isBenefitExpanded($index)" aria-hidden="true"></i>
+                  </button>
+                  @if (isBenefitExpanded($index) && benefit.description) {
+                    <div class="benefit-item-body">
+                      <p class="benefit-desc mb-0">{{ benefit.description }}</p>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-3">
+        <div style="top: 30px">
+          <app-fare-summary
+            [titleKey]="'INSURANCE'"
+            [baseFare]="fareSummary().baseFare"
+            [baseFareTranslateParams]="fareSummary().baseFareTranslateParams"
+            [otherServices]="fareSummary().otherServices"
+            [discounts]="fareSummary().discounts"
+            [totalCost]="fareSummary().totalCost"
+            [currency]="fareSummary().currency"
+            [bookingType]="'insurance'"
+            [currentStep]="1"
+            [isLoading]="fareLoading()"
+            (action)="onFareAction($event)"
+          />
+        </div>
+      </div>
+    </div>
+  }
+</div>

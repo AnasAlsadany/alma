@@ -1,0 +1,1 @@
+function r(o,e,i){return o??e?.is_in_policy??e?.policy?.in_policy??i?.is_in_policy??i?.policy?.in_policy??null}function l(...o){for(let e of o)if(e&&(e.policy?.requires_approval===!0||e.requires_approval===!0||e.policy?.travelers?.some(i=>i.requires_approval)))return!0;return!1}export{r as a,l as b};

@@ -1,0 +1,185 @@
+<div class="corporate-list">
+  <!-- Custom Filters -->
+  <div class="filters">
+    <!-- Show Items Dropdown -->
+    <div class="filter-group">
+      <app-select-input
+        [label]="'TABLE.SHOW' | translate"
+        [options]="pageSizeSelectOptions()"
+        [placeholder]="'SELECT' | translate"
+        [customStyle]="true"
+        [clearable]="false"
+        [ngModel]="itemsPerPage()"
+        (ngModelChange)="selectPageSize($event)"
+      ></app-select-input>
+    </div>
+
+    <!-- Bulk Actions Dropdown -->
+    <div class="filter-group">
+      <app-select-input
+        [label]="'BULK_ACTIONS' | translate"
+        [options]="bulkActionSelectOptions()"
+        [placeholder]="'SELECT' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        (valueChange)="onBulkActionSelect($event)"
+      ></app-select-input>
+    </div>
+
+    <!-- Status Filter -->
+    <div class="filter-group">
+      <app-select-input
+        [label]="'STATUS' | translate"
+        [options]="statusSelectOptions()"
+        [placeholder]="'SELECT' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [ngModel]="selectedStatus()"
+        (ngModelChange)="selectStatus($event)"
+      ></app-select-input>
+    </div>
+
+    <!-- City Filter -->
+    <div class="filter-group">
+      <app-select-input
+        [label]="'CITY' | translate"
+        [options]="citySelectOptions()"
+        [placeholder]="'SELECT' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [ngModel]="selectedCity()"
+        (ngModelChange)="selectCity($event)"
+      ></app-select-input>
+    </div>
+
+    <!-- Search Input -->
+    <div class="filter-group search-group">
+      <app-input-text
+        type="text"
+        [placeholder]="'CORPORATE_SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange($event)"
+      ></app-input-text>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading()">
+    <p>{{ "LOADING" | translate }}</p>
+  </div>
+
+  <!-- Custom Table -->
+  <app-custom-table
+    *ngIf="!loading() && !error()"
+    [data]="corporates()"
+    [columns]="columns"
+    [actions]="actions"
+    [config]="config"
+    (rowClick)="onRowClick($event)"
+    (rowSelect)="onRowSelect($event)"
+    (pageChange)="onPageChangeFromTable($event)"
+    (sortChange)="onSortChange($event)"
+    (filterChange)="onFilterChange($event)"
+    (bulkAction)="onBulkAction($event)"
+    [emptyMessage]="'NO_CLIENTS_FOUND' | translate"
+  >
+  </app-custom-table>
+
+  <!-- Pagination Component -->
+  <app-pagination
+    *ngIf="!loading() && !error() && corporates().length > 0 && lastPage() > 1"
+    [paginationData]="paginationData()"
+    [showInfo]="true"
+    [showControls]="true"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
+
+
+
+
+</div>
+
+<!-- Delete Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="showDeleteConfirmationCorporate()"
+  [icon]="'fas fa-exclamation-triangle'"
+  [title]="'DELETE_CONFIRMATION_TITLE_CORPORATE' | translate"
+  [description]="'DELETE_CONFIRMATION_CORPORATE' | translate"
+  [confirmText]="'DELETE' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-danger'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="confirmDelete()"
+  (cancelClick)="closeDeleteConfirmationCorporate()"
+  (backdropClick)="closeDeleteConfirmationCorporate()"
+>
+</app-confirm-card>
+
+<!-- Bulk Delete Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="showBulkDeleteConfirmation()"
+  [icon]="'fas fa-exclamation-triangle'"
+  [title]="'BULK_DELETE_CONFIRMATION_TITLE' | translate"
+  [description]="'BULK_DELETE_CONFIRMATION' | translate"
+  [confirmText]="'DELETE' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-danger'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="confirmBulkAction()"
+  (cancelClick)="cancelBulkAction()"
+  (backdropClick)="cancelBulkAction()"
+>
+</app-confirm-card>
+
+<!-- Bulk Activate Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="showBulkActivateConfirmation()"
+  [icon]="'fas fa-check-circle'"
+  [title]="'BULK_ACTIVATE_CONFIRMATION_TITLE' | translate"
+  [description]="'BULK_ACTIVATE_CONFIRMATION' | translate"
+  [confirmText]="'ACTIVATE' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-success'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="confirmBulkAction()"
+  (cancelClick)="cancelBulkAction()"
+  (backdropClick)="cancelBulkAction()"
+>
+</app-confirm-card>
+
+<!-- Bulk Deactivate Confirmation Dialog -->
+<app-confirm-card
+  [showBackdrop]="showBulkDeactivateConfirmation()"
+  [icon]="'fas fa-times-circle'"
+  [title]="'BULK_DEACTIVATE_CONFIRMATION_TITLE' | translate"
+  [description]="'BULK_DEACTIVATE_CONFIRMATION' | translate"
+  [confirmText]="'DEACTIVATE' | translate"
+  [cancelText]="'CANCEL' | translate"
+  [confirmClass]="'btn-warning'"
+  [cancelClass]="'btn-secondary'"
+  (confirmClick)="confirmBulkAction()"
+  (cancelClick)="cancelBulkAction()"
+  (backdropClick)="cancelBulkAction()"
+>
+</app-confirm-card>
+
+<div
+  class="corporate-list"
+  *ngIf="
+    !loading() &&
+    !error() &&
+    corporates().length === 0 &&
+    (searchTerm() == '' && selectedStatus() == '' && selectedCity() == '')
+  "
+>
+  <app-no-data
+    [title]="'NO_CLIENTS_YET' | translate"
+    [desc]="'ADD_FIRST_CLIENT_MSG' | translate"
+    [isBtn]="true"
+    [btnText]="'ADD_CLIENT' | translate"
+    btnPadding="13px 16px"
+    icon=""
+    [svgComponent]="ClientNotfoundComponent"
+  >
+  </app-no-data>
+</div>

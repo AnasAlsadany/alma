@@ -1,0 +1,42 @@
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass">
+    <h3>{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="travelers-list">
+    <!-- Primary Traveler -->
+    <div class="traveler-item" *ngIf="primaryTraveler">
+      <div class="traveler-avatar" *ngIf="primaryTraveler.profileIcon; else defaultAvatar">
+        <img [src]="primaryTraveler.profileIcon" [alt]="primaryTraveler.name" />
+      </div>
+      <ng-template #defaultAvatar>
+        <div class="traveler-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+      </ng-template>
+      <div class="traveler-info">
+        <div class="traveler-name">
+          {{ primaryTraveler.name }}
+          <span class="primary-badge" *ngIf="primaryTraveler.isPrimary || primaryTraveler.role">
+            {{ primaryTraveler.role || ("PRIMARY_TRAVELER" | translate) }}
+          </span>
+        </div>
+        <!-- <div class="traveler-role" *ngIf="primaryTraveler.employee_id">
+          {{ "EMPLOYEE_CODE" | translate }}: {{ primaryTraveler.employee_id }}
+        </div>
+        <div class="traveler-role" *ngIf="primaryTraveler.cost_center">
+          {{ "COST_CENTER" | translate }}: {{ primaryTraveler.cost_center }}
+        </div> -->
+      </div>
+
+    </div>
+
+    <!-- Other Travelers Grid -->
+    <div class="other-travelers-grid" *ngIf="otherTravelers && otherTravelers.length > 0">
+      <div class="traveler-grid-item" *ngFor="let traveler of otherTravelers; let i = index">
+        <div class="traveler-label">Traveler-{{ i + 2 }}</div>
+        <div class="traveler-name-grid">{{ traveler.name }}</div>
+      </div>
+    </div>
+  </div>
+</div>

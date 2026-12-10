@@ -1,0 +1,98 @@
+<div class="picker-container">
+  <!-- Trigger Field -->
+  <div class="picker-trigger" (click)="toggleDropdown()">
+    <div class="trigger-label">{{ label }}</div>
+    <div class="trigger-value">{{ displayValue || placeholder }}</div>
+    <i class="trigger-icon fa-solid fa-angle-down" [class.rotate]="isOpen"></i>
+  </div>
+
+  <!-- Dropdown Panel -->
+  <div class="picker-dropdown" *ngIf="isOpen" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="dropdown-header">
+      <h3>Room & Guest</h3>
+      <button type="button" class="close-btn" (click)="toggleDropdown()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Travelers Section -->
+    <div class="section-title">SELECT TRAVELER</div>
+
+    <!-- Adults -->
+    <div class="counter-row">
+      <div class="counter-label">
+        <span class="label-main">Adults (12y +)</span>
+        <span class="label-sub">on the day of travel</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-circle minus" (click)="decrement('adults')" [disabled]="adults <= 1">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span class="counter-value">{{ adults }}</span>
+        <button type="button" class="btn-circle plus" (click)="increment('adults')" [disabled]="adults >= 20">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Children -->
+    <div class="counter-row">
+      <div class="counter-label">
+        <span class="label-main">Children (2y - 12y)</span>
+        <span class="label-sub">on the day of travel</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-circle minus" (click)="decrement('children')" [disabled]="children <= 0">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span class="counter-value">{{ children }}</span>
+        <button type="button" class="btn-circle plus" (click)="increment('children')" [disabled]="children >= 10">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Infants -->
+    <div class="counter-row">
+      <div class="counter-label">
+        <span class="label-main">Infants (below 2y)</span>
+        <span class="label-sub">on the day of travel</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-circle minus" (click)="decrement('infants')" [disabled]="infants <= 0">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span class="counter-value">{{ infants }}</span>
+        <button type="button" class="btn-circle plus" (click)="increment('infants')" [disabled]="infants >= 5">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Room Section -->
+    <div class="section-title mt-4">Room</div>
+
+    <!-- Add Room -->
+    <div class="counter-row">
+      <div class="counter-label">
+        <span class="label-main">Add Room</span>
+        <span class="label-sub">on the day of travel</span>
+      </div>
+      <div class="counter-controls">
+        <button type="button" class="btn-circle minus" (click)="decrement('rooms')" [disabled]="rooms <= 1">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span class="counter-value">{{ rooms }}</span>
+        <button type="button" class="btn-circle plus" (click)="increment('rooms')" [disabled]="rooms >= 10">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="dropdown-footer">
+      <button type="button" class="apply-btn" (click)="apply()">APPLY</button>
+    </div>
+  </div>
+</div>

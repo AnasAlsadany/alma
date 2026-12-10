@@ -1,0 +1,68 @@
+.stateroom-card {
+  background-color: var(--main-bg); /* White in light mode */
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.img-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 180px;
+}
+
+.room-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--main-text);
+  margin-bottom: 8px;
+}
+
+.starts-from-text {
+  font-size: 14px;
+  color: var(--forth-text);
+}
+
+.price-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.tax-text {
+  font-size: 12px;
+  color: var(--forth-text);
+}
+
+.features-list {
+  list-style-type: disc;
+  padding-left: 1.2rem;
+  margin-bottom: 0;
+}
+
+.features-list li {
+  font-size: 14px;
+  color: var(--main-text);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.text-success {
+  color: var(--third-bg) !important;
+}
+
+/* Dark Mode Styles */
+:host-context(.dark) .stateroom-card,
+:host-context(.dark-theme) .stateroom-card,
+:host-context([data-theme="dark"]) .stateroom-card,
+:host-context(.dark-mode) .stateroom-card {
+  background-color: transparent;
+  border: 1px solid var(--border-color) !important;
+}

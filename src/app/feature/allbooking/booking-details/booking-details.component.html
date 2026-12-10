@@ -1,0 +1,146 @@
+@if (loading()) {
+  <div class="booking-details-loading">
+    <p>{{ 'LOADING' | translate }}</p>
+  </div>
+} @else if (error()) {
+  <div class="booking-details-error">
+    <p>{{ error() }}</p>
+  </div>
+} @else {
+  <div class="booking-details">
+    <div class="row g-4">
+      <div class="col-12 col-lg-9">
+        <section class="my-3">
+          <app-booking-page-head
+            [title]="'BOOKING_DETAILS' | translate"
+            [bookingDetails]="bookingDetailsHead()"
+            [tripName]="tripName()"
+            [status]="status()"
+            [statusBadgeClass]="statusBadgeClass()"
+            [translateStatus]="false"
+            [action]="action()"
+            (actionClick)="onActionClick()"
+          />
+        </section>
+
+        @if (isBooked()) {
+          <div class="completion-status" role="status">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="10" fill="#00B652" />
+              <path
+                d="M14.9022 6.38965C14.5839 6.05751 14.0672 6.05772 13.7485 6.38965L8.55613 11.8018L6.24835 9.39647C5.92968 9.06432 5.41313 9.06432 5.09447 9.39647C4.7758 9.72861 4.7758 10.267 5.09447 10.5991L7.97907 13.6058C8.1383 13.7717 8.3471 13.8549 8.55591 13.8549C8.76473 13.8549 8.97372 13.7719 9.13295 13.6058L14.9022 7.59232C15.2208 7.2604 15.2208 6.72178 14.9022 6.38965Z"
+                fill="white"
+              />
+            </svg>
+            <span class="status-label">{{ 'COMPLETION_DONE' | translate }}</span>
+          </div>
+        }
+
+        @if (cancelledRefundInfo(); as refund) {
+          <div
+            class="refund-amount-card"
+            role="region"
+            [attr.aria-label]="'REFUNDABLE_AMOUNT' | translate"
+          >
+            <div class="refund-amount-card-left">
+              <div class="refund-amount-card-title">{{ 'REFUNDABLE_AMOUNT' | translate }}</div>
+              <div class="refund-amount-card-subtitle">
+                {{ 'CANCELLED_ON' | translate }} {{ refund.cancelledOn }}
+              </div>
+            </div>
+            <div class="refund-amount-card-amount">{{ refund.refundAmount }}</div>
+          </div>
+        }
+
+        <app-booking-details-summary-section
+          [isFlightService]="isFlightService()"
+          [isHotelService]="isHotelService()"
+          [isCabService]="isCabService()"
+          [isTrainService]="isTrainService()"
+          [isCruiseService]="isCruiseService()"
+          [isHolidayService]="isHolidayService()"
+          [isVisaService]="isVisaService()"
+          [isInsuranceService]="isInsuranceService()"
+          [isExcursionService]="isExcursionService()"
+          [flightSegments]="flightSegments()"
+          [hotelSummary]="hotelSummary()"
+          [cabSummary]="cabSummary()"
+          [trainSummary]="trainSummary()"
+          [cruiseSummary]="cruiseSummary()"
+          [holidaySummary]="holidaySummary()"
+          [visaSummary]="visaSummary()"
+          [insuranceSummary]="insuranceSummary()"
+          [excursionSummary]="excursionSummary()"
+          [fallbackBooking]="bookingData()"
+          [fallbackServiceType]="fallbackServiceType()"
+          [cabServiceSubtype]="cabServiceSubtype()"
+        />
+
+        <app-booking-details-info-section
+          [isFlightDraft]="isFlightDraft()"
+          [draftTravelerName]="draftTravelerName()"
+          [seatsAndMealLine]="seatsAndMealLine()"
+          [primaryTraveller]="primaryTraveller()"
+          [additionalTravellerItems]="additionalTravellerItems()"
+          [bookingDetailItems]="bookingDetailItems()"
+          [companyBillingItems]="companyBillingItems()"
+          [additionalInfoItems]="additionalInfoItems()"
+        />
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <div class="fare-summary-sticky">
+          @if (fareCardViewModel(); as fareCard) {
+            <app-fars-card-details
+              [titleKey]="fareCard.titleKey"
+              [groundService]="fareCard.groundService"
+              [bookings]="fareCard.bookings"
+              [baseFare]="fareCard.baseFare"
+              [otherServices]="fareCard.otherServices"
+              [totalTaxes]="fareCard.totalTaxes"
+              [platformFees]="fareCard.platformFees"
+              [discounts]="fareCard.discounts"
+              [totalCost]="fareCard.totalCost"
+              [currency]="fareCard.currency"
+              [showBookingButton]="false"
+              [showActionButtons]="showFareActionButtons()"
+              [showSecondaryButton]="false"
+              [primaryButtonKey]="primaryFareButtonKey()"
+              (acceptClick)="onPrimaryFareAction()"
+              (rejectClick)="onDownloadInvoice()"
+            />
+          }
+
+          @if (showCancelRequest()) {
+            <div class="cancel-request-link">
+              <button
+                type="button"
+                class="cancel-request-btn"
+                [disabled]="cancelSubmitting()"
+                (click)="onCancelRequest()"
+              >
+                {{ 'MY_TRIPS.BOOKING.CANCEL_REQUEST' | translate }}
+              </button>
+              @if (cancelError(); as errorKey) {
+                <p class="cancel-request-error">{{ errorKey | translate }}</p>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <app-cancellation-request-ground-popup
+      [(open)]="showCancelConfirmPopup"
+      (confirmCancel)="onCancelPopupConfirm()"
+      (dismiss)="onCancelPopupDismiss()"
+    />
+  </div>
+}

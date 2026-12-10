@@ -1,0 +1,118 @@
+.train-departure-wrap {
+  --td-divider: var(--main-border);
+}
+
+.train-departure-card {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border) !important;
+  border-radius: 14px !important;
+}
+
+.operator-logo {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.train-departure-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-bottom: 6px;
+}
+
+.train-departure-route {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.train-departure-arrow {
+  color: var(--user-theme-color);
+  font-size: 16px;
+}
+
+.train-departure-meta {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--card-text, var(--therdy-text));
+}
+
+.train-departure-divider {
+  border-color: var(--td-divider);
+  opacity: 1;
+}
+
+.train-departure-col-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.train-departure-detail {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.train-departure-icon {
+  color: var(--svg-color, var(--therdy-text));
+}
+
+.departure-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.departure-pill-muted {
+  color: var(--main-text);
+}
+
+.departure-pill-dot {
+  color: var(--svg-color, var(--therdy-text));
+}
+
+.departure-pill-success {
+  color: #28a745;
+}
+
+.departure-pill-warn {
+  color: #dc3545;
+}
+
+.train-departure-chevron {
+  color: var(--svg-color, var(--therdy-text));
+  text-decoration: none;
+  line-height: 1;
+}
+
+.train-departure-chevron:focus-visible {
+  outline: 2px solid var(--user-theme-color);
+  outline-offset: 2px;
+}
+
+.border-end-custom {
+  border-right: 1px solid var(--td-divider);
+}
+
+@media (max-width: 768px) {
+  .border-end-custom {
+    border-right: none;
+    border-bottom: 1px solid var(--td-divider);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.fa-fw {
+  width: 1.25em;
+  text-align: center;
+}

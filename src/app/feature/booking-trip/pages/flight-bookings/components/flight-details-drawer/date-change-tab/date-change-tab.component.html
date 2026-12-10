@@ -1,0 +1,71 @@
+<div class="modification-card p-4">
+  <h5 class="card-title mb-4">Date Change Details</h5>
+
+  <div class="d-flex align-items-center gap-3 mb-3">
+    <img
+      [src]="airlineLogo()"
+      (error)="onAirlineLogoError()"
+      [alt]="airlineName() || 'airline'"
+      class="airline-logo"
+      width="46"
+      height="46" />
+    <div>
+      <div class="fare-title">{{ airlineName() || '-' }}</div>
+      <div class="route-line">{{ routeText() || '-' }}</div>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  @if (dateChange() || flightChange()) {
+  <h6 class="section-title mb-2">Fee for changes within the same class</h6>
+
+  <div class="table-wrap mb-4">
+    <table class="table mb-0 modification-table">
+      <thead>
+        <tr>
+          <th>Request Time</th>
+          <th>Adult Tickets</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (dateChange()) {
+        <tr>
+          <td>
+            <div>Current Time Period</div>
+            <div class="sub-row">Before departure</div>
+          </td>
+          <td class="fee-text">
+            {{ dateChange()!.note || ('Allowed: ' + (dateChange()!.allowed ? 'Yes' : 'No') + ', Fee: ' + dateChange()!.fee) }}
+          </td>
+        </tr>
+        }
+        @if (flightChange()) {
+        <tr>
+          <td>After departure</td>
+          <td class="fee-text">
+            {{ flightChange()!.note || ('Allowed: ' + (flightChange()!.allowed ? 'Yes' : 'No') + ', Fee: ' + flightChange()!.fee) }}
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @else {
+  <p class="mb-0 theme-text-main">No date change policy on this trip.</p>
+  }
+
+
+  <div class="info-notice">
+    <h6 class="info-notice-title">{{ 'FLIGHT_BOOKING.DATE_CHANGE_INFO.KEY_TITLE' | translate }}</h6>
+    <ul class="info-notice-list">
+      <li>{{ 'FLIGHT_BOOKING.DATE_CHANGE_INFO.BULLET_1' | translate }}</li>
+      <li>
+        {{ 'FLIGHT_BOOKING.DATE_CHANGE_INFO.BULLET_2_BEFORE' | translate }}<span
+          class="info-brand-name">almatravel.co</span>{{ 'FLIGHT_BOOKING.DATE_CHANGE_INFO.BULLET_2_AFTER' | translate }}
+      </li>
+    </ul>
+    <h6 class="info-notice-title info-notice-title--spaced">{{ 'FLIGHT_BOOKING.DATE_CHANGE_INFO.WHY_TITLE' | translate }}</h6>
+    <p class="info-notice-body">{{ 'FLIGHT_BOOKING.DATE_CHANGE_INFO.WHY_BODY' | translate }}</p>
+  </div>
+</div>

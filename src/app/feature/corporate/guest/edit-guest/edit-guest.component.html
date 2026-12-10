@@ -1,0 +1,162 @@
+
+<div
+  *ngIf="isVisible"
+  class="modal-backdrop show"
+  (click)="onBackdropClick($event)"
+>
+  
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <button type="button" class="close-btn" (click)="onClose()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <h2 class="modal-title">{{ 'EDIT_GUEST' | translate }}</h2>
+    </div>
+
+    
+    <div class="modal-body">
+      <form [formGroup]="guestForm" class="guest-form">
+        <div class="form-grid">
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'TITLE' | translate }}</label>
+            <app-select-input
+              [options]="titleOptions"
+              [placeholder]="'SELECT' | translate"
+              [searchable]="false"
+              [clearable]="true"
+              formControlName="title"
+            ></app-select-input>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'FIRST_NAME' | translate }}</label>
+            <app-input-text
+              [placeholder]="'ENTER_FIRST_NAME' | translate"
+              formControlName="firstName"
+              [required]="true"
+            ></app-input-text>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'MIDDLE_NAME' | translate }}</label>
+            <app-input-text
+              [placeholder]="'ENTER_MIDDLE_NAME' | translate"
+              formControlName="middleName"
+            ></app-input-text>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'LAST_NAME' | translate }}</label>
+            <app-input-text
+              [placeholder]="'ENTER_LAST_NAME' | translate"
+              formControlName="lastName"
+              [required]="true"
+            ></app-input-text>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'MOBILE_NUMBER' | translate }}</label>
+            <app-phone-input
+              [placeholder]="'ENTER_MOBILE_NUMBER' | translate"
+              formControlName="mobileNumber"
+              [required]="true"
+            ></app-phone-input>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'EMAIL' | translate }}</label>
+            <app-input-text
+              [placeholder]="'ENTER_EMAIL_ADDRESS' | translate"
+              formControlName="email"
+              [required]="true"
+              type="email"
+            ></app-input-text>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'COUNTRIES' | translate }}</label>
+            <app-select-input
+              [options]="countryOptions"
+              [placeholder]="'SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="country"
+            ></app-select-input>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'NATIONALITY' | translate }}</label>
+            <app-select-input
+              [options]="nationalityOptions"
+              [placeholder]="'SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="nationality"
+            ></app-select-input>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'EXPIRY_LINK' | translate }}</label>
+            <app-custom-date-picker
+              [placeholder]="'SELECT_DATE' | translate"
+              formControlName="expiryDate"
+              [required]="true"
+            ></app-custom-date-picker>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'PAYMENT_METHOD' | translate }}</label>
+            <app-select-input
+              [options]="paymentMethodOptions"
+              [placeholder]="'SELECT' | translate"
+              [searchable]="true"
+              [clearable]="true"
+              formControlName="paymentMethod"
+            ></app-select-input>
+          </div>
+
+          
+          <div class="form-field">
+            <label class="field-label">{{ 'SERVICE_RULES' | translate }}</label>
+            <app-textarea-input
+              [placeholder]="'ENTER' | translate"
+              formControlName="serviceRules"
+              [required]="true"
+              [rows]="4"
+            ></app-textarea-input>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    
+    <div class="modal-footer">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [customClass]="'text-uppercase'"
+        (buttonClick)="onClose()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'UPDATE' | translate"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        [disabled]="!guestForm.valid"
+        (buttonClick)="onSave()"
+      ></app-custom-btn>
+    </div>
+  </div>
+</div>

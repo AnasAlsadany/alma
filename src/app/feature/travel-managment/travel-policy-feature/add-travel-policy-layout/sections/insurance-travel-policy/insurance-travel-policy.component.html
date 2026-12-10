@@ -1,0 +1,146 @@
+<div class="insurance-policy-form">
+  <form [formGroup]="form">
+    <div class="row align-items-center form-header mb-4">
+      <div class="col">
+        <h3 class="policy-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_POLICY' | translate }}</h3>
+      </div>
+      <div class="col-auto">
+        <div class="form-actions d-inline-flex gap-2">
+          <app-custom-btn
+            type="button"
+            [text]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CANCEL' | translate"
+            variant="secondary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            (buttonClick)="onCancel()"
+          />
+          <app-custom-btn
+            type="button"
+            [text]="(state.mode() === 'edit' ? 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPDATE' : 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SAVE') | translate"
+            variant="primary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            [disabled]="saving()"
+            (buttonClick)="onSave()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="row align-items-center policy-card-head">
+        <div class="col">
+          <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_REQUIREMENTS' | translate }}</span>
+        </div>
+        <div class="col-auto">
+          <app-toggle-input formControlName="requirementsEnabled" />
+        </div>
+      </div>
+      <div class="policy-card-body">
+        <div class="row align-items-center g-3 mb-3">
+          <div class="col-md-6">
+            <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.TRAVEL_INSURANCE' | translate }}</h4>
+            <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.ALL_FARE_TYPES_DESC' | translate }}</span>
+          </div>
+          <div class="col-md-6">
+            <app-select-input
+              formControlName="travel_insurance"
+              [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.SELECT_TRAVEL_INSURANCE' | translate"
+              [customStyle]="true"
+              [options]="travelInsuranceOptions()"
+            />
+          </div>
+        </div>
+        <div class="row align-items-center g-3 mb-3">
+          <div class="col-md-6">
+            <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_TYPE' | translate }}</h4>
+            <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.ALL_FARE_TYPES_DESC' | translate }}</span>
+          </div>
+          <div class="col-md-6">
+            <app-select-input
+              formControlName="insurance_type"
+              [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.SELECT' | translate"
+              [customStyle]="true"
+              [options]="insuranceTypeOptions()"
+            />
+          </div>
+        </div>
+        <div class="row align-items-center g-3">
+          <div class="col-md-6">
+            <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_PROVIDER' | translate }}</h4>
+            <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_PROVIDER_DESC' | translate }}</span>
+          </div>
+          <div class="col-md-6">
+            <app-select-input
+              formControlName="insurance_providers"
+              [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.SELECT' | translate"
+              [customStyle]="true"
+              [multiple]="true"
+              [options]="providerOptions()"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="row align-items-center policy-card-head">
+        <div class="col">
+          <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.BOOKING_RULES' | translate }}</span>
+        </div>
+        <div class="col-auto">
+          <app-toggle-input formControlName="bookingRulesEnabled" />
+        </div>
+      </div>
+      <div class="policy-card-body">
+        <div class="row align-items-center g-3">
+          <div class="col-md-6">
+            <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_PURCHASE_WINDOW' | translate }}</h4>
+            <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.INSURANCE_PURCHASE_WINDOW_DESC' | translate }}</span>
+          </div>
+          <div class="col-md-6">
+            <app-input-text
+              formControlName="insurance_purchase_window"
+              [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.ENTER_NUMBER_OF_DAYS' | translate"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="row align-items-center policy-card-head">
+        <div class="col">
+          <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.EXCEPTION_HANDLING' | translate }}</span>
+        </div>
+        <div class="col-auto">
+          <app-toggle-input formControlName="exceptionEnabled" />
+        </div>
+      </div>
+      <div class="policy-card-body">
+        <div class="row align-items-center g-3">
+          <div class="col-md-6">
+            <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.EXCEPTION_REQUEST_ALLOWED' | translate }}</h4>
+            <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.EXCEPTION_REQUEST_DESC' | translate }}</span>
+          </div>
+          <div class="col-md-6">
+            <app-select-input
+              formControlName="exception_request_allowed"
+              [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.SELECT' | translate"
+              [customStyle]="true"
+              [options]="exceptionRequestOptions()"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <app-approval-wallet-card
+      [showOutOfPolicyPayment]="true"
+      [outOfPolicyPaymentDescKey]="'ADD_TRAVEL_POLICY_LAYOUT.INSURANCE.OUT_OF_POLICY_PAYMENT_DESC'"
+      [preset]="approvalPreset()"
+    />
+  </form>
+</div>

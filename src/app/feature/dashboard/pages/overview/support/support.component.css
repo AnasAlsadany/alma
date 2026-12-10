@@ -1,0 +1,20 @@
+.support-container.row {
+  display: grid;
+  grid-template-columns: minmax(360px, 7fr) minmax(300px, 5fr);
+  gap: 20px;
+  margin: 0;
+  width: 100%;
+}
+
+.support-container .chart,
+.support-container .booking-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+@media (max-width: 992px) {
+  .support-container.row {
+    grid-template-columns: 1fr;
+  }
+}

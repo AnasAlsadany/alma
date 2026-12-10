@@ -1,0 +1,19 @@
+<div class="flight-cards">
+  <app-booking-fare-card
+    [policyType]="'flight'"
+    [preset]="scopePreset() ?? null"
+  />
+  <app-booking-rules-card
+    [preset]="scopePreset() ?? null"
+  />
+  <app-budget-payment-card
+    [preset]="scopePreset() ?? null"
+  />
+  <app-approval-wallet-card
+    [showOutOfPolicyPayment]="true"
+    [preset]="scopePreset() ?? null"
+  />
+  @if (isLTA()) {
+    <app-sectors-policy-card [preset]="sectorsPreset()" />
+  }
+</div>

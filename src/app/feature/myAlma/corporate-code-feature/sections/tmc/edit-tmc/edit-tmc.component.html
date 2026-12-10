@@ -1,0 +1,243 @@
+<div class="add-tmc-container">
+  <div class="form-card">
+    
+    <div class="form-header">
+      <div class="header-content">
+        <app-page-head
+          [title]="'EDIT_TMC_CODE' | translate"
+          [description]="'EDIT_TMC_CODE_DESCRIPTION' | translate"
+        ></app-page-head>
+      </div>
+      <div class="header-actions">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          [customClass]="'cancel-btn'"
+          (click)="onCancel()"
+        ></app-custom-btn>
+        <app-custom-btn
+          [text]="'SAVE' | translate"
+          [variant]="'primary'"
+          [customClass]="'save-btn'"
+          (click)="onSave()"
+        ></app-custom-btn>
+      </div>
+    </div>
+
+    
+    <form [formGroup]="tmcForm" class="form-content">
+      
+      <div class="form-section">
+        <h2 class="section-title">
+          {{ "AIRLINE_CORPORATE_CODE" | translate }}
+        </h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "AIRLINE_NAME" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-select-input
+              [options]="categoryOptions"
+              [placeholder]="'SELECT' | translate"
+              formControlName="code_category_id"
+              [required]="true"
+              [customStyle]="true"
+              [showError]="isFieldInvalid('code_category_id')"
+              [errorMessage]="getFieldError('code_category_id')"
+            ></app-select-input>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "CORPORATE_CODE" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-input-text
+              [placeholder]="'ENTER_CORPORATE_CODE' | translate"
+              formControlName="code"
+              [required]="true"
+              [showError]="isFieldInvalid('code')"
+              [errorMessage]="getFieldError('code')"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker
+              [label]="'VALID_FROM' | translate"
+              [placeholder]="'DD/MM/YYYY'"
+              formControlName="validity_start_date"
+              [required]="true"
+              [showError]="isFieldInvalid('validity_start_date')"
+              [errorMessage]="getFieldError('validity_start_date')"
+            ></app-custom-date-picker>
+          </div>
+
+          <div class="form-group">
+            <app-custom-date-picker
+              [label]="'EXPIRES_ON' | translate"
+              [placeholder]="'DD/MM/YYYY'"
+              formControlName="validity_end_date"
+              [required]="true"
+              [showError]="isFieldInvalid('validity_end_date')"
+              [errorMessage]="getFieldError('validity_end_date')"
+            ></app-custom-date-picker>
+          </div>
+        </div>
+      </div>
+      <hr class="section-divider" />
+      
+      <div class="form-section">
+        <h2 class="section-title">
+          {{ "CONTRACTED_TRAVEL_PARTNER" | translate }}
+        </h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "PROVIDER" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-select-input
+              [options]="providerOptions"
+              [placeholder]="'SELECT' | translate"
+              formControlName="code_provider_id"
+              [required]="true"
+              [customStyle]="true"
+              [showError]="isFieldInvalid('code_provider_id')"
+              [errorMessage]="getFieldError('code_provider_id')"
+            ></app-select-input>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "PPC" | translate }}<span class="required">*</span></label
+            >
+            <app-input-text
+              [placeholder]="'ENTER_CORPORATE_CODE' | translate"
+              formControlName="code_name"
+              [required]="true"
+              [showError]="isFieldInvalid('code_name')"
+              [errorMessage]="getFieldError('code_name')"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >{{ "TRAVEL_TYPE" | translate
+              }}<span class="required">*</span></label
+            >
+            <app-select-input
+              [options]="travelTypeOptions"
+              [placeholder]="'SELECT' | translate"
+              formControlName="travel_type"
+              [required]="true"
+              [customStyle]="true"
+              [showError]="isFieldInvalid('travel_type')"
+              [errorMessage]="getFieldError('travel_type')"
+            ></app-select-input>
+          </div>
+        </div>
+      </div>
+      <hr class="section-divider" />
+      
+        <div class="form-row">
+          <div class="form-row-item">
+            <div class="form-row-head">
+              <h2 class="section-title">{{ "EXCLUSIONS" | translate }}</h2>
+              <p class="section-description">
+                {{ "SELECTED_CORPORATE_WONT_CONSIDER_DEAL" | translate }}
+              </p>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >{{ "CORPORATE" | translate
+                }}<span class="required">*</span></label
+              >
+              <app-select-input
+                [options]="corporateOptions"
+                [placeholder]="'SELECT_CORPORATES' | translate"
+                formControlName="excluded_corporate_ids"
+                [multiple]="true"
+                [customStyle]="true"
+                [searchable]="true"
+                [clearable]="true"
+                [showError]="isFieldInvalid('excluded_corporate_ids')"
+                [errorMessage]="getFieldError('excluded_corporate_ids')"
+              ></app-select-input>
+            </div>
+          </div>
+        <div class="form-row-item">
+          <div class="form-row-head">
+            <h2 class="section-title">{{ "OSI_REMARK" | translate }}</h2>
+            <p class="section-description">
+              {{ "ENTER_SUPPLEMENTARY_INFO_DESCRIPTION" | translate }}
+            </p>
+          </div>
+          <div class="form-group">
+            <app-textarea-input
+              [label]="'REMARK' | translate"
+              [placeholder]="'WRITE_HERE' | translate"
+              formControlName="description"
+              [required]="true"
+              [rows]="1"
+              [showError]="isFieldInvalid('description')"
+              [errorMessage]="getFieldError('description')"
+            ></app-textarea-input>
+          </div>
+        </div>
+      </div>
+      <hr class="section-divider" />
+      
+      <div class="form-section col-lg-6">
+        <h2 class="section-title">{{ "PROMOTIONAL_TEXT" | translate }}</h2>
+        <div class="promotional-section">
+          <div class="promotional-input-group">
+            <app-input-text
+              [placeholder]="'EXAMPLE_FREE_SEAT_SELECTION' | translate"
+              [(ngModel)]="newPromotionalText"
+              [ngModelOptions]="{ standalone: true }"
+            ></app-input-text>
+            <app-custom-btn
+              [text]="'ADD' | translate"
+              [variant]="'secondary'"
+              [customClass]="'add-promo-btn'"
+              (click)="addPromotionalText()"
+            ></app-custom-btn>
+          </div>
+                    @if (promotionalTexts.length > 0) {
+            <div class="promotional-texts">
+              @for (text of promotionalTexts; track $index) {
+                <div class="promotional-item">
+                  <span class="promotional-text">{{ text }}</span>
+                  <button
+                    class="remove-promo-btn"
+                    (click)="removePromotionalText($index)"
+                  >
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      <hr class="section-divider" />
+
+      <div class="form-section">
+        <h2 class="section-title">{{ "DEACTIVATE" | translate }}</h2>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              formControlName="is_active"
+              class="checkbox-input"
+            />
+            <span class="checkbox-text">{{
+              "CHECK_BOX_TO_DEACTIVATE" | translate
+            }}</span>
+          </label>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

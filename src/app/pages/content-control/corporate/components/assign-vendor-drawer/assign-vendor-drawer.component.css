@@ -1,0 +1,129 @@
+/* ── Overlay ── */
+.av-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+/* ── Dialog card ── */
+.av-dialog {
+  position: relative;
+  background: var(--card-bg, #fff);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 480px;
+  max-width: calc(100vw - 2rem);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  text-align: start;
+}
+
+/* ── Header ── */
+.av-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.av-header__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.av-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--secoundary-text, #111827);
+  line-height: 1.3;
+}
+
+.av-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.45;
+}
+
+/* ── Close button (inline-end: left in RTL, right in LTR) ── */
+.av-close {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--secoundary-text, #374151);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  margin: -0.25rem;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.av-close:hover {
+  background: var(--secondary-bg, #f3f4f6);
+}
+
+/* ── Form ── */
+.av-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Footer ── */
+.av-footer {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* RTL: primary action (Assign) on the right */
+[dir='rtl'] .av-footer {
+  flex-direction: row-reverse;
+}
+
+/* ── Buttons ── */
+.av-btn {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+  border: none;
+}
+
+.av-btn--cancel {
+  background: var(--main-bg, #fff);
+  color: var(--secoundary-text, #374151);
+  border: 1.5px solid var(--main-border, #d1d5db);
+}
+
+.av-btn--cancel:hover {
+  background: var(--secondary-bg, #f9fafb);
+}
+
+.av-btn--assign {
+  background: var(--user-theme-color, #dc2626);
+  color: #fff;
+}
+
+.av-btn--assign:hover {
+  opacity: 0.9;
+}
+
+.av-btn--assign:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

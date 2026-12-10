@@ -1,0 +1,20 @@
+<div class="tickets-page">
+  <app-page-head
+    [title]="'TICKETS_PAGE.TITLE' | translate"
+    [description]="'TICKETS_PAGE.DESCRIPTION' | translate"
+  />
+
+  <div class="tickets-list">
+    @for (ticket of tickets(); track ticket.pnr + $index) {
+      <div class="ticket-card">
+        <app-flight-details-card
+          [flight]="ticket"
+          [showDownloadTicket]="true"
+          (downloadTicketClick)="onDownloadTicket($event)"
+        />
+      </div>
+    } @empty {
+      <p class="tickets-empty">{{ 'TICKETS_PAGE.NO_TICKETS' | translate }}</p>
+    }
+  </div>
+</div>

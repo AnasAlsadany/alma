@@ -1,0 +1,82 @@
+<div class="searchbar-container">
+  <form [formGroup]="holidaySearchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-center gap-2">
+    <!-- From Field -->
+    <div class="search-field location-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.FROM' | translate }}</label>
+      <app-select-input
+        formControlName="from"
+        [options]="fromCityOptions()"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        placeholder="From">
+      </app-select-input>
+      @if (holidaySearchForm.get('from')?.value) {
+        <div class="value-overlay">
+          {{ getLocationDetail('from') }}
+        </div>
+      }
+    </div>
+
+    <!-- To Field -->
+    <div class="search-field location-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.TO' | translate }}</label>
+      <app-select-input
+        formControlName="to"
+        [options]="toCityOptions()"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        placeholder="To">
+      </app-select-input>
+      @if (holidaySearchForm.get('to')?.value) {
+        <div class="value-overlay">
+          {{ getLocationDetail('to') }}
+        </div>
+      }
+    </div>
+
+    <!-- Check-In Date -->
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.CHECK_IN_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="checkInDate"
+        placeholder="Select Date"
+        [minDate]="todayDate()">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('checkInDate') }}
+      </div>
+    </div>
+
+    <!-- Check-Out Date -->
+    <div class="search-field date-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.CHECK_OUT_DATE' | translate }}</label>
+      <app-custom-date-picker
+        formControlName="checkOutDate"
+        placeholder="Select Date"
+        [minDate]="checkOutMinDate()">
+      </app-custom-date-picker>
+      <div class="value-overlay">
+        {{ getFormattedDate('checkOutDate') }}
+      </div>
+    </div>
+
+    <!-- Rooms & Guest -->
+    <div class="search-field rooms-field d-flex flex-column">
+      <label class="field-label">{{ 'HOME_SEARCH.ROOM_GUEST' | translate }}</label>
+      <app-dropdown-treavelers-select
+        formControlName="roomAndGuest"
+        [enableRooms]="true">
+      </app-dropdown-treavelers-select>
+      <div class="value-overlay">
+        {{ travelersDisplay() }}
+      </div>
+    </div>
+
+    <!-- Search Button -->
+    <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+</div>

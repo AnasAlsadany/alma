@@ -1,0 +1,37 @@
+<div class="view-trip-container">
+  <app-booking-page-head [title]="'MANUAL_BOOKINGS' | translate" />
+
+  @if (result; as r) {
+    <div class="success-card">
+      <h2>{{ 'BOOKING_CREATED' | translate }}</h2>
+      <div class="result-grid">
+        <div class="result-item">
+          <span class="label">{{ 'BOOKING_ID' | translate }}</span>
+          <span class="value">{{ r.bookingId }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">{{ 'STATUS' | translate }}</span>
+          <span class="value">{{ statusLabel | translate }}</span>
+        </div>
+        @if (r.approvalRequestId) {
+          <div class="result-item">
+            <span class="label">{{ 'APPROVAL_REQUEST_ID' | translate }}</span>
+            <span class="value">{{ r.approvalRequestId }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+        <app-custom-btn
+          [text]="'CREATE_ANOTHER' | translate"
+          [variant]="'secondary'"
+          [type]="'button'"
+          (buttonClick)="onCreateAnother()"
+        />
+        <a routerLink="/alma/my-trips" [queryParams]="{ is_offline: true }" class="my-trips-link">
+          {{ 'VIEW_IN_MY_TRIPS' | translate }}
+        </a>
+      </div>
+    </div>
+  }
+</div>

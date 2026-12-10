@@ -1,0 +1,141 @@
+
+<div class="hotels-list-container">
+  <h2 class="section-title">{{ sectionTitle() | translate }}</h2>
+
+  <div class="hotels-list">
+    @for (hotel of paginatedHotels(); track hotel.id) {
+      <div class="hotel-card">
+        <!-- Hotel Image -->
+        <div class="hotel-image">
+          <img [src]="hotel.image" [alt]="hotel.name" />
+        </div>
+
+        <!-- Hotel Details -->
+        <div class="hotel-info">
+
+          <!-- Top Section: Header & Ratings -->
+          <div class="info-header">
+            <div class="header-left">
+              <h3 class="hotel-name">{{ hotel.name }}</h3>
+              <div class="location-row">
+                <div class="theme-main-icon me-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                    <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+                    <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                  </svg>
+                </div>
+                <span class="location-text">{{ hotel.location }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags & Ratings Section -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="tags-row mb-0">
+              @for (amenity of getTopAmenities(hotel); track $index) {
+                <span class="tag-pill">{{ amenity }}</span>
+              }
+            </div>
+
+            <div class="ratings-group">
+              <div class="rating-badge star-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star" viewBox="0 0 16 16">
+                  <path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z" />
+                </svg>
+                <span>{{ hotel.starRating }}</span>
+              </div>
+              <div class="rating-badge user-badge">
+                <i class="fa-regular fa-user"></i>
+                <span>{{ hotel.userRating }}/10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features Section -->
+          <div class="features-row">
+            <div class="feature-text">
+              <i class="fa-solid fa-check check-icon"></i>
+              @for (amenity of getTopAmenities(hotel); track $index) {
+                <span>{{ amenity }}</span>
+                @if ($index < getTopAmenities(hotel).length - 1) { , }
+              }
+              <a href="javascript:void(0)" class="amenities-link" (click)="$event.stopPropagation()">Amenities</a>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="card-divider"></div>
+
+          <!-- Footer: Price & Actions -->
+          <div class="info-footer">
+            <div class="price-wrapper">
+              <i
+                class="fa-solid fa-flag price-flag"
+                [class.flag-green]="hotelIsInPolicy(hotel)"
+                [class.flag-red]="!hotelIsInPolicy(hotel)"
+                [attr.aria-label]="hotelIsInPolicy(hotel) ? ('IN_POLICY' | translate) : ('OUT_OF_POLICY' | translate)"
+              ></i>
+              <span class="price-val">{{ getFormattedPrice(hotel) }}</span>
+              <span class="price-tax">(Incl. Tax)</span>
+            </div>
+
+            <div class="actions-wrapper">
+              <button
+                class="btn-icon share-btn"
+                type="button"
+                (click)="openShareDialog(hotel); $event.stopPropagation()"
+                [attr.aria-label]="'SHARE_DIALOG.SHARE_HOTEL' | translate">
+                <img src="assets/icons/ic_share.svg" alt="share" width="20" height="20">
+              </button>
+              <button class="btn-book" (click)="onBookNow(hotel.id)">{{ 'HOTEL_LIST.BOOK_YOUR_STAY' | translate }}</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Pagination -->
+  @if (showPagination()) {
+    <div class="pagination-container">
+      <div class="pagination-controls">
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === 1"
+          (click)="onPageChange(currentPage() - 1)"
+          title="Previous page">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        @for (page of getPageNumbers(); track $index) {
+          <button
+            class="pagination-btn page-number"
+            [class.active]="page === currentPage()"
+            (click)="onPageChange(page)">
+            {{ page }}
+          </button>
+        }
+
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === totalPages()"
+          (click)="onPageChange(currentPage() + 1)"
+          title="Next page">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Share dialog -->
+<app-dialog
+  [open]="shareDialogOpen()"
+  (close)="closeShareDialog()"
+  [width]="'480px'">
+  <app-hotel-share-dialog
+    [hotel]="selectedHotelForShare()"
+    (closeDialog)="closeShareDialog()">
+  </app-hotel-share-dialog>
+</app-dialog>

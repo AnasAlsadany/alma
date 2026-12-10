@@ -1,0 +1,143 @@
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-content {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.state-message {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.state-message--inline {
+  padding: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.section-card {
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  padding: 20px;
+}
+
+.details {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.details-content {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: wrap;
+
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 30%;
+}
+
+.detail-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.detail-value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.playback {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 440px;
+}
+
+.playback-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playback-step {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+.playback-item {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.playback-step-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.playback-step-description {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  flex: 1;
+}
+
+.playback-time {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+@media (max-width: 768px) {
+  .section-content {
+    flex-direction: column;
+  }
+
+  .details {
+    flex: 1 1 100%;
+  }
+
+  .playback {
+    min-width: 100%;
+  }
+}

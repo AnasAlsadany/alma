@@ -1,0 +1,90 @@
+<div class="filters-container">
+  <div class="section mb-2">
+    <label class="section-label mb-2">{{ 'INSURANCE_LIST.SORT_BY' | translate }}</label>
+    <app-select-input
+      [options]="sortOptions()"
+      [ngModel]="selectedSortBy()"
+      (ngModelChange)="onSortChange($event)"
+      [placeholder]="'HOTEL_LIST.SELECT' | translate"
+      [customStyle]="true">
+    </app-select-input>
+  </div>
+
+  <div class="section d-flex justify-content-between align-items-center py-2 mb-2 border-top">
+    <h6 class="filter-header mb-0">{{ 'INSURANCE_LIST.FILTERS' | translate }}</h6>
+    <button type="button" class="btn-reset" (click)="resetFilters()">{{ 'INSURANCE_LIST.RESET' | translate }}</button>
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('insuranceType')">
+      <span>{{ 'INSURANCE_LIST.INSURANCE_TYPE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['insuranceType'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['insuranceType']) {
+      <div class="accordion-content">
+        @for (planType of planTypeOptions(); track planType.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="planType.name"
+              [ngModel]="planType.checked"
+              (ngModelChange)="onPlanTypeToggle(planType.id, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('price')">
+      <span>{{ 'INSURANCE_LIST.PRICE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['price'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['price']) {
+      <div class="accordion-content">
+        <div class="price-chip-container">
+          <span class="price-chip">SAR {{ price() | number }}</span>
+        </div>
+        <div class="slider-container">
+          <div class="slider-track-bg"></div>
+          <div class="slider-track-fill" [style.width.%]="((price() - 100) / (2000 - 100)) * 100"></div>
+          <input
+            type="range"
+            min="100"
+            max="2000"
+            [value]="price()"
+            (input)="onPriceChange($any($event.target).value)"
+            class="slider-input" />
+        </div>
+        <div class="price-range-labels d-flex justify-content-between mt-1">
+          <span>SAR 100</span>
+          <span>SAR 2,000</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('insurerCompany')">
+      <span>{{ 'INSURANCE_LIST.INSURER_COMPANY' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['insurerCompany'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['insurerCompany']) {
+      <div class="accordion-content">
+        <div class="d-flex justify-content-between mb-2 select-links">
+          <span class="action-link" (click)="selectNone()">{{ 'INSURANCE_LIST.SELECT_NONE' | translate }}</span>
+          <span class="action-link" (click)="selectAll()">{{ 'INSURANCE_LIST.SELECT_ALL' | translate }}</span>
+        </div>
+        @for (company of insurerCompanies(); track company.id) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="company.name"
+              [ngModel]="company.checked"
+              (ngModelChange)="onProviderToggle(company.id, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

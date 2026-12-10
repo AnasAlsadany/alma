@@ -1,0 +1,509 @@
+<div class="gs-container" [formGroup]="form">
+  <div class="gs-header">
+    <div class="gs-header-info">
+      <h1 class="gs-title">{{ "GENERAL_SETTINGS.TITLE" | translate }}</h1>
+      <p class="gs-subtitle">{{ "GENERAL_SETTINGS.SUBTITLE" | translate }}</p>
+    </div>
+    <div class="gs-header-actions">
+      <button class="btn-cancel" type="button" (click)="onCancel()">
+        {{ "CANCEL" | translate }}
+      </button>
+      <app-custom-btn
+        [text]="'SAVE' | translate"
+        [variant]="'secondary'"
+        (buttonClick)="onSave()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="gs-card">
+    <section class="gs-section">
+      <h2 class="section-title">{{ "GENERAL_SETTINGS.GENERAL" | translate }}</h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <app-input-text
+            formControlName="dateFormat"
+            [label]="'GENERAL_SETTINGS.DATE_FORMAT' | translate"
+            [placeholder]="'GENERAL_SETTINGS.DATE_FORMAT_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('dateFormat')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="currency"
+            [label]="'GENERAL_SETTINGS.CURRENCY' | translate"
+            [placeholder]="'GENERAL_SETTINGS.CURRENCY_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('currency')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="facebookLink"
+            [label]="'GENERAL_SETTINGS.FACEBOOK_LINK' | translate"
+            [placeholder]="'GENERAL_SETTINGS.FACEBOOK_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('facebookLink')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="instagramLink"
+            [label]="'GENERAL_SETTINGS.INSTAGRAM_LINK' | translate"
+            [placeholder]="'GENERAL_SETTINGS.INSTAGRAM_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('instagramLink')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="twitterLink"
+            [label]="'GENERAL_SETTINGS.TWITTER_LINK' | translate"
+            [placeholder]="'GENERAL_SETTINGS.TWITTER_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('twitterLink')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="youtubeLink"
+            [label]="'GENERAL_SETTINGS.YOUTUBE_LINK' | translate"
+            [placeholder]="'GENERAL_SETTINGS.YOUTUBE_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('youtubeLink')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="whatsappLink"
+            [label]="'GENERAL_SETTINGS.WHATSAPP_LINK' | translate"
+            [placeholder]="'GENERAL_SETTINGS.WHATSAPP_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('whatsappLink')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="androidVersion"
+            [label]="'GENERAL_SETTINGS.ANDROID_VERSION' | translate"
+            [placeholder]="'GENERAL_SETTINGS.ANDROID_VERSION_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('androidVersion')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="iosVersion"
+            [label]="'GENERAL_SETTINGS.IOS_VERSION' | translate"
+            [placeholder]="'GENERAL_SETTINGS.IOS_VERSION_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('iosVersion')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            formControlName="country"
+            [label]="'GENERAL_SETTINGS.COUNTRY' | translate"
+            placeholder="SELECT"
+            [options]="countryOptions"
+            [customStyle]="true"
+            [searchable]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('country')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="city"
+            [label]="'GENERAL_SETTINGS.CITY' | translate"
+            [placeholder]="'GENERAL_SETTINGS.CITY_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('city')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="address"
+            [label]="'GENERAL_SETTINGS.ADDRESS' | translate"
+            [placeholder]="'GENERAL_SETTINGS.ADDRESS_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('address')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group radio-group">
+          <label class="field-label">{{ "GENERAL_SETTINGS.IS_ANDROID_UPDATE" | translate }}</label>
+          <app-radio-input
+            formControlName="isAndroidUpdateOn"
+            [options]="yesNoOptions"
+            name="isAndroidUpdateOn"
+            direction="horizontal"
+          ></app-radio-input>
+        </div>
+
+        <div class="form-group radio-group">
+          <label class="field-label">{{ "GENERAL_SETTINGS.IS_IOS_UPDATE" | translate }}</label>
+          <app-radio-input
+            formControlName="isIosUpdateOn"
+            [options]="yesNoOptions"
+            name="isIosUpdateOn"
+            direction="horizontal"
+          ></app-radio-input>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="gs-section">
+      <h2 class="section-title">{{ "GENERAL_SETTINGS.MAIL" | translate }}</h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <app-select-input
+            formControlName="mailDriver"
+            [label]="'GENERAL_SETTINGS.MAIL_DRIVER' | translate"
+            placeholder="SELECT"
+            [options]="mailDriverOptions"
+            [customStyle]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('mailDriver')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailHost"
+            [label]="'GENERAL_SETTINGS.MAIL_HOST' | translate"
+            [placeholder]="'GENERAL_SETTINGS.MAIL_HOST_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailHost')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailPort"
+            [label]="'GENERAL_SETTINGS.MAIL_PORT' | translate"
+            [placeholder]="'GENERAL_SETTINGS.MAIL_PORT_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailPort')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailUsername"
+            [label]="'GENERAL_SETTINGS.MAIL_USERNAME' | translate"
+            [placeholder]="'GENERAL_SETTINGS.MAIL_USERNAME_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailUsername')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailPassword"
+            [label]="'GENERAL_SETTINGS.MAIL_PASSWORD' | translate"
+            [placeholder]="'GENERAL_SETTINGS.MAIL_PASSWORD_PLACEHOLDER' | translate"
+            type="password"
+            [required]="true"
+            [showError]="isFieldInvalid('mailPassword')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailEncryption"
+            [label]="'GENERAL_SETTINGS.MAIL_ENCRYPTION' | translate"
+            [placeholder]="'GENERAL_SETTINGS.MAIL_ENCRYPTION_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailEncryption')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="fromEmail"
+            [label]="'GENERAL_SETTINGS.FROM_EMAIL' | translate"
+            [placeholder]="'GENERAL_SETTINGS.FROM_EMAIL_PLACEHOLDER' | translate"
+            type="email"
+            [required]="true"
+            [showError]="isFieldInvalid('fromEmail')"
+            [errorMessage]="'INVALID_EMAIL' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="supportName"
+            [label]="'GENERAL_SETTINGS.SUPPORT_NAME' | translate"
+            [placeholder]="'GENERAL_SETTINGS.SUPPORT_NAME_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('supportName')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-phone-input
+            formControlName="mailMobile"
+            [label]="'GENERAL_SETTINGS.MOBILE_NUMBER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailMobile')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-phone-input>
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            formControlName="mailCountry"
+            [label]="'GENERAL_SETTINGS.COUNTRY' | translate"
+            placeholder="SELECT"
+            [options]="countryOptions"
+            [customStyle]="true"
+            [searchable]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('mailCountry')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailCity"
+            [label]="'GENERAL_SETTINGS.CITY' | translate"
+            [placeholder]="'GENERAL_SETTINGS.CITY_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailCity')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="mailAddress"
+            [label]="'GENERAL_SETTINGS.ADDRESS' | translate"
+            [placeholder]="'GENERAL_SETTINGS.ADDRESS_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('mailAddress')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="gs-section">
+      <h2 class="section-title">{{ "GENERAL_SETTINGS.WEBSITE" | translate }}</h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <app-phone-input
+            formControlName="websiteMobile"
+            [label]="'GENERAL_SETTINGS.MOBILE_NUMBER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('websiteMobile')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-phone-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="websiteEmail"
+            [label]="'GENERAL_SETTINGS.EMAIL' | translate"
+            [placeholder]="'GENERAL_SETTINGS.EMAIL_PLACEHOLDER' | translate"
+            type="email"
+            [required]="true"
+            [showError]="isFieldInvalid('websiteEmail')"
+            [errorMessage]="'INVALID_EMAIL' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="fax"
+            [label]="'GENERAL_SETTINGS.FAX' | translate"
+            [placeholder]="'GENERAL_SETTINGS.FAX_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('fax')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            formControlName="websiteCountry"
+            [label]="'GENERAL_SETTINGS.COUNTRY' | translate"
+            placeholder="SELECT"
+            [options]="countryOptions"
+            [customStyle]="true"
+            [searchable]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('websiteCountry')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-select-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="websiteCity"
+            [label]="'GENERAL_SETTINGS.CITY' | translate"
+            [placeholder]="'GENERAL_SETTINGS.CITY_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('websiteCity')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            formControlName="websiteAddress"
+            [label]="'GENERAL_SETTINGS.ADDRESS' | translate"
+            [placeholder]="'GENERAL_SETTINGS.ADDRESS_PLACEHOLDER' | translate"
+            [required]="true"
+            [showError]="isFieldInvalid('websiteAddress')"
+            [errorMessage]="'REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="gs-section">
+      <h2 class="section-title">{{ "GENERAL_SETTINGS.AUTH" | translate }}</h2>
+
+      <div class="auth-grid">
+        <div class="auth-left">
+          <div class="form-group">
+            <label class="field-label">{{ "GENERAL_SETTINGS.BG_IMAGE" | translate }}</label>
+            <div
+              class="upload-zone"
+              [class.dragging]="isDragging()"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave()"
+              (drop)="onDrop($event)"
+              (click)="fileInput.click()"
+            >
+              <input
+                #fileInput
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                hidden
+                (change)="onFileSelected($event)"
+              />
+              @if (!bgImagePreview()) {
+                <div class="upload-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polyline points="16 16 12 12 8 16"></polyline>
+                    <line x1="12" y1="12" x2="12" y2="21"></line>
+                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+                  </svg>
+                </div>
+                <p class="upload-text">{{ "GENERAL_SETTINGS.DRAG_DROP" | translate }}</p>
+              } @else {
+                <img class="upload-preview" [src]="bgImagePreview()!" alt="preview" />
+                <button class="upload-remove" type="button" (click)="$event.stopPropagation(); removeFile()">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              }
+            </div>
+            <p class="upload-hint">
+              <i class="fa-solid fa-circle-info"></i>
+              {{ "GENERAL_SETTINGS.UPLOAD_HINT" | translate }}
+            </p>
+          </div>
+
+          <div class="form-group">
+            <app-input-text
+              formControlName="contentTitle"
+              [label]="'GENERAL_SETTINGS.CONTENT_TITLE' | translate"
+              [placeholder]="'GENERAL_SETTINGS.CONTENT_TITLE_PLACEHOLDER' | translate"
+              [required]="true"
+              [showError]="isFieldInvalid('contentTitle')"
+              [errorMessage]="'REQUIRED' | translate"
+            ></app-input-text>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">{{ "GENERAL_SETTINGS.CONTENT" | translate }}</label>
+            <app-textarea-input
+              formControlName="content"
+              [placeholder]="'GENERAL_SETTINGS.CONTENT_PLACEHOLDER' | translate"
+            ></app-textarea-input>
+          </div>
+        </div>
+
+        <div class="auth-right">
+          <div class="branding-card">
+            <h3 class="branding-title">{{ "GENERAL_SETTINGS.BRANDING" | translate }}</h3>
+
+            <div class="branding-item">
+              <div class="branding-item-header">
+                <app-checkbox-input
+                  formControlName="companyLogoEnabled"
+                  [label]="'GENERAL_SETTINGS.COMPANY_LOGO' | translate"
+                ></app-checkbox-input>
+              </div>
+              <p class="branding-desc">{{ "GENERAL_SETTINGS.COMPANY_LOGO_DESC" | translate }}</p>
+            </div>
+
+            <div class="branding-item">
+              <div class="branding-item-header">
+                <app-checkbox-input
+                  formControlName="companyTitleEnabled"
+                  [label]="'GENERAL_SETTINGS.COMPANY_TITLE_LABEL' | translate"
+                ></app-checkbox-input>
+              </div>
+              <p class="branding-desc">{{ "GENERAL_SETTINGS.COMPANY_TITLE_DESC" | translate }}</p>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+              <app-input-text
+                formControlName="companyTitle"
+                [label]="'GENERAL_SETTINGS.COMPANY_TITLE' | translate"
+                [placeholder]="'GENERAL_SETTINGS.COMPANY_TITLE_PLACEHOLDER' | translate"
+                [required]="true"
+                [showError]="isFieldInvalid('companyTitle')"
+                [errorMessage]="'REQUIRED' | translate"
+              ></app-input-text>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

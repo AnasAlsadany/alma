@@ -1,0 +1,196 @@
+<div class="markup-edit-container">
+  @if (!isAddMode()) {
+    <nav class="breadcrumb-row">
+      <a routerLink="/alma/markup" class="breadcrumb-link">{{ configName }}</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span class="breadcrumb-current">{{ "FLIGHT" | translate }}</span>
+    </nav>
+    <div class="header-row">
+      <h1 class="page-title">{{ "FLIGHT" | translate }}</h1>
+      <div class="header-actions">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [type]="'button'"
+          [variant]="'secondary'"
+          (click)="onCancel()"
+        />
+        <app-custom-btn
+          [text]="'UPDATE' | translate"
+          [type]="'button'"
+          [variant]="'primary'"
+          (click)="onUpdate()"
+        />
+      </div>
+    </div>
+  }
+
+  <ul class="trip-tabs">
+    <li
+      class="trip-tab"
+      [class.active]="activeTripTab() === 'domestic'"
+      (click)="setTripTab('domestic')"
+    >
+      {{ "DOMESTIC" | translate }}
+    </li>
+    <li
+      class="trip-tab"
+      [class.active]="activeTripTab() === 'international'"
+      (click)="setTripTab('international')"
+    >
+      {{ "INTERNATIONAL" | translate }}
+    </li>
+  </ul>
+
+  <form [formGroup]="form" class="markup-edit-form">
+    <div class="form-section">
+      <h3 class="section-title">{{ "FLIGHT_BASIC_DETAILS" | translate }}</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <app-select-input
+            [label]="'PROVIDER' | translate"
+            [options]="providerOptions"
+            [required]="true"
+            formControlName="provider"
+            [customStyle]="true"
+          />
+        </div>
+        <div class="form-field">
+          <app-select-input
+            [label]="'AIRLINE' | translate"
+            [options]="airlineOptions"
+            [required]="true"
+            formControlName="airline"
+            [customStyle]="true"
+          />
+        </div>
+        <div class="form-field">
+          <app-select-input
+            [label]="'FAIR_CLASS' | translate"
+            [options]="fairClassOptions"
+            [required]="true"
+            formControlName="fairClass"
+            [customStyle]="true"
+          />
+        </div>
+        <div class="form-field">
+          <app-select-input
+            [label]="'SECTORS' | translate"
+            [options]="sectorsOptions"
+            [required]="true"
+            formControlName="sectors"
+            [customStyle]="true"
+          />
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="form-section">
+      <h3 class="section-title">{{ "MARKUP" | translate }}</h3>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" value="flat" formControlName="markupType" (change)="toggleMarkupType('flat')" />
+          <span class="radio-label">{{ "FLAT" | translate }}</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" value="range" formControlName="markupType" (change)="toggleMarkupType('range')" />
+          <span class="radio-label">{{ "RANGE" | translate }}</span>
+        </label>
+      </div>
+      <div class="form-field-currency col-lg-3">
+        <app-input-text
+          [label]="'AMOUNT' | translate"
+          [type]="'text'"
+          [required]="true"
+          formControlName="amount"
+        />
+        <div class="currency-toggle">
+          <button type="button" class="currency-btn" [class.active]="form.get('amountUnit')?.value === 'SAR'" (click)="toggleAmountUnit('SAR')">SAR</button>
+          <button type="button" class="currency-btn" [class.active]="form.get('amountUnit')?.value === '%'" (click)="toggleAmountUnit('%')">%</button>
+        </div>
+      </div>
+    </div>
+
+    <ng-container formArrayName="exceptions">
+      @for (exc of exceptions.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="exception-block">
+          <hr />
+          <h3 class="exception-title">{{ "EXCEPTION" | translate }} {{ i + 1 }}</h3>
+
+          <div class="form-section">
+            <div class="form-row">
+              <div class="form-field">
+                <app-select-input [label]="'CATEGORY' | translate" [options]="categoryOptions" [required]="true" formControlName="category" [customStyle]="true" [placeholder]="'SELECT' | translate" />
+              </div>
+              <div class="form-field">
+                <app-select-input [label]="'PROVIDER' | translate" [options]="providerOptions" [required]="true" formControlName="provider" [customStyle]="true" [placeholder]="'SELECT' | translate" />
+              </div>
+              <div class="form-field">
+                <app-select-input [label]="'AIRLINE_NAME' | translate" [options]="airlineOptions" [required]="true" formControlName="airlineName" [customStyle]="true" [placeholder]="'SELECT' | translate" />
+              </div>
+              <div class="form-field">
+                <app-select-input [label]="'FAIR_CLASS' | translate" [options]="fairClassOptions" [required]="true" formControlName="fairClass" [customStyle]="true" [placeholder]="'SELECT' | translate" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section sector-section">
+            <h3 class="section-title">{{ "SECTOR" | translate }}</h3>
+            <p class="sector-hint">{{ "SECTOR_EXCEPTION_HINT" | translate }}</p>
+            <div class="form-row sector-row">
+              <div class="form-field">
+                <app-select-input [label]="'FROM' | translate" [options]="sectorFromOptions" formControlName="sectorFrom" [customStyle]="true" />
+              </div>
+              <div class="form-field">
+                <app-select-input [label]="'TO' | translate" [options]="sectorToOptions" formControlName="sectorTo" [customStyle]="true" />
+              </div>
+              <div class="form-field add-sector-btn-wrap">
+                <button type="button" class="btn-add-sector" (click)="addSectorToException(i)">{{ "ADD_SECTOR" | translate }}</button>
+              </div>
+            </div>
+            <div class="sector-pills" formArrayName="sectorsList">
+              @for (sector of getSectorsList(i).controls; track $index; let si = $index) {
+                <span class="sector-pill">
+                  {{ sector.value }}
+                  <button type="button" class="sector-pill-remove" (click)="removeSectorFromException(i, si)" aria-label="Remove">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-title">{{ "MARKUP" | translate }}</h3>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" value="flat" formControlName="markupType" (change)="toggleExceptionMarkupType(i, 'flat')" />
+                <span class="radio-label">{{ "FLAT" | translate }}</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" value="range" formControlName="markupType" (change)="toggleExceptionMarkupType(i, 'range')" />
+                <span class="radio-label">{{ "RANGE" | translate }}</span>
+              </label>
+            </div>
+            <div class="form-field-currency col-lg-3">
+              <app-input-text [label]="'AMOUNT' | translate" [type]="'text'" [required]="true" formControlName="amount" />
+              <div class="currency-toggle">
+                <button type="button" class="currency-btn" [class.active]="exc.get('amountUnit')?.value === 'SAR'" (click)="toggleExceptionAmountUnit(i, 'SAR')">SAR</button>
+                <button type="button" class="currency-btn" [class.active]="exc.get('amountUnit')?.value === '%'" (click)="toggleExceptionAmountUnit(i, '%')">%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exception-actions">
+            <button type="button" class="remove-exception-btn" (click)="removeException(i)">{{ "REMOVE_EXCEPTION" | translate }}</button>
+          </div>
+        </div>
+      }
+    </ng-container>
+
+    <div class="add-exception-link bottom">
+      <a href="#" (click)="addException(); $event.preventDefault()">{{ "ADD_EXCEPTION" | translate }}</a>
+    </div>
+  </form>
+</div>

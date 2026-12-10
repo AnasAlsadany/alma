@@ -1,0 +1,285 @@
+<app-drawer
+  [(visible)]="open"
+  [header]="'MY_TRIPS.CANCEL.TITLE' | translate"
+  [width]="'730px'">
+  <div class="cancel-drawer-body">
+    <p class="subtitle">{{ 'MY_TRIPS.CANCEL.SUBTITLE' | translate }}</p>
+
+    <!-- Stepper -->
+   <div class="stepper-container">
+    <app-booking-stepper
+    [steps]="steps"
+    [currentStep]="currentStep()"
+  />
+   </div>
+
+    <!-- Step 1: Select Services -->
+    @if (currentStep() === 1) {
+      <div class="step-content">
+        <!-- Select Passengers -->
+        <div class="section">
+          <app-select-input
+            [label]="'MY_TRIPS.CANCEL.SELECT_PASSENGERS' | translate"
+            [placeholder]="'Select'"
+            [options]="passengerOptions()"
+            [multiple]="true"
+            [required]="true"
+            [customStyle]="true"
+            [(ngModel)]="selectedPassengerIdsValue"
+          />
+        </div>
+
+        <!-- Select All Services -->
+        <div class="section select-all-row">
+          <app-checkbox-input
+            [label]="'MY_TRIPS.CANCEL.SELECT_ALL_SERVICES' | translate"
+            [ngModel]="selectAllServices()"
+            (ngModelChange)="onSelectAllChange($event)"
+          />
+        </div>
+
+        <!-- Tabs -->
+        <app-tabs
+          [tabs]="tabs"
+          [(activeTab)]="activeTab"
+        />
+
+        <!-- Flight Tab -->
+        @if (activeTab() === 'FLIGHT') {
+          <div class="tab-content">
+            <!-- Departure -->
+            <div class="service-card">
+              <div class="service-card-header">
+                <app-checkbox-input
+                  [label]="'MY_TRIPS.CANCEL.DEPARTURE_INFO' | translate"
+                  [ngModel]="selectedDeparture()"
+                  (ngModelChange)="selectedDeparture.set($event)"
+                />
+              </div>
+              <app-modify-flight-segment-card
+                [segment]="data().departureFlight"
+                [showChangeButton]="false"
+              />
+
+            </div>
+            @if (!data().departureFlight.isRefundable && selectedDeparture()) {
+              <div class="warning-banner">
+                {{ data().nonRefundableWarning ?? ('MY_TRIPS.CANCEL.NON_REFUNDABLE_WARNING' | translate) }}
+              </div>
+            }
+            <!-- Return -->
+            @if (data().returnFlight; as ret) {
+              <div class="service-card">
+                <div class="service-card-header">
+                  <app-checkbox-input
+                    [label]="'MY_TRIPS.CANCEL.RETURN_INFO' | translate"
+                    [ngModel]="selectedReturn()"
+                    (ngModelChange)="selectedReturn.set($event)"
+                  />
+                </div>
+                <app-modify-flight-segment-card
+                  [segment]="ret"
+                  [showChangeButton]="false"
+                />
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Cabs Tab -->
+        @if (activeTab() === 'CABS') {
+          <div class="tab-content">
+            @for (cab of data().cabs; track cab.id) {
+              <div class="service-card">
+                <div class="service-card-header">
+                  <app-checkbox-input
+                    [label]="cab.label"
+                    [ngModel]="isCabSelected(cab.id)"
+                    (ngModelChange)="toggleCab(cab.id)"
+                  />
+                </div>
+                <div class="cab-card-body">
+                  <img [src]="cab.image" [alt]="cab.vehicleName" class="cab-image" />
+                  <div class="cab-info">
+                    <h4 class="cab-vehicle-name">{{ cab.vehicleName }}</h4>
+                    <div class="cab-route">
+                      <span>{{ cab.route.split('→')[0] }}</span>
+                      <span class="route-arrow">→</span>
+                      <span>{{ cab.route.split('→')[1] }}</span>
+                    </div>
+                    <div class="cab-meta">
+                      <span class="cab-date">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14.1402 4.343C14.0612 3.02925 12.9642 2 11.6429 2H10.9997V1.5C10.9997 1.224 10.7757 1 10.4997 1C10.2237 1 9.99966 1.224 9.99966 1.5V2H5.99966V1.5C5.99966 1.224 5.77566 1 5.49966 1C5.22366 1 4.99966 1.224 4.99966 1.5V2H4.35641C3.03491 2 1.93791 3.02925 1.85916 4.343C1.71091 6.814 1.71366 9.3205 1.86741 11.7928C1.94541 13.0483 2.95116 14.054 4.20666 14.132C5.46491 14.2102 6.73216 14.2493 7.99941 14.2493C9.26641 14.2493 10.5339 14.2102 11.7922 14.132C13.0477 14.054 14.0534 13.0483 14.1314 11.7928C14.2854 9.32175 14.2882 6.8155 14.1402 4.343ZM13.1337 11.7308C13.0867 12.484 12.4834 13.0872 11.7304 13.134C9.25491 13.2878 6.74441 13.2878 4.26891 13.134C3.51566 13.087 2.91241 12.4838 2.86566 11.7308C2.74741 9.83 2.72316 7.90925 2.78641 6H13.2132C13.2762 7.91 13.2519 9.83075 13.1337 11.7308ZM5.49966 4C5.77566 4 5.99966 3.776 5.99966 3.5V3H9.99966V3.5C9.99966 3.776 10.2237 4 10.4997 4C10.7757 4 10.9997 3.776 10.9997 3.5V3H11.6429C12.4362 3 13.0947 3.61625 13.1419 4.40275C13.1537 4.60125 13.1587 4.801 13.1684 5H2.83091C2.84091 4.801 2.84566 4.60125 2.85741 4.40275C2.90466 3.61625 3.56291 3 4.35641 3H4.99966V3.5C4.99966 3.776 5.22366 4 5.49966 4Z" fill="#818181"/>
+                          </svg>
+                                                  {{ cab.date }}
+                      </span>
+                      <span class="cab-time">
+                        <i class="far fa-clock" aria-hidden="true"></i>
+                        {{ cab.time }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="cab-status">
+                    <span class="status-badge" [class.non-refundable]="!cab.isRefundable" [class.refundable]="cab.isRefundable">
+                      <i class="fas fa-circle status-dot"></i>
+                      {{ cab.isRefundable ? ('GROUND_SERVICE.REFUNDABLE' | translate) : ('NON_REFUNDABLE' | translate) }}
+                    </span>
+                    @if (cab.inPolicy) {
+                      <span class="status-badge in-policy">
+                        <i class="fa-solid fa-circle-check"></i>
+                        {{ 'GROUND_SERVICE.IN_POLICY' | translate }}
+                      </span>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Hotel Tab -->
+        @if (activeTab() === 'HOTEL') {
+          <div class="tab-content">
+            @if (hotelCardData(); as hotel) {
+              <div class="service-card">
+                <div class="service-card-header">
+                  <app-checkbox-input
+                    [label]="'HOTEL'"
+                    [ngModel]="selectedHotel()"
+                    (ngModelChange)="selectedHotel.set($event)"
+                  />
+                </div>
+                <div class="hotel-card-in-drawer">
+                  <app-booking-summary-card
+                    [hotelData]="hotel"
+                    [editIcon]="false"
+                    title=""
+                  />
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Step 1 Footer -->
+        <div class="drawer-footer">
+          <app-custom-btn
+            [text]="'CANCEL' | translate"
+            [variant]="'secondary'"
+            (buttonClick)="onCancel()"
+          />
+          <app-custom-btn
+            [text]="'NEXT' | translate"
+            [variant]="'primary'"
+            (buttonClick)="onNext()"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Step 2: Cancellation Charge -->
+    @if (currentStep() === 2) {
+      <div class="step-content">
+        <!-- Refund Sector -->
+        @if (selectedRefundSegment(); as seg) {
+          <div class="section">
+            <div class="refund-sector-header">
+              <h6 class="section-title">{{ 'MY_TRIPS.CANCEL.REFUND_SECTOR' | translate }}</h6>
+              <button type="button" class="edit-btn" (click)="onPrevious()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z" fill="#EF4137"/>
+                  <path d="M20.2059 20.7496H13.4402C13.001 20.7496 12.6445 20.3931 12.6445 19.9539C12.6445 19.5147 13.001 19.1582 13.4402 19.1582H20.2059C20.6451 19.1582 21.0016 19.5147 21.0016 19.9539C21.0016 20.3931 20.6451 20.7496 20.2059 20.7496Z" fill="#EF4137"/>
+                  </svg>
+
+              </button>
+            </div>
+
+            <div class="refund-service-card">
+              <div class="refund-card-header">
+                <app-checkbox-input
+                  [label]="seg === data().returnFlight ? ('MY_TRIPS.CANCEL.RETURN_INFO' | translate) : ('MY_TRIPS.CANCEL.DEPARTURE_INFO' | translate)"
+                  [ngModel]="true"
+                  [disabled]="true"
+                />
+                <div class="refund-date-time">
+                  <span class="meta-item">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14.1402 4.343C14.0612 3.02925 12.9642 2 11.6429 2H10.9997V1.5C10.9997 1.224 10.7757 1 10.4997 1C10.2237 1 9.99966 1.224 9.99966 1.5V2H5.99966V1.5C5.99966 1.224 5.77566 1 5.49966 1C5.22366 1 4.99966 1.224 4.99966 1.5V2H4.35641C3.03491 2 1.93791 3.02925 1.85916 4.343C1.71091 6.814 1.71366 9.3205 1.86741 11.7928C1.94541 13.0483 2.95116 14.054 4.20666 14.132C5.46491 14.2102 6.73216 14.2493 7.99941 14.2493C9.26641 14.2493 10.5339 14.2102 11.7922 14.132C13.0477 14.054 14.0534 13.0483 14.1314 11.7928C14.2854 9.32175 14.2882 6.8155 14.1402 4.343ZM13.1337 11.7308C13.0867 12.484 12.4834 13.0872 11.7304 13.134C9.25491 13.2878 6.74441 13.2878 4.26891 13.134C3.51566 13.087 2.91241 12.4838 2.86566 11.7308C2.74741 9.83 2.72316 7.90925 2.78641 6H13.2132C13.2762 7.91 13.2519 9.83075 13.1337 11.7308ZM5.49966 4C5.77566 4 5.99966 3.776 5.99966 3.5V3H9.99966V3.5C9.99966 3.776 10.2237 4 10.4997 4C10.7757 4 10.9997 3.776 10.9997 3.5V3H11.6429C12.4362 3 13.0947 3.61625 13.1419 4.40275C13.1537 4.60125 13.1587 4.801 13.1684 5H2.83091C2.84091 4.801 2.84566 4.60125 2.85741 4.40275C2.90466 3.61625 3.56291 3 4.35641 3H4.99966V3.5C4.99966 3.776 5.22366 4 5.49966 4Z" fill="#818181"/>
+                      </svg>
+                                          {{ seg.departure.date }}
+                  </span>
+                  <span class="meta-item">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7.99765 14.3996C11.5262 14.3996 14.3977 11.5281 14.3977 7.99961C14.3977 4.47108 11.5262 1.59961 7.99765 1.59961C4.46909 1.59961 1.59766 4.47108 1.59766 7.99961C1.59766 11.5281 4.46913 14.3996 7.99765 14.3996ZM7.99765 2.45293C11.0568 2.45293 13.5443 4.94039 13.5443 7.99961C13.5443 11.0588 11.0569 13.5463 7.99765 13.5463C4.93843 13.5463 2.45098 11.0588 2.45098 7.99961C2.45098 4.94039 4.93847 2.45293 7.99765 2.45293Z" fill="#818181"/>
+                      <path d="M9.86755 10.0377C9.9465 10.1017 10.0403 10.1315 10.1342 10.1315C10.2601 10.1315 10.3838 10.0761 10.467 9.97155C10.6142 9.78807 10.5843 9.51927 10.4009 9.37206L8.42754 7.7934V4.58486C8.42754 4.35019 8.23555 4.1582 8.00088 4.1582C7.76621 4.1582 7.57422 4.35019 7.57422 4.58486V7.99821C7.57422 8.12835 7.63396 8.24995 7.73422 8.33099L9.86755 10.0377Z" fill="#818181"/>
+                      </svg>
+                                          {{ getFlightTimeRange(seg) }}
+                  </span>
+                </div>
+              </div>
+              <app-modify-flight-segment-card
+                [segment]="seg"
+                [showChangeButton]="false"
+              />
+            </div>
+          </div>
+        }
+
+        <!-- Remark -->
+        <div class="section">
+          <app-textarea-input
+            [label]="'GROUND_SERVICE.REMARK' | translate"
+            [placeholder]="'MY_TRIPS.CANCEL.REMARK_PLACEHOLDER' | translate"
+            [required]="true"
+            [(ngModel)]="remarkValue"
+          />
+        </div>
+
+        <!-- Important -->
+        <div class="section">
+          <h6 class="section-title">{{ 'GROUND_SERVICE.IMPORTANT' | translate }}</h6>
+          <p class="important-question">{{ 'MY_TRIPS.CANCEL.IMPORTANT_QUESTION' | translate }}</p>
+          <app-select-input
+            [options]="importantOptions"
+            [customStyle]="true"
+            [(ngModel)]="importantOptionValue"
+          />
+        </div>
+
+        <!-- Cancellation Charges Card -->
+        <div class="charges-card">
+          <div class="charges-row">
+            <div>
+              <h6 class="charges-title">{{ 'MY_TRIPS.CANCEL.CANCELLATION_CHARGES' | translate }}</h6>
+              <p class="charges-subtitle">{{ 'MY_TRIPS.CANCEL.CHARGES_SUBTITLE' | translate }}</p>
+            </div>
+            <span class="charges-amount">{{ data().currency }} {{ data().cancellationCharges }}</span>
+          </div>
+          <div class="charges-row refund-row">
+            <div>
+              <h6 class="refund-title">{{ 'MY_TRIPS.CANCEL.REFUND_AMOUNT' | translate }}</h6>
+              <p class="refund-note">{{ 'MY_TRIPS.CANCEL.REFUND_NOTE' | translate }}</p>
+              <p class="refund-note">{{ 'MY_TRIPS.CANCEL.REFUND_NOTE_2' | translate }}</p>
+            </div>
+            <span class="refund-amount">{{ data().currency }} {{ data().refundAmount }}</span>
+          </div>
+        </div>
+
+        <!-- Step 2 Footer -->
+        <div class="drawer-footer">
+          <app-custom-btn
+            [text]="'PRE' | translate"
+            [variant]="'secondary'"
+            (buttonClick)="onPrevious()"
+          />
+          <app-custom-btn
+            [text]="'GROUND_SERVICE.SEND_REQUEST' | translate"
+            [variant]="'primary'"
+            (buttonClick)="onSendRequest()"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</app-drawer>

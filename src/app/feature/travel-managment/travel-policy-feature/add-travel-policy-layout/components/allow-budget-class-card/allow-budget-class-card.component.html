@@ -1,0 +1,57 @@
+<form [formGroup]="form" class="policy-card">
+
+  <div class="card-head">
+    <span class="card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ALLOW_BUDGET_CLASS_TITLE' | translate }}</span>
+    <app-toggle-input formControlName="enabled" />
+  </div>
+
+  <div class="card-body">
+
+    <div class="section">
+      <h4 class="section-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ALLOW_BUDGET' | translate }}</h4>
+      <p class="section-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ALLOW_BUDGET_DESC' | translate }}</p>
+
+      <div class="threshold-row">
+        <span class="threshold-label">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.IF_FLIGHT_MORE_THAN' | translate }}</span>
+
+        <div class="input-pill">
+          <input type="number" class="pill-input" formControlName="allow_budget_hours" placeholder="0" />
+          <span class="pill-badge">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.HR' | translate }}</span>
+        </div>
+
+        <span class="threshold-label">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.THAN_ALLOWED_BUDGET_IS' | translate }}</span>
+
+        <div class="input-pill">
+          <input type="number" class="pill-input pill-input--wide" formControlName="allow_budget_amount" placeholder="0" />
+          <span class="pill-badge pill-badge--active">SAR</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section--last">
+      <h4 class="section-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ALLOW_CLASS' | translate }}</h4>
+      <p class="section-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ALLOW_CLASS_DESC' | translate }}</p>
+
+      <div class="threshold-row">
+        <span class="threshold-label">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.IF_FLIGHT_MORE_THAN' | translate }}</span>
+
+        <div class="input-pill">
+          <input type="number" class="pill-input" formControlName="allow_class_hours" placeholder="0" />
+          <span class="pill-badge">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.HR' | translate }}</span>
+        </div>
+
+        <span class="threshold-label">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.THAN_ALLOWED_CLASS_IS' | translate }}</span>
+
+        <div class="input-pill input-pill--class">
+          <app-select-input
+            formControlName="allow_class_value"
+            [options]="classOptions()"
+            [customStyle]="true"
+          ></app-select-input>
+          <span class="pill-badge">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CLASS_LABEL' | translate }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</form>

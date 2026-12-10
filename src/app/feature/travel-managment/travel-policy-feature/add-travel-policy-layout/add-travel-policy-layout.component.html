@@ -1,0 +1,14 @@
+<div class="travel-policy-layout">
+  <h3 class="page-title">
+    {{ titleKey() | translate }}{{ showNameSuffix() ? ' (' + policyName() + ')' : '' }}
+  </h3>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-2">
+      <app-sidebar-travel-policy></app-sidebar-travel-policy>
+    </div>
+    <div class="col-12 col-md-10 policy-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="staff-create-container">
+  @if (success) {
+    <div class="success-message">
+      {{ isEditMode ? ('STAFF.SUCCESS_UPDATED' | translate) : ('STAFF.SUCCESS_CREATED' | translate) }}
+    </div>
+  }
+
+  @if (loading) {
+    <div class="loading">
+      {{ isEditMode ? ('STAFF.UPDATING' | translate) : ('STAFF.CREATING' | translate) }}
+    </div>
+  }
+
+  <app-staff-basic-details-feature
+    [initialData]="basicDetailsData"
+    (dataChange)="onBasicDetailsChange($event)"
+    (formValid)="onBasicDetailsValid($event)"
+  ></app-staff-basic-details-feature>
+
+  <app-staff-indentity-prof-feature
+    [initialData]="identityData"
+    [nationality]="basicDetailsData.nationality || ''"
+    (dataChange)="onIdentityDataChange($event)"
+    (formValid)="onIdentityFormValid($event)"
+  ></app-staff-indentity-prof-feature>
+
+  <app-staff-manage-feature
+    [initialData]="managementData"
+    (dataChange)="onManagementDataChange($event)"
+    (formValid)="onManagementFormValid($event)"
+  ></app-staff-manage-feature>
+
+  @if (showPasswordPopup) {
+    <app-password-popup
+      (passwordSubmitted)="onPasswordSubmitted($event)"
+      (cancelled)="onPasswordCancelled()"
+    ></app-password-popup>
+  }
+</div>

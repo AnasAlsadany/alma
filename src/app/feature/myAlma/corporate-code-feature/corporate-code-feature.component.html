@@ -1,0 +1,40 @@
+<section class="corporate-code-feature">
+  <app-page-head
+    [title]="'CORPORATE_CODE_TITLE' | translate"
+    [description]="'CORPORATE_CODE_DESC' | translate"
+  ></app-page-head>
+  @if (noCorporateData) {
+    <div class="corporate-code-feature-content">
+      <app-no-data
+        [svgComponent]="emptySvgComponent"
+        [title]="'No corporate code found' | translate"
+        [btnText]="'Add corporate ' | translate"
+        (buttonClick)="onAddCorporateCode()"
+      ></app-no-data>
+    </div>
+  } @else {
+    <div class="corporate-code-feature-content-data">
+      <div class="content">
+        <div class="navigate">
+          <button
+            routerLinkActive="active"
+            routerLink="/alma/corporate-code/tmc"
+            class="navigate-btn"
+          >
+            {{ 'TMC' | translate }}
+          </button>
+          <button
+            routerLinkActive="active"
+            routerLink="/alma/corporate-code/corporate"
+            class="navigate-btn"
+          >
+            {{ 'CORPORATE_CODE_TITLE' | translate }}
+          </button>
+        </div>
+        <div class="content-body w-100">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+    </div>
+  }
+</section>

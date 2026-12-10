@@ -1,0 +1,106 @@
+<app-searchbar-cruise-list class="mb-4" />
+
+<section class="row">
+  <div class="col-md-3">
+    <app-filters-sidebar-cruise-list class="sidebar" />
+  </div>
+
+  <div class="col-md-9">
+    @if (error() && !loading()) {
+      <div class="alert alert-danger d-flex align-items-center justify-content-between" role="alert">
+        <div>
+          <i class="fa-solid fa-exclamation-circle me-2" aria-hidden="true"></i>
+          {{ error() }}
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-danger ms-3" (click)="retrySearch()">
+          {{ 'CRUISE_LIST.RETRY' | translate }}
+        </button>
+      </div>
+    }
+
+    @if (showLoading()) {
+      <div class="text-center py-5 text-muted">
+        {{ 'FLIGHT_BOOKING.LOADING' | translate }}
+      </div>
+    }
+
+    @if (showContent()) {
+      <app-cruises-card-list
+        [cruises]="cruises()"
+        [variant]="'cruise'"
+        [sectionTitle]="'CRUISE_LIST.EXPLORE_TOP_CRUISES'"
+        [showPagination]="false"
+        (bookNow)="onBookNow($event)" />
+
+      @if (showPagination()) {
+        <div class="pagination-container">
+          @if (showingText()) {
+            <span class="showing-text">{{ showingText() }}</span>
+          }
+          <div class="pagination-controls">
+            <button
+              type="button"
+              class="pagination-btn"
+              [disabled]="currentPage() === 1"
+              (click)="onPageChange(currentPage() - 1)"
+              title="Previous page">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+
+            @for (page of pageNumbers(); track $index) {
+              @if (page === -1) {
+                <span class="pagination-ellipsis">...</span>
+              } @else {
+                <button
+                  type="button"
+                  class="pagination-btn page-number"
+                  [class.active]="page === currentPage()"
+                  (click)="onPageChange(page)">
+                  {{ page }}
+                </button>
+              }
+            }
+
+            <button
+              type="button"
+              class="pagination-btn"
+              [disabled]="currentPage() === totalPages()"
+              (click)="onPageChange(currentPage() + 1)"
+              title="Next page">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      }
+    }
+
+    @if (showEmptyState()) {
+      <div class="no-cruises-container">
+        <app-no-data
+          [title]="'CRUISE_LIST.NO_CRUISES_TITLE' | translate"
+          [desc]="'CRUISE_LIST.NO_CRUISES_DESC' | translate"
+          [isBtn]="true"
+          [isBtn2]="true"
+          [btnText]="'CRUISE_LIST.OFFLINE_REQUEST' | translate"
+          [btnText2]="'CRUISE_LIST.BACK_TO_SEARCH' | translate"
+          [btnPadding]="'12px 24px'"
+          [btnPadding2]="'12px 24px'"
+          [btnFontSize]="'14px'"
+          [btnFontSize2]="'14px'"
+          [btnBorderRadius]="'8px'"
+          [btnBorderRadius2]="'8px'"
+          [btnFontWeight]="'600'"
+          [btnFontWeight2]="'600'"
+          icon=""
+          icon2=""
+          [svgComponent]="emptyStateSvg"
+          (buttonClick)="onOfflineRequest()"
+          (buttonClick2)="onBackToSearch()" />
+      </div>
+    }
+  </div>
+</section>
+
+<app-offline-request-cruise-drawer
+  [visible]="isOfflineRequestDrawerOpen()"
+  (visibleChange)="onOfflineRequestDrawerClose($event)" />

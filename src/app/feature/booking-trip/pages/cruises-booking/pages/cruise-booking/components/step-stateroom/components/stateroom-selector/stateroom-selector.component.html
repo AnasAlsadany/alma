@@ -1,0 +1,81 @@
+<div class="stateroom-selector-container">
+  <div class="row g-4">
+    <!-- Legend -->
+    <div class="col-md-6">
+      <div class="d-flex flex-column gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="legend-box room-booked" aria-hidden="true">1201</div>
+          <span class="legend-text">Booked Room</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="legend-box room-after" aria-hidden="true">1201</div>
+          <span class="legend-text">After Located</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="legend-box room-mid" aria-hidden="true">1201</div>
+          <span class="legend-text">Mid Located</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="legend-box room-forward" aria-hidden="true">1201</div>
+          <span class="legend-text">Forward Located</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="col-md-6">
+      <div class="mb-3 d-flex flex-column align-items-end">
+        <div class="w-100">
+          <app-select-input
+            [label]="'Select deck'"
+            [required]="true"
+            [placeholder]="'Select'"
+            [options]="deckOptions"
+            [formControl]="deckControl"
+            [customStyle]="true"
+          />
+        </div>
+      </div>
+
+      <div class="card selector-card border-0 p-4">
+        <div class="row g-4">
+          <!-- Left Column (Port Side) -->
+          <div class="col-6">
+            <div class="row g-2">
+              @for (room of displayLeftRooms; track room.number) {
+                <div class="col-6">
+                  <button
+                    [class]="getRoomClass(room)"
+                    [disabled]="room.status === 'booked'"
+                    (click)="onRoomClick(room)"
+                    [attr.aria-label]="'Room ' + room.number + ' ' + room.status"
+                  >
+                    {{ room.number }}
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Right Column (Starboard Side) -->
+          <div class="col-6">
+            <div class="row g-2">
+              @for (room of displayRightRooms; track room.number) {
+                <div class="col-6">
+                  <button
+                    [class]="getRoomClass(room)"
+                    [disabled]="room.status === 'booked'"
+                    (click)="onRoomClick(room)"
+                    [attr.aria-label]="'Room ' + room.number + ' ' + room.status"
+                  >
+                    {{ room.number }}
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

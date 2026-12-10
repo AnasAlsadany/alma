@@ -1,0 +1,119 @@
+<div class="pages-section">
+  <div class="header">
+    <app-page-head
+      [title]="'MENU.EMPLOYEE.TITLE' | translate"
+      [description]="'MENU.EMPLOYEE.MANAGE_EMPLOYEES' | translate"
+    ></app-page-head>
+  </div>
+  <div class="choise">
+    <div class="right">
+      <div
+        [routerLinkActive]="activeVariant"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.EMPLOYEE' | translate"
+          [routerLink]="['/corporate/employee/list/employee']"
+          [customClass]="'segmented-btn'"
+          [padding]="'8px 20px'"
+          [borderRadius]="'4px'"
+          [variant]="rla.isActive ? 'primary' : 'custom'"
+          routerLinkActive
+          #rla="routerLinkActive"
+        ></app-custom-btn>
+      </div>
+
+      <!-- <div
+        [routerLinkActive]="activeVariant"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.GUEST' | translate"
+          [routerLink]="['/corporate/employee/list/guest']"
+          [customClass]="'segmented-btn'"
+          [padding]="'8px 20px'"
+          [borderRadius]="'4px'"
+          [variant]="rla2.isActive ? 'primary' : 'custom'"
+          routerLinkActive
+          #rla2="routerLinkActive"
+        ></app-custom-btn>
+      </div> -->
+    </div>
+
+    <div class="left">
+      <!-- Upload Section - Only show in employee route -->
+      @if (showUploadSection) {
+      <div class="upload-section">
+        <input
+          type="file"
+          id="employeeUpload"
+          accept=".csv"
+          (change)="onFileSelected($event)"
+          style="display: none"
+        />
+
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.UPLOAD_CSV' | translate"
+          [variant]="'success'"
+          [customClass]="'text-uppercase'"
+          [icon]="'fas fa-upload'"
+          (buttonClick)="triggerFileUpload()"
+        ></app-custom-btn>
+
+        <!-- Download Buttons -->
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.DOWNLOAD' | translate"
+          [variant]="'secondary'"
+          [customClass]="'text-uppercase'"
+          [icon]="'fas fa-download'"
+          (buttonClick)="downloadSelectedEmployees()"
+          [disabled]="selectedEmployees.size === 0"
+        ></app-custom-btn>
+
+
+      <a routerLink="/corporate/add-employee">
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.ADD_EMPLOYEE' | translate"
+          [variant]="'primary'"
+          [customClass]="'text-uppercase'"
+          [icon]="'fas fa-plus'"
+        >
+        </app-custom-btn>
+      </a>
+      </div>
+      }
+      @if (showInviteGuest) {
+      <div class="invite-guest">
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.INVITE_GUEST' | translate"
+          [variant]="'secondary'"
+          [customClass]="'text-uppercase'"
+        ></app-custom-btn>
+
+
+      <div>
+        <app-custom-btn
+          [text]="'MENU.EMPLOYEE.ADD_GUEST' | translate"
+          [variant]="'primary'"
+          [customClass]="'text-uppercase'"
+          [icon]="'fas fa-plus'"
+          (buttonClick)="openAddGuestModal()"
+        >
+        </app-custom-btn>
+      </div>
+      </div>
+      }
+
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+
+  <!-- Add Guest Modal -->
+  <app-add-guest
+    [isVisible]="showAddGuestModal"
+    (close)="closeAddGuestModal()"
+    (save)="onGuestSave($event)"
+  ></app-add-guest>
+</div>
+

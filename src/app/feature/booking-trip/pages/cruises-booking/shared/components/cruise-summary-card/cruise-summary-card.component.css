@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.card {
+  background-color: #ffffff;
+  color: var(--main-text);
+  border-radius: 16px !important;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* Dark Mode Styles */
+:host-context(.dark) .card,
+:host-context(.dark-theme) .card,
+:host-context([data-theme="dark"]) .card,
+:host-context(.dark-mode) .card {
+  background-color: transparent;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+/* Media query fallback */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background-color: transparent;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+  }
+}
+
+.card-title {
+  color: var(--secoundary-text);
+  font-size: 1.15rem;
+  font-weight: 700 !important;
+}
+
+.location-text {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--main-text);
+}
+
+.text-muted {
+  color: var(--forth-text) !important;
+}
+
+.text-body {
+  color: var(--main-text) !important;
+}
+
+.fw-medium {
+  font-weight: 500 !important;
+}
+
+.img-fluid {
+  border-radius: 12px !important;
+}
+
+.itinerary-card {
+  border-radius: 12px !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+hr {
+  border-color: var(--border-color);
+}
+

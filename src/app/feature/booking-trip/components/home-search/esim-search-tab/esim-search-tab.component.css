@@ -1,0 +1,106 @@
+.search-section {
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.search-title {
+    /* Figma: SemiBold 14px, #030514 */
+    font-size: 14px;
+    font-weight: 600;
+    color: #030514;
+    margin-bottom: 16px;
+}
+
+.search-box {
+    /* Figma EsimDestination: 85px tall, 12px radius, #d6d6d6 border */
+    flex: 424 1 0;
+    min-width: 250px;
+    min-height: 85px;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    padding: 11px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--main-bg);
+    transition: border-color 0.2s;
+    position: relative;
+}
+
+.search-box:first-child {
+    flex-grow: 788;
+}
+
+
+
+.box-label {
+    font-size: 12px;
+    line-height: 14px;
+    color: #575757;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.sub-text {
+    font-size: 12px;
+    line-height: 16px;
+    color: #575757;
+    margin-top: 4px;
+}
+
+:host ::ng-deep .custom-input-style .custom-select-display,
+:host ::ng-deep .custom-input-style .select-wrapper select {
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    height: auto !important;
+    min-height: unset !important;
+    /* Figma: SemiBold 16px, #030514 */
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    color: #030514 !important;
+    box-shadow: none !important;
+}
+
+:host ::ng-deep .custom-input-style .custom-select-arrow {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 0 !important;
+}
+
+:host ::ng-deep app-select-input {
+    width: 100%;
+}
+
+.search-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.search-btn {
+    background: var(--user-theme-color);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.search-main-bar {
+    border: 1px solid var(--main-border);
+    border-radius: 16px;
+    padding: 20px;
+    padding-top: 30px;
+    padding-bottom: 50px;
+    background: var(--main-bg);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.05);
+}

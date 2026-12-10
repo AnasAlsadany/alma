@@ -1,0 +1,126 @@
+<form [formGroup]="form" class="policy-card">
+  <div class="row align-items-center policy-card-head justify-content-between">
+    <div class="col-md-6 mb-3">
+      <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BOOKING_FARE' | translate }}</span>
+    </div>
+    <div class="col-md-6 text-md-end ">
+      <app-toggle-input formControlName="enabled" />
+    </div>
+  </div>
+  <div class="policy-card-body">
+    <div class="row align-items-center g-3 mb-3">
+      <div class="col-md-6">
+        <h4 class="policy-card-subtitle">{{ firstFieldTitleKey | translate }}</h4>
+        <span class="policy-card-desc">{{ fareClassDescKey | translate }}</span>
+      </div>
+      <div class="col-md-6 m-0">
+        <app-select-input
+          formControlName="fare_class"
+          [placeholder]="(firstFieldPlaceholderKey | translate)"
+          [customStyle]="true"
+          [options]="fareClassOptionsByType()"
+        />
+      </div>
+    </div>
+    @if (!isCruise && !isHoliday && !isVisa && !isEsim && !isExcursion) {
+    <div class="row align-items-center g-3 mb-3">
+      <div class="col-md-6">
+        <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FARE_CATEGORY' | translate }}</h4>
+        <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FARE_CATEGORY_DESC' | translate }}</span>
+      </div>
+      <div class="col-md-6 m-0">
+        <app-select-input
+          formControlName="fare_categories"
+          [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SELECT_CATEGORY' | translate"
+          [customStyle]="true"
+          [multiple]="true"
+          [options]="fareCategoryOptions()"
+        />
+      </div>
+    </div>
+    }
+    @if (!isVisa) {
+    <div class="row align-items-center g-3 mb-3">
+      <div class="col-md-6">
+        <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FARE_TYPE' | translate }}</h4>
+        <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FARE_TYPE_DESC' | translate }}</span>
+      </div>
+      <div class="col-md-6 m-0">
+        <app-select-input
+          formControlName="fare_type"
+          [placeholder]="fareTypePlaceholderKey | translate"
+          [customStyle]="true"
+          [options]="fareTypeOptions()"
+        />
+      </div>
+    </div>
+    }
+    @if (isEsim) {
+      <div class="row align-items-center g-3 mb-3">
+        <div class="col-md-6">
+          <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.ESIM.DATA_PLAN' | translate }}</h4>
+          <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.ESIM.DATA_PLAN_DESC' | translate }}</span>
+        </div>
+        <div class="col-md-6 m-0">
+          <app-select-input
+            formControlName="data_plan"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.ESIM.SELECT_PLAN' | translate"
+            [customStyle]="true"
+            [options]="dataPlanOptions()"
+          />
+        </div>
+      </div>
+    }
+    @if (isTrain) {
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.TRAIN.PREFERRED_TRAIN_PROVIDERS' | translate }}</h4>
+          <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.TRAIN.PREFERRED_TRAIN_PROVIDERS_DESC' | translate }}</span>
+        </div>
+        <div class="col-md-6 m-0">
+          <app-select-input
+            formControlName="preferred_train_providers"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.TRAIN.SELECT_PROVIDERS' | translate"
+            [customStyle]="true"
+            [multiple]="true"
+            [options]="trainProviderOptions()"
+          />
+        </div>
+      </div>
+    }
+    @if (isCruise) {
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.CRUISE.PREFERRED_CRUISE_SHIPS' | translate }}</h4>
+          <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.CRUISE.PREFERRED_CRUISE_SHIPS_DESC' | translate }}</span>
+        </div>
+        <div class="col-md-6 m-0">
+          <app-select-input
+            formControlName="preferred_cruise_ships"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.CRUISE.SELECT_CATEGORY' | translate"
+            [customStyle]="true"
+            [multiple]="true"
+            [options]="cruiseShipOptions()"
+          />
+        </div>
+      </div>
+    }
+    @if (isVisa) {
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.VISA.PREFERRED_DESTINATION' | translate }}</h4>
+          <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.VISA.PREFERRED_DESTINATION_DESC' | translate }}</span>
+        </div>
+        <div class="col-md-6 m-0">
+          <app-select-input
+            formControlName="preferred_destinations"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.VISA.SELECT_DESTINATION' | translate"
+            [customStyle]="true"
+            [multiple]="true"
+            [options]="destinationOptions()"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</form>

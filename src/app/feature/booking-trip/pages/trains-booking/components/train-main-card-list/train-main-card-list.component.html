@@ -1,0 +1,202 @@
+<section>
+  <div
+    class="main-card mb-3 rounded-4 p-4 position-relative"
+    [class.recommended-card]="train().category === 'recommended'"
+  >
+    <!-- Card Header: Operator, Times, Duration, Price -->
+    <div
+      class="d-flex flex-wrap justify-content-between align-items-start mb-3"
+    >
+      <!-- Operator Logo & Code -->
+      <div class="d-flex align-items-center gap-2">
+        <div class="operator-logo">
+          <img
+            [src]="train().image"
+            [alt]="train().operator"
+            class="operator-logo-img"
+          />
+        </div>
+        <div>
+          <div class="fw-medium operator-name">{{ train().code }}</div>
+          @if (train().perks?.length) {
+          <div class="d-flex gap-1 mt-1">
+            @for (perk of train().perks; track $index) {
+            <span class="badge perk-badge fw-normal small">
+              ({{ perk }})
+            </span>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Times & Route -->
+      <div class="d-flex flex-column align-items-center">
+        <div class="d-flex align-items-center justify-content-between mb-1">
+          <span class="time fw-semibold">{{ train().departureTime }}</span>
+          <div class="progress-bar-container d-flex align-items-center mx-3">
+            <span
+              class="progress-bar flex-fill"
+              [ngClass]="{
+                'progress-recommended': train().category === 'recommended',
+                'progress-default': train().category !== 'recommended'
+              }"
+            >
+            </span>
+          </div>
+          <span class="time fw-semibold">
+            {{ train().arrivalTime }}
+            <!-- @if (train().nextDayArrival) { -->
+            <sup class="next-day">+1</sup>
+            <!-- } -->
+          </span>
+        </div>
+        <div class="route-code small">
+          {{ train().departureCode || train().from }} -
+          {{ train().arrivalCode || train().to }}
+        </div>
+      </div>
+
+      <!-- Duration & Stops -->
+      <div class="text-center">
+        <div class="duration fw-semibold">{{ train().duration }}</div>
+        <div class="stops small">{{ train().stops }}</div>
+      </div>
+
+      <!-- Price & Badge -->
+      <div class="text-end">
+        <div
+          class="price  d-flex align-items-center gap-2 justify-content-end mb-2"
+        >
+          @if (showInPolicy()) {
+            <i class="fa-solid fa-flag" style="color:#00B652"></i>
+
+
+          } @else {
+          <i
+            class="fa-solid fa-flag price-flag flag-red"
+            [attr.aria-label]="'OUT_OF_POLICY' | translate"
+          ></i>
+          }
+          {{ train().currency }} {{ train().price | number:'1.0-0' }}
+        </div>
+        @if (train().upgradeAvailable) {
+        <div class="upgrade-badge ">
+          {{ 'TRAINS.UPGRADE_AVAILABLE' | translate }}
+        </div>
+        }
+      </div>
+    </div>
+
+
+
+    <!-- Bottom Meta Row: Days, Seats, Actions -->
+    <div
+      class="meta-row d-flex justify-content-between align-items-center pt-3"
+    >
+      <div class="d-flex align-items-center gap-3 small">
+        <!-- Day Labels: S M T W T F S -->
+
+        <div class="day-labels d-flex align-items-center">
+          <span class="day-dot"></span>
+          <span class="day-letter">S</span>
+          <span class="day-letter day-letter-active">M</span>
+          <span class="day-letter">T</span>
+          <span class="day-letter">W</span>
+          <span class="day-letter day-letter-active">T</span>
+          <span class="day-letter day-letter-active">F</span>
+          <span class="day-letter">S</span>
+        </div>
+
+        <!-- Seats Left -->
+        <div class="seats-info">
+          {{ train().seatsLeft }} {{ 'TRAINS.SEATS_LEFT' | translate }}
+        </div>
+
+        <!-- Refundable -->
+        <span class="fw-semibold d-flex align-items-center gap-2"
+          [class.green-color]="train().refundable"
+          [class.theme-color]="!train().refundable">
+          <span class="refundable-dot"></span>
+          {{ train().refundable ? 'Refundable' : 'Non-Refundable' }}
+        </span>
+
+        <!-- View Details Link -->
+        <button
+          class="view-details-link fw-500"
+          type="button"
+          (click)="openDetails()"
+          [attr.aria-label]="('TRAINS.VIEW_DETAILS_FOR' | translate) + ' ' + train().code"
+        >
+          {{ 'TRAINS.VIEW_DETAILS' | translate }}
+        </button>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <!-- Share Button -->
+        <button
+          class="share-btn btn-icon p-2"
+          (click)="openShareDialog()"
+          type="button"
+          [attr.aria-label]="('TRAINS.SHARE' | translate) + ' ' + train().code"
+        >
+          <svg
+            width="30"
+            height="30"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <circle cx="18" cy="5" r="2.5" />
+            <circle cx="6" cy="12" r="2.5" />
+            <circle cx="18" cy="19" r="2.5" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+
+        <!-- SELECT Button -->
+        <button
+          class="select-btn btn btn-outline-secondary px-4 py-2 fw-semibold"
+          (click)="goToTripDetails(train().id)"
+          type="button"
+        >
+          {{ 'TRAINS.SELECT' | translate }}
+        </button>
+      </div>
+    </div>
+     <!-- Corporate Fare Banner -->
+     @if (train().recommended_savings) {
+      <div class="promo text-center p-2 mt-2">
+        A corporate fare is available for this route. Switching to the recommended train could save {{ train().currency }} {{ train().recommended_savings | number:'1.0-0' }} on this booking.
+      </div>
+      }
+  </div>
+
+</section>
+
+<!-- Share dialog -->
+<app-dialog
+  [open]="shareDialogOpen()"
+  (close)="shareDialogOpen.set(false)"
+  [width]="'600px'"
+>
+  <app-train-share-dialog
+    [train]="train()"
+    (closeDialog)="shareDialogOpen.set(false)"
+    (openShareItinerar)="handleOpenShareItinerar()"
+  ></app-train-share-dialog>
+</app-dialog>
+
+<!-- Share itinerary dialog -->
+<app-dialog
+  [open]="shareItinerarOpen()"
+  (close)="shareItinerarOpen.set(false)"
+  [width]="'600px'"
+>
+  <app-train-share-itinerar-dialog
+    [tripId]="shareTripId()"
+    (closeDialog)="shareItinerarOpen.set(false)"
+  ></app-train-share-itinerar-dialog>
+</app-dialog>

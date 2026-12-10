@@ -1,0 +1,256 @@
+.travel-insurance-details {
+  padding: 1rem 0;
+}
+
+.plan-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 1.5rem 0;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text, #2d2d2d);
+  margin: 0 0 1rem 0;
+
+}
+
+.activate-section .section-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+.summary-card-container {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid var(--main-border);
+}
+
+.summary-card-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.summary-content {
+  align-items: flex-start;
+}
+
+.summary-content.d-flex {
+  display: flex;
+}
+
+.summary-logo {
+  flex: 0 0 112px;
+  width: 112px;
+  max-width: 112px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.summary-text.px-3 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.summary-text.flex-grow-1 {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.summary-text .m-0 {
+  margin: 0;
+}
+
+.summary-text .mt-1 {
+  margin-top: 0.25rem;
+}
+
+.summary-provider.head-theme {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.summary-plan.theme-text-main {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.view-details-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  margin-block-start: 0.4rem;
+  display: inline-block;
+}
+
+.view-details-link:hover {
+  color: #d6382e;
+}
+
+.summary-edit-icon {
+  background: none;
+  border: none;
+  border-left: 2px solid var(--border-color);
+  color: var(--user-theme-color)  ;
+  cursor: pointer;
+  padding: 0 0 0 8px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.benefits-section {
+  margin-bottom: 1.5rem;
+}
+
+.benefits-list {
+ border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #0000000f;
+  padding: 12px;
+  border: 1px solid var(--main-border);
+}
+
+.benefit-amount{
+  font-size: 16px;
+  font-weight: 500;
+  margin-inline-start: 10px;
+}
+
+.benefit-item {
+  border-bottom: 1px solid var(--main-border);
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.benefit-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--main-bg);
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--secoundary-text);
+}
+
+
+.benefit-title {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.benefit-chevron {
+
+  color: var(--secoundary-text) !important;
+  transition: transform 0.2s;
+}
+
+.benefit-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.benefit-body {
+  padding: 0 1.25rem 1rem;
+}
+
+.benefit-description {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text) !important;
+  margin: 0;
+}
+
+.activate-section {
+  margin-bottom: 1.5rem;
+}
+
+.section-card {
+  background: var(--main-bg, #f9f9f9);
+  border: 1px solid var(--secondary-border-color, #e8e8e8);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.radio-wrapper {
+  margin: 0;
+}
+
+.country-select-wrapper {
+  margin-top: 1rem;
+  max-width: 420px;
+}
+
+.blocked-section {
+  margin-bottom: 1.5rem;
+}
+
+.blocked-description {
+  font-size: 0.875rem;
+  color: var(--main-text, #555);
+  margin: 0 0 1rem 0;
+  line-height: 1.5;
+}
+
+.blocked-select-wrapper {
+  padding: 0.5rem 0.75rem;
+  width:fit-content
+}
+
+ .section-card .blocked-select-wrapper {
+  border-radius: 4px;
+}
+:host ::ng-deep .blocked-select-wrapper .select-container {
+  position: relative;
+}
+
+:host ::ng-deep .blocked-select-wrapper .custom-select-display {
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-height: auto;
+  gap: 0.8rem;
+}
+
+:host ::ng-deep .blocked-select-wrapper .selected-tags {
+  gap: 0.7rem;
+}
+
+:host ::ng-deep .blocked-select-wrapper .selected-tag {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: var(--secondary-border-color, #e8e8e8);
+  color: var(--secoundary-text, #2d2d2d);
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 1rem;
+}
+
+:host ::ng-deep .reject-btn {
+  display: none !important;
+}
+
+.no-data {
+  padding: 2rem;
+  text-align: center;
+  color: var(--main-text, #333);
+}

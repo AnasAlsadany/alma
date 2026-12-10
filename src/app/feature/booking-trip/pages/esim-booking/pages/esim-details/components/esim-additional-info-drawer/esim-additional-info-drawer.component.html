@@ -1,0 +1,163 @@
+<div class="additional-info-drawer">
+  <div class="tabs-row">
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="currentTab() === 'Additional Info'"
+      (click)="selectTab('Additional Info')">
+      {{ 'ESIM_BOOKING.ADDITIONAL_INFO' | translate }}
+    </button>
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="currentTab() === 'Cancellation'"
+      (click)="selectTab('Cancellation')">
+      {{ 'ESIM_BOOKING.CANCELLATION' | translate }}
+    </button>
+  </div>
+
+  @if (currentTab() === 'Additional Info') {
+    <div class="content-card">
+      <h6 class="card-title">{{ 'ESIM_BOOKING.ADDITIONAL_INFO' | translate }}</h6>
+      <ul class="info-list">
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.NETWORK' | translate }}:</span>
+          <span class="info-value">{{ info().network }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.PLAN_TYPE' | translate }}:</span>
+          <span class="info-value">{{ info().planType | translate }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.VALIDITY_POLICY' | translate }}:</span>
+          <span class="info-value">{{ info().validityPolicy }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.CALLING_CREDIT' | translate }}:</span>
+          <span class="info-value">{{ info().callingCredit | translate }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.IP_ROUTING' | translate }}:</span>
+          <span class="info-value">{{ info().ipRouting | translate }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.EKYC' | translate }}:</span>
+          <span class="info-value">{{ info().ekyc | translate }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.TOP_UP_OPTION' | translate }}:</span>
+          <span class="info-value">{{ info().topUpOption | translate }}</span>
+        </li>
+        <li class="info-row">
+          <span class="info-label">{{ 'ESIM_BOOKING.OTHER_INFO' | translate }}:</span>
+          <span class="info-value">{{ info().otherInfo }}</span>
+        </li>
+      </ul>
+    </div>
+  }
+
+  @if (currentTab() === 'Cancellation') {
+    <div class="content-card cancellation-card">
+      <h6 class="card-title">{{ policyTitle() | translate }}</h6>
+
+      @if (summary(); as card) {
+        <div class="cancellation-plan-card">
+          <div class="plan-country">
+            @if (card.flagUrl) {
+              <img [src]="card.flagUrl" [alt]="card.countryName" class="country-flag" />
+            }
+            <div>
+              <div class="country-name">{{ card.countryName }}</div>
+              <div class="provider-name">{{ card.providerName }}</div>
+            </div>
+          </div>
+
+          <div class="plan-specs">
+            <div class="spec-item">
+              <div class="spec-label">{{ 'ESIM_BOOKING.COVERAGE' | translate }}</div>
+              <button
+                type="button"
+                class="spec-value coverage-link"
+                (click)="onCoverageClick($event)">
+                @if (resolveI18n(card.coverage); as coverage) {
+                  {{ coverage.key | translate: coverage.params }}
+                }
+              </button>
+            </div>
+            <div class="spec-divider"></div>
+            <div class="spec-item">
+              <div class="spec-label">{{ 'ESIM_BOOKING.DATA' | translate }}</div>
+              <div class="spec-value spec-value-bold">
+                {{ card.dataLabel }}
+                @if (card.dataCalls) {
+                  {{ 'ESIM_BOOKING.DATA_CALLS_SUFFIX' | translate }}
+                }
+              </div>
+            </div>
+            <div class="spec-divider"></div>
+            <div class="spec-item">
+              <div class="spec-label">{{ 'ESIM_BOOKING.VALIDITY' | translate }}</div>
+              <div class="spec-value spec-value-bold">
+                @if (resolveI18n(card.validity); as validity) {
+                  {{ validity.key | translate: validity.params }}
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-price">
+            <i
+              class="fa-solid fa-flag price-flag"
+              [class.flag-green]="card.inPolicy"
+              [class.flag-red]="!card.inPolicy"></i>
+            <span class="price-amount">{{ card.currency }} {{ card.price }}</span>
+            <img src="./assets/icons/XMLID_90_.svg" alt="" />
+          </div>
+        </div>
+      }
+
+      @if (hasCancellationContent()) {
+        <div class="cancellation-body">
+          <h6 class="section-title">{{ feeTitle() | translate }}</h6>
+          @if (feeDescription(); as desc) {
+            <p class="fee-description">{{ desc }}</p>
+          }
+
+          @if (feeRules().length) {
+            <div class="table-responsive">
+              <table class="fee-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'ESIM_BOOKING.REQUEST_TIME' | translate }}</th>
+                    <th scope="col">{{ 'ESIM_BOOKING.CANCELLATION_FEE' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (rule of feeRules(); track rule.request_time_label + rule.cancellation_fee_label) {
+                    <tr>
+                      <td>{{ rule.request_time_label }}</td>
+                      <td class="fee-value">{{ rule.cancellation_fee_label }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+
+          <div class="policy-sections">
+            @for (section of policySections(); track section.labelKey) {
+              <div class="policy-section">
+                <div class="policy-heading">{{ section.labelKey | translate }}</div>
+                <p class="policy-text">{{ section.text }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <p class="cancellation-fallback">
+          {{ 'ESIM_BOOKING.CANCELLATION_DEFAULT_TEXT' | translate }}
+        </p>
+      }
+    </div>
+  }
+</div>

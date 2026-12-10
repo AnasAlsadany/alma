@@ -1,0 +1,40 @@
+<div class="av-overlay" (click)="onCancel()">
+  <div class="av-dialog" (click)="$event.stopPropagation()">
+
+    <div class="av-header">
+      <div class="av-header__text">
+        <h2 class="av-title">{{ 'CORPORAT.ASSIGN_VENDOR' | translate }}</h2>
+        <p class="av-subtitle">{{ 'CORPORAT.ASSIGN_VENDOR_SUBTITLE' | translate }}</p>
+      </div>
+      <button type="button" class="av-close" (click)="onCancel()" [attr.aria-label]="'CLOSE' | translate">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M14 4L4 14M4 4l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="onAssign()" class="av-form">
+      <app-select-input
+        formControlName="vendorId"
+        [label]="'CORPORAT.SELECT_VENDORS' | translate"
+        [options]="vendorOptions()"
+        [placeholder]="'CORPORAT.SELECT_VENDORS' | translate"
+        [required]="true"
+        [searchable]="true"
+        [customStyle]="true"
+      />
+
+      <!-- Footer buttons -->
+      <div class="av-footer">
+        <button type="button" class="av-btn av-btn--cancel" (click)="onCancel()">
+          {{ 'CANCEL' | translate }}
+        </button>
+        <button type="submit" class="av-btn av-btn--assign" [disabled]="submitting()">
+          {{ 'CORPORAT.ASSIGN' | translate }}
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="country-grid">
+  @for (product of products(); track product.id) {
+    <div class="country-card" (click)="onProductClick(product)">
+      <div class="flag-wrapper">
+        <img [src]="flagUrl(destination())" [alt]="destination()?.name" loading="lazy">
+      </div>
+
+      <div class="card-details">
+        <h3 class="country-name">{{ product.name }}</h3>
+        <div class="card-footer">
+          <span class="label-from">{{ 'ESIM_BOOKING.FROM' | translate }}</span>
+          <img
+            class="currency-flag"
+            src="https://flagcdn.com/w20/sa.png"
+            alt="SAR"
+            width="16"
+            height="12"
+            loading="lazy">
+          <span class="price-value">{{ product.currency }} {{ formatPrice(product.starting_price) }}</span>
+        </div>
+      </div>
+
+      <div class="arrow-wrapper">
+        <i class="fas fa-arrow-right arrow-icon"></i>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,97 @@
+@if (selectedFiles().length > 0) {
+  <div class="file-preview-container">
+    <div class="file-preview-list">
+      @for (file of selectedFiles(); track file.id) {
+        <div
+          class="file-preview-item"
+          [class.image-preview]="file.type === 'image'"
+          [class.file-preview]="file.type === 'file'"
+        >
+          @if (file.type === 'image') {
+            <div class="image-preview-wrapper">
+              <img [src]="file.preview_url" [alt]="file.name" />
+              <button class="remove-file-btn" (click)="removeFile(file.id)" title="Remove">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          } @else {
+            <div class="file-preview-wrapper">
+              <div class="file-icon">{{ getFileIcon(file.file.type) }}</div>
+              <div class="file-info">
+                <span class="file-name">{{ file.name }}</span>
+                <span class="file-size">{{ formatFileSize(file.file.size) }}</span>
+              </div>
+              <button class="remove-file-btn" (click)="removeFile(file.id)" title="Remove">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (canShowComposer()) {
+  <div class="chat-input-container">
+    <button class="attach-btn" title="Attach File" (click)="fileInput.click()">
+      <svg
+        width="14"
+        height="24"
+        viewBox="0 0 14 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M6.75 23.5C3.02734 23.5 0 20.4727 0 16.75V4.75C0 2.13086 2.13086 0 4.75 0C7.36914 0 9.5 2.13086 9.5 4.75V15.75C9.5 17.2656 8.26562 18.5 6.75 18.5C5.23438 18.5 4 17.2656 4 15.75V6.75C4 6.33594 4.33594 6 4.75 6C5.16406 6 5.5 6.33594 5.5 6.75V15.75C5.5 16.4395 6.06055 17 6.75 17C7.43945 17 8 16.4395 8 15.75V4.75C8 2.95801 6.54297 1.5 4.75 1.5C2.95703 1.5 1.5 2.95801 1.5 4.75V16.75C1.5 19.6445 3.85547 22 6.75 22C9.64453 22 12 19.6445 12 16.75V6.75C12 6.33594 12.3359 6 12.75 6C13.1641 6 13.5 6.33594 13.5 6.75V16.75C13.5 20.4727 10.4727 23.5 6.75 23.5Z"
+          fill="#818181"
+        />
+      </svg>
+      <input
+        #fileInput
+        type="file"
+        hidden
+        accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        (change)="onFileSelected($event)"
+      />
+    </button>
+    <input
+      type="text"
+      class="chat-input"
+      [value]="messageText()"
+      (input)="messageText.set($any($event.target).value)"
+      (keydown.enter)="sendMessage()"
+      placeholder="{{ 'TYPE_YOUR_MESSAGE_HERE' | translate }}"
+    />
+    <button
+      class="send-btn"
+      (click)="sendMessage()"
+      [disabled]="messageText().trim().length === 0 && selectedFiles().length === 0"
+      title="Send Message"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18.3333 1.66667L9.16667 10.8333M18.3333 1.66667L12.5 18.3333L9.16667 10.8333M18.3333 1.66667L1.66667 8.33333L9.16667 10.8333"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+} @else if (conversation()?.status === 'ended') {
+  <div class="chat-ended-banner">
+    <p>{{ "CHAT_ENDED" | translate }}</p>
+  </div>
+}

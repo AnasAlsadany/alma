@@ -1,0 +1,22 @@
+.train-ground-details {
+  padding: 1rem 0;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 1rem;
+}
+
+.no-data {
+  padding: 2rem;
+  text-align: center;
+  color: var(--main-text, #333);
+}
+
+::ng-deep .cab-image{
+  flex: 0 0 50px !important;
+  height:46px !important;
+  width:46px !important;
+  object-fit: cover !important;
+}
+

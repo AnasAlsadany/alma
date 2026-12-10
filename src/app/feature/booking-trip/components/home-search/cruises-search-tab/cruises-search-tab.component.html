@@ -1,0 +1,140 @@
+<form
+  class="search-section home-search mb-5"
+  [formGroup]="cruisesSearchForm"
+  (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <div class="search-bar">
+
+      <!-- From -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openFromDropdown($event)">
+        <app-select-input
+          #fromSelect
+          formControlName="from"
+          [label]="'HOME_SEARCH.FROM' | translate"
+          [placeholder]="'HOME_SEARCH.FROM' | translate"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false">
+        </app-select-input>
+        @if (getLocationDetail('from'); as detail) {
+          <div class="sub-text mt-4">{{ detail }}</div>
+        }
+      </div>
+
+      <!-- To -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openToDropdown($event)">
+        <app-select-input
+          #toSelect
+          formControlName="to"
+          [label]="'HOME_SEARCH.TO' | translate"
+          [placeholder]="'HOME_SEARCH.TO' | translate"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false">
+        </app-select-input>
+        @if (getLocationDetail('to'); as detail) {
+          <div class="sub-text mt-4">{{ detail }}</div>
+        }
+      </div>
+
+      <!-- Departure -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openDepartureDatePicker($event)">
+        <app-custom-date-picker
+          #departureDatePicker
+          formControlName="departureDate"
+          [label]="'HOME_SEARCH.DEPARTURE' | translate"
+          [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+          [minDate]="todayDate()"
+          class="w-100">
+        </app-custom-date-picker>
+        @if (hasReturnDate()) {
+          <div class="date-day-name">{{ getDateSubtext('departureDate') }}</div>
+          <div class="date-formatted">{{ getFormattedDate('departureDate') }}</div>
+        } @else {
+          <div
+            class="date-day-name add-return-hint"
+            role="button"
+            tabindex="0"
+            (click)="openReturnFromHint($event)"
+            (keydown.enter)="openReturnFromHint($event)"
+            (keydown.space)="openReturnFromHint($event)">
+            {{ 'HOME_SEARCH.ADD_RETURN_DATE' | translate }}
+          </div>
+          <div class="date-formatted">{{ getFormattedDate('departureDate') }}</div>
+        }
+        <i class="calender-icon fa-regular fa-calendar" aria-hidden="true"></i>
+      </div>
+
+      <!-- Return -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openReturnDatePicker($event)">
+        <app-custom-date-picker
+          #returnDatePicker
+          formControlName="returnDate"
+          [label]="'HOME_SEARCH.RETURN' | translate"
+          [placeholder]="'HOME_SEARCH.ADD_RETURN_DATE' | translate"
+          [minDate]="returnMinDate()"
+          class="w-100">
+        </app-custom-date-picker>
+        <div class="date-day-name">
+          {{ getDateSubtext('returnDate') || ('HOME_SEARCH.ADD_RETURN_DATE' | translate) }}
+        </div>
+        <div class="date-formatted">{{ getFormattedDate('returnDate') }}</div>
+        <i class="calender-icon fa-regular fa-calendar" aria-hidden="true"></i>
+      </div>
+
+      <!-- Duration -->
+      <div class="search-field field-container position-relative duration-field">
+        <div class="duration-label">{{ 'HOME_SEARCH.DURATION' | translate }}</div>
+        <div class="duration-value">
+          @if (durationNightsDisplay(); as nights) {
+            {{ nights }}
+          } @else {
+            --
+          }
+        </div>
+        <div class="sub-text">{{ 'HOME_SEARCH.NIGHTS' | translate }}</div>
+      </div>
+
+      <!-- Booking For -->
+      <div
+        class="search-field field-container position-relative"
+        (click)="openBookingForDropdown($event)">
+        <app-select-input
+          #bookingForSelect
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true">
+        </app-select-input>
+        @if (getBookingForDetail(); as detail) {
+          <div class="sub-text mt-2">{{ detail }}</div>
+        }
+        <i class="calender-icon fa-solid fa-angle-down" aria-hidden="true"></i>
+      </div>
+
+    </div>
+
+    <div class="search-actions">
+      <app-custom-btn
+        type="submit"
+        [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"
+        [disabled]="isSubmitting()">
+      </app-custom-btn>
+    </div>
+  </div>
+</form>

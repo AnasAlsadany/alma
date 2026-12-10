@@ -1,0 +1,7 @@
+.insurance-complete-booking-container {
+  padding-bottom: 2rem;
+}
+
+:host ::ng-deep app-booking-summary-card .booking-image {
+  height: 30px !important;
+}

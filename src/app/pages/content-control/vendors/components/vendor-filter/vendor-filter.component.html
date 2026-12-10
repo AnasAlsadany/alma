@@ -1,0 +1,22 @@
+@if (form(); as f) {
+  <div class="vendor-filter" [formGroup]="f">
+    <div class="vendor-filter__status-wrap">
+      <app-select-input
+        formControlName="status"
+        [label]="'VENDORS.FILTER_STATUS_PLACEHOLDER' | translate"
+        [options]="getStatusSelectOptions()"
+        [placeholder]="'VENDORS.FILTER_STATUS_PLACEHOLDER' | translate"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="vendor-filter__search-wrap">
+      <app-input-text
+        formControlName="search"
+        [label]="''"
+        [placeholder]="searchPlaceholder() || ('VENDORS.SEARCH_PLACEHOLDER' | translate)"
+        [icon]="'fa-solid fa-search'"
+        iconPosition="right"
+      />
+    </div>
+  </div>
+}

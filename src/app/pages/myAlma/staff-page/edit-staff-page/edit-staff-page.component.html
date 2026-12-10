@@ -1,0 +1,30 @@
+<section>
+  <div class="header">
+    <app-page-head
+      [subTitle]="'Edit ' | translate"
+      [title]="staffUpdatedName"
+    ></app-page-head>
+
+    <app-custom-btn
+      [text]="'Save' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+
+      (buttonClick)="onSave()"
+    ></app-custom-btn>
+    <app-custom-btn
+      [text]="'Cancel' | translate"
+      [variant]="'secondary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="staffEditFeature?.onCancel()"
+    ></app-custom-btn>
+  </div>
+
+  <div>
+    <app-staff-edit-feature
+      #staffEditFeature
+      (staffUpdatedName)="onStaffUpdated($event)"
+    ></app-staff-edit-feature>
+  </div>
+
+</section>

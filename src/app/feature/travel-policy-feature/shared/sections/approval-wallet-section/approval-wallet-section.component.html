@@ -1,0 +1,49 @@
+<div class="approval-wallet-section" [formGroup]="formGroup">
+  <div class="section-header">
+    <h3 class="section-title">{{ 'APPROVAL_AND_WALLET_POLICY' | translate }}</h3>
+    <app-toggle-input [formControlName]="'bookingApprovalEnabled'" [label]="''"></app-toggle-input>
+  </div>
+
+  <div class="section-content">
+    <div class="field-group approval-wallet-group" *ngIf="showBookingApproval">
+      <div class="left">
+        <div class="field-header">
+          <label class="field-label">{{ 'BOOKING_APPROVAL' | translate }}</label>
+        </div>
+        <p class="field-description">{{ 'SET_APPROVAL_RULES' | translate }}</p>
+      </div>
+      <div class="approval-dropdowns">
+        <div class="dropdown-group">
+          <label>{{ 'IN_POLICY' | translate }}</label>
+          <app-select-input [formControlName]="'inPolicyApproval'" [customStyle]="true"
+            [options]="[{label: 'NO_APPROVAL_REQUIRED', value: 'none'}, {label: 'REQUIRE_APPROVAL', value: 'required'}]"></app-select-input>
+        </div>
+        <div class="dropdown-group">
+          <label>{{ 'OUT_OF_POLICY' | translate }}</label>
+          <app-select-input [formControlName]="'outOfPolicyApproval'" [customStyle]="true"
+            [options]="[{label: 'ALLOW_WITH_APPROVAL', value: 'allow'}, {label: 'BLOCK', value: 'block'}]"></app-select-input>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group wallet-allowed-group" *ngIf="showWalletAllowed">
+      <div class="left">
+        <label class="field-label">{{ 'WALLET_ALLOWED' | translate }}</label>
+        <p class="field-description">{{ 'SET_WALLET_POLICY' | translate }}</p>
+      </div>
+      <app-select-input [formControlName]="'walletAllowed'" [customStyle]="true"
+        [options]="[{label: 'ALL_THE_BOOKINGS', value: 'all'}, {label: 'NONE', value: 'none'}]"></app-select-input>
+    </div>
+
+    <div class="field-group out-of-policy-payment-group" *ngIf="showOutOfPolicyPayment">
+      <div class="left">
+        <label class="field-label">{{ 'OUT_OF_POLICY_PAYMENT' | translate }}</label>
+        <p class="field-description">{{ 'SET_WHO_BEARS_COST' | translate }}</p>
+      </div>
+      <div class="checkbox-group">
+        <app-checkbox-input [formControlName]="'staffPays'" [label]="'Staff' | translate"></app-checkbox-input>
+        <app-checkbox-input [formControlName]="'corporatePays'" [label]="'CORPORATE' | translate"></app-checkbox-input>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+.rich-text-editor {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  background-color: var(--main-bg);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.rich-text-editor:focus-within {
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
+}
+
+/* Toolbar */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: var(--main-bg);
+  border-bottom: 1px solid var(--secondary-border-color);
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px;
+  border-right: 1px solid var(--secondary-border-color);
+}
+
+.toolbar-group:first-child { padding-left: 0; }
+.toolbar-group:last-child  { border-right: none; }
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--secoundary-text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.toolbar-btn:hover {
+  background-color: var(--secondary-border-color);
+}
+
+.toolbar-btn.active {
+  background-color: var(--user-theme-color);
+  color: #fff;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbar-btn:disabled:hover {
+  background-color: transparent;
+}
+
+/* Editable area */
+.editor-content {
+  min-height: 220px;
+  padding: 16px;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--main-text);
+  background-color: var(--main-bg);
+  word-wrap: break-word;
+}
+
+.editor-content:empty::before {
+  content: attr(data-placeholder);
+  color: #9CA3AF;
+  font-style: italic;
+  pointer-events: none;
+}
+
+.editor-content[dir="rtl"] { direction: rtl; text-align: right; }
+.editor-content[dir="ltr"] { direction: ltr; text-align: left; }
+
+/* Rich content styles */
+.editor-content ul,
+.editor-content ol {
+  margin: 6px 0;
+  padding-left: 24px;
+}
+
+.editor-content[dir="rtl"] ul,
+.editor-content[dir="rtl"] ol {
+  padding-left: 0;
+  padding-right: 24px;
+}
+
+.editor-content li { margin: 2px 0; }
+
+.editor-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .editor-toolbar { padding: 8px 10px; }
+  .toolbar-group  { padding: 0 6px; }
+  .toolbar-btn    { width: 28px; height: 28px; }
+  .editor-content { padding: 12px; min-height: 160px; }
+}

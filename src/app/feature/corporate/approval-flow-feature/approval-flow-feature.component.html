@@ -1,0 +1,96 @@
+<div class="approval-container-feature">
+  <div class="approval-header">
+    <app-page-head
+      [title]="'APPROVAL_FLOW' | translate"
+      [description]="'APPROVAL_FLOW_DESCRIPTION' | translate"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'ADD_APPROVAL_FLOW' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (click)="onAddApprovalFlow()"
+      [icon]="'fas fa-plus'"
+    ></app-custom-btn>
+  </div>
+  @if(approvalFlows().length > 0){
+  <div class="approval-cards">
+    @for(approvalFlow of approvalFlows(); track approvalFlow.id){
+    <div class="approval-card">
+      <div class="card-head">
+        <div class="badges">
+          <span class="title-badge">{{approvalFlow.type}} {{approvalFlow.name}}</span>
+        </div>
+         <div class="actions">
+            <button
+              class="action"
+              (click)="onEdit(approvalFlow)"
+              (mouseenter)="showTooltip($event, 'Edit')"
+              (mouseleave)="hideTooltip()"
+              [disabled]="loading()">
+              <i class="fas fa-pen"></i>
+            </button>
+            <button
+              class="action"
+              (click)="onDelete(approvalFlow)"
+              (mouseenter)="showTooltip($event, 'Delete')"
+              (mouseleave)="hideTooltip()"
+              [disabled]="loading()">
+              <i class="fas fa-trash"></i>
+            </button>
+         </div>
+      </div>
+      <div class="card-body">
+        <div class="line muted">{{ getWorkflowTriggerLabel(approvalFlow.workflow_trigger) | translate }}</div>
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="empty">
+    <app-no-data
+      [title]="'No approval flows yet' | translate"
+      [desc]="'No approval flows yet' | translate"
+      [btnText]="'Add approval flow' | translate"
+      [svgComponent]="emptySvgComponent"
+      (buttonClick)="onAddApprovalFlow()"
+    ></app-no-data>
+  </div>
+  }
+
+   <app-approval-flow-slider
+     [open]="sliderOpen()"
+     [mode]="sliderMode()"
+     [data]="sliderData()"
+     [classificationOptions]="classificationOptions()"
+     [employeeOptions]="employeeOptions()"
+     (close)="onCloseSlider()"
+     (save)="onSaveApproval()"
+   ></app-approval-flow-slider>
+
+   
+
+   
+   @if (tooltipVisible()) {
+     <div
+       class="custom-tooltip"
+       [style.left.px]="tooltipX()"
+       [style.top.px]="tooltipY()">
+       {{ tooltipText() }}
+     </div>
+   }
+
+   
+   <app-confirm-card
+     [showBackdrop]="showDeleteConfirm()"
+     [icon]="'fas fa-trash'"
+     [title]="'DELETE_APPROVAL_FLOW' | translate"
+     [description]="'Are you sure you want to delete this approval flow? This action cannot be undone.' | translate"
+     [confirmText]="'DELETE' | translate"
+     [cancelText]="'CANCEL' | translate"
+     [confirmClass]="'btn-danger'"
+     [cancelClass]="'btn-secondary'"
+     (confirmClick)="confirmDelete()"
+     (cancelClick)="cancelDelete()"
+     (backdropClick)="cancelDelete()"
+   ></app-confirm-card>
+ </div>

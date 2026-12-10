@@ -1,0 +1,141 @@
+<div class="preview-trip-container">
+  <div class="preview-header">
+    <app-page-head
+      [title]="'MANUAL_BOOKINGS' | translate"
+      [description]="'MANUAL_BOOKINGS_DESCRIPTION' | translate"
+    />
+  </div>
+
+  @if (trip(); as t) {
+    <div class="trip-details-card">
+      <div class="trip-details-header">
+        <div class="d-flex gap-2">
+          <p class="trip-details-title">{{ 'TRIP_DETAILS' | translate }}</p>
+          <button type="button" class="edit-trip-btn" (click)="onEditTripDetails()" [attr.aria-label]="'EDIT' | translate">
+            {{ 'EDIT' | translate }}
+          </button>
+        </div>
+
+        <div class="header-actions">
+          @if (checkLoading()) {
+            <span>{{ 'LOADING' | translate }}...</span>
+          } @else {
+            @if (showApprovalButton()) {
+              <app-custom-btn
+                [text]="'SEND_FOR_APPROVAL' | translate"
+                [variant]="'secondary'"
+                [type]="'button'"
+                [disabled]="submitLoading()"
+                (buttonClick)="onSendForApproval()"
+              />
+            }
+            @if (showBookButton()) {
+              <app-custom-btn
+                [text]="'BOOK_NOW' | translate"
+                [variant]="'primary'"
+                [type]="'button'"
+                [disabled]="submitLoading()"
+                (buttonClick)="onBookNow()"
+              />
+            }
+          }
+        </div>
+      </div>
+
+      @if (outOfPolicyReasons().length) {
+        <div class="policy-warnings">
+          <h4>{{ 'OUT_OF_POLICY' | translate }}</h4>
+          <ul>
+            @for (reason of outOfPolicyReasons(); track reason) {
+              <li>{{ reason }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="details-section">
+        <h3 class="section-title">{{ 'BASIC_DETAILS' | translate }}</h3>
+        <div class="details-grid details-grid-4">
+          <div class="detail-item">
+            <span class="detail-label">{{ 'CORPORATE' | translate }}</span>
+            <span class="detail-value">{{ t.corporate }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'TRAVELER_NAME' | translate }}</span>
+            <span class="detail-value">{{ t.travelerNames }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'BOOKING_TYPE' | translate }}</span>
+            <span class="detail-value">{{ t.bookingType | translate }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'SERVICE_TYPE' | translate }}</span>
+            <span class="detail-value">{{ t.serviceType | translate }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'SOURCE' | translate }}</span>
+            <span class="detail-value">{{ t.sourceLabel }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h3 class="section-title">{{ 'CORPORATE_BILLING_INFO' | translate }}</h3>
+        <div class="details-grid details-grid-3">
+          <div class="detail-item">
+            <span class="detail-label">{{ 'BILLING_ENTITY' | translate }}</span>
+            <span class="detail-value">{{ t.billingEntity }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'COST_CENTER' | translate }}</span>
+            <span class="detail-value">{{ t.costCenter }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'PAYMENT_METHOD' | translate }}</span>
+            <span class="detail-value">{{ t.paymentMode | translate }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'REASON_FOR_TRAVEL' | translate }}</span>
+            <span class="detail-value">{{ t.reasonForTravel }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'TRAVEL_REMARK' | translate }}</span>
+            <span class="detail-value">{{ t.travelRemarks }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ 'BILL_TO_CLIENT' | translate }}</span>
+            <span class="detail-value">{{ t.billToClient ? ('YES' | translate) : ('NO' | translate) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h3 class="section-title">{{ 'SERVICE_DETAILS' | translate }}</h3>
+        <div class="details-grid details-grid-3">
+          @for (row of t.serviceDetails; track row.key) {
+            <div class="detail-item">
+              <span class="detail-label">{{ row.label | translate }}</span>
+              <span class="detail-value">{{ row.value }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h3 class="section-title">{{ 'FARE_DETAILS' | translate }}</h3>
+        <div class="details-grid details-grid-3">
+          @for (row of t.fareRows; track row.key) {
+            <div class="detail-item">
+              <span class="detail-label">{{ row.label | translate }}</span>
+              <span class="detail-value">{{ row.value }}</span>
+            </div>
+          }
+          <div class="detail-item">
+            <span class="detail-label">{{ 'TOTAL_FARE' | translate }}</span>
+            <span class="detail-value">{{ t.totalFare }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

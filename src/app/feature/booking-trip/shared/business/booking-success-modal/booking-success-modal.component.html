@@ -1,0 +1,46 @@
+@if (open()) {
+<div class="modal-overlay">
+  <!-- Backdrop -->
+  <div class="modal-backdrops" (click)="onClose()"></div>
+
+  <!-- Modal Container -->
+  <div class="modal-content-container">
+    <!-- Header -->
+    <div class="modal-header d-block">
+      @if (title()) {
+        <h2 class="modal-title ">
+          {{ title() | translate }}
+        </h2>
+      }
+
+      <button class="close-btn" (click)="onClose()" aria-label="Close">
+        &times;
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+      <!-- Success Icon -->
+      <div class="success-icon-wrapper">
+        @if (icon()) {
+          <img [src]="icon()" alt="icon">
+        }
+      </div>
+
+      @if (subtitle()) {
+        <h3 class="modal-subtitle">
+          {{ subtitle() | translate }}
+        </h3>
+      }
+
+      @if (description()) {
+        <p class="modal-description">
+          {{ description() | translate }}
+        </p>
+      }
+
+      <button class="ok-btn" (click)="onOk()">OK</button>
+    </div>
+  </div>
+</div>
+}

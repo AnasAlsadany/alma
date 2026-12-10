@@ -1,0 +1,58 @@
+<div class="train-summary-card">
+  <div class="card-header">
+    <h3 class="card-title">{{ titleKey() | translate }}</h3>
+  </div>
+
+  <div class="train-main">
+    <img src="assets/FakeImage/Trains.svg" alt="Train" class="train-logo" />
+    <div class="train-info">
+      @if (trainNumber()) {
+        <div class="train-amount-block">
+          <span class="train-number">{{ trainNumber() }}.</span>
+          <span class="train-currency">{{ currency() }}</span>
+        </div>
+      }
+      <p class="train-route">{{ from() }} <i class="fa-solid fa-arrow-right theme"></i> {{ to() }}</p>
+    </div>
+  </div>
+
+  <div class="booking-details-row">
+    <div class="detail-col">
+      <span class="detail-label">{{ 'CLASS' | translate }}</span>
+      <span class="detail-value">{{ travelClass() }}</span>
+    </div>
+    <div class="detail-col detail-col-baggage">
+      <div class="baggage-row baggage-included">
+        <svg class="baggage-icon cabin-bag" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 6.00068H17.999V15.0458C17.999 16.1251 17.1241 17 16.0448 17H3.95423C2.87493 17 2 16.1251 2 15.0458V6.00068ZM2 6.00068C2 8.8961 4.73443 11.3117 8.37204 11.8757M11.628 11.8757C15.2656 11.3117 18 8.89559 18 6.00016M13.0002 5.99982H7.00055V4.5125C7.00055 3.67717 7.67771 3 8.51305 3H11.4877C12.323 3 13.0002 3.67717 13.0002 4.5125V5.99982ZM11.6277 10.373V12.0004C11.6277 12.8993 10.8991 13.6279 10.0002 13.6279C9.10134 13.6279 8.37275 12.8993 8.37275 12.0004V10.373H11.6277Z" stroke="currentColor" stroke-width="1.17187" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="baggage-text cabin-text">{{ 'GROUND_SERVICE.CABIN_BAG_INCLUDED' | translate }}</span>
+      </div>
+      @if (checkInBaggageIncluded()) {
+      <div class="baggage-row baggage-excluded">
+        <svg class="baggage-icon checkin-bag-excluded" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M13.4922 5.46875H12.3203V1.67188C12.3203 0.792969 11.6055 0.078125 10.7266 0.078125H9.26953C8.39062 0.078125 7.67578 0.792969 7.67578 1.67188V5.46875H6.50391C5.33984 5.46875 4.39062 6.41797 4.39062 7.58203V16.9766C4.39062 17.9648 5.07422 18.793 5.99219 19.0234V19.3711C5.99219 19.6758 6.23828 19.9219 6.54297 19.9219C6.84766 19.9219 7.09375 19.6758 7.09375 19.3711V19.0859H12.9023V19.3711C12.9023 19.6758 13.1484 19.9219 13.4531 19.9219C13.7578 19.9219 14.0039 19.6758 14.0039 19.3711V19.0234C14.9219 18.793 15.6055 17.9648 15.6055 16.9766V7.58203C15.6055 6.41406 14.6602 5.46875 13.4922 5.46875ZM8.78125 1.67188C8.78125 1.40234 9 1.18359 9.26953 1.18359H10.7266C10.9961 1.18359 11.2148 1.40234 11.2148 1.67188V5.46875H8.77734V1.67188H8.78125ZM14.5039 16.9727C14.5039 17.5312 14.0508 17.9844 13.4922 17.9844H6.50781C5.94922 17.9844 5.49609 17.5312 5.49609 16.9727V9.80469C6.66797 10.3555 8.02734 10.6797 9.44922 10.7461V11.1016C9.44922 11.4063 9.69531 11.6523 10 11.6523C10.3047 11.6523 10.5508 11.4063 10.5508 11.1016V10.7461C11.9727 10.6797 13.332 10.3516 14.5039 9.80469V16.9727ZM14.5039 8.57031C13.2422 9.27344 11.6563 9.66406 10 9.66406C8.34375 9.66406 6.75781 9.27344 5.49609 8.57031V7.58203C5.49609 7.02344 5.94922 6.57031 6.50781 6.57031H13.4961C14.0547 6.57031 14.5078 7.02344 14.5078 7.58203V8.57031H14.5039Z" fill="currentColor"/>
+          <line x1="16.3536" y1="4.35355" x2="2.35355" y2="18.3536" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="baggage-text excluded-text">{{ 'GROUND_SERVICE.CHECK_IN_BAGGAGE_NOT_INCLUDED' | translate }}</span>
+      </div>
+      }
+    </div>
+    <div class="detail-col detail-col-last-ticket">
+      <span class="detail-label">{{ 'GROUND_SERVICE.LAST_TICKET_DATE_UTC' | translate }}</span>
+      <span class="detail-value">{{ lastTicketDateUtc() }}</span>
+    </div>
+    <div class="detail-col detail-col-policy">
+      <div class="policy-row">
+        <span class="policy-dot refundable-dot" [class.non-refundable]="!refundable()"></span>
+        <span class="policy-text">{{ refundable() ? ('REFUNDABLE' | translate) : ('NON_REFUNDABLE' | translate) }}</span>
+      </div>
+      <div class="policy-row policy-status-row">
+        <svg class="policy-check" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M13.3334 4L6.00002 11.3333L2.66669 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="policy-status-text">{{ (inPolicy() ? 'IN_POLICY' : 'OUT_OF_POLICY') | translate }}</span>
+      </div>
+    </div>
+  </div>
+</div>

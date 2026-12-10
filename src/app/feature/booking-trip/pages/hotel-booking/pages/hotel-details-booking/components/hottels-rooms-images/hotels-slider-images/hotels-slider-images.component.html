@@ -1,0 +1,37 @@
+@if (isOpen()) {
+  <!-- Overlay -->
+  <div class="slider-overlay" (click)="close()">
+    <!-- Popup Container -->
+    <div class="slider-popup" (click)="$event.stopPropagation()">
+      <!-- Close Button -->
+      <button class="close-btn" (click)="close()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Main Image Container -->
+      <div class="main-image-container">
+        <img
+          [src]="selectedImage"
+          [alt]="'Image ' + (selectedIndex + 1)"
+          class="main-image">
+      </div>
+
+      <!-- Thumbnails Row -->
+      <div class="thumbnails-container">
+        <div class="thumbnails-scroll">
+          @for (image of images(); track $index) {
+            <div
+              class="thumbnail-item"
+              [class.active]="selectedIndex === $index"
+              (click)="selectImage($index)">
+              <img
+                [src]="image"
+                [alt]="'Thumbnail ' + ($index + 1)"
+                class="thumbnail-image">
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

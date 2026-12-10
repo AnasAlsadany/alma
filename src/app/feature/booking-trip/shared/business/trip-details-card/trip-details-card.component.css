@@ -1,0 +1,104 @@
+/* Card Container */
+.theme-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.mflight{
+  margin-left: 3.5rem;
+}
+.head-border{
+  border-bottom: 1px solid var(--main-border);
+}
+/* Header Background & Hover */
+.theme-header-bg {
+  background-color: var(--main-bg);
+}
+.theme-secondary-bg{
+    background-color: var(--secoundary-bg);
+}
+.size-trip{
+  font-weight: 400;
+}
+.text-size-sm-2{
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+/* Typography Colors */
+.theme-text-primary {
+  color: var(--user-theme-color);
+}
+
+.theme-text-secondary {
+  color: var(--secoundary-text);
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+/* Icons */
+.theme-icon-muted {
+  color: var(--svg-color);
+}
+
+/* Expanded Content Area */
+.theme-content-bg {
+  background-color: var(--card-secondary-bg);
+}
+
+.theme-border-top {
+  border-top: 1px solid var(--border-color);
+}
+
+/* Badges */
+.theme-badge {
+  background-color: var(--card-bg);
+  color: var(--main-text);
+}
+
+.theme-border-main {
+  border: 1px solid var(--border-color);
+}
+
+/* Transitions */
+.transition-bg {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.transition-icon {
+  transition: transform 0.3s ease;
+}
+
+/* Rotate Utility */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* Custom Borders */
+@media (min-width: 768px) {
+  .border-end-custom {
+    border-right: 1px solid var(--border-color);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .border-end-custom {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+
+.text-size{
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+
+.text-size-sm{
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}

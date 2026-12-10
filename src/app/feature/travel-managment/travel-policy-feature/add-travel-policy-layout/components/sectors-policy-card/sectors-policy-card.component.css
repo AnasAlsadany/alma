@@ -1,0 +1,42 @@
+.policy-card {
+  border-bottom: 1px solid var(--main-border, #e5e7eb);
+  margin-bottom: 1rem;
+  padding: 16px 0px;
+}
+
+.policy-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.policy-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--main-text);
+}
+
+.policy-card-body {
+  padding-top: 0;
+}
+
+.policy-card-desc {
+  flex: 1;
+  min-width: 200px;
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+}
+
+.policy-card-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+  margin-bottom: 4px;
+}
+
+::ng-deep .toggle-container {
+  justify-content: flex-end;
+}

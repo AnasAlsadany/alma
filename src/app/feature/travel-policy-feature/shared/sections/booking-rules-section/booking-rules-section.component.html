@@ -1,0 +1,22 @@
+<div class="booking-rules-section" [formGroup]="formGroup">
+  <div class="section-header">
+    <h3 class="section-title">{{ 'BOOKING_RULES' | translate }}</h3>
+    <app-toggle-input [formControlName]="'bookingRulesEnabled'" [label]="''"></app-toggle-input>
+  </div>
+
+  <div class="section-content">
+    <div class="field-group" *ngFor="let field of fields">
+      <div class="field-header">
+        
+        <p class="field-description">{{ field.description | translate }}</p>
+      </div>
+      <div class="field-input" *ngIf="formGroup.get(field.key + 'Enabled')?.value">
+        <app-input-text *ngIf="field.inputType === 'text' || field.inputType === 'number'" [formControlName]="field.key"
+          [placeholder]="field.placeholder | translate" [type]="field.inputType || 'text'"></app-input-text>
+        <app-select-input *ngIf="field.inputType === 'select' && field.options" [formControlName]="field.key"
+          [options]="field.options" [customStyle]="true"
+          [placeholder]="field.placeholder | translate"></app-select-input>
+      </div>
+    </div>
+  </div>
+</div>

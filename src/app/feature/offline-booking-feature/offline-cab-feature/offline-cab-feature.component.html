@@ -1,0 +1,81 @@
+<div class="offline-cab-container">
+  <!-- Filters and Controls -->
+  <div class="filter-container">
+    <div class="show-items">
+      <span>{{ "SHOW" | translate }}</span>
+      <app-select-input
+        [ngModel]="pageSize()"
+        [options]="pageSizeOptions"
+        [customStyle]="true"
+        (valueChange)="onPageSizeChange($event)"
+      ></app-select-input>
+      <span>{{ "ENTRIES" | translate }}</span>
+    </div>
+    <div class="filter-group">
+      <app-select-input
+        [ngModel]="selectedBookingType()"
+        [options]="bookingTypeOptions"
+        [placeholder]="'ALL_BOOKING_TYPE' | translate"
+        [customStyle]="true"
+        (valueChange)="onBookingTypeChange($event)"
+      ></app-select-input>
+      <app-select-input
+        [ngModel]="selectedTripStatus()"
+        [options]="tripStatusOptions"
+        [placeholder]="'ALL_TRIP_STATUS' | translate"
+        [customStyle]="true"
+        (valueChange)="onTripStatusChange($event)"
+      ></app-select-input>
+      <div class="date-filter">
+        <app-select-input
+          [ngModel]="selectedDateRange()"
+          [options]="dateRangeOptions"
+          [placeholder]="dateRangePlaceholder"
+          [customStyle]="true"
+          (valueChange)="onDateRangeChange($event)"
+        ></app-select-input>
+        <ng-container *ngIf="showCustomRange()">
+          <app-custom-date-picker
+            [ngModel]="dateFrom()"
+            [placeholder]="'FROM_DATE' | translate"
+            (dateChange)="onDateFromChange($event?.toISOString?.() || '')"
+          ></app-custom-date-picker>
+          <app-custom-date-picker
+            [ngModel]="dateTo()"
+            [placeholder]="'TO_DATE' | translate"
+            (dateChange)="onDateToChange($event?.toISOString?.() || '')"
+          ></app-custom-date-picker>
+        </ng-container>
+      </div>
+      <div class="search-filter">
+        <app-input-text
+          [ngModel]="searchTerm()"
+          [placeholder]="'SEARCH' | translate"
+          (ngModelChange)="onSearchChange($event)"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+        ></app-input-text>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <app-custom-table
+    *ngIf="data().length > 0 && !loading()"
+    [data]="paginatedData"
+    [columns]="columns"
+    [actions]="actions"
+    [config]="config"
+    [loading]="loading()"
+  ></app-custom-table>
+
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="data().length > 0 && !loading()">
+    <app-pagination
+      [paginationData]="paginationData"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+</div>

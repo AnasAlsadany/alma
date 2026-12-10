@@ -1,0 +1,28 @@
+<div class="section-card">
+  <div class="section-header">
+    <h3>{{ title | translate }}</h3>
+  </div>
+
+  @if (primaryTraveller) {
+    <div class="primary-traveller">
+      <img
+        [src]="primaryTraveller.avatarUrl || 'assets/FakeImage/avatar.svg'"
+        [alt]="primaryTraveller.name"
+        class="primary-traveller-avatar"
+      />
+      <div class="primary-traveller-info">
+        <span class="primary-traveller-name">{{ primaryTraveller.name }}</span>
+        <span class="primary-traveller-role">{{ primaryTraveller.role }}</span>
+      </div>
+    </div>
+  }
+
+  <div class="details-info-grid">
+    @for (item of items; track item.label) {
+      <div class="info-item">
+        <span class="label">{{ item.label | translate }}:</span>
+        <span class="value">{{ item.value }}</span>
+      </div>
+    }
+  </div>
+</div>

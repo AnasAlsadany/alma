@@ -1,0 +1,40 @@
+<div class="edit-cost-center-container">
+  <div class="edit-cost-center-header">
+    <app-page-head [title]="'EDIT_COST_CENTER' | translate" />
+    <div class="actions">
+      <app-custom-btn
+        [text]="'Cancel' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        [disabled]="formFacade.saving()"
+        (click)="onFormCancel()"
+      />
+      <app-custom-btn
+        [text]="'Save' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="formFacade.saving() || detailFacade.loading()"
+        (click)="onFormSubmit()"
+      />
+    </div>
+  </div>
+
+  <div class="edit-cost-center-body">
+    @if (detailFacade.loading()) {
+      <div class="form-loading">
+        <div class="loading-spinner"></div>
+        <p>{{ 'LOADING_COST_CENTER_DATA' | translate }}</p>
+      </div>
+    } @else {
+      @let costCenter = detailFacade.costCenter();
+      @if (costCenter) {
+      <app-cost-center-form
+        mode="edit"
+        [initialValue]="costCenter"
+        (cancel)="onFormCancel()"
+        (save)="onSave($event)"
+      />
+      }
+    }
+  </div>
+</div>

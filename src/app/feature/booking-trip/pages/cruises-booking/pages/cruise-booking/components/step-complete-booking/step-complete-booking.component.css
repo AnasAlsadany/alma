@@ -1,0 +1,73 @@
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--secondary-border-color) !important;
+}
+
+.fw-bold {
+  color: var(--secoundary-text);
+}
+
+.text-muted {
+  color: var(--therdy-text) !important;
+}
+
+.text-dark {
+  color: var(--secoundary-text) !important;
+}
+
+.cruise-img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.bg-soft-danger {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: #F44336;
+}
+
+.bg-soft-success {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4CAF50;
+}
+
+.seamless-banner {
+  background-color: rgba(239, 65, 55, 0.05); /* Light red tint, works in dark mode too */
+  border: 1px solid rgba(239, 65, 55, 0.2);
+}
+
+.custom-btn {
+  font-size: 14px;
+}
+
+.btn-link.text-danger {
+  color: #F44336 !important;
+}
+.multi-service-card {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+ background: linear-gradient(118.13deg, #FFF6F4 -2.42%, rgba(255, 218, 219, 0.5) 129.01%);
+
+}
+
+.cruise-summary-host {
+  position: relative;
+}
+
+.cruise-policy-badge {
+  position: absolute;
+  top: 4.75rem;
+  inset-inline-end: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 14px;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.cruise-policy-badge.out-of-policy {
+  color: #f04438;
+}

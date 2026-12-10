@@ -1,0 +1,32 @@
+
+/* No cabs Container */
+.no-cabs-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+  padding: 40px 20px;
+}
+
+/* Custom button styles for no-data component */
+::ng-deep .no-cabs-container app-custom-btn:first-of-type .custom-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid var(--user-theme-color) !important;
+}
+
+::ng-deep .no-cabs-container app-custom-btn:last-of-type .custom-btn {
+  background: var(--user-theme-color) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--user-theme-color) !important;
+}
+
+
+::ng-deep .offline-request-form{
+  gap:8px !important;
+}
+::ng-deep .no-cabs-container app-custom-btn:first-of-type .custom-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid var(--main-text) !important;
+}

@@ -1,0 +1,18 @@
+<div class="service-section">
+  <div class="service-content">
+    <div class="service-subtitle">
+      <div class="service-indicator"></div>
+      <span class="service-label">Activity</span>
+      <span class="service-text">{{ data().title }}</span>
+    </div>
+    <div class="activity-card">
+      <div class="activity-image">
+        <img [src]="data().image" [alt]="data().title" />
+      </div>
+      <div class="activity-info">
+        <div class="activity-title">{{ data().title }}</div>
+        <div class="activity-description">{{ data().description }}</div>
+      </div>
+    </div>
+  </div>
+</div>

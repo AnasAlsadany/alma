@@ -1,0 +1,14 @@
+<section>
+
+  <app-no-data
+    [title]="'NO_ANNOUNCEMENTS_YET' | translate"
+    [desc]="'NO_ANNOUNCEMENTS_YET_DESCRIPTION' | translate"
+    [isBtn]="true"
+    [btnText]="'ADD_ANNOUNCEMENT' | translate"
+    btnPadding="13px 16px"
+    icon="fas fa-plus"
+    [svgComponent]="noAnnouncementSvg"
+    (buttonClick)="onAddAnnouncement()"
+  >
+  </app-no-data>
+</section>

@@ -1,0 +1,95 @@
+<div class="hotel-summary-card">
+  <div class="card-header">
+    <h3 class="card-title">{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="hotel-main">
+    <img [src]="image" [alt]="name" class="hotel-image" />
+
+    <div class="hotel-info">
+      <h4 class="hotel-name">{{ name }}</h4>
+      <div class="hotel-location">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="18"
+          fill="currentColor"
+          class="location-icon"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+          <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        </svg>
+        <span class="location-text">{{ location }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-details-row">
+    <div class="detail-col">
+      <span class="detail-label">{{ 'BED_TYPE' | translate }}</span>
+      <span class="detail-value">{{ bedType }}</span>
+    </div>
+    <div class="detail-col">
+      <span class="detail-label">{{ 'MEAL_PLAN' | translate }}</span>
+      <span class="detail-value">{{ mealPlan }}</span>
+    </div>
+    <div class="detail-col">
+      <span class="detail-label">{{ 'CHECK_IN' | translate }}</span>
+      <span class="detail-value">{{ checkIn }}</span>
+    </div>
+    <div class="detail-col">
+      <span class="detail-label">{{ 'CHECK_OUT' | translate }}</span>
+      <span class="detail-value">{{ checkOut }}</span>
+    </div>
+    <div class="detail-col detail-col-policy">
+      <div class="policy-row">
+        <span class="policy-dot"></span>
+        <span class="policy-text">{{ policy }}</span>
+      </div>
+      <div class="policy-row policy-status-row" [class.out-of-policy]="!inPolicy">
+        @if (inPolicy) {
+          <svg
+            class="policy-icon policy-check"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M13.3334 4L6.00002 11.3333L2.66669 8"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        } @else {
+          <svg
+            class="policy-icon policy-x"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M5.75 5.75L10.25 10.25M10.25 5.75L5.75 10.25"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        }
+        <span class="policy-status-text">
+          {{ (inPolicy ? 'IN_POLICY' : 'OUT_OF_POLICY') | translate }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

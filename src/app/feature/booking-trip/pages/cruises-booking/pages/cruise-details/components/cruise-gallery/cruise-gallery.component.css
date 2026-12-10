@@ -1,0 +1,19 @@
+.gallery-item {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  background-color: var(--muted-bg); /* Placeholder bg */
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+  z-index: 1;
+}
+
+.gallery-item.large {
+  min-height: 400px;
+}
+
+.gallery-item.small {
+  min-height: 196px; /* Half of large - gap */
+}

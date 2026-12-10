@@ -1,0 +1,35 @@
+<div class="day-section">
+  <div class="day-header" (click)="toggle()">
+    <div class="day-title-wrapper">
+      <span class="day-number">Day {{ day().dayNumber }}</span>
+      <span class="day-description-text">{{ day().title }}</span>
+    </div>
+    <i class="fa-solid" [class.fa-chevron-up]="internalExpanded()" [class.fa-chevron-down]="!internalExpanded()"></i>
+  </div>
+  @if (internalExpanded()) {
+    <div class="day-content">
+      @if (day().description) {
+        <p class="day-description">{{ day().description }}</p>
+      }
+      @for (block of day().blocks; track $index) {
+        @switch (block.type) {
+          @case ('flight') {
+            <app-flight-block [data]="asFlight(block)"></app-flight-block>
+          }
+          @case ('transfer') {
+            <app-transfer-block [data]="asTransfer(block)"></app-transfer-block>
+          }
+          @case ('hotel') {
+            <app-hotel-block [data]="asHotel(block)"></app-hotel-block>
+          }
+          @case ('activity') {
+            <app-activity-block [data]="asActivity(block)"></app-activity-block>
+          }
+          @case ('meal') {
+            <app-meal-block [data]="asMeal(block)"></app-meal-block>
+          }
+        }
+      }
+    </div>
+  }
+</div>

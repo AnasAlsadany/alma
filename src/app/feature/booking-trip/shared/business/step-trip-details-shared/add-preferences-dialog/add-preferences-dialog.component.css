@@ -1,0 +1,36 @@
+.head-theme {
+  color: var(--secoundary-text);
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.text-theme {
+  color: var(--user-theme-color);
+}
+
+.small-text {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.text-mid {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.d-flex.gap-2 > div.flex-fill {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.d-flex.gap-2 app-custom-btn {
+  width: 100%;
+}
+
+.d-flex.gap-2 app-custom-btn ::ng-deep .custom-btn {
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+}

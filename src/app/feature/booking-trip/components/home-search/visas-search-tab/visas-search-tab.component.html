@@ -1,0 +1,87 @@
+<form class="search-section home-search mb-5" [formGroup]="visaSearchForm"
+  (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <div class="trip-type">
+      <app-radio-input
+        formControlName="entryType"
+        [options]="entryTypeOptions()"
+        name="entryType"
+        direction="horizontal">
+      </app-radio-input>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-field destination-field position-relative" (click)="openDestinationDropdown($event)">
+        <app-select-input
+          #destinationSelect
+          formControlName="destination"
+          [label]="'HOME_SEARCH.DESTINATION' | translate"
+          [placeholder]="'HOME_SEARCH.DESTINATION' | translate"
+          [options]="destinationOptions()"
+          [searchable]="true"
+          [clearable]="true"></app-select-input>
+        <div class="sub-text">{{ getDestinationDetail() }}</div>
+      </div>
+
+      <div class="search-field position-relative" (click)="openVisaTypeDropdown($event)">
+        <app-select-input
+          #visaTypeSelect
+          formControlName="visaType"
+          [label]="'HOME_SEARCH.VISAS.VISA_TYPE' | translate"
+          [placeholder]="'HOME_SEARCH.VISAS.SELECT_VISA_TYPE' | translate"
+          [options]="visaTypeOptions()"
+          [searchable]="true"
+          [clearable]="true"></app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+
+      <div class="search-field position-relative" (click)="openDepartureDatePicker($event)">
+        <app-custom-date-picker
+          #departureDatePicker
+          formControlName="departureDate"
+          [label]="'HOME_SEARCH.DEPARTURE' | translate"
+          [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+          [minDate]="todayDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('departureDate') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('departureDate') }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <div class="search-field position-relative" (click)="openReturnDatePicker($event)">
+        <app-custom-date-picker
+          #returnDatePicker
+          formControlName="returnDate"
+          [label]="'HOME_SEARCH.RETURN' | translate"
+          [placeholder]="'HOME_SEARCH.RETURN' | translate"
+          [minDate]="returnMinDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('returnDate') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('returnDate') || '' }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <div class="search-field position-relative" (click)="openBookingForDropdown($event)">
+        <app-select-input
+          #bookingForSelect
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"></app-select-input>
+        <div class="sub-text">{{ getBookingForDetail() }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+
+    <div class="search-actions">
+      <app-custom-btn type="submit" [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+  </div>
+</form>

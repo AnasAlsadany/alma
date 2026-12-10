@@ -1,0 +1,117 @@
+.service-section {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.service-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  text-align: start;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.service-indicator {
+  width: 2px;
+  height: 100%;
+  background-color: var(--user-theme-color);
+  border-radius: 20px;
+  flex-shrink: 0;
+  position: absolute;
+  inset-inline-start: -16px;
+}
+
+.service-label {
+  color: var(--user-theme-color);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.service-separator {
+  color: var(--main-text);
+  font-weight: 900;
+  font-size: 35px;
+}
+
+.service-text {
+  color: var(--secoundary-text);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.activity-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--main-border);
+}
+
+.activity-image {
+  width: 250px;
+  height: 167px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--main-bg);
+}
+
+.activity-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.activity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  text-align: start;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.activity-description {
+  font-size: 14px;
+  color: var(--main-text);
+  text-align: start;
+  margin: 0;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .activity-card {
+    flex-direction: column;
+  }
+
+  .activity-image {
+    width: 100%;
+    height: 200px;
+  }
+}

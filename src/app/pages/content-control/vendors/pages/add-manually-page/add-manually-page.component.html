@@ -1,0 +1,69 @@
+<form [formGroup]="form" class="add-manually" (ngSubmit)="onSave()">
+
+  <!-- ── Page header ───────────────────────────────────────── -->
+  <div class="add-manually__page-header">
+    <div>
+      <h1 class="add-manually__page-title">{{ 'ADD_MANUALLY.TITLE' | translate }}</h1>
+      <p class="add-manually__page-subtitle">{{ 'ADD_MANUALLY.SUBTITLE' | translate }}</p>
+    </div>
+    <div class="add-manually__header-actions">
+      <button type="button" class="add-manually__btn-cancel" (click)="onCancel()">
+        {{ 'CANCEL' | translate }}
+      </button>
+      <button type="submit" class="add-manually__btn-save" [disabled]="form.invalid">
+        {{ 'SAVE' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Form card ─────────────────────────────────────────── -->
+  <div class="add-manually__card">
+
+    <!-- Basic Details (always visible) -->
+    <app-basic-details-section
+      [group]="basicDetailsGroup"
+      [isVisaType]="isVisaType()"
+    />
+
+    <!-- Flight Details -->
+    @if (isFlightType()) {
+      <app-flight-section [rows]="flightRows" />
+    }
+
+    <!-- Hotel Details + Address + Offers -->
+    @if (isHotelType()) {
+      <app-hotel-section [group]="hotelGroup" />
+    }
+
+    <!-- Cab Details -->
+    @if (isCabType()) {
+      <app-cab-section [rows]="cabRows" />
+    }
+
+    <!-- Cruise Details -->
+    @if (isCruiseType()) {
+      <app-cruise-section [group]="cruiseGroup" />
+    }
+
+    <!-- Holiday Details -->
+    @if (isHolidayType()) {
+      <app-holiday-section [group]="holidayGroup" />
+    }
+
+    <!-- Excursion Details -->
+    @if (isExcursionType()) {
+      <app-excursion-section [group]="excursionGroup" />
+    }
+
+    <!-- Visa Details + Plans + Requirements -->
+    @if (isVisaType()) {
+      <app-visa-section [group]="visaGroup" />
+    }
+
+    <!-- Placeholder for unimplemented service types -->
+    @if (showPlaceholder()) {
+      <section class="am-section am-section--last"></section>
+    }
+
+  </div>
+</form>

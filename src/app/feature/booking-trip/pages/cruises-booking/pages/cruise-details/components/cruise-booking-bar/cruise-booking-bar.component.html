@@ -1,0 +1,34 @@
+<!-- Top Booking Bar -->
+<div class="booking-bar p-3 mb-4  d-flex align-items-center justify-content-between flex-wrap gap-3">
+  <div class="d-flex gap-3 flex-wrap">
+    <div class="booking-input border rounded p-2">
+      <small class="text-muted d-block" style="font-size: 10px;">Departure</small>
+      <div class="d-flex justify-content-between align-items-center">
+        <strong style="font-size: 14px;">{{ departureLabel() }}</strong>
+        <i class="fas fa-chevron-down text-muted ms-2" style="font-size: 10px;"></i>
+      </div>
+    </div>
+    <div class="booking-input border rounded p-2">
+      <small class="text-muted d-block" style="font-size: 10px;">Travelers</small>
+      <div class="d-flex justify-content-between align-items-center">
+        <strong style="font-size: 14px;">{{ travelerLabel() }}</strong>
+      </div>
+    </div>
+    <div class="booking-input border rounded p-2">
+      <small class="text-muted d-block" style="font-size: 10px;">Room type</small>
+      <div class="d-flex justify-content-between align-items-center">
+        <strong style="font-size: 14px;">Ocean View</strong>
+        <i class="fas fa-chevron-down text-muted ms-2" style="font-size: 10px;"></i>
+      </div>
+    </div>
+  </div>
+  
+  <div class="d-flex align-items-center gap-4">
+    <div class="text-end">
+      <small class="text-muted d-block" style="font-size: 12px;">Starting from</small>
+      <h4 class="mb-0 fw-bold">{{ cruise()?.currency ?? 'SAR' }} {{ cruise()?.price }}</h4>
+    </div>
+    
+    <button class="btn btn-danger px-4 py-2 fw-bold" (click)="onBookNow()" style="background-color: #F44336; border: none;">BOOK NOW</button>
+  </div>
+</div>

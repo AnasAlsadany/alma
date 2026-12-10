@@ -1,0 +1,415 @@
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 1rem;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+  transition: all 0.3s;
+}
+.tab {
+  border-bottom: 1px solid var(--main-border);
+}
+
+.tab-btn.active {
+  color: var(--user-theme-color);
+  border-bottom-color: var(--user-theme-color);
+}
+
+.bg-light-blue {
+  background-color: rgba(13, 110, 253, 0.05); /* Very light blue for map background */
+}
+
+/* Seat Box Styling */
+.seat-box {
+  width: 60px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+
+  /* Double border effect using background-clip */
+  border-width: 1px;
+  border-style: solid;
+  padding: 4px;
+  background-clip: content-box;
+}
+
+.seat-box.booked {
+  border-color: #D1D1D1;
+  background-color: #D9D9D9;
+  color: #495057;
+  border-radius: 6px;
+  cursor: not-allowed;
+}
+
+.seat-box.free {
+  border-color: #8CD4AC;
+  background-color: #9BD7B6;
+  color: #000;
+  border-radius: 6px;
+}
+
+.seat-box.selected {
+  border-color: #198754;
+  background-color: #198754;
+  color: white;
+  /* Remove padding for selected to make it solid filled?
+     Or keep the style? Let's keep the style but darker to indicate selection
+     OR just make it solid. Standard UI usually makes selected solid.
+     But let's try to maintain the shape. */
+  padding: 0; /* Solid fill for selected */
+}
+
+/* Legend Styling */
+.seat-legend {
+  width: 60px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  font-weight: 500;
+  font-size: 12px;
+
+  /* Double border effect match */
+  border-width: 1px;
+  border-style: solid;
+  padding: 3px;
+  background-clip: content-box;
+}
+
+.seat-legend.booked {
+  border-color: #D1D1D1;
+  background-color: #D9D9D9;
+  color: #495057;
+  border-radius: 6px;
+}
+
+.seat-legend.free {
+  border-color: #96DBB5;
+  background-color: #96DBB5;
+  color: #0f5132;
+  border-radius: 6px;
+}
+
+.seat-legend.selected {
+  border-color: #198754;
+  background-color: #198754;
+  color: white;
+  padding: 0;
+}
+
+.seat-box.hidden {
+  visibility: hidden;
+  pointer-events: none;
+  border: none;
+  background: transparent;
+}
+
+.seat-route-title {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.seat-route-subtitle {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.seat-legend-label {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.seat-train-number {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.seat-train-meta {
+  color: var(--card-text);
+  font-size: 14px;
+  font-weight: 400;
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 10px;
+}
+
+.meal-traveler-label {
+  color: var(--card-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.meal-title {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.meal-price {
+  color: var(--card-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.meal-units {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.theme-main {
+  color: var(--user-theme-color);
+}
+
+.meal-card {
+  border: 1px solid var(--main-border) !important;
+  border-radius: 18px !important;
+  background: var(--main-bg);
+}
+
+.meal-header {
+  padding: 20px 24px 16px;
+}
+
+.meal-route-title {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.meal-route-subtitle {
+  color: var(--card-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.meal-page-pill {
+  background: #0b0d12;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.meal-next-btn {
+  color: var(--user-theme-color);
+  font-size: 28px;
+  line-height: 1;
+  padding: 0;
+}
+
+.meal-filters {
+  border-top: 1px solid var(--main-border);
+  padding: 14px 24px;
+}
+
+.meal-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--user-theme-color);
+}
+
+.meal-filters label span {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.not-active-up-down {
+  color: var(--main-text);
+  background-color: var(--main-bg);
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-weight: 500;
+}
+
+.active-up-down {
+  color: white;
+  font-weight: 500;
+  background-color: var(--user-theme-color);
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+
+::ng-deep .line-details-card-header h3 {
+
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+/* Flight-like meal design */
+.meal-preview-card {
+  border: 1px solid var(--main-border) !important;
+  background-color: var(--main-bg);
+}
+
+.route-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.page-pill {
+  background: #0b0d12;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.arrow-next {
+  color: var(--user-theme-color);
+  font-size: 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: opacity 0.2s ease;
+}
+
+.arrow-next:hover {
+  opacity: 0.7;
+}
+
+.list-group-bg {
+  background-color: var(--main-bg) !important;
+}
+
+.custom-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--user-theme-color);
+}
+
+.meal-filter {
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.meal-row {
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.meal-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+
+.meal-thumb img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.veg-dot,
+.veg-dot.nonveg {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid #fff;
+}
+
+.veg-dot.veg {
+  background: #18a83a;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(24, 168, 58, 0.06);
+}
+
+.veg-dot.nonveg {
+  background: var(--user-theme-color);
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(239, 65, 55, 0.06);
+}
+
+.item-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.price {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--secoundary-text);
+}
+
+.add-btn {
+  background: transparent;
+  border: 1px solid var(--secoundary-text);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+.meal {
+  border-top: 1px solid var(--main-border);
+}
+.meal-border {
+  border-inline-end: 1px solid var(--main-border);
+}
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--main-border);
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.qty-btn {
+  background: transparent;
+  border: none;
+  font-weight: 700;
+  color: var(--user-theme-color);
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-num {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+@media (max-width: 767px) {
+  .price {
+    margin-right: 12px;
+  }
+  .meal-row {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

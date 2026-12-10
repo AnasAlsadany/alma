@@ -1,0 +1,61 @@
+<article class="announcement-card">
+  <div class="announcement-card-body">
+    <div class="announcement-card-media">
+      @if (announcement().imageUrl) {
+        <img
+          [src]="announcement().imageUrl!"
+          [alt]="announcement().title"
+          loading="lazy"
+          decoding="async"
+        />
+      } @else {
+        <div class="announcement-card-media-placeholder" aria-hidden="true"></div>
+      }
+    </div>
+    <div class="announcement-card-content">
+      <a
+        [routerLink]="['/alma/announcement/details', announcement().id]"
+        class="announcement-card-title"
+      >
+        {{ announcement().title }}
+      </a>
+      <p
+        class="announcement-card-desc"
+        [class.announcement-card-desc--clamped]="!expanded()"
+      >
+        {{ announcement().description }}
+      </p>
+      <button
+        type="button"
+        class="announcement-card-more"
+        (click)="toggleExpanded()"
+      >
+        {{
+          (expanded()
+            ? 'ANNOUNCEMENT_PAGE.VIEW_LESS'
+            : 'ANNOUNCEMENT_PAGE.VIEW_MORE'
+          ) | translate
+        }}
+      </button>
+    </div>
+  </div>
+  <footer class="announcement-card-footer">
+    <span class="announcement-card-meta">
+      <span class="organization-name">
+        {{ 'ANNOUNCEMENT_PAGE.BY' | translate }}
+        {{ announcement().createdBy?.name || '—' }}
+      </span>
+      <span>{{ announcement().date | date: 'dd MMM yyyy - hh:mm a' }}</span>
+    </span>
+    <span [class]="'announcement-card-status ' + statusClass()">
+      @if (announcement().statusLabel) {
+        {{ announcement().statusLabel }}
+      } @else {
+        {{
+          ('ANNOUNCEMENT_PAGE.STATUS_' + announcement().status.toUpperCase())
+            | translate
+        }}
+      }
+    </span>
+  </footer>
+</article>

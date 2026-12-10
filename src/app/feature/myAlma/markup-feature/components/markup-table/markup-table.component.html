@@ -1,0 +1,19 @@
+<div class="markup-table-wrapper">
+  @if (loading()) {
+    <div class="markup-table-loading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2 mb-0 text-muted">Loading markup data...</p>
+    </div>
+  } @else {
+    <app-custom-table
+      [data]="data()"
+      [columns]="getTableColumns(columns())"
+      [actions]="wrappedActions()"
+      [config]="tableConfig"
+      [loading]="false"
+      [emptyMessage]="emptyMessage()"
+    />
+  }
+</div>

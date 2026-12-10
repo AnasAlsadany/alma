@@ -1,0 +1,107 @@
+:host {
+  display: block;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: var(--user-theme-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-block: 16px;
+  padding-left: 2px;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 30px;
+  z-index: 10;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.head-theme {
+  color: var(--secoundary-text) !important;
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+}
+
+.border-color {
+  border-top: 1px solid var(--border-color);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.card {
+  box-shadow: 10px 10px 10px 10px var(--card-shadow) !important;
+}
+
+.insurance-icon {
+  width: 35px;
+  height: 40px;
+}
+
+.green-color {
+  color: #00b652;
+}
+
+.insurance-gradient-bg {
+  background: linear-gradient(135deg, #f0fdfa 0%, #e2f6f1 50%, #d6f5ef 100%);
+}
+
+.insurance-gradient-bg h4 {
+  color: #030514 !important;
+}
+
+.padd {
+  padding-right: 10rem !important;
+}
+
+.link {
+  color: var(--user-theme-color);
+}
+
+.sticky-top {
+  position: sticky;
+  z-index: 10;
+}
+
+/* Encapsulated overrides */
+:host ::ng-deep .page-trip-name-text {
+  color: var(--secoundary-text) !important;
+}
+
+:host ::ng-deep .traveler-form-container {
+  background-color: none !important;
+  border-radius: 12px !important;
+}
+
+:host ::ng-deep .form-check-input:checked {
+  background-color: var(--user-theme-color) !important;
+  border-color: var(--user-theme-color) !important;
+}
+
+@media (max-width: 992px) {
+  .sticky-top {
+    position: relative;
+    top: 0;
+  }
+}

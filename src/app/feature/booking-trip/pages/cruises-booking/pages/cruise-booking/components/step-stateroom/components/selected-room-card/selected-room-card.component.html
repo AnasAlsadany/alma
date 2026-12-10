@@ -1,0 +1,55 @@
+<div class="card selected-room-card border-0 shadow-sm">
+  <div class="d-flex">
+    <!-- Image Carousel -->
+    <div class="room-image-container">
+      @if (images().length > 0) {
+        <img [src]="images()[currentImageIndex()]" [alt]="category()" class="room-image">
+        @if (images().length > 1) {
+          <button class="slider-btn prev-btn" (click)="prevImage($event)">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="slider-btn next-btn" (click)="nextImage($event)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        }
+      } @else {
+        <div class="placeholder-image"></div>
+      }
+    </div>
+
+    <!-- Details -->
+    <div class="room-details-container">
+      <h5 class="room-title">{{ category() }}</h5>
+      
+      <div class="details-row">
+        <div class="detail-item">
+          <span class="detail-label">Room No</span>
+          <span class="detail-value">{{ roomNumber() }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Deck</span>
+          <span class="detail-value">{{ deck() }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Located</span>
+          <span class="detail-value">{{ location() }}</span>
+        </div>
+      </div>
+
+      <a href="javascript:void(0)" class="view-details-link">View Details</a>
+
+      <div class="divider"></div>
+
+      <div class="price-row">
+        <i
+          class="fas fa-flag price-flag"
+          aria-hidden="true"
+          [class.flag-green]="isInPolicy()"
+          [class.flag-red]="!isInPolicy()"></i>
+        <span class="price-currency">SAR</span>
+        <span class="price-value">{{ price() }}</span>
+        <span class="price-tax">(Incl. Tax)</span>
+      </div>
+    </div>
+  </div>
+</div>

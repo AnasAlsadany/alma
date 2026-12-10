@@ -1,0 +1,108 @@
+.map-loading {
+  min-height: 200px;
+}
+
+/* Ship row */
+.ship-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ship-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.65;
+}
+
+.ship-name {
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+/* Route block */
+.route-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.route-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.route-key {
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.route-val {
+  color: var(--secoundary-text);
+  font-size: 13px;
+}
+
+/* Map */
+.map-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  border: 1px solid #e5e7eb;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 240px;
+}
+
+/* Itinerary grid – 3 columns */
+.itinerary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+/* Day card */
+.day-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #fff;
+}
+
+.day-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--user-theme-color);
+  text-transform: capitalize;
+  margin-bottom: 2px;
+}
+
+.day-location {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.day-time {
+  font-size: 11px;
+  color: #888;
+  margin: 0;
+  line-height: 1.4;
+}

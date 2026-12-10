@@ -1,0 +1,35 @@
+export const CAB_LIST_TRANSLATION_KEYS = {
+  SEARCHING_CABS: 'CAB_LIST.SEARCHING_CABS',
+  NO_CABS_TITLE: 'CAB_LIST.NO_CABS_TITLE',
+  NO_CABS_DESC: 'CAB_LIST.NO_CABS_DESC',
+  OFFLINE_REQUEST: 'CAB_LIST.OFFLINE_REQUEST',
+  BACK_TO_SEARCH: 'CAB_LIST.BACK_TO_SEARCH',
+  ERROR_LOAD_CABS: 'CAB_LIST.ERROR_LOAD_CABS',
+  RETRY: 'COMMON.RETRY',
+  LOADING: 'COMMON.LOADING',
+  ERROR: 'COMMON.ERROR',
+  RECOMMENDED: 'CAB_LIST.RECOMMENDED',
+  OTHER_CABS: 'CAB_LIST.OTHER_CABS',
+} as const;
+
+export type CabListTranslationKey =
+  (typeof CAB_LIST_TRANSLATION_KEYS)[keyof typeof CAB_LIST_TRANSLATION_KEYS];
+
+export const CAB_LIST_ARIA_LABELS = {
+  CABS_LIST: 'Cabs list',
+  LOADING_STATE: 'Loading cabs',
+  ERROR_STATE: 'Error loading cabs',
+  NO_CABS_MESSAGE: 'No cabs found message',
+  OFFLINE_REQUEST_BUTTON: 'Request offline booking',
+  BACK_TO_SEARCH_BUTTON: 'Go back to search',
+  CAB_CARD: 'Cab card',
+  PAGINATION: 'Cabs pagination',
+  FILTERS_SIDEBAR: 'Cabs filters sidebar',
+  SEARCH_BAR: 'Cab search bar',
+} as const;
+
+export const CAB_LIST_DEFAULTS = {
+  CURRENT_PAGE: 1,
+  TOTAL_PAGES: 1,
+  ITEMS_PER_PAGE: 10,
+} as const;

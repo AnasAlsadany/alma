@@ -1,0 +1,191 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex/IBMPlexSans-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  /* يتيح كل الأوزان */
+  font-stretch: 75% 100%;
+  /* يتيح condensed/expanded */
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-style: italic;
+}
+
+
+
+html,
+body {
+  height: 100%;
+  user-select: none;
+}
+
+:root {
+  --user-theme-color: #FF0000;
+  /* Default red color */
+}
+
+body {
+  background-color: var(--main-bg);
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  overflow-x: hidden !important;
+
+}
+
+.empty-component {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  min-height: 70vh;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+
+/* Auth form error message styling */
+.error-message {
+  font-size: 12px;
+  color: red;
+  margin: 0;
+  padding: 0 5px;
+}
+
+.error-msg {
+  font-size: 12px;
+  color: red;
+  margin: 0;
+  padding: 0;
+}
+
+.inputError {
+  border: 1px solid #E33939 !important;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 5px !important;
+  }
+}
+
+.dowloud-app {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+/* Keep Material overlays (snackbar, dialogs) above side panels/sliders */
+.cdk-overlay-container {
+  z-index: 1100;
+}
+
+/* Toasts use the same shape as the system snackbar */
+.toast-container .ngx-toastr {
+  width: auto;
+  min-width: 300px;
+  max-width: min(500px, calc(100vw - 32px));
+  margin: 0 0 8px;
+  padding: 12px 40px 12px 44px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  background-size: 20px;
+  background-position: 14px center;
+}
+
+.toast-container .ngx-toastr:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast-success {
+  background-color: #4caf50;
+}
+
+.toast-error {
+  background-color: #f44336;
+}
+
+.toast-warning {
+  background-color: #ff9800;
+}
+
+.toast-info {
+  background-color: #2196f3;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.toast-close-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  float: none;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  text-shadow: none;
+  opacity: 1;
+}
+
+.toast-close-button:hover,
+.toast-close-button:focus {
+  color: #ffffff;
+  opacity: 0.75;
+}
+
+[dir='rtl'] .toast-container .ngx-toastr {
+  padding: 12px 44px 12px 40px;
+  background-position: right 14px center;
+  text-align: right;
+}
+
+[dir='rtl'] .toast-close-button {
+  right: auto;
+  left: 8px;
+}
+
+
+.dowloud-app button {
+  padding: 10px;
+  background-color: var(--user-theme-color);
+  color: #fff;
+  border: none;
+}
+
+/* E-ticket / invoice print: hide navbar and footer, preserve colors */
+@media print {
+  body.e-ticket-print-page .header-section,
+  body.e-ticket-print-page .footer-section {
+    display: none !important;
+  }
+  body.e-ticket-print-page .main-content {
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.e-ticket-print-page,
+  body.e-ticket-print-page * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

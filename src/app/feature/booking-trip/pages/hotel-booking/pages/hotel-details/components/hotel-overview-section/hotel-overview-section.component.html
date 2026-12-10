@@ -1,0 +1,50 @@
+<h3 class="section-title">{{ translationKeys.OVERVIEW | translate }}</h3>
+
+<div 
+  class="overview-card"
+  role="region"
+  [attr.aria-label]="ariaLabels.OVERVIEW_SECTION">
+  
+  @if (hasDescription()) {
+    <p class="description-text">{{ description() }}</p>
+  }
+
+  @if (hasStats()) {
+    <div 
+      class="stats-grid d-flex flex-wrap gap-3"
+      role="list"
+      aria-label="Hotel features and statistics">
+      
+      @for (stat of validatedStats(); track trackByStat($index, stat)) {
+        <div 
+          class="stat-card"
+          role="listitem">
+          
+          @if (isRatingStat(stat)) {
+            <span class="rating-number" aria-hidden="true">{{ stat.icon }}</span>
+            <i class="fa-solid fa-star star-tiny" aria-hidden="true"></i>
+            <span class="stat-label rating-text">
+              {{ stat.label }}
+              @if (stat.subLabel) {
+                <span class="stat-sublabel">{{ stat.subLabel }}</span>
+              }
+            </span>
+          } @else {
+            <div class="icon-wrapper" aria-hidden="true">
+              @if (isImageIcon(stat)) {
+                <img 
+                  [src]="stat.icon" 
+                  alt="" 
+                  class="stat-icon-img"
+                  loading="lazy">
+              } @else {
+                <i [class]="stat.icon"></i>
+              }
+            </div>
+            <span class="stat-label">{{ stat.label }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

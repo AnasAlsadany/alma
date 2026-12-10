@@ -1,0 +1,35 @@
+hr {
+  opacity: .2;
+}
+
+.text-main{
+    color: var(--secoundary-text);
+}
+
+.text-secondary{
+    color: var(--secoundary-text);
+}
+
+/* Title styling - 24px, 600 */
+h3.fw-bold.text-main {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Segment title styling - 18px, 600 */
+h4.fw-bold.text-main {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* All other text - 14px, 400 */
+p.text-mainsmall,
+span.text-secondary {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Spacing between segments */
+.mt-4 {
+  margin-top: 1.5rem;
+}

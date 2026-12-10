@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.otp-wrapper {
+  display: grid;
+  gap: 16px;
+}
+
+.otp-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.otp-box {
+  width: 51px;
+  height: 51px;
+  border-radius: 8px;
+  border: 1px solid #E8E5E5;
+  background: transparent;
+  font-size: 20px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s;
+  color: #030514;
+}
+
+.otp-box:focus {
+  border-color: var(--user-theme-color);
+}
+
+.resend-row {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400px;
+  gap: 3px;
+}
+
+
+
+.resend-link {
+  background: none;
+  border: none;
+  color: var(--user-theme-color);
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.resend-link[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.timer{
+  color : #030514;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}

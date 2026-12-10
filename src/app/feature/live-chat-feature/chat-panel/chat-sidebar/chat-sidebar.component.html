@@ -1,0 +1,20 @@
+<div class="chat-list">
+  @if (activeTab()?.filters?.corporates?.length) {
+    <div class="chat-list-filter">
+      <app-select-input
+        [options]="corporateFilterOptions()"
+        placeholder="ALL_CORPORATES"
+        [customStyle]="true"
+        [clearable]="true"
+        [ngModel]="corporateId() ?? ''"
+        (valueChange)="onCorporateFilterChange($event)"
+      ></app-select-input>
+    </div>
+  }
+
+  @if (activeTab()?.type === 'people') {
+    <app-people-list />
+  } @else if (activeTab()?.type === 'conversations') {
+    <app-conversation-list />
+  }
+</div>

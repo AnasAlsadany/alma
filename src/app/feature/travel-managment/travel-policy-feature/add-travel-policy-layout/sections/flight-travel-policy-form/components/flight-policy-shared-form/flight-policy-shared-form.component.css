@@ -1,0 +1,84 @@
+.flight-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-card {
+  border-bottom: 1px solid var(--main-border, #e5e7eb);
+  padding: 16px 0;
+  margin-bottom: 1rem;
+}
+
+.policy-card-head {
+  margin-bottom: 1rem;
+}
+
+.policy-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--main-text);
+}
+
+.policy-card-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0 0 4px 0;
+}
+
+.policy-card-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+}
+
+.airport-group {
+  position: relative;
+}
+
+.airport-divider {
+  border: none;
+  border-top: 1px dashed var(--main-border, #e5e7eb);
+  margin: 0 0 1rem;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: var(--main-text, #9ca3af);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.delete-btn:hover {
+  color: var(--third-bg, #dc2626);
+  background: var(--forth-bg, #f3f4f6);
+}
+
+.add-more-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity 0.15s;
+}
+
+.add-more-btn:hover {
+  opacity: 0.75;
+}
+
+::ng-deep .toggle-container {
+  justify-content: flex-end;
+}

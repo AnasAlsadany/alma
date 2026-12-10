@@ -1,0 +1,140 @@
+:host {
+  display: block;
+}
+
+.stateroom-selector-container {
+  background-color: #F0F9FF; /* Light blue background */
+  padding: 32px;
+  border-radius: 24px;
+}
+
+/* Legend */
+.legend-box {
+  min-width: 56px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.legend-text {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Room Colors */
+.room-booked {
+  background-color: #E5E7EB; /* Gray 200 */
+  color: #374151; /* Gray 700 */
+}
+
+.room-after {
+  background-color: #C7D2FE; /* Indigo 200 */
+  color: #1E1B4B; /* Indigo 950 */
+}
+
+.room-mid {
+  background-color: #FDE68A; /* Amber 200 */
+  color: #451A03; /* Amber 950 */
+}
+
+.room-forward {
+  background-color: #BAE6FD; /* Sky 200 */
+  color: #082F49; /* Sky 950 */
+}
+
+.room-selected {
+  background-color: #1F2937 !important; /* Gray 800 */
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: scale(1.02);
+}
+
+/* Form Elements */
+.select-deck-label {
+  font-size: 14px;
+  color: #1F2937;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.deck-select {
+  border-color: #E5E7EB;
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: #6B7280;
+  height: 48px;
+  width: 100%;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.deck-select:focus {
+  border-color: #BAE6FD;
+  box-shadow: 0 0 0 4px rgba(186, 230, 253, 0.4); /* Sky 200 ring */
+  outline: none;
+}
+
+/* Selector Card */
+.selector-card {
+  border-radius: 20px;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Grid Buttons */
+.room-box {
+  width: 100%;
+  padding: 8px 4px;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+}
+
+.room-box:hover:not(:disabled) {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.room-box:disabled {
+  cursor: default;
+  opacity: 1; /* Keep opacity 1 to match design for booked rooms */
+}
+
+/* Dark Mode Support (Basic) */
+@media (prefers-color-scheme: dark) {
+  /* Add dark mode styles if the app supports system dark mode automatically, 
+     otherwise use :host-context(.dark) like previous components */
+}
+
+:host-context(.dark) .stateroom-selector-container {
+  background-color: #1e293b; /* Slate 800 */
+}
+
+:host-context(.dark) .selector-card {
+  background-color: #0f172a; /* Slate 900 */
+}
+
+:host-context(.dark) .deck-select {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+:host-context(.dark) .legend-text,
+:host-context(.dark) .select-deck-label {
+  color: #e2e8f0;
+}

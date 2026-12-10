@@ -1,0 +1,158 @@
+.approval-container-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.approval-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+}
+
+.approval-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.approval-card {
+  background: var(--main-bg);
+    border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.type-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--forth-bg);
+  color: var(--main-text);
+}
+
+.type-badge.sequential {
+  background: rgba(30, 144, 255, .15);
+  color: dodgerblue;
+}
+
+.type-badge.blast {
+  background: rgba(255, 99, 71, .15);
+  color: tomato;
+}
+
+.title-badge {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action {
+  background: var(--forth-bg);
+  border: none;
+  color: var(--svg-color);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action:hover {
+  filter: brightness(1.1);
+}
+
+.card-body {
+  font-size: 12px;
+}
+
+.line.muted {
+  opacity: .7;
+  color: var(--main-text);
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  opacity: .7;
+}
+
+@media (max-width: 1200px) {
+  .approval-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .approval-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+
+
+.custom-tooltip {
+  position: fixed;
+  background-color: var(--main-bg);
+  color: var(--main-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--secondary-border-color);
+  z-index: 9999;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  animation: tooltipFadeIn 0.1s ease-in-out forwards;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

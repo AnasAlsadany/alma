@@ -1,0 +1,87 @@
+<div class="create-rule">
+  <div class="form-header">
+    <app-page-head
+      [title]="'SET_RULE' | translate"
+      [description]="'SET_RULE_DESCRIPTION' | translate"
+    ></app-page-head>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (click)="onCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'SAVE' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onSave()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <form class="form-content" [formGroup]="formData">
+    <div class="form-group">
+      <div class="form-head">{{ "SERVICE_TYPE" | translate }}</div>
+      <div class="radio-component">
+        <app-radio-input
+          [options]="serviceCategoryOptions"
+          [formControlName]="'serviceCategory'"
+          [name]="'serviceCategory'"
+          [direction]="'horizontal'"
+        ></app-radio-input>
+      </div>
+      @if (formData.get('serviceCategory')?.value === 'Select Specific Service') {
+        <div class="select-service form-row col-lg-3">
+          <app-select-input
+            [options]="serviceTypeOptions"
+            [label]="'SERVICE_TYPE' | translate"
+            [formControlName]="'serviceType'"
+            [placeholder]="'SELECT_SPECIFIC_SERVICE' | translate"
+            [required]="true"
+            [customStyle]="true"
+          ></app-select-input>
+        </div>
+      }
+    </div>
+    <hr />
+
+    <div class="form-group">
+      <div class="form-head">{{ "RULE_DETAILS" | translate }}</div>
+      <div class="select-component">
+        <app-select-input
+          [options]="bookingTypeOptions"
+          [label]="'BOOKING_TYPE' | translate"
+          [formControlName]="'bookingType'"
+          [placeholder]="'SELECT_BOOKING_TYPE' | translate"
+          [required]="true"
+          [customStyle]="true"
+        ></app-select-input>
+        <app-select-input
+          [options]="pointsEarnedOptions"
+          [label]="'POINTS_EARNED' | translate"
+          [formControlName]="'pointsEarned'"
+          [placeholder]="'SELECT_POINTS_EARNED' | translate"
+          [required]="true"
+          [customStyle]="true"
+        ></app-select-input>
+        <app-select-input
+          [options]="conversionRateOptions"
+          [label]="'CONVERSION_RATE' | translate"
+          [formControlName]="'conversionRate'"
+          [placeholder]="'SELECT_CONVERSION_RATE' | translate"
+          [required]="true"
+          [customStyle]="true"
+        ></app-select-input>
+        <app-select-input
+          [options]="statusOptions"
+          [label]="'STATUS' | translate"
+          [formControlName]="'status'"
+          [placeholder]="'SELECT_STATUS' | translate"
+          [required]="true"
+          [customStyle]="true"
+        ></app-select-input>
+      </div>
+    </div>
+  </form>
+</div>

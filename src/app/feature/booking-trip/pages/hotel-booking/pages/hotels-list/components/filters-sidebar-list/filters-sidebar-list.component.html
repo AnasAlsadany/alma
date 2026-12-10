@@ -1,0 +1,450 @@
+<div class="filters-container">
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-state text-center py-4">
+      <i class="fa fa-spinner fa-spin fa-2x"></i>
+      <p class="mt-2">{{ 'HOTEL_LIST.LOADING_FILTERS' | translate }}</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="alert alert-danger">
+      <i class="fa fa-exclamation-circle"></i>
+      {{ error() }}
+    </div>
+  }
+
+  <!-- Filters Content -->
+  @if (!loading() && !error() && availableFilters()) {
+    <!-- Map Preview -->
+    <div class="map-section mb-4">
+      <div class="map-preview">
+        <button class="btn-map" (click)="exploreMap()">
+          <i class="fa-solid fa-location-dot"></i>
+          {{ 'HOTEL_LIST.EXPLORE_ON_MAP' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Sort By -->
+    <div class="section mb-2">
+      <label class="section-label mb-2">{{ 'HOTEL_LIST.SORT_BY' | translate }}</label>
+      <app-select-input
+        [options]="sortOptions()"
+        [ngModel]="activeFilters().sort_by"
+        (ngModelChange)="onSortChange($event)"
+        [placeholder]="'HOTEL_LIST.SELECT' | translate"
+        [customStyle]="true">
+      </app-select-input>
+    </div>
+
+    <!-- Filters Header -->
+    <div class="section d-flex justify-content-between align-items-center py-2 mb-2 border-top">
+      <h6 class="filter-header mb-0">
+        {{ 'HOTEL_LIST.FILTERS' | translate }}
+        @if (activeFiltersCount() > 0) {
+          <span class="badge bg-primary ms-2">{{ activeFiltersCount() }}</span>
+        }
+      </h6>
+      <button 
+        class="btn-reset" 
+        (click)="resetFilters()"
+        [disabled]="!hasActiveFilters()">
+        {{ 'HOTEL_LIST.RESET' | translate }}
+      </button>
+    </div>
+
+    <!-- Search by Location -->
+    <div class="section border-top">
+      <app-input-text
+        [placeholder]="'HOTEL_LIST.SEARCH_BY_LOCATION' | translate"
+        [ngModel]="activeFilters().search"
+        (ngModelChange)="onSearchChange($event)"
+        icon="fa-solid fa-magnifying-glass"
+        iconPosition="right">
+      </app-input-text>
+    </div>
+
+    <!-- Providers Accordion -->
+    @if (providers().length > 0) {
+      <div class="accordion-item">
+        <div class="accordion-header" (click)="toggle('providers')">
+          <span>{{ availableFilters()?.providers?.label || 'Providers' }}</span>
+          <i class="fa" [ngClass]="accordionState().providers ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().providers) {
+          <div class="accordion-content">
+            @for (provider of providers(); track provider.value) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="provider.label"
+                  [ngModel]="isProviderSelected(Number(provider.value))"
+                  (ngModelChange)="onProviderToggle(Number(provider.value), $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Locations Accordion -->
+    <!-- @if (locations().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('locations')">
+          <span>{{ availableFilters()?.locations?.label || 'Locations' }}</span>
+          <i class="fa" [ngClass]="accordionState().locations ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().locations) {
+          <div class="accordion-content">
+            @for (location of locations(); track location.value) {
+              <div class="location-item mb-2 p-2 border-bottom" 
+                   [class.selected]="activeFilters().location_id === location.value"
+                   (click)="onLocationChange(Number(location.value))">
+                <div class="fw-bold">{{ location.label }}</div>
+                @if (location.city && location.country) {
+                  <small class="text-muted">{{ location.city }}, {{ location.country }}</small>
+                }
+                @if (location.hotels_count !== undefined) {
+                  <small class="badge bg-secondary ms-2">{{ location.hotels_count }} hotels</small>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } -->
+
+    <!-- Hotel Type Accordion -->
+    @if (hotelTypes().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('hotel_types')">
+          <span>{{ availableFilters()?.hotel_types?.label || 'Hotel Type' }}</span>
+          <i class="fa" [ngClass]="accordionState().hotel_types ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().hotel_types) {
+          <div class="accordion-content">
+            @for (type of hotelTypes(); track type.value) {
+              <div class="check-item">
+                <label class="form-check-label d-block cursor-pointer">
+                  <input 
+                    type="radio" 
+                    [name]="'hotel_type'"
+                    [value]="type.value"
+                    [checked]="activeFilters().hotel_type === type.value"
+                    (change)="onHotelTypeChange(String(type.value))"
+                    class="form-check-input me-2">
+                  {{ type.label }}
+                </label>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Price Accordion -->
+    @if (priceRange(); as price) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('price')">
+          <span>{{ availableFilters()?.numeric_filters?.price?.label || 'Price' }}</span>
+          <i class="fa" [ngClass]="accordionState().price ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().price) {
+          <div class="accordion-content">
+            <div class="price-chip-container">
+              <span class="price-chip">
+                {{ price.currency }} {{ price.currentMin | number }} - {{ price.currentMax | number }}
+              </span>
+            </div>
+            <div class="slider-container">
+              <div class="slider-track-bg"></div>
+              <div class="slider-track-fill" 
+                   [style.width.%]="((price.currentMin - price.min) / (price.max - price.min)) * 100">
+              </div>
+              <input
+                type="range"
+                [min]="price.min"
+                [max]="price.max"
+                [value]="price.currentMin"
+                (input)="onPriceChange(Number($any($event.target).value), price.currentMax)"
+                class="slider-input" />
+            </div>
+            <div class="price-range-labels d-flex justify-content-between mt-1">
+              <span>{{ price.currency }} {{ price.min | number }}</span>
+              <span>{{ price.currency }} {{ price.max | number }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Star Rating Accordion -->
+    @if (starRatings().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('star_ratings')">
+          <span>{{ availableFilters()?.star_ratings?.label || 'Star Rating' }}</span>
+          <i class="fa" [ngClass]="accordionState().star_ratings ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().star_ratings) {
+          <div class="accordion-content">
+            @for (star of starRatings(); track star.value) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="star.label"
+                  [ngModel]="isStarRatingSelected(Number(star.value))"
+                  (ngModelChange)="onStarRatingToggle(Number(star.value), $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Amenities Accordion -->
+    @if (amenities().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('amenities')">
+          <span>{{ availableFilters()?.amenities?.label || 'Amenities' }}</span>
+          <i class="fa" [ngClass]="accordionState().amenities ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().amenities) {
+          <div class="accordion-content">
+            @if (availableFilters()?.amenities?.description) {
+              <small class="text-muted d-block mb-2">
+                {{ availableFilters()?.amenities?.description }}
+              </small>
+            }
+            @for (amenity of amenities(); track amenity.value) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="amenity.label"
+                  [ngModel]="isAmenitySelected(String(amenity.value))"
+                  (ngModelChange)="onAmenityToggle(String(amenity.value), $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Food & Dining Accordion -->
+    @if (foodDining().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('food_dining')">
+          <span>{{ availableFilters()?.food_dining?.label || 'Food & Dining' }}</span>
+          <i class="fa" [ngClass]="accordionState().food_dining ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().food_dining) {
+          <div class="accordion-content">
+            @for (option of foodDining(); track option.value) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="option.label"
+                  [ngModel]="isFoodDiningSelected(String(option.value))"
+                  (ngModelChange)="onFoodDiningToggle(String(option.value), $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Facilities Accordion -->
+    <!-- @if (facilities().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('facilities')">
+          <span>{{ availableFilters()?.facilities?.label || 'Facilities' }}</span>
+          <i class="fa" [ngClass]="accordionState().facilities ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().facilities) {
+          <div class="accordion-content">
+            @for (facility of facilities(); track facility.value) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="facility.label"
+                  [ngModel]="isFacilitySelected(String(facility.value))"
+                  (ngModelChange)="onFacilityToggle(String(facility.value), $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } -->
+
+    <!-- Room Types Accordion -->
+    @if (roomTypes().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('room_types')">
+          <span>{{ availableFilters()?.room_types?.label || 'Room Types' }}</span>
+          <i class="fa" [ngClass]="accordionState().room_types ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().room_types) {
+          <div class="accordion-content">
+            @for (type of roomTypes(); track type.value) {
+              <div class="check-item">
+                <label class="form-check-label d-block cursor-pointer">
+                  <input 
+                    type="radio" 
+                    [name]="'room_type'"
+                    [value]="type.value"
+                    [checked]="activeFilters().room_type === type.value"
+                    (change)="onRoomTypeChange(String(type.value))"
+                    class="form-check-input me-2">
+                  {{ type.label }}
+                </label>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Bed Types Accordion -->
+    @if (bedTypes().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('bed_types')">
+          <span>{{ availableFilters()?.bed_types?.label || 'Bed Types' }}</span>
+          <i class="fa" [ngClass]="accordionState().bed_types ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().bed_types) {
+          <div class="accordion-content">
+            @for (type of bedTypes(); track type.value) {
+              <div class="check-item">
+                <label class="form-check-label d-block cursor-pointer">
+                  <input 
+                    type="radio" 
+                    [name]="'bed_type'"
+                    [value]="type.value"
+                    [checked]="activeFilters().bed_type === type.value"
+                    (change)="onBedTypeChange(String(type.value))"
+                    class="form-check-input me-2">
+                  {{ type.label }}
+                </label>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Room Amenities Accordion -->
+    @if (roomAmenities().length > 0) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('room_amenities')">
+          <span>{{ availableFilters()?.room_amenities?.label || 'Room Amenities' }}</span>
+          <i class="fa" [ngClass]="accordionState().room_amenities ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().room_amenities) {
+          <div class="accordion-content">
+            @for (amenity of roomAmenities(); track amenity.value) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="amenity.label"
+                  [ngModel]="isRoomAmenitySelected(String(amenity.value))"
+                  (ngModelChange)="onRoomAmenityToggle(String(amenity.value), $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Guest Rating -->
+    @if (guestRating(); as rating) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('guest_rating')">
+          <span>{{ rating.label }}</span>
+          <i class="fa" [ngClass]="accordionState().guest_rating ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().guest_rating) {
+          <div class="accordion-content">
+            <input 
+              type="number" 
+              class="form-control"
+              [min]="rating.min"
+              [max]="rating.max"
+              [step]="rating.step || 0.1"
+              [ngModel]="activeFilters().min_guest_rating"
+              (ngModelChange)="onGuestRatingChange($event)"
+              [placeholder]="'Minimum ' + rating.min">
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Distance to Center -->
+    <!-- @if (distanceToCenter(); as distance) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('distance_to_center')">
+          <span>{{ distance.label }}</span>
+          <i class="fa" [ngClass]="accordionState().distance_to_center ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().distance_to_center) {
+          <div class="accordion-content">
+            <input 
+              type="number" 
+              class="form-control"
+              [min]="distance.min"
+              [max]="distance.max"
+              [ngModel]="activeFilters().max_distance_to_center"
+              (ngModelChange)="onDistanceChange($event)"
+              [placeholder]="'Maximum ' + distance.max + ' km'">
+          </div>
+        }
+      </div>
+    } -->
+
+    <!-- Boolean Filters -->
+    <!-- @if (booleanFilters(); as boolFilters) {
+      <div class="accordion-item border-top">
+        <div class="accordion-header" (click)="toggle('boolean_filters')">
+          <span>{{ 'HOTEL_LIST.ADDITIONAL_FILTERS' | translate }}</span>
+          <i class="fa" [ngClass]="accordionState().boolean_filters ? 'fa-minus' : 'fa-plus'"></i>
+        </div>
+        @if (accordionState().boolean_filters) {
+          <div class="accordion-content">
+            @if (boolFilters.is_featured) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="boolFilters.is_featured.label"
+                  [ngModel]="activeFilters().is_featured || false"
+                  (ngModelChange)="onBooleanFilterToggle('is_featured', $event)">
+                </app-checkbox-input>
+              </div>
+            }
+            @if (boolFilters.is_in_policy) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="boolFilters.is_in_policy.label"
+                  [ngModel]="activeFilters().is_in_policy || false"
+                  (ngModelChange)="onBooleanFilterToggle('is_in_policy', $event)">
+                </app-checkbox-input>
+                @if (boolFilters.is_in_policy.description) {
+                  <small class="text-muted d-block ms-4">
+                    {{ boolFilters.is_in_policy.description }}
+                  </small>
+                }
+              </div>
+            }
+            @if (boolFilters.is_refundable) {
+              <div class="check-item">
+                <app-checkbox-input
+                  [label]="boolFilters.is_refundable.label"
+                  [ngModel]="activeFilters().is_refundable || false"
+                  (ngModelChange)="onBooleanFilterToggle('is_refundable', $event)">
+                </app-checkbox-input>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } -->
+  }
+</div>

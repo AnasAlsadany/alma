@@ -1,0 +1,41 @@
+<div class="search-wrap">
+  <app-input-text
+    [ngModel]="facade.searchTerm()"
+    [placeholder]="'DASHBOARD.SEARCH_PLACEHOLDER' | translate"
+    [icon]="'search'"
+    [iconPosition]="'right'"
+    (ngModelChange)="onSearchChange($event)"
+  ></app-input-text>
+
+  @if (facade.searchLoading()) {
+    <div class="search-dropdown">
+      <p class="search-empty">{{ 'LOADING...' | translate }}</p>
+    </div>
+  } @else if (isOpen()) {
+    <div class="search-dropdown">
+      @if (facade.searchResults()?.bookings?.length) {
+        <p class="search-group-title">{{ 'DASHBOARD.BOOKINGS' | translate }}</p>
+        @for (booking of facade.searchResults()!.bookings; track booking.id) {
+          <button type="button" class="search-item" (click)="onSelectBooking()">
+            <strong>{{ booking.reference || booking.title }}</strong>
+            <span>{{ booking.service }} · {{ booking.total_amount }}</span>
+          </button>
+        }
+      }
+
+      @if (facade.searchResults()?.users?.length) {
+        <p class="search-group-title">{{ 'DASHBOARD.EMPLOYEE' | translate }}</p>
+        @for (user of facade.searchResults()!.users; track user.id) {
+          <button
+            type="button"
+            class="search-item"
+            (click)="onSelectUser(user.id)"
+          >
+            <strong>{{ user.name }}</strong>
+            <span>{{ user.email }}</span>
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

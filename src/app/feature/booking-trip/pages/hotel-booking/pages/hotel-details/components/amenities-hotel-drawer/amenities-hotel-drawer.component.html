@@ -1,0 +1,27 @@
+<app-drawer
+  [visible]="internalVisible()"
+  (visibleChange)="onDrawerVisibleChange($event)"
+  [header]="translationKeys.AMENITIES | translate"
+  [width]="drawerWidth"
+  role="dialog"
+  [attr.aria-label]="ariaLabels.AMENITIES_DRAWER">
+
+  <div class="amenities-drawer-content">
+    @for (section of sections; track trackBySection($index, section)) {
+      @if (sectionHasItems(section.key)) {
+        <div class="amenity-section">
+          <h4 class="section-title">{{ section.titleKey | translate }}</h4>
+          
+          <ul class="amenity-list" role="list">
+            @for (item of getAmenitiesForSection(section.key); track trackByAmenity($index, item)) {
+              <li class="amenity-item" role="listitem">
+                <span class="bullet" aria-hidden="true">•</span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  </div>
+</app-drawer>

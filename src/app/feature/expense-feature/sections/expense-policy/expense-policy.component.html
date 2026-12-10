@@ -1,0 +1,106 @@
+<div class="section">
+  <div class="head">
+    <app-page-head
+      [title]="'EXPENSE_POLICY' | translate"
+      [description]="'EXPENSE_POLICY_DESCRIPTION' | translate"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'ADD_EXPENSE_POLICY' | translate"
+      [icon]="'add'"
+      [type]="'button'"
+      [disabled]="false"
+      (click)="onAddPolicy()"
+    ></app-custom-btn>
+  </div>
+  @if (loading()) {
+    <div class="empty-body">
+      <p>{{ 'LOADING...' | translate }}</p>
+    </div>
+  } @else if (expensePolicies.length > 0) {
+    <div class="body">
+      <div class="policy-list">
+        @for (policy of expensePolicies; track policy.id) {
+          <div class="policy-item">
+            <div class="item">
+              <div class="card-head">
+                <span
+                  class="status-badge"
+                  [class.badge-active]="policy.status"
+                  [class.badge-inactive]="!policy.status"
+                >
+                  {{
+                    policy.status
+                      ? ('ACTIVE' | translate)
+                      : ('INACTIVE' | translate)
+                  }}
+                </span>
+                <div class="action">
+                  <button (click)="onEditPolicy(policy)">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.5877 9.2848L14.6727 7.83937C15.2102 7.12323 15.4366 6.24088 15.3101 5.3541C15.1837 4.46733 14.7204 3.68399 14.0043 3.14645C12.5269 2.03776 10.4209 2.33571 9.31138 3.81484L3.34177 11.7675C1.56292 14.1396 3.1455 16.9653 3.21357 17.0846C3.30552 17.2446 3.46024 17.3587 3.6406 17.4002C3.69188 17.4126 4.18699 17.5223 4.87749 17.5223C5.99414 17.5223 7.61916 17.2367 8.7031 15.792L13.4496 9.46878C13.4772 9.44288 13.5029 9.41414 13.5264 9.38285C13.55 9.35146 13.5705 9.31866 13.5877 9.2848ZM4.23297 16.1545C4.92347 16.2385 6.66519 16.2977 7.64214 14.9954L12.0593 9.11089L8.81927 6.67828L4.40183 12.5632C3.40543 13.8929 3.95358 15.5206 4.23297 16.1545ZM9.61516 5.6181L12.8556 8.05001L13.6117 7.04278C14.2828 6.14981 14.1016 4.87756 13.2086 4.20651C12.3147 3.53723 11.0416 3.71848 10.3714 4.61056L9.61516 5.6181Z" fill="currentColor"/>
+                      <path d="M16.8363 17.291H11.1982C10.8322 17.291 10.5352 16.994 10.5352 16.6279C10.5352 16.2619 10.8322 15.9648 11.1982 15.9648H16.8363C17.2023 15.9648 17.4994 16.2619 17.4994 16.6279C17.4994 16.994 17.2023 17.291 16.8363 17.291Z" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button (click)="onDeletePolicy(policy)">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M4.41924 6.9584C4.75435 6.93606 5.04411 7.18961 5.06645 7.52474L5.43937 13.1188C5.51223 14.2118 5.56415 14.9722 5.67811 15.5443C5.78867 16.0993 5.943 16.3931 6.16468 16.6005C6.38636 16.8078 6.68973 16.9424 7.25081 17.0157C7.82924 17.0914 8.59144 17.0926 9.68668 17.0926H10.3138C11.409 17.0926 12.1712 17.0914 12.7496 17.0157C13.3107 16.9424 13.6141 16.8078 13.8357 16.6005C14.0574 16.3931 14.2117 16.0993 14.3223 15.5443C14.4363 14.9722 14.4882 14.2118 14.561 13.1188L14.934 7.52474C14.9563 7.18961 15.2461 6.93606 15.5812 6.9584C15.9163 6.98074 16.1698 7.27052 16.1475 7.60564L15.7717 13.2424C15.7024 14.2826 15.6464 15.1227 15.5151 15.782C15.3785 16.4674 15.1463 17.0399 14.6666 17.4886C14.187 17.9374 13.6003 18.1311 12.9074 18.2217C12.2408 18.3089 11.3989 18.3089 10.3565 18.3089H9.64395C8.60157 18.3089 7.75958 18.3089 7.09307 18.2217C6.40011 18.1311 5.81345 17.9374 5.33378 17.4886C4.85412 17.0399 4.62188 16.4674 4.48535 15.782C4.35402 15.1227 4.29802 14.2826 4.2287 13.2424L3.85293 7.60564C3.83059 7.27052 4.08414 6.98074 4.41924 6.9584Z" fill="currentColor"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M8.66643 2.50003L8.62921 2.50002C8.45375 2.4999 8.30087 2.4998 8.15653 2.52286C7.58629 2.61392 7.09284 2.9696 6.82613 3.4818C6.75862 3.61146 6.71037 3.75652 6.65499 3.92301L6.64322 3.95837L6.5645 4.19454C6.5491 4.24073 6.54481 4.25347 6.54108 4.26378C6.3991 4.65633 6.03096 4.92167 5.61368 4.93224C5.60271 4.93252 5.58928 4.93257 5.54059 4.93257H3.1081C2.77226 4.93257 2.5 5.20484 2.5 5.5407C2.5 5.87656 2.77226 6.14883 3.1081 6.14883H5.54754H5.56111H14.439H14.4525H16.8919C17.2277 6.14883 17.5 5.87656 17.5 5.5407C17.5 5.20484 17.2277 4.93257 16.8919 4.93257H14.4595C14.4107 4.93257 14.3974 4.93252 14.3863 4.93224C13.9691 4.92167 13.601 4.65631 13.4589 4.26377C13.4553 4.25352 13.4509 4.2405 13.4356 4.19454L13.3569 3.95837L13.345 3.92298C13.2896 3.75649 13.2414 3.61145 13.1739 3.4818C12.9072 2.9696 12.4137 2.61392 11.8435 2.52286C11.6992 2.4998 11.5463 2.4999 11.3709 2.50002L11.3336 2.50003H8.66643ZM7.68477 4.67751C7.65293 4.76553 7.61591 4.85066 7.57415 4.93257H12.4259C12.3841 4.85066 12.3472 4.76555 12.3153 4.67752L12.2839 4.58562L12.203 4.34299C12.1291 4.12121 12.1121 4.07598 12.0952 4.04356C12.0063 3.87282 11.8418 3.75426 11.6517 3.72391C11.6157 3.71814 11.5673 3.7163 11.3336 3.7163H8.66643C8.43267 3.7163 8.38443 3.71814 8.34831 3.72391C8.15824 3.75426 7.99375 3.87282 7.90484 4.04356C7.88796 4.07598 7.87094 4.12122 7.79701 4.34299L7.7161 4.58577C7.70392 4.62232 7.69443 4.65078 7.68477 4.67751Z" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="policy-section">
+                  <div class="title">
+                    {{ policy.name }}
+                  </div>
+                  <div class="value">
+                    {{ policy.description }}
+                  </div>
+                </div>
+                @if (isAdmin()) {
+                  <div class="corporate-section">
+                    <div class="value">
+                      {{ 'CORPORATE_ASSIGNED' | translate }}
+                    </div>
+                    <div class="title">
+                      {{ policy.corporate_assigned }}
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-body">
+      <div class="no-policies">
+        <app-no-data
+          [title]="'NO_EXPENSE_POLICIES_ADDED' | translate"
+          [desc]="'NO_EXPENSE_POLICIES_ADDED_DESC' | translate"
+          [isBtn]="true"
+          [svgComponent]="emptySvgComponent"
+          [btnText]="'ADD_EXPENSE_POLICY' | translate"
+          (click)="onAddPolicy()"
+        ></app-no-data>
+      </div>
+    </div>
+  }
+
+  <!-- Delete Confirmation Dialog -->
+  <app-confirm-card
+    [showBackdrop]="showDeleteConfirm()"
+    [icon]="'fas fa-trash'"
+    [title]="'DELETE_EXPENSE_POLICY' | translate"
+    [description]="'DELETE_EXPENSE_POLICY_CONFIRMATION' | translate"
+    [confirmText]="'DELETE' | translate"
+    [cancelText]="'CANCEL' | translate"
+    [confirmClass]="'btn-danger'"
+    [cancelClass]="'btn-secondary'"
+    (confirmClick)="confirmDelete()"
+    (cancelClick)="cancelDelete()"
+    (backdropClick)="cancelDelete()"
+  ></app-confirm-card>
+</div>

@@ -1,0 +1,152 @@
+<div class="esim-plan-list">
+  @if (hasRecommended()) {
+    <section class="section">
+      <h2 class="section-heading">{{ 'ESIM_BOOKING.RECOMMENDED' | translate }}</h2>
+      @for (item of recommendedPlans(); track item.plan.id) {
+        <ng-container [ngTemplateOutlet]="planCard" [ngTemplateOutletContext]="{ $implicit: item }"></ng-container>
+      }
+    </section>
+    @if (otherPlans().length) {
+      <section class="section">
+        <h2 class="section-heading">{{ 'ESIM_BOOKING.OTHERS' | translate }}</h2>
+        @for (item of otherPlans(); track item.plan.id) {
+          <ng-container [ngTemplateOutlet]="planCard" [ngTemplateOutletContext]="{ $implicit: item }"></ng-container>
+        }
+      </section>
+    }
+  } @else {
+    <section class="section">
+      @for (item of plans(); track item.plan.id) {
+        <ng-container [ngTemplateOutlet]="planCard" [ngTemplateOutletContext]="{ $implicit: item }"></ng-container>
+      }
+    </section>
+  }
+
+  <app-dialog
+    [open]="supportedCountriesModalOpen()"
+    width="532px"
+    height="70vh"
+    (close)="closeSupportedCountriesModal()">
+    <div class="supported-countries-modal">
+      <h2 class="supported-countries-title">{{ 'ESIM_BOOKING.SUPPORTED_COUNTRIES' | translate }}</h2>
+      <div class="supported-countries-list">
+        @for (country of supportedCountriesList(); track country.name) {
+          <div class="supported-country-item">
+            <img [src]="country.image" [alt]="country.name" class="supported-country-flag" />
+            <span class="supported-country-name">{{ country.name }}</span>
+          </div>
+        }
+        @empty {
+          <p class="supported-countries-empty">{{ 'ESIM_BOOKING.NO_COUNTRIES' | translate }}</p>
+        }
+      </div>
+    </div>
+  </app-dialog>
+
+  <app-drawer
+    [visible]="moreInfoDrawerOpen()"
+    (visibleChange)="moreInfoDrawerOpen.set($event)"
+    [header]="'ESIM_BOOKING.ADDITIONAL_INFO' | translate"
+    width="928px">
+    <app-esim-additional-info-drawer
+      [plan]="selectedItem()?.plan ?? null"
+      [product]="selectedItem()?.product ?? null"
+      [destination]="destination()"
+      [detail]="activePlanDetail()"
+      (coverageClick)="onDrawerCoverageClick()" />
+  </app-drawer>
+</div>
+
+<ng-template #planCard let-item>
+  <div class="plan-card">
+    <div class="card-top">
+      <div class="plan-country">
+        <img [src]="flagUrl(destination())" [alt]="destination()?.name" class="country-flag" />
+        <div>
+          <div class="country-name">{{ destination()?.name }}</div>
+          <div class="provider-name">{{ item.product.provider?.name }}</div>
+        </div>
+      </div>
+      <div class="plan-specs">
+        <div class="spec-item">
+          <div class="spec-label">{{ 'ESIM_BOOKING.COVERAGE' | translate }}</div>
+          <button type="button" class="spec-value coverage-link" (click)="onCoverageClick(item, $event)">
+            @if (resolveI18n(formatCoverage(item.product.supported_countries_count)); as coverage) {
+              {{ coverage.key | translate: coverage.params }}
+            }
+          </button>
+        </div>
+        <div class="spec-divider"></div>
+        <div class="spec-item">
+          <div class="spec-label">{{ 'ESIM_BOOKING.DATA' | translate }}</div>
+          <div class="spec-value spec-value-bold">
+            {{ formatData(item.plan) }}
+            @if (item.plan.plan_type === 'data_calls') {
+              {{ 'ESIM_BOOKING.DATA_CALLS_SUFFIX' | translate }}
+            }
+          </div>
+        </div>
+        <div class="spec-divider"></div>
+        <div class="spec-item">
+          <div class="spec-label">{{ 'ESIM_BOOKING.VALIDITY' | translate }}</div>
+          <div class="spec-value spec-value-bold">
+            @if (resolveI18n(formatValidity(item.plan)); as validity) {
+              {{ validity.key | translate: validity.params }}
+            }
+          </div>
+        </div>
+      </div>
+      <div class="plan-price">
+        <i class="fa-solid fa-flag price-flag" [class.flag-green]="isInPolicy(item)"
+          [class.flag-red]="!isInPolicy(item)"></i>
+        <span class="price-amount">{{ item.plan.pricing.currency }} {{ formatPrice(item.plan.pricing.total_price) }}</span>
+        <img src="./assets/icons/XMLID_90_.svg" alt="">
+      </div>
+    </div>
+    <div class="card-bottom">
+      <div class="policy-row">
+        <span class="policy-status" [class.in-policy]="isInPolicy(item)" [class.out-of-policy]="!isInPolicy(item)">
+          {{ (isInPolicy(item) ? 'ESIM_BOOKING.IN_POLICY' : 'ESIM_BOOKING.OUT_OF_POLICY') | translate }}
+        </span>
+        <span class="refund-dot" [class.refundable]="item.plan.is_refundable"
+          [class.non-refundable]="!item.plan.is_refundable"></span>
+        <span class="refund-text" [class.non-refundable-text]="!item.plan.is_refundable">{{ (item.plan.is_refundable ? 'ESIM_BOOKING.REFUNDABLE' : 'ESIM_BOOKING.NON_REFUNDABLE') | translate }}</span>
+        <span class="row-divider"></span>
+        <button type="button" class="more-info-link" (click)="onMoreInfo(item, $event)">{{ 'ESIM_BOOKING.MORE_INFO' | translate }}</button>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn-share" (click)="onShare(item, $event)" [attr.aria-label]="'ESIM_BOOKING.SHARE' | translate">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+        <app-custom-btn
+          class="btn-buy"
+          type="button"
+          [text]="'ESIM_BOOKING.BUY_NOW' | translate"
+          [variant]="'primary'"
+          [padding]="'0 12px'"
+          [borderRadius]="'4px'"
+          [fontSize]="'14px'"
+          [fontWeight]="'600'"
+          [customClass]="'esim-cta-small'"
+          (buttonClick)="onBuyNow(item)">
+        </app-custom-btn>
+      </div>
+    </div>
+    @if (recommendationMessage(item); as message) {
+      <div class="corporate-banner">
+        @if (isRecommendationI18nKey(message)) {
+          {{ message | translate }}
+        } @else {
+          {{ message }}
+        }
+      </div>
+    }
+  </div>
+</ng-template>

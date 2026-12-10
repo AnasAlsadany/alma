@@ -1,0 +1,112 @@
+<section class="reward-logs-container">
+  <div class="filter-section">
+    <div class="show-items">
+      <span class="info">{{ "SHOW" | translate }} </span>
+      <app-select-input
+        [options]="showItemsOptions"
+        [customStyle]="true"
+        [(ngModel)]="selectedShowItems"
+        (valueChange)="onShowItemsChange($event)"
+      ></app-select-input>
+      <span class="info">{{ "ENTRIES" | translate }}</span>
+    </div>
+    <div class="filter-container">
+        <app-select-input
+          [placeholder]="'ALL_SERVICES' | translate"
+          [options]="serviceOptions"
+          [customStyle]="true"
+          [(ngModel)]="selectedService"
+          (valueChange)="onServiceChange($event)"
+        ></app-select-input>
+
+        <app-select-input
+          [placeholder]="'CORPORATE' | translate"
+          [options]="corporateOptions"
+          [customStyle]="true"
+          [(ngModel)]="selectedCorporate"
+          (valueChange)="onCorporateChange($event)"
+        ></app-select-input>
+
+        <div class="date-filter">
+          <app-select-input
+            [ngModel]="selectedDateRange"
+            [options]="dateRangeOptions"
+            [placeholder]="'DATE_RANGE' | translate"
+            [customStyle]="true"
+            (valueChange)="onDateRangeChange($event)"
+          ></app-select-input>
+          @if (showCustomRange) {
+            <app-custom-date-picker
+              [ngModel]="dateFrom"
+              [placeholder]="'FROM_DATE' | translate"
+              (dateChange)="onDateFromChange($event?.toISOString?.() || '')"
+            ></app-custom-date-picker>
+            <app-custom-date-picker
+              [ngModel]="dateTo"
+              [placeholder]="'TO_DATE' | translate"
+              (dateChange)="onDateToChange($event?.toISOString?.() || '')"
+            ></app-custom-date-picker>
+          }
+        </div>
+
+        <app-input-text
+          [placeholder]="'SEARCH' | translate"
+          [icon]="'fas fa-search'"
+          [iconPosition]="'right'"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+        ></app-input-text>
+    </div>
+  </div>
+  <div class="reward-logs-table">
+    <app-custom-table
+      [data]="rewardLogsData"
+      [columns]="rewardLogsColumns"
+      [actions]="rewardLogsActions"
+      [config]="rewardLogsConfig"
+      (rowClick)="onRewardLogsRowClick($event)"
+      (rowSelect)="onRewardLogsRowSelect($event)"
+      (sortChange)="onRewardLogsSortChange($event)"
+      (filterChange)="onRewardLogsFilterChange($event)"
+      (bulkAction)="onRewardLogsBulkAction($event)"
+    ></app-custom-table>
+  </div>
+
+  <div class="custom-pagination">
+    <div class="pagination-info">
+      <span class="info">{{ "SHOWING" | translate }} {{ getStartItem() }} {{ "to" | translate }} {{ getEndItem() }} {{ "OF" | translate }} {{ paginationInfo.totalItems }} {{ "ENTRIES" | translate }}</span>
+    </div>
+
+    <div class="pagination-controls">
+      <button
+        class="pagination-btn"
+        [disabled]="paginationInfo.currentPage === 1"
+        (click)="goToPreviousPage()"
+        [class.disabled]="paginationInfo.currentPage === 1"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="page-numbers">
+        @for (page of getVisiblePages(); track $index) {
+          <button
+            class="page-number"
+            [class.active]="page === paginationInfo.currentPage"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+      </div>
+
+      <button
+        class="pagination-btn"
+        [disabled]="paginationInfo.currentPage === paginationInfo.totalPages"
+        (click)="goToNextPage()"
+        [class.disabled]="paginationInfo.currentPage === paginationInfo.totalPages"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,268 @@
+
+
+.configuration-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Left Column - Savings Criteria */
+.left-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.savings-criteria-card {
+  background: var(--secondary-bg, #ffffff);
+  border: 1px solid var(--secondary-border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #111827);
+  margin: 0 0 0.75rem 0;
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.savings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.save-details-btn {
+  background-color: var(--secondary-bg, #f3f4f6);
+  border: 1px solid var(--main-text, #111827);
+  border-radius: 4px;
+  color: var(--main-text, #111827);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 13px 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+  width: fit-content;
+}
+
+.save-details-btn:hover {
+  background-color: var(--forth-bg, #f9fafb);
+  border-color: var(--user-theme-color, #e96608);
+  color: var(--user-theme-color, #e96608);
+}
+
+.save-details-btn:active {
+  transform: scale(0.98);
+}
+
+/* Right Column - Restrictions */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.restriction-card {
+  background: var(--secondary-bg, #ffffff);
+  border: 1px solid var(--secondary-border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.restriction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  gap: 1rem;
+}
+
+.restriction-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #111827);
+  margin: 0;
+  flex: 1;
+}
+
+.restriction-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.edit-btn {
+  background: none;
+  border: none;
+  color: var(--user-theme-color, #e96608);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.edit-btn:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.restriction-description {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.6;
+  margin: 0 0 1rem 0;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  min-height: 32px;
+}
+
+.restriction-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--forth-bg, #f3f4f6);
+  color: var(--secoundary-text, #111827);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: var(--secoundary-text, #111827);
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tag-remove:hover {
+  background-color: var(--secondary-border-color, #e5e7eb);
+}
+
+.reason-container {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--secondary-border-color, #e5e7eb);
+}
+
+.reason-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secoundary-text, #111827);
+  margin-bottom: 0.5rem;
+}
+
+.reason-text {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Custom Button Styles for Add Buttons */
+.restriction-header ::ng-deep .custom-btn {
+  background-color: transparent !important;
+  border: 1px solid var(--secondary-border-color, #e5e7eb) !important;
+  color: var(--secoundary-text, #111827) !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+  white-space: nowrap !important;
+}
+
+.restriction-header ::ng-deep .custom-btn:hover {
+  background-color: var(--forth-bg, #f9fafb) !important;
+  border-color: var(--user-theme-color, #e96608) !important;
+  color: var(--user-theme-color, #e96608) !important;
+}
+
+.restriction-header ::ng-deep .custom-btn i {
+  margin-right: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .configuration-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .right-column {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .advance-corporate-configuration {
+    padding: 1rem;
+  }
+
+  .savings-criteria-card,
+  .restriction-card {
+    padding: 1.25rem;
+  }
+
+  .restriction-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .restriction-header ::ng-deep .custom-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .save-details-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-title,
+  .restriction-title {
+    font-size: 1rem;
+  }
+
+  .card-description,
+  .restriction-description {
+    font-size: 0.8125rem;
+  }
+}

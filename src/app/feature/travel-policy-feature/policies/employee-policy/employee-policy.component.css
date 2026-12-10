@@ -1,0 +1,71 @@
+.employee-policy-container {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.policy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.policy-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.policy-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.policy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+}
+
+.section-description {
+  font-size: 13px;
+  color: var(--main-text);
+  margin: 0 0 24px 0;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.field-description {
+  font-size: 13px;
+          color: var(--main-text);
+  margin: 0;
+}

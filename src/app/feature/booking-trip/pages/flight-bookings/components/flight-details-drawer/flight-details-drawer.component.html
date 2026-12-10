@@ -1,0 +1,90 @@
+<div class="drawer-content">
+  <app-tabs
+    [tabs]="tabs"
+    [(activeTab)]="currentTab">
+  </app-tabs>
+
+  @if (isLoading()) {
+    <div class="tab-content fade-in p-4">
+      <p class="mb-0">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+    </div>
+  } @else if (error()) {
+    <div class="tab-content fade-in p-4">
+      <p class="mb-0 text-danger">{{ error() }}</p>
+    </div>
+  } @else if (currentTab() === 'FLIGHT_BOOKING.FLIGHT_INFORMATION') {
+    <div class="tab-content theme-bg-main fade-in">
+      @if (informationSegments().length > 0) {
+        @for (segment of informationSegments(); track segment.id) {
+          <section class="mb-3">
+          <app-flight-information-card [flight]="segment"></app-flight-information-card>
+          </section>
+        }
+      } @else {
+        <div class="empty-state">
+          <p>{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+        </div>
+      }
+    </div>
+  }
+
+
+  @else if (currentTab() === 'FLIGHT_BOOKING.FARE_RULE') {
+    <div class="tab-content theme-bg-main fade-in">
+      @if (displayFlight()) {
+        <app-fare-rule-tab [flight]="displayFlight()!"></app-fare-rule-tab>
+      } @else {
+        <div class="empty-state">
+          <p>{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  @else if (currentTab() === 'FLIGHT_BOOKING.UPGRADE') {
+    <div class="tab-content fade-in">
+      @if (displayFlight()) {
+        <app-upgrade-tab [flight]="displayFlight()!"></app-upgrade-tab>
+      } @else {
+        <div class="empty-state">
+          <p>{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  @else if (currentTab() === 'FLIGHT_BOOKING.CANCELLATION') {
+    <div class="tab-content fade-in">
+      <div class="card border rounded-4 mb-4 title-info ">
+        <h5 class="m-4  theme-text-secondary ">{{ 'FLIGHT_BOOKING.FLIGHT_CANCELLATION_POLICY' | translate }}</h5>
+        @if (displayFlight()) {
+          <section class="mb-3">
+            <app-cancellation-tab [flight]="displayFlight()!"></app-cancellation-tab>
+          </section>
+        }
+      </div>
+    </div>
+  }
+
+  @else if (currentTab() === 'FLIGHT_BOOKING.DATE_CHANGE') {
+    <div class="tab-content fade-in">
+      @if (displayFlight()) {
+        <app-date-change-tab [flight]="displayFlight()!"></app-date-change-tab>
+      } @else {
+        <div class="empty-state">
+          <p>{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+        </div>
+      }
+    </div>
+  }
+
+
+  @else {
+    <div class="empty-state">
+      <p>{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+    </div>
+  }
+</div>
+
+
+

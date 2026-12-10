@@ -1,0 +1,103 @@
+<div class="concierge-chat-container">
+  <div class="concierge-chat-header">
+    <app-page-head
+      [title]="'CONCIERGE_CHAT' | translate"
+      [description]="'CONCIERGE_CHAT_DESCRIPTION' | translate"
+    ></app-page-head>
+  </div>
+  <div class="concierge-chat-body">
+    <!-- External Controls -->
+    <div class="external-controls">
+      <div class="controls-left">
+        <!-- Entries Per Page -->
+        <div class="entries-control">
+          <span class="entries-label">{{ "Show" | translate }}</span>
+          <div
+            class="custom-select"
+            (click)="toggleEntriesDropdown()"
+            [class.open]="entriesDropdownOpen"
+          >
+            <span class="selected-value">{{ entriesPerPage }}</span>
+            <i class="fas fa-chevron-down dropdown-arrow"></i>
+            <div class="dropdown-options" *ngIf="entriesDropdownOpen">
+              <div
+                class="option"
+                *ngFor="let option of entriesOptions"
+                (click)="
+                  selectEntriesOption(option.value); $event.stopPropagation()
+                "
+                [class.selected]="option.value === entriesPerPage"
+              >
+                {{ option.label }}
+              </div>
+            </div>
+          </div>
+          <span class="entries-label">{{ "entries" | translate }}</span>
+        </div>
+      </div>
+
+      <!-- Search Control -->
+      <div class="search-control d-flex align-items-center gap-2">
+        <!-- Service Type Filter -->
+        <div class="filter-control">
+          <app-select-input
+            [(ngModel)]="selectedServiceType"
+            [options]="serviceTypeOptions()"
+            [placeholder]="'SERVICE_TYPE' | translate"
+            [customStyle]="true"
+            [clearable]="true"
+            (valueChange)="onServiceTypeChange($event)"
+          ></app-select-input>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="filter-control">
+          <app-select-input
+            [(ngModel)]="selectedStatus"
+            [options]="statusOptions()"
+            [placeholder]="'STATUS' | translate"
+            [customStyle]="true"
+            [clearable]="true"
+            (valueChange)="onStatusChange($event)"
+          ></app-select-input>
+        </div>
+        <div class="search-input-container">
+          <input
+            type="text"
+            class="search-input"
+            [placeholder]="'SEARCH' | translate"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <app-custom-table
+        [data]="items()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="config"
+        [useExternalFilters]="true"
+        [externalFilterValues]="externalFilterValues"
+        [emptyMessage]="'NO_DATA_FOUND' | translate"
+      ></app-custom-table>
+      <ng-template #statusTemplate let-row>
+        <app-concierge-queue-status-pill [item]="row"></app-concierge-queue-status-pill>
+      </ng-template>
+    </div>
+
+    <!-- Custom Pagination Component -->
+    <app-pagination
+      [paginationData]="paginationData()"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+</div>
+
+

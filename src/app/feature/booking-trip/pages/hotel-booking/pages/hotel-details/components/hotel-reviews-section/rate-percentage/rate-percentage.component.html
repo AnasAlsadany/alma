@@ -1,0 +1,14 @@
+<div class="rate-percentage-container">
+  @for (rating of ratings(); track rating.label) {
+    <div class="rate-item">
+      <span class="rate-label">{{ rating.label }}</span>
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="rating.percentage"></div>
+          <div class="progress-empty"></div>
+        </div>
+      </div>
+      <span class="rate-percentage">{{ rating.percentage }}%</span>
+    </div>
+  }
+</div>

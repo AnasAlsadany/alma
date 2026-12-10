@@ -1,0 +1,123 @@
+.booking-details {
+  padding: 1rem 0;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-self: flex-start;
+  width: 100%;
+}
+
+.fare-summary-sticky ::ng-deep .fare-summary-container {
+  position: static;
+  top: auto;
+}
+
+.cancel-request-link {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 0;
+  padding-bottom: 0.5rem;
+}
+
+.cancel-request-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  padding: 0;
+  transition: opacity 0.2s ease;
+  text-decoration: underline !important;
+}
+
+.cancel-request-btn:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.cancel-request-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-request-error {
+  margin-top: 0.5rem;
+  font-size: 12px;
+  color: var(--danger-color, #ef4137);
+}
+
+.refund-amount-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--card-bg);
+  border-radius: 12px;
+}
+
+.refund-amount-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.refund-amount-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.refund-amount-card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.refund-amount-card-amount {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #00b652;
+}
+
+.completion-status {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  background-color: var(--card-secondary-bg);
+  border-radius: 10px;
+  border: 1px solid var(--secondary-border-color);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+.completion-status .status-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.booking-details-loading,
+.booking-details-error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--main-text, #333);
+}
+
+.booking-details-error {
+  color: var(--user-theme-color);
+}

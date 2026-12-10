@@ -1,0 +1,121 @@
+.modification-card {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 14px;
+}
+
+/* Drawer title: 14/700 secondary */
+.card-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--secoundary-text) !important;
+}
+
+.airline-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+/* Subtitle: airline name */
+.fare-title {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  margin-bottom: 10px;
+  color: var(--secoundary-text) !important;
+}
+
+/* Body: route line */
+.route-line {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+color: var(--secoundary-text) !important;
+}
+
+.section-divider {
+  border-color: var(--main-border);
+  opacity: 1;
+  margin: 24px 0;
+}
+
+/* Section label — subtitle weight */
+.section-title {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--secoundary-text) !important;
+}
+
+.table-wrap {
+  border: 1px solid var(--main-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.modification-table thead th {
+  background: var(--card-bg);
+  color: var(--secoundary-text);
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 18px 22px;
+  border-bottom-color: var(--main-border) !important;
+}
+
+.modification-table tbody td {
+  color: var(--main-text);
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 20px 22px;
+  background: var(--main-bg);
+  border-bottom-color: var(--main-border) !important;
+}
+
+.sub-row {
+  margin-top: 2px;
+}
+
+.fee-text {
+  color: var(--user-theme-color) !important;
+  font-weight: 500 !important;
+}
+
+
+.info-notice-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--secoundary-text) !important;
+  margin: 0 0 12px 0;
+}
+
+.info-notice-title--spaced {
+  margin-top: 20px;
+}
+
+.info-notice-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--main-text) !important;
+}
+
+.info-notice-list li {
+  margin-bottom: 10px;
+}
+
+.info-notice-list li:last-child {
+  margin-bottom: 0;
+}
+
+.info-notice-body {
+  margin: 0;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+  color: var(--main-text) !important;
+}
+
+.info-brand-name {
+  color: var(--user-theme-color) !important;
+  font-weight: 400;
+}

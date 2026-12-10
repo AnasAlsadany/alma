@@ -1,0 +1,11 @@
+<div class="edit-staff-feature">
+  @if (staff && !loading && !error) {
+    <div class="edit-form-container">
+      <app-create-staff
+        #createStaffComponent
+        [staffToEdit]="staff"
+        (staffUpdated)="onStaffUpdated()"
+      ></app-create-staff>
+    </div>
+  }
+</div>

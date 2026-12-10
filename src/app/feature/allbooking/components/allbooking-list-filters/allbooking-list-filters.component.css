@@ -1,0 +1,272 @@
+:host {
+  --allbooking-filter-height: 40px;
+  --allbooking-filter-radius: 4px;
+  --allbooking-filter-field-width: 158px;
+  --allbooking-filter-entries-width: 76px;
+  --allbooking-filter-entries-height: 36px;
+  --allbooking-filter-entries-radius: 8px;
+  --allbooking-filter-entries-bg: #f4f5f7;
+  --allbooking-filter-entries-gap: 10px;
+  --allbooking-filter-gap: 16px;
+  --allbooking-filter-border: 1px solid #e8e5e5;
+  --allbooking-filter-bg: #ffffff;
+  --allbooking-filter-placeholder: #9ca3af;
+  display: block;
+  width: 100%;
+}
+
+.filter-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--allbooking-filter-gap);
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.filter-group--entries {
+  gap: var(--allbooking-filter-entries-gap);
+  flex: 0 0 auto;
+}
+
+.filter-group--entries .filter-group-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text, #4b5563);
+  line-height: var(--allbooking-filter-entries-height);
+}
+
+.filter-group-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text, #1a1a1a);
+  white-space: nowrap;
+  line-height: var(--allbooking-filter-height);
+}
+
+.filter-group--filters {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: var(--allbooking-filter-gap);
+  margin-inline-start: auto;
+}
+
+.filter-control {
+  display: block;
+  flex: 0 0 var(--allbooking-filter-field-width);
+  width: var(--allbooking-filter-field-width);
+  min-width: var(--allbooking-filter-field-width);
+  max-width: var(--allbooking-filter-field-width);
+}
+
+.filter-control--entries {
+  flex: 0 0 var(--allbooking-filter-entries-width);
+  width: var(--allbooking-filter-entries-width);
+  min-width: var(--allbooking-filter-entries-width);
+  max-width: var(--allbooking-filter-entries-width);
+}
+
+/* Show [N] entries — pill select (no border, grey fill) */
+.filter-control--entries ::ng-deep .select-container {
+  width: 100%;
+  margin: 0;
+}
+
+.filter-control--entries ::ng-deep .select-label {
+  display: none;
+  margin: 0;
+}
+
+.filter-control--entries ::ng-deep .custom-select-wrapper {
+  width: 100%;
+}
+
+.filter-control--entries ::ng-deep .custom-select-display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  min-height: var(--allbooking-filter-entries-height);
+  height: var(--allbooking-filter-entries-height);
+  border-radius: var(--allbooking-filter-entries-radius);
+  border: none;
+  padding: 0 26px 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: var(--allbooking-filter-entries-height);
+  color: var(--main-text, #374151);
+  background-color: var(--allbooking-filter-entries-bg);
+  box-sizing: border-box;
+  gap: 0;
+  box-shadow: none;
+}
+
+.filter-control--entries ::ng-deep .custom-select-display:hover {
+  background-color: #eceef1;
+}
+
+.filter-control--entries ::ng-deep .custom-select-value {
+  display: block;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: inherit;
+  color: var(--main-text, #374151);
+  text-align: start;
+}
+
+.filter-control--entries ::ng-deep .custom-select-arrow {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  color: var(--secoundary-text, #6b7280);
+  transform: translateY(-50%);
+  transition: transform 0.2s;
+}
+
+.filter-control--entries ::ng-deep .custom-select-arrow.rotated {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.filter-control--entries ::ng-deep .custom-select-arrow svg {
+  display: block;
+  width: 10px;
+  height: 6px;
+}
+
+/* Filter dropdowns + search */
+.filter-control--select ::ng-deep .select-container,
+.filter-control--search ::ng-deep .input-container {
+  width: 100%;
+  margin: 0;
+}
+
+.filter-control--select ::ng-deep .select-label,
+.filter-control--search ::ng-deep .input-label {
+  display: none;
+  margin: 0;
+}
+
+.filter-control--select ::ng-deep .custom-select-wrapper {
+  width: 100%;
+}
+
+.filter-control--select ::ng-deep .custom-select-display {
+  min-height: var(--allbooking-filter-height);
+  height: var(--allbooking-filter-height);
+  border-radius: var(--allbooking-filter-radius);
+  border: var(--allbooking-filter-border);
+  padding: 0 32px 0 12px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--main-text, #374151);
+  background-color: var(--allbooking-filter-bg);
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.filter-control--select ::ng-deep .custom-select-display:hover {
+  border-color: #d1d5db;
+}
+
+.filter-control--select ::ng-deep .custom-select-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--allbooking-filter-placeholder);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-control--select ::ng-deep .custom-select-arrow {
+  color: var(--allbooking-filter-placeholder);
+  flex-shrink: 0;
+}
+
+.filter-control--search ::ng-deep .input-wrapper {
+  width: 100%;
+}
+
+.filter-control--search ::ng-deep .form-input {
+  min-height: var(--allbooking-filter-height);
+  height: var(--allbooking-filter-height);
+  border-radius: var(--allbooking-filter-radius);
+  border: var(--allbooking-filter-border);
+  padding: 0 36px 0 12px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--main-text, #374151);
+  background-color: var(--allbooking-filter-bg);
+  box-sizing: border-box;
+}
+
+.filter-control--search ::ng-deep .form-input::placeholder {
+  color: var(--allbooking-filter-placeholder);
+  opacity: 1;
+}
+
+.filter-control--search ::ng-deep .input-icon-right {
+  inset-inline-end: 12px;
+  color: var(--allbooking-filter-placeholder);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .filter-container {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .filter-group--filters {
+    width: 100%;
+    margin-inline-start: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .filter-control--select,
+  .filter-control--search {
+    flex: 1 1 calc(50% - 8px);
+    width: auto;
+    min-width: 140px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-group--filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-control--select,
+  .filter-control--search,
+  .filter-control--entries {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}

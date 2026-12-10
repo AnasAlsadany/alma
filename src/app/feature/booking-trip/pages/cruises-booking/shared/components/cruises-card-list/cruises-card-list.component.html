@@ -1,0 +1,307 @@
+<div class="hotels-list-container">
+  @if (sectionTitle() && variant() !== 'cruise') {
+    <h2 class="section-title">{{ sectionTitle() | translate }}</h2>
+  }
+
+  <div class="hotels-list">
+    @if (layout() === 'grid') {
+      <div class="cards-grid">
+        @for (hotel of paginatedHotels(); track hotel.id) {
+          <div class="grid-card" [class.active]="hotel.id === activeId()" (click)="onCardSelect(hotel.id)">
+            <div class="grid-image">
+               @if (hotel.image) {
+                 <img [src]="hotel.image" [alt]="hotel.name">
+               }
+            </div>
+            <div class="grid-content">
+               <h3 class="grid-title">{{ hotel.name }}</h3>
+               <div class="grid-price-row">
+
+                  <i
+                    class="fa-solid fa-flag price-flag"
+                    [class.flag-green]="hotelIsInPolicy(hotel)"
+                    [class.flag-red]="!hotelIsInPolicy(hotel)"></i>
+                 <span class="grid-price">SAR {{ hotel.price }}</span>
+                 <span class="grid-tax">(Incl. Tax)</span>
+               </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      @if (variant() === 'hotel') {
+      @for (hotel of paginatedHotels(); track hotel.id) {
+        <div class="hotel-card">
+          <!-- Hotel Image -->
+          <div class="hotel-image cruise-slider">
+            @if (hotel.images && hotel.images.length > 0) {
+              <img [src]="hotel.images[getCurrentImageIndex(hotel.id)]" [alt]="hotel.name" />
+              @if (hotel.images.length > 1) {
+                <button class="slider-btn prev-btn" (click)="prevImage(hotel.id, hotel.images, $event)">
+                   <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn next-btn" (click)="nextImage(hotel.id, hotel.images, $event)">
+                   <i class="fas fa-chevron-right"></i>
+                </button>
+              }
+            } @else {
+              <img [src]="hotel.image" [alt]="hotel.name" />
+            }
+          </div>
+
+          <!-- Hotel Details -->
+          <div class="hotel-info">
+
+            <!-- Top Section: Header & Ratings -->
+            <div class="info-header">
+              <div class="header-left">
+                <h3 class="hotel-name">{{ hotel.name }}</h3>
+                @if (hotel.location) {
+                  <div class="location-row">
+                    <div class="theme-main-icon me-1">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                        <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+                        <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                      </svg>
+                    </div>
+                    <span class="location-text">{{ hotel.location }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="ratings-group">
+                <div class="rating-badge star-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star" viewBox="0 0 16 16">
+                    <path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z" />
+                  </svg>
+                  <span>{{ hotel.starRating }}</span>
+                </div>
+                <div class="rating-badge user-badge">
+                  <i class="fa-regular fa-user"></i>
+                  <span>{{ hotel.userRating }}/10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tags & Ratings Section -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="tags-row mb-0">
+                @for (tag of hotel.tags; track tag) {
+                  <span class="tag-pill">{{ tag }}</span>
+                }
+              </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-row">
+              @for (feature of hotel.features; track feature) {
+                <div class="feature-text">
+                  <i [class]="featureIcon() + ' check-icon'"></i>
+                  <span>{{ feature }}</span>
+                </div>
+              }
+              <a href="javascript:void(0)" class="amenities-link mt-1 d-inline-block ms-0" (click)="viewDetails.emit(hotel.id)">{{ detailsLabel() }}</a>
+            </div>
+
+            <!-- Divider -->
+            <div class="card-divider"></div>
+
+            <!-- Footer: Price & Actions -->
+            <div class="info-footer">
+              <div class="price-wrapper">
+                <i
+                  class="fa-solid fa-flag price-flag"
+                  [class.flag-green]="hotelIsInPolicy(hotel)"
+                  [class.flag-red]="!hotelIsInPolicy(hotel)"></i>
+                <span class="price-val">SAR {{ hotel.price }}</span>
+                <span class="price-tax">(Incl. Tax)</span>
+                @if (hotel.refandable) {
+                  <span class="refundable-text"> • Refundable</span>
+                } @else {
+                  <span class="non-refundable-text">• Non-Refundable</span>
+                }
+              </div>
+
+              <div class="actions-wrapper">
+                <button class="btn-icon share-btn">
+                  <img src="assets/icons/ic_share.svg" alt="share" width="20" height="20">
+                </button>
+                <button class="btn-book" (click)="onBookNow(hotel.id, $event)">{{ 'HOTEL_LIST.BOOK_YOUR_STAY' | translate }}</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+    } @else {
+      <!-- Cruise Variant -->
+
+      @if (recommendedCruises().length > 0) {
+        <!-- ── Recommended Section ── -->
+        <h2 class="section-title cruise-section-title">{{ 'CRUISE_LIST.RECOMMENDED' | translate }}</h2>
+        @for (cruise of recommendedCruises(); track cruise.id) {
+          <ng-container *ngTemplateOutlet="cruiseCardTpl; context: { $implicit: cruise }"></ng-container>
+        }
+
+        <!-- ── Other Cruises Section ── -->
+        @if (otherCruises().length > 0) {
+          <div class="other-cruises-header">
+            <h2 class="section-title cruise-section-title mb-0">{{ 'CRUISE_LIST.OTHER_CRUISES' | translate }}</h2>
+            <button type="button" class="show-options-toggle" (click)="toggleOtherCruises()">
+              <i class="fa-solid fa-circle-check toggle-icon" aria-hidden="true"></i>
+              {{ showOtherCruises() ? ('FLIGHT_BOOKING.HIDE_OPTIONS' | translate) : ('FLIGHT_BOOKING.SHOW_OPTIONS' | translate) }}
+            </button>
+          </div>
+          @if (showOtherCruises()) {
+            @for (cruise of otherCruises(); track cruise.id) {
+              <ng-container *ngTemplateOutlet="cruiseCardTpl; context: { $implicit: cruise }"></ng-container>
+            }
+          }
+        }
+      } @else {
+        <!-- No recommended — show all cruises flat -->
+        @for (cruise of paginatedCruises(); track cruise.id) {
+          <ng-container *ngTemplateOutlet="cruiseCardTpl; context: { $implicit: cruise }"></ng-container>
+        }
+      }
+    }
+  }
+  </div>
+
+  <!-- Cruise Map Drawer -->
+  <app-cruise-map-drawer
+    [(visible)]="mapDrawerVisible"
+    [cruise]="selectedCruiseForMap()">
+  </app-cruise-map-drawer>
+
+  <!-- Pagination -->
+  @if (showPagination()) {
+    <div class="pagination-container">
+      <div class="pagination-controls">
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === 1"
+          (click)="onPageChange(currentPage() - 1)"
+          title="Previous page">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        @for (page of getPageNumbers(); track $index) {
+          <button
+            class="pagination-btn page-number"
+            [class.active]="page === currentPage()"
+            (click)="onPageChange(page)">
+            {{ page }}
+          </button>
+        }
+
+        <button
+          class="pagination-btn"
+          [disabled]="currentPage() === totalPages()"
+          (click)="onPageChange(currentPage() + 1)"
+          title="Next page">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- ── Cruise Card Template ── -->
+<ng-template #cruiseCardTpl let-cruise>
+  <div class="hotel-card cruise-card">
+    <!-- Cruise Image Slider -->
+    <div class="hotel-image cruise-slider">
+      @if (cruise.images && cruise.images.length > 0) {
+        <img [src]="cruise.images[getCurrentImageIndex(cruise.id)]" [alt]="cruise.name" />
+        @if (cruise.images.length > 1) {
+          <button class="slider-btn prev-btn" (click)="prevImage(cruise.id, cruise.images, $event)">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="slider-btn next-btn" (click)="nextImage(cruise.id, cruise.images, $event)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        }
+      } @else {
+        <img [src]="cruise.image || 'assets/FakeImage/hotel1.svg'" [alt]="cruise.name" />
+      }
+    </div>
+
+    <!-- Cruise Details -->
+    <div class="hotel-info">
+      <div class="d-flex justify-content-between align-items-start">
+        <div class="info-header mb-0">
+          <div class="header-left">
+            <div class="nights-label">{{ cruise.nights }} NIGHTS</div>
+            <h3 class="hotel-name">{{ cruise.routeName || cruise.name }}</h3>
+            <div class="ship-row mt-1">
+              <img src="/assets/FakeImage/seas.svg" alt="" class="theme-color">
+              <span>{{ cruise.ship }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ratings-group">
+          <div class="rating-badge star-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star" viewBox="0 0 16 16">
+              <path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957a.56.56 0 0 0-.163-.505L1.71 6.745l4.052-.576a.53.53 0 0 0 .393-.288L8 2.223l1.847 3.658a.53.53 0 0 0 .393.288l4.052.575-2.906 2.77a.56.56 0 0 0-.163.506l.694 3.957-3.686-1.894a.5.5 0 0 0-.461 0z" />
+            </svg>
+            <span>{{ cruise.starRating }}</span>
+          </div>
+          <div class="rating-badge user-badge">
+            <i class="fa-regular fa-user"></i>
+            <span>{{ cruise.userRating }}/10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cruise Route & Ports -->
+      <div class="cruise-route-info mt-3">
+        <div class="route-row mb-1">
+          <strong class="text-uppercase" style="font-size: 12px; color: #666;">{{ 'CRUISE_LIST.TRIP_TYPE' | translate }}: </strong>
+          <span class="route-text">{{ tripTypeLabelKey(cruise.tripType) | translate }}</span>
+        </div>
+        <div class="route-row mb-2">
+          <strong class="text-uppercase" style="font-size: 12px; color: #666;">VISITING: </strong>
+          <span class="route-text">
+            @for (port of cruise.visitingPorts; track port; let last = $last) {
+              {{ port }}{{ !last ? ' • ' : '' }}
+            }
+          </span>
+        </div>
+        <a href="javascript:void(0)" class="amenities-link" style="text-decoration: underline;" (click)="openMapDrawer(cruise, $event)">View Map</a>
+      </div>
+
+      <div class="card-divider mt-3 mb-3"></div>
+
+      <!-- Footer: Price & Actions -->
+      <div class="info-footer">
+        <div class="price-wrapper">
+          <i
+            class="fa-solid fa-flag price-flag"
+            [class.flag-green]="cruiseIsInPolicy(cruise)"
+            [class.flag-red]="!cruiseIsInPolicy(cruise)"
+            [attr.aria-label]="cruiseIsInPolicy(cruise) ? ('IN_POLICY' | translate) : ('OUT_OF_POLICY' | translate)"
+          ></i>
+          <span class="price-val">{{ cruise.currency }} {{ cruise.price }}</span>
+          <span class="price-tax">(Incl. Tax)</span>
+        </div>
+
+        <div class="actions-wrapper">
+          <button class="btn-icon share-btn">
+            <img src="assets/icons/ic_share.svg" alt="share" width="20" height="20">
+          </button>
+          <button class="btn-book" (click)="onBookNow(cruise.id)">{{ 'CRUISE_LIST.BOOK_NOW' | translate }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corporate Fare Banner — only for recommended cruises -->
+    @if (cruise.isRecommended) {
+      <div class="corporate-banner">
+        A corporate fare is available for this route. Switching to the recommended flight could save <strong>SAR 100</strong> on this booking.
+      </div>
+    }
+  </div>
+</ng-template>
+

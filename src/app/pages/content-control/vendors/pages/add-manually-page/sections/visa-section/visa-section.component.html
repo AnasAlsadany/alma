@@ -1,0 +1,115 @@
+<!-- ── VISA DETAILS ─────────────────────────────────────────── -->
+<section class="am-section" [formGroup]="group()">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.VISA_DETAILS' | translate }}</h3>
+  <div class="row g-3">
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="visaCountry"
+        [label]="'ADD_MANUALLY.COUNTRY' | translate"
+        [options]="countryOptions"
+        [placeholder]="'ADD_MANUALLY.SELECT_COUNTRY' | translate"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="visaType"
+        [label]="'ADD_MANUALLY.VISA_TYPE' | translate"
+        [options]="visaTypeOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [required]="true"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="visaDuration"
+        [label]="'ADD_MANUALLY.DURATION' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_DAYS' | translate"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ── VISA PLANS ──────────────────────────────────────────── -->
+<section class="am-section">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.VISA_PLANS' | translate }}</h3>
+
+  @for (row of group().controls.visaPlans.controls; track $index) {
+    <div class="row g-3 mb-3" [formGroup]="row">
+      <div class="col-12">
+        <app-radio-input
+          formControlName="entryType"
+          [name]="'entryType' + $index"
+          [options]="entryTypeOptions"
+          direction="horizontal"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="planName"
+          [label]="'ADD_MANUALLY.PLAN_NAME' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PLAN_NAME' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="planSubtitle"
+          [label]="'ADD_MANUALLY.PLAN_SUBTITLE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_SUBTITLE' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="planPrice"
+          [label]="'ADD_MANUALLY.PLAN_PRICE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PRICE' | translate"
+        />
+      </div>
+      <div class="col-12">
+        <app-textarea-input
+          formControlName="planDescription"
+          [label]="'ADD_MANUALLY.PLAN_DESCRIPTION' | translate"
+          [placeholder]="'ADD_MANUALLY.DESCRIPTION_PLACEHOLDER' | translate"
+          [required]="true"
+        />
+      </div>
+    </div>
+  }
+
+  <button type="button" class="am-add-more" (click)="addPlan()">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    {{ 'ADD_MANUALLY.ADD_MORE' | translate }}
+  </button>
+</section>
+
+<!-- ── VISA REQUIREMENTS ───────────────────────────────────── -->
+@if (group().controls.visaRequirements.length > 0) {
+  <section class="am-section am-section--last">
+    <h3 class="am-section__title">{{ 'ADD_MANUALLY.VISA_REQUIREMENTS' | translate }}</h3>
+
+    <div class="row g-3 am-visa-req-grid">
+      @for (req of group().controls.visaRequirements.controls; track $index) {
+        <div class="col-xl-3 col-md-6 am-visa-req-item" [formGroup]="req">
+          <app-checkbox-input
+            formControlName="checked"
+            [label]="(req.controls.labelKey.value) | translate"
+          />
+          <app-select-input
+            formControlName="uploadBy"
+            [label]="'ADD_MANUALLY.UPLOAD_BY' | translate"
+            [options]="uploadByOptions"
+            [placeholder]="'ADD_MANUALLY.SELECT_OWNER' | translate"
+            [required]="true"
+            [customStyle]="true"
+          />
+        </div>
+      }
+    </div>
+
+    <button type="button" class="am-add-more" (click)="addRequirement()">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      {{ 'ADD_MANUALLY.ADD_MORE' | translate }}
+    </button>
+  </section>
+}

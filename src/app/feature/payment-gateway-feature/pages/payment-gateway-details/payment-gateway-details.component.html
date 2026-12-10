@@ -1,0 +1,78 @@
+@if (gateway(); as value) {
+  <section class="pg-details">
+    <div class="pg-details-breadcrumb">
+      <button type="button" class="pg-details-breadcrumb-link" (click)="onCancel()">
+        {{ 'PAYMENT_GATEWAY_TITLE' | translate }}
+      </button>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <span class="pg-details-breadcrumb-current">{{ value.paymentGateway }}</span>
+    </div>
+
+    <div class="pg-details-header">
+      <div class="pg-details-title-wrap">
+        <h1 class="pg-details-title">{{ value.paymentGateway }}</h1>
+        <span
+          class="status-badge"
+          [class.status-enabled]="value.status === paymentGatewayStatus.Enabled"
+          [class.status-disabled]="value.status === paymentGatewayStatus.Disabled"
+        >
+          {{ value.status }}
+        </span>
+      </div>
+      <div class="pg-details-actions">
+        <app-custom-btn [text]="'CANCEL' | translate" [variant]="'secondary'" (buttonClick)="onCancel()"></app-custom-btn>
+        <app-custom-btn [text]="'EDIT' | translate" [variant]="'primary'" [icon]="'fa-regular fa-pen-to-square'" (buttonClick)="onEdit()"></app-custom-btn>
+      </div>
+    </div>
+
+    <div class="pg-details-card">
+      <div class="pg-details-section">
+        <h3 class="section-title">{{ 'PAYMENT_GATEWAY_DETAILS.BASIC_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_GATEWAY_NAME' | translate }}</label><p class="detail-value">{{ value.paymentGateway }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_GATEWAY_CODE' | translate }}</label><p class="detail-value">{{ value.gatewayCode }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_PAYMENT_METHOD' | translate }}</label><p class="detail-value">{{ value.paymentMethod }}</p></div>
+          <div class="col-12 "><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_DESCRIPTION' | translate }}</label><p class="detail-value">{{ value.description }}</p></div>
+        </div>
+      </div>
+
+      <div class="pg-details-section">
+        <h3 class="section-title">{{ 'PAYMENT_GATEWAY_DETAILS.CONFIGURATION_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_API_KEY' | translate }}</label><p class="detail-value">{{ value.apiKey }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_SECRET_KEY' | translate }}</label><p class="detail-value">{{ value.secretKey }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_MERCHANT_ID' | translate }}</label><p class="detail-value">{{ value.merchantId }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_ENVIRONMENT' | translate }}</label><p class="detail-value">{{ value.environment }}</p></div>
+          <div class="col-md-6"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_CALLBACK_URL' | translate }}</label><p class="detail-value"><a [href]="value.callbackUrl" target="_blank" rel="noopener">{{ value.callbackUrl }}</a></p></div>
+        </div>
+      </div>
+
+      <div class="pg-details-section">
+        <h3 class="section-title">{{ 'PAYMENT_GATEWAY_DETAILS.TRANSACTION_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-4"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_TRANSACTION_FEE' | translate }}</label><p class="detail-value">{{ value.transactionFee }}</p></div>
+          <div class="col-md-4"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_LOGO' | translate }}</label><p class="detail-value">{{ value.logoName ? value.logoName : ('NOT_SET' | translate) }}</p></div>
+        </div>
+      </div>
+
+      <div class="pg-details-section">
+        <h3 class="section-title">{{ 'PAYMENT_GATEWAY_DETAILS.CONTACT_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_SUPPORT_CONTACT_NAME' | translate }}</label><p class="detail-value">{{ value.supportContactName }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_SUPPORT_CONTACT_EMAIL' | translate }}</label><p class="detail-value">{{ value.supportContactEmail }}</p></div>
+          <div class="col-md-3"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_SUPPORT_CONTACT_NUMBER' | translate }}</label><p class="detail-value">{{ value.supportCountryCode }} {{ value.supportContactNumber }}</p></div>
+        </div>
+      </div>
+
+      <div class="pg-details-section">
+        <h3 class="section-title">{{ 'PAYMENT_GATEWAY_DETAILS.CORPORATE_ASSIGNMENTS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-4"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_ASSIGN_TO' | translate }}</label><p class="detail-value">{{ value.assignTo === 'all' ? 'All Corporate' : 'Specific Corporate' }}</p></div>
+          <div class="col-md-4"><label class="detail-label">{{ 'PAYMENT_GATEWAY_DETAILS.LABEL_STATUS' | translate }}</label><p class="detail-value">{{ value.status }}</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <p>Payment gateway not found.</p>
+}

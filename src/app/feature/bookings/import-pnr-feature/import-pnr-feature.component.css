@@ -1,0 +1,36 @@
+.import-pnr-page {
+  padding: 0 0 1.5rem;
+}
+
+.import-pnr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.main-card {
+  border-radius: 12px;
+  border: 1px solid var(--main-border);
+  padding: 20px;
+}
+
+.trip-type-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--secoundary-text);
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+  color: var(--main-text);
+}
+
+.mode-form {
+  padding-top: 0.25rem;
+}

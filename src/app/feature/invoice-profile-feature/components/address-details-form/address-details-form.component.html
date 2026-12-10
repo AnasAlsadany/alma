@@ -1,0 +1,57 @@
+<form [formGroup]="addressForm" class="address-form">
+  <div class="form-group">
+    <label class="form-label">
+      {{ 'ADDRESS_DISPLAY_NAME' | translate }} <span class="required">*</span>
+    </label>
+    <app-input-text
+      formControlName="address_display_name"
+      [placeholder]="'ENTER_ADDRESS_DISPLAY_NAME' | translate"
+      [required]="true"
+      [errorMessage]="getFieldError('address_display_name')"
+      [showError]="isFieldInvalid('address_display_name')"
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">
+      {{ 'ADDRESS' | translate }} <span class="required">*</span>
+    </label>
+    <app-textarea-input
+      formControlName="address"
+      [placeholder]="'ENTER_ADDRESS' | translate"
+      [required]="true"
+      [rows]="3"
+      [errorMessage]="getFieldError('address')"
+      [showError]="isFieldInvalid('address')"
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">
+      {{ 'CITY' | translate }} <span class="required">*</span>
+    </label>
+    <app-input-text
+      formControlName="city"
+      [placeholder]="'ENTER_CITY' | translate"
+      [required]="true"
+      [errorMessage]="getFieldError('city')"
+      [showError]="isFieldInvalid('city')"
+    />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">
+      {{ 'COUNTRY' | translate }} <span class="required">*</span>
+    </label>
+    <app-select-input
+      formControlName="country_id"
+      [options]="countryOptions()"
+      [placeholder]="'SELECT' | translate"
+      [required]="true"
+      [searchable]="true"
+    />
+    @if (isFieldInvalid('country_id')) {
+      <div class="error-message">{{ getFieldError('country_id') }}</div>
+    }
+  </div>
+</form>

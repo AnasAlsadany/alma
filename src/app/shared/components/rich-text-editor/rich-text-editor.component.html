@@ -1,0 +1,95 @@
+<div class="rich-text-editor">
+
+  <!-- Toolbar -->
+  <div class="editor-toolbar">
+
+    <!-- Formatting -->
+    <div class="toolbar-group">
+      <button type="button" class="toolbar-btn" [class.active]="isFormatActive('bold')" (mousedown)="$event.preventDefault()" (click)="formatText('bold')" title="Bold">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 2H9.5C10.8807 2 12 3.11929 12 4.5C12 5.88071 10.8807 7 9.5 7H4V2Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M4 7H10.5C11.8807 7 13 8.11929 13 9.5C13 10.8807 11.8807 12 10.5 12H4V7Z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+      <button type="button" class="toolbar-btn" [class.active]="isFormatActive('italic')" (mousedown)="$event.preventDefault()" (click)="formatText('italic')" title="Italic">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 2H10M8 2V14M6 14H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lists -->
+    <div class="toolbar-group">
+      <button type="button" class="toolbar-btn" (mousedown)="$event.preventDefault()" (click)="formatList('ordered')" title="Ordered List">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 4H5M3 8H5M3 12H5M7 4H13M7 8H13M7 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 4C5 3.44772 5.44772 3 6 3C6.55228 3 7 3.44772 7 4C7 4.55228 6.55228 5 6 5C5.44772 5 5 4.55228 5 4Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button type="button" class="toolbar-btn" (mousedown)="$event.preventDefault()" (click)="formatList('unordered')" title="Bullet List">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M7 4H13M7 8H13M7 12H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="4" cy="4" r="1.5" fill="currentColor"/>
+          <circle cx="4" cy="8" r="1.5" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Alignment -->
+    <div class="toolbar-group">
+      <button type="button" class="toolbar-btn" [class.active]="isAlignActive('left')" (mousedown)="$event.preventDefault()" (click)="alignText('left')" title="Align Left">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4H14M2 8H10M2 12H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" class="toolbar-btn" [class.active]="isAlignActive('center')" (mousedown)="$event.preventDefault()" (click)="alignText('center')" title="Align Center">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4H14M4 8H12M6 12H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" class="toolbar-btn" [class.active]="isAlignActive('right')" (mousedown)="$event.preventDefault()" (click)="alignText('right')" title="Align Right">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4H14M4 8H14M6 12H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" class="toolbar-btn" [class.active]="isAlignActive('justify')" (mousedown)="$event.preventDefault()" (click)="alignText('justify')" title="Justify">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- History -->
+    <div class="toolbar-group">
+      <button type="button" class="toolbar-btn" [disabled]="!canUndo" (mousedown)="$event.preventDefault()" (click)="undo()" title="Undo">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 6H10C12.2091 6 14 7.79086 14 10C14 12.2091 12.2091 14 10 14H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 3L2 6L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button type="button" class="toolbar-btn" [disabled]="!canRedo" (mousedown)="$event.preventDefault()" (click)="redo()" title="Redo">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M14 6H6C3.79086 6 2 7.79086 2 10C2 12.2091 3.79086 14 6 14H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 3L14 6L11 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Editable Area -->
+  <div
+    #editorEl
+    class="editor-content"
+    contenteditable="true"
+    [attr.data-placeholder]="placeholder"
+    [dir]="currentDir"
+    [innerHTML]="_content"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+    (focus)="onFocus()"
+    (keydown)="onKeydown($event)"
+  ></div>
+
+</div>

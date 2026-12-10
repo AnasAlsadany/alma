@@ -1,0 +1,145 @@
+<div class="hierarchy-container">
+  <div class="org-chart" id="org-chart">
+    <div class="action-bar">
+      <div class="search-container">
+        <app-input-text
+          [ngModel]="searchDraft"
+          (ngModelChange)="onSearchChange($event)"
+          name="hierarchySearch"
+          [placeholder]="'SEARCH' | translate"
+          [icon]="'search'"
+          [iconPosition]="'right'"
+          [class.w-100]="true"
+        />
+      </div>
+      <button class="download-btn" (click)="onDownload()">
+        <span class="download-icon"><i class="fa-solid fa-download"></i></span>
+        {{ 'DOWNLOAD' | translate }}
+      </button>
+    </div>
+
+    @if (!loading && topLevelEmployee) {
+      <div class="top-level-container">
+        <div class="top-level">
+          <div class="employee-card top-employee">
+            @if (hasCurrentUserImage() && !currentUserImageError) {
+              <img
+                [src]="getCurrentUserImage()"
+                [alt]="topLevelEmployee.name"
+                class="profile-image"
+                (error)="onImageError($event, true)"
+              />
+            }
+            @if (shouldShowCurrentUserInitials()) {
+              <div class="profile-image profile-initials">
+                {{ getCurrentUserInitials() }}
+              </div>
+            }
+            <div class="employee-info">
+              <h3 class="employee-name">{{ topLevelEmployee.name }}</h3>
+              <p class="employee-role">{{ topLevelEmployee.role }}</p>
+            </div>
+          </div>
+          @if (filteredSubordinates.length > 0) {
+            <div class="vertical-line"></div>
+          }
+        </div>
+
+        @if (filteredSubordinates.length > 0) {
+          <div
+            class="subordinates"
+            id="subordinates"
+            [class.rtl-subordinates]="isRTL"
+          >
+            @for (subordinate of filteredSubordinates; track subordinate.id) {
+              <div class="subordinate">
+                <div class="vertical-line"></div>
+                @if (filteredSubordinates.length > 1) {
+                  <div
+                    [class]="
+                      $index == 0
+                        ? 'horizontal-line start-line'
+                        : $index == filteredSubordinates.length - 1
+                          ? 'horizontal-line end-line'
+                          : 'horizontal-line in-line'
+                    "
+                  ></div>
+                }
+                <div
+                  class="employee-card"
+                  [class.highlighted]="
+                    searchTerm &&
+                    (getEmployeeDisplayName(subordinate)
+                      .toLowerCase()
+                      .includes(searchTerm.toLowerCase()) ||
+                      getEmployeeRole(subordinate)
+                        .toLowerCase()
+                        .includes(searchTerm.toLowerCase()))
+                  "
+                >
+                  @if (hasEmployeeImage(subordinate) && !shouldShowEmployeeInitials(subordinate)) {
+                    <img
+                      [src]="getEmployeeImage(subordinate)"
+                      [alt]="getEmployeeDisplayName(subordinate)"
+                      class="profile-image"
+                      (error)="onImageError($event, false, subordinate.id)"
+                    />
+                  }
+                  @if (shouldShowEmployeeInitials(subordinate)) {
+                    <div class="profile-image profile-initials">
+                      {{ getEmployeeInitials(subordinate) }}
+                    </div>
+                  }
+                  <div class="employee-info">
+                    <h3
+                      class="employee-name"
+                      [innerHTML]="
+                        highlightText(
+                          getEmployeeDisplayName(subordinate),
+                          searchTerm
+                        )
+                      "
+                    ></h3>
+                    <p
+                      class="employee-role"
+                      [innerHTML]="
+                        highlightText(getEmployeeRole(subordinate), searchTerm)
+                      "
+                    ></p>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (!loading && searchTerm && filteredSubordinates.length === 0) {
+      <div class="no-results">
+        <p>{{ 'NO_EMPLOYEES_FOUND' | translate }}</p>
+      </div>
+    }
+
+    @if (!loading && !topLevelEmployee) {
+      <div class="no-employees">
+        <div class="no-employees-content">
+          <i class="fa-solid fa-users-slash"></i>
+          <h3>{{ 'NO_CURRENT_USER_FOUND' | translate }}</h3>
+          <p>
+            {{ 'NO_CURRENT_USER_FOUND_DESCRIPTION' | translate }}
+          </p>
+        </div>
+      </div>
+    }
+
+    @if (!loading && topLevelEmployee && filteredSubordinates.length === 0 && !searchTerm) {
+      <div class="no-subordinates">
+        <div class="no-subordinates-content text-center">
+          <h3 class="text-center title">{{ 'NO_EMPLOYEES_FOUND' | translate }}</h3>
+          <p class="text-center desc">{{ 'NO_EMPLOYEES_FOUND_DESCRIPTION' | translate }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>

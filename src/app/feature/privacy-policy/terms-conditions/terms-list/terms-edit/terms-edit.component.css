@@ -1,0 +1,89 @@
+.faq-create-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-create-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.faq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-select-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.form-select-row .form-field {
+  width: 50%;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.cancel-btn {
+  padding: 10px 20px;
+}
+
+.save-btn {
+  padding: 10px 20px;
+}
+
+@media (max-width: 768px) {
+  .faq-create-container {
+    padding: 15px;
+  }
+
+  .faq-create-content {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

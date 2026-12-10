@@ -1,0 +1,39 @@
+section{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.header{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tabs{
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  background-color: var(--forth-bg);
+  width: fit-content;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+.tabs a{
+  text-decoration: none;
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+}
+
+.tabs a.active{
+  color: white;
+  background-color: var(--user-theme-color);
+  border-radius: 4px;
+
+}
+
+.content{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

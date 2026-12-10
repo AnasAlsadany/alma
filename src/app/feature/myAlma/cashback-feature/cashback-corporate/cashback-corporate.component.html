@@ -1,0 +1,109 @@
+<div class="cashback-corporate-container">
+  <div class="filter-section">
+    <div class="show-items">
+      <span class="show-label">{{ "SHOW" | translate }}</span>
+      <app-select-input
+        [(ngModel)]="pageSize"
+        [options]="pageSizeOptions"
+        [customStyle]="true"
+        (valueChange)="onPageSizeChange($event)"
+        class="pagesort-select"
+      ></app-select-input>
+      <span class="entries-label">{{ "ENTRIES" | translate }}</span>
+    </div>
+
+    <div class="filter-container">
+      <app-select-input
+        [(ngModel)]="selectedTier"
+        [options]="tierOptions"
+        [placeholder]="'TIER' | translate"
+        [customStyle]="true"
+        (valueChange)="onTierChange($event)"
+        class="filter-select"
+      ></app-select-input>
+
+      <div class="date-filter">
+        <app-select-input
+          [ngModel]="selectedDateRange()"
+          [options]="dateRangeOptions"
+          [placeholder]="dateRangePlaceholder"
+          [customStyle]="true"
+          (valueChange)="onDateRangeChange($event)"
+          class="filter-select"
+        ></app-select-input>
+        @if (showCustomRange()) {
+          <app-custom-date-picker
+            [ngModel]="dateFrom()"
+            [placeholder]="'FROM_DATE' | translate"
+            (dateChange)="onDateFromChange($event?.toISOString?.() || '')"
+          ></app-custom-date-picker>
+          <app-custom-date-picker
+            [ngModel]="dateTo()"
+            [placeholder]="'TO_DATE' | translate"
+            (dateChange)="onDateToChange($event?.toISOString?.() || '')"
+          ></app-custom-date-picker>
+        }
+      </div>
+
+      <app-select-input
+        [(ngModel)]="selectedStatus"
+        [options]="statusOptions"
+        [placeholder]="'STATUS' | translate"
+        [customStyle]="true"
+        (valueChange)="onStatusChange($event)"
+        class="filter-select"
+      ></app-select-input>
+
+      <app-input-text
+        [(ngModel)]="searchTerm"
+        [placeholder]="'SEARCH' | translate"
+        (ngModelChange)="onSearchChange($event)"
+        [icon]="'search'"
+        [iconPosition]="'right'"
+        class="search-input"
+      ></app-input-text>
+    </div>
+  </div>
+
+  <app-custom-table
+    [data]="filteredData"
+    [columns]="columns"
+    [actions]="actions"
+    [config]="config"
+  ></app-custom-table>
+
+  @if (filteredData.length > 0) {
+    <div class="pagination-section">
+      <div class="pagination-info">
+        {{ "SHOWING" | translate }} {{ startItemIndex }} {{ "TO" | translate }}
+        {{ endItemIndex }} {{ "OF" | translate }} {{ filteredData.length }}
+        {{ "ENTRIES" | translate }}
+      </div>
+      <div class="pagination-controls">
+        <button
+          class="page-btn"
+          (click)="onPrevPage()"
+          [disabled]="currentPage === 1"
+        >
+          ‹
+        </button>
+        @for (page of pageNumbers; track page) {
+          <button
+            class="page-btn"
+            (click)="onPageChange(page)"
+            [class.active]="currentPage === page"
+          >
+            {{ page }}
+          </button>
+        }
+        <button
+          class="page-btn"
+          (click)="onNextPage()"
+          [disabled]="currentPage === totalPages"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  }
+</div>

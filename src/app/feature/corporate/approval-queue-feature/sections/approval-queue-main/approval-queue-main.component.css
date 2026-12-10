@@ -1,0 +1,212 @@
+.approval-queue-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.approval-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.header-content {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  line-height: 1.2;
+}
+
+.page-description {
+  font-size: 16px;
+  color: var(--main-text);
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.filter-section {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.filter-input {
+  flex: 0 1 160px;
+  min-width: 120px;
+  max-width: 180px;
+}
+
+
+.search-input {
+  flex: 0 1 180px;
+  min-width: 120px;
+  max-width: 200px;
+}
+
+.search-input ::ng-deep .input-container {
+  margin: 0;
+}
+
+.search-input ::ng-deep .input-wrapper {
+  border: 1px solid var(--secondary-border-color, #e0e0e0);
+  border-radius: 8px;
+  background: var(--secondary-bg, #fff);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input ::ng-deep .input-wrapper:hover {
+  border-color: #ccc;
+}
+
+.search-input ::ng-deep .input-wrapper:focus-within {
+  border-color: var(--user-theme-color, #ff0000);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--user-theme-color, #ff0000) 10%, transparent);
+}
+
+.search-input ::ng-deep .form-input {
+  min-height: 44px;
+  padding-block: 12px;
+  padding-inline-end: 16px;
+  font-size: 14px;
+  color: var(--secoundary-text, #333);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+}
+
+.search-input ::ng-deep .input-wrapper.has-icon .input-icon-left + .form-input {
+  padding-inline-start: 40px;
+}
+
+.search-input ::ng-deep .form-input::placeholder {
+  color: var(--forth-text, #999);
+  font-size: 14px;
+}
+
+.search-input ::ng-deep .input-icon {
+  color: var(--svg-color, #999);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+
+.filter-input ::ng-deep .custom-select-display {
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid var(--secondary-border-color, #e0e0e0);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--main-text, #666);
+  background: var(--secondary-bg, #fff);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-input ::ng-deep .custom-select-display:hover {
+  border-color: #ccc;
+}
+
+.filter-input ::ng-deep .custom-select-wrapper:focus-within .custom-select-display {
+  border-color: var(--user-theme-color, #ff0000);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--user-theme-color, #ff0000) 10%, transparent);
+}
+
+.filter-input ::ng-deep .custom-select-value {
+  color: var(--forth-text, #999);
+}
+
+.filter-input ::ng-deep .custom-select-arrow {
+  color: var(--svg-color, #999);
+}
+
+.selection-container{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+}
+ul{
+  padding: 0;
+  margin: 0;
+}
+.selection-item {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+
+}
+.selection-item li {
+  cursor: pointer;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  border-bottom: 2px solid var(--secondary-border-color);
+}
+
+.selection-item li:hover {
+  color: var(--user-theme-color);
+}
+
+.selection-item li.active {
+  color: var(--user-theme-color);
+  border-bottom: 2px solid var(--user-theme-color);
+}
+
+
+
+
+
+
+@media (max-width: 1200px) {
+  .approval-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-section {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .filter-input,
+  .search-input {
+    flex: 1 1 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .approval-queue-container {
+    padding: 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .filter-section {
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .filter-input,
+  .search-input {
+    min-width: calc(50% - 6px);
+    max-width: none;
+    flex: 1 1 calc(50% - 6px);
+  }
+}

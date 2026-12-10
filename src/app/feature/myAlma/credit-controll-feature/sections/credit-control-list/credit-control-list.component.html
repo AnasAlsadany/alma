@@ -1,0 +1,201 @@
+<div class="credit-control-list-container">
+  <div class="credit-control-list-header">
+    <app-page-head
+      [title]="'CREDIT_CONTROL' | translate"
+      [description]="'CREDIT_CONTROL_LIST_DESCRIPTION' | translate"
+    ></app-page-head>
+    @if (isData) {
+      <app-custom-btn
+        [text]="'ADD_CREDIT_CONTROL' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onAddCreditControl()"
+      ></app-custom-btn>
+    }
+  </div>
+
+  @if (!isData && !hasFilters) {
+    <div class="credit-control-list-body-empty">
+      <app-no-data
+        [title]="'NO_DATA_FOUND' | translate"
+        [isBtn]="true"
+        [btnText]="'ADD_CREDIT_CONTROL' | translate"
+        (click)="onAddCreditControl()"
+        [svgComponent]="noDataComponent"
+      ></app-no-data>
+    </div>
+  }
+
+  @if (isData || hasFilters) {
+    <div class="credit-control-list-body">
+      <div class="filter-container">
+        <div class="show-items">
+          <span>{{ "SHOW" | translate }}</span>
+          <app-select-input
+            [(ngModel)]="pageSize"
+            [options]="pageSizeOptions"
+            [customStyle]="true"
+            (valueChange)="onPageSizeChange($event)"
+          ></app-select-input>
+          <span>{{ "ENTRIES" | translate }}</span>
+        </div>
+        <div class="filter-group">
+          <div class="search-filter" style="min-width: 220px">
+            <app-input-text
+              [(ngModel)]="searchTerm"
+              [placeholder]="searchPlaceholder"
+              (ngModelChange)="onSearchChange($event)"
+              [icon]="'search'"
+              [iconPosition]="'right'"
+            ></app-input-text>
+          </div>
+        </div>
+      </div>
+
+      <app-custom-table
+        [data]="data"
+        [columns]="columns"
+        [actions]="actions"
+        (rowClick)="onRowClick($event)"
+        (rowSelect)="onRowSelect($event)"
+        (sortChange)="onSortChange($event)"
+        (filterChange)="onFilterChange($event)"
+        [config]="config"
+        [emptyMessage]="'NO_DATA_FOUND' | translate"
+      ></app-custom-table>
+
+      <app-pagination
+        [paginationData]="paginationData"
+        [showInfo]="true"
+        [showControls]="true"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
+    </div>
+  }
+
+  @if (showApproveModal) {
+    <div class="modal-overlay" (click)="closeApproveModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3 class="modal-title">{{ 'APPROVE_REQUEST' | translate }}</h3>
+          <button type="button" class="close-btn" (click)="closeApproveModal()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        @if (selectedRequest) {
+          <div class="modal-body">
+            <div class="request-details">
+              <div class="detail-row">
+                <span class="detail-label">{{ 'CORPORATE' | translate }}:</span>
+                <span class="detail-value">{{ selectedRequest.corporate || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">{{ 'AMOUNT' | translate }}:</span>
+                <span class="detail-value">{{ selectedRequest.amount || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">{{ 'NOTE_TYPE' | translate }}:</span>
+                <span class="detail-value">{{ selectedRequest.noteType || '-' }}</span>
+              </div>
+            </div>
+
+            <form [formGroup]="approveForm" (ngSubmit)="submitApprove()">
+              <div class="form-group">
+                <label class="form-label">
+                  {{ 'DESCRIPTION' | translate }}
+                  <span class="required">*</span>
+                </label>
+                <app-textarea-input
+                  formControlName="description"
+                  [placeholder]="'ENTER_DESCRIPTION' | translate"
+                  [required]="true"
+                  [rows]="4"
+                ></app-textarea-input>
+                @if (approveForm.get('description')?.invalid && approveForm.get('description')?.touched) {
+                  <div class="error-message">
+                    {{ 'DESCRIPTION_REQUIRED' | translate }}
+                  </div>
+                }
+              </div>
+
+              <div class="modal-actions">
+                <button type="button" class="btn btn-cancel" (click)="closeApproveModal()">
+                  {{ 'CANCEL' | translate }}
+                </button>
+                <button type="submit" class="btn btn-success" (click)="submitApprove()" [disabled]="approveForm.invalid">
+                  {{ 'ACCEPT' | translate }}
+                </button>
+              </div>
+            </form>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (showRejectModal) {
+    <div class="modal-overlay" (click)="closeRejectModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3 class="modal-title">{{ 'REJECT_REQUEST' | translate }}</h3>
+          <button type="button" class="close-btn" (click)="closeRejectModal()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        @if (selectedRequest) {
+          <div class="modal-body">
+            <div class="request-details">
+              <div class="detail-row">
+                <span class="detail-label">{{ 'CORPORATE' | translate }}:</span>
+                <span class="detail-value">{{ selectedRequest.corporate || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">{{ 'AMOUNT' | translate }}:</span>
+                <span class="detail-value">{{ selectedRequest.amount || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">{{ 'NOTE_TYPE' | translate }}:</span>
+                <span class="detail-value">{{ selectedRequest.noteType || '-' }}</span>
+              </div>
+            </div>
+
+            <form [formGroup]="rejectForm" (ngSubmit)="submitReject()">
+              <div class="form-group">
+                <label class="form-label">
+                  {{ 'REJECTION_REASON' | translate }}
+                  <span class="required">*</span>
+                </label>
+                <app-textarea-input
+                  formControlName="reason"
+                  [placeholder]="'ENTER_REJECTION_REASON' | translate"
+                  [required]="true"
+                  [rows]="4"
+                ></app-textarea-input>
+                @if (rejectForm.get('reason')?.invalid && rejectForm.get('reason')?.touched) {
+                  <div class="error-message">
+                    {{ 'REJECTION_REASON_REQUIRED' | translate }}
+                  </div>
+                }
+              </div>
+
+              <div class="modal-actions">
+                <button type="button" class="btn btn-cancel" (click)="closeRejectModal()">
+                  {{ 'CANCEL' | translate }}
+                </button>
+                <button type="submit" class="btn btn-danger" [disabled]="rejectForm.invalid">
+                  {{ 'REJECT' | translate }}
+                </button>
+              </div>
+            </form>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

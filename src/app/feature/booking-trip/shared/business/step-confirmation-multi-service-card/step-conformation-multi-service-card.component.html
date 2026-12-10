@@ -1,0 +1,17 @@
+<section>
+  <div class="multi-service-card p-3 rounded-4 border">
+    <h2 class="fs-6 mb-2 text-theme-muted">
+      {{ 'FLIGHT_BOOKING.MULTI_SERVICE_EXPERIENCE_TITLE' | translate }}
+    </h2>
+
+    <p class="text-theme-sub small mb-4">
+      {{ 'FLIGHT_BOOKING.MULTI_SERVICE_EXPERIENCE_DESC' | translate }}
+    </p>
+
+    <app-custom-btn
+      [text]="'FLIGHT_BOOKING.ADD_MORE_SERVICES' | translate"
+      [variant]="'primary'"
+      (buttonClick)="backToHome.emit()"
+      [customClass]="'book-btn'"></app-custom-btn>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+<div class="expense-report-container">
+  <div class="section-header">
+    <app-page-head
+      [title]="'EXPENSE_REPORTS' | translate"
+      [description]="'EXPENSE_REPORTS_DESCRIPTION' | translate"
+    ></app-page-head>
+    @if (data().length > 0) {
+      <app-custom-btn
+        [text]="'DOWNLOAD_REPORT' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [icon]="'fas fa-download'"
+        [disabled]="isExporting()"
+        (buttonClick)="onDownloadReport()"
+      ></app-custom-btn>
+    }
+  </div>
+
+  <div class="expense-report-body">
+    <div class="report-table">
+      <app-expense-table-filters
+        (filterChange)="onFilterChange($event)"
+      ></app-expense-table-filters>
+
+      @if (loading() && !hasLoaded()) {
+        <div class="loading-container">
+          <p>{{ 'LOADING' | translate }}...</p>
+        </div>
+      } @else if (data().length > 0) {
+        <app-custom-table
+          [data]="data()"
+          [columns]="columns"
+          [actions]="actions"
+          [config]="config"
+          [loading]="loading()"
+        ></app-custom-table>
+
+        <div class="pagination-container">
+          <app-pagination
+            [paginationData]="paginationData()"
+            [showInfo]="true"
+            [showControls]="true"
+            (pageChange)="onPageChange($event)"
+          ></app-pagination>
+        </div>
+      } @else if (hasLoaded()) {
+        <div class="no-data">
+          <app-no-data
+            [svgComponent]="NoReportsComponent"
+            [title]="'NO_REPORTS' | translate"
+            [desc]="'NO_REPORTS_DESCRIPTION' | translate"
+            [isBtn]="false"
+          ></app-no-data>
+        </div>
+      }
+    </div>
+  </div>
+</div>

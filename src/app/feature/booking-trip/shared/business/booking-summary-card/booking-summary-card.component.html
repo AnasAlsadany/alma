@@ -1,0 +1,170 @@
+<section class="mb-3">
+  <div class="card rounded-4 bg-theme-card border-0 mt-3">
+    <div class="booking-card-container" [class.insurance-card]="type() === 'insurance'">
+      <h3 class="section-header">{{ title() | translate }}</h3>
+
+      <div class="d-flex">
+        @if (holiday()) {
+          <img [src]="hotelData().image" [alt]="hotelData().name" class="holiday-image">
+        } @else {
+          <img
+            [src]="hotelData().image"
+            [alt]="hotelData().name"
+            class="booking-image"
+            [class.insurance-logo]="type() === 'insurance'">
+        }
+
+        <div class="px-2 flex-grow-1">
+          <div class="d-flex justify-content-between align-items-center w-100" [class.align-items-start]="type() === 'insurance'">
+            <h4 class="m-0 head-theme">
+              {{ hotelData().name }}
+              @if (holiday()) {
+                <span class="duration-badge">{{ hotelData().duration }}</span>
+              }
+            </h4>
+
+            @if (groundService()) {
+              <p class="text-theme fw-medium mb-0">SAR {{ hotelData().price }}</p>
+            } @else if (type() === 'insurance') {
+              <div class="insurance-policy-actions">
+                <div class="policy-stack">
+                  @if (hotelData().policy || hotelData().isRefundable !== undefined) {
+                    <div class="d-flex align-items-center gap-1">
+                      <span
+                        class="policy-bullet"
+                        [class.policy-bullet-refundable]="hotelData().isRefundable === true"
+                        [class.policy-bullet-non-refundable]="hotelData().isRefundable !== true">
+                      </span>
+                      <span
+                        class="policy-text"
+                        [class.policy-text-refundable]="hotelData().isRefundable === true"
+                        [class.policy-text-non-refundable]="hotelData().isRefundable !== true">
+                        @if (hotelData().isRefundable !== undefined) {
+                          {{ hotelData().isRefundable ? ('REFUNDABLE' | translate) : ('INSURANCE_DETAILS.NON_REFUNDABLE' | translate) }}
+                        } @else {
+                          {{ hotelData().policy }}
+                        }
+                      </span>
+                    </div>
+                  }
+                  @if (hotelData().isInPolicy === true) {
+                    <div class="d-flex align-items-center gap-1">
+                      <i class="fa-solid fa-circle-check green-color"></i>
+                      <span class="policy-status green-color">
+                        {{ hotelData().policyStatus || ('INSURANCE_DETAILS.IN_POLICY' | translate) }}
+                      </span>
+                    </div>
+                  } @else if (hotelData().isInPolicy === false) {
+                    <div class="d-flex align-items-center gap-1">
+                      <i class="fa-solid fa-circle-xmark out-of-policy-color"></i>
+                      <span class="policy-status out-of-policy-color">
+                        {{ hotelData().policyStatus || ('OUT_OF_POLICY' | translate) }}
+                      </span>
+                    </div>
+                  } @else if (hotelData().policyStatus) {
+                    <div class="d-flex align-items-center gap-1">
+                      <i class="fa-solid fa-circle-check green-color"></i>
+                      <span class="policy-status green-color">{{ hotelData().policyStatus }}</span>
+                    </div>
+                  }
+                </div>
+                @if (editIcon()) {
+                  <span class="policy-divider" aria-hidden="true"></span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="edit-icon" (click)="onEditClick()">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z" fill="#EF4137"></path>
+                    <path d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z" fill="#EF4137"></path>
+                  </svg>
+                }
+              </div>
+            } @else {
+              <div>
+                <div class="d-flex align-items-center gap-1">
+                  @if (hotelData().policy) {
+                    <span
+                      class="policy-bullet"
+                      [class.policy-bullet-refundable]="hotelData().isRefundable === true"
+                      [class.policy-bullet-non-refundable]="hotelData().isRefundable === false">
+                    </span>
+                    <span
+                      class="policy-text"
+                      [class.policy-text-refundable]="hotelData().isRefundable === true"
+                      [class.policy-text-non-refundable]="hotelData().isRefundable === false">
+                      @if (hotelData().isRefundable !== undefined) {
+                        {{ hotelData().isRefundable ? 'Refundable' : 'Non-Refundable' }}
+                      } @else {
+                        {{ hotelData().policy }}
+                      }
+                    </span>
+                  }
+                  @if (editIcon()) {
+                    <span class="text-danger px-1">|</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="edit-icon" (click)="onEditClick()">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z" fill="#EF4137"></path>
+                      <path d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z" fill="#EF4137"></path>
+                    </svg>
+                  }
+                </div>
+                @if (hotelData().isInPolicy === true) {
+                  <div class="d-flex align-items-center gap-1">
+                    <i class="fa-solid fa-circle-check green-color"></i>
+                    <span class="policy-status green-color">{{ 'IN_POLICY' | translate }}</span>
+                  </div>
+                } @else if (hotelData().isInPolicy === false) {
+                  <div class="d-flex align-items-center gap-1">
+                    <i class="fa-solid fa-circle-xmark out-of-policy-color"></i>
+                    <span class="policy-status out-of-policy-color">{{ 'OUT_OF_POLICY' | translate }}</span>
+                  </div>
+                } @else if (hotelData().policyStatus) {
+                  <div class="d-flex align-items-center gap-1">
+                    <i class="fa-solid fa-circle-check green-color"></i>
+                    <span class="policy-status green-color">{{ hotelData().policyStatus }}</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          @if (type() !== 'visa' && type() !== 'insurance') {
+            <div class="d-flex align-items-center gap-1 mb-2">
+              <div class="text-theme">
+                @if (type() === 'hotel') {
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                    <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+                    <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                  </svg>
+                } @else if (type() === 'cruise') {
+                  <img src="/assets/FakeImage/seas.svg" alt="Cruise icon">
+                }
+              </div>
+              <p class="location-text m-0">{{ hotelData().location }}</p>
+            </div>
+          }
+
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <div class="d-flex align-items-center gap-1">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z" fill="#818181" />
+              </svg>
+              <span class="theme-text-main small">{{ hotelData().checkIn }}</span>
+            </div>
+            @if (hotelData().checkOut) {
+              <span [class.text-theme]="type() !== 'insurance'" [class.to-label]="type() === 'insurance'" class="small">
+                {{ (type() === 'insurance' ? 'INSURANCE_DETAILS.TO' : 'HOTEL_BOOKING.TO') | translate }}
+              </span>
+              <div class="d-flex align-items-center gap-1">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z" fill="#818181" />
+                </svg>
+                <span class="theme-text-main small">{{ hotelData().checkOut }}</span>
+              </div>
+            }
+          </div>
+
+          @if (showViewDetails()) {
+            <a class="text-theme small mb-0 view-details-link">{{ 'HOTEL_BOOKING.VIEW_DETAILS' | translate }}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

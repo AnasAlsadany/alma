@@ -1,0 +1,52 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.content,
+.dashboard-content {
+  width: 100%;
+}
+
+:host ::ng-deep .header-actions app-custom-btn button,
+:host ::ng-deep .header-actions .btn-primary {
+  background-color: var(--user-theme-color, #e54d42);
+  border-color: var(--user-theme-color, #e54d42);
+  border-radius: 6px;
+  min-height: 40px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+:host ::ng-deep .header-actions app-select-input,
+:host ::ng-deep .header-actions .custom-select,
+:host ::ng-deep .header-actions ng-select {
+  min-width: 140px;
+}
+
+:host ::ng-deep .header-actions .ng-select .ng-select-container,
+:host ::ng-deep .header-actions .select-trigger,
+:host ::ng-deep .header-actions .form-control {
+  min-height: 40px;
+  border-radius: 6px;
+  border-color: var(--secondary-border-color);
+}

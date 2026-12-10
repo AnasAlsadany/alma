@@ -1,0 +1,453 @@
+.cabs-list-container {
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 20px;
+}
+
+.other-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 16px !important;
+}
+
+.other-section-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.show-options {
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-wrapper {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--main-border);
+  border-radius: 50%;
+  background-color: var(--main-bg);
+  margin-top: 3px;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-wrapper.checked {
+  background-color: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+  background-image: url('/assets/icons/ic_check.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-checkmark {
+  display: none;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-container {
+  gap: 10px;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-label {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.cabs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cab-card {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cab-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.head-img-info {
+  display: flex;
+  gap: 15px;
+}
+
+.head-img-info .info-header {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.cab-image {
+  flex: 0 0 96.50045013427734px;
+  height: 39.4876594543457px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cab-image img {
+  width: 96.50045013427734px;
+  height: 39.4876594543457px;
+  object-fit: cover;
+}
+
+.cab-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cab-type {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.rating-value {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.model-text {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-flag {
+  font-size: 16px;
+  color: var(--main-text);
+}
+
+.price-flag.flag-green {
+  color: #16a34a;
+}
+
+.price-flag.flag-red {
+  color: #dc2626;
+}
+
+.price-flag.flag-green {
+  color: #00B652;
+}
+
+.price-flag.flag-red {
+  color: #ef4137;
+}
+
+.price-val {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.refundable-text {
+  font-size: 12px;
+  color: #00B652;
+  font-weight: 600;
+}
+
+.non-refundable-text {
+  font-size: 12px;
+  color: var(--main-text);
+  font-weight: 500;
+}
+
+.policy-bullet {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--main-text);
+}
+
+.policy-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.edit-icon {
+  flex-shrink: 0;
+}
+
+.card-divider {
+  height: 1px;
+  background-color: var(--main-border);
+  margin: 5px 0;
+  width: 100%;
+}
+
+.specifications-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: auto;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+}
+
+.spec-divider {
+  color: var(--main-border);
+  font-size: 13px;
+}
+
+.cancellation-policy {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cancellation-policy span.cancellation-day{
+  color: var(--user-theme-color) !important;
+}
+
+.bullet {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.info-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-left: auto;
+}
+
+:host-context([dir="rtl"]) .info-footer {
+  justify-content: flex-start;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.actions-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-btn {
+  background: none;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-btn img {
+  filter: brightness(0);
+  transition: filter 0.2s ease;
+}
+
+:host-context(.dark) .share-btn img {
+  filter: brightness(1);
+}
+
+.share-btn:hover img {
+  opacity: 0.7;
+}
+
+.btn-book {
+  background-color: var(--main-bg);
+  border: 1px solid var(--secoundary-text);
+  color: var(--secoundary-text);
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.btn-book:hover {
+  background-color: var(--forth-bg);
+}
+
+.corporate-fare-banner {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  text-align: center;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn.active {
+  background-color: transparent;
+}
+
+.page-number {
+  font-weight: 500;
+}
+
+.pagination-btn:not(.page-number) {
+  width: 27px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+.pagination-btn:not(.page-number) i {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.pagination-btn.page-number {
+  background: transparent;
+  border: none;
+  min-width: auto;
+  padding: 0;
+  font-size: 16px;
+  color: #4a5568;
+}
+
+.pagination-btn.page-number.active {
+  color: var(--user-theme-color);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .cab-card {
+    flex-direction: column;
+  }
+
+  .cab-image {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 200px;
+  }
+
+  .info-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-right {
+    align-self: flex-start;
+  }
+
+  .info-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .cancellation-day{
+    color: red !important;
+  }
+  .actions-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .specifications-row {
+    flex-wrap: wrap;
+  }
+
+  .cancellation-policy {
+    margin-left: 0;
+    width: 100%;
+  }
+}

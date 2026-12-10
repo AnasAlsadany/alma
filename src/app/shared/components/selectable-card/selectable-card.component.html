@@ -1,0 +1,20 @@
+<button
+  type="button"
+  class="selectable-card btn"
+  [class.selectable-card--selected]="selected()"
+  (click)="onClick()"
+>
+  @if (icon(); as iconValue) {
+    @if (isImageIcon(iconValue)) {
+      <img
+        [src]="iconValue"
+        class="selectable-card-icon selectable-card-icon--image"
+        alt=""
+        aria-hidden="true"
+      />
+    } @else {
+      <i class="selectable-card-icon" [class]="iconValue" aria-hidden="true"></i>
+    }
+  }
+  <span class="selectable-card-label">{{ label() }}</span>
+</button>

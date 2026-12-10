@@ -1,0 +1,33 @@
+.day-detail-heading {
+  color: var(--main-text);
+  font-size: 1.5rem;
+}
+
+.day-detail-date,
+.day-detail-status {
+  font-size: 0.9rem;
+}
+
+.day-detail-hero {
+  max-height: 360px;
+}
+
+.day-detail-hero img {
+  display: block;
+  max-height: 360px;
+  min-height: 200px;
+}
+
+.day-gallery-thumb {
+  height: 100px;
+}
+
+.description-text {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.day-detail-tip {
+  font-size: 14px;
+}

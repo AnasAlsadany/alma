@@ -1,0 +1,117 @@
+.policies-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.policies-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.policy-settings-card {
+  background: var(--secondary-bg);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--secondary-border-color);
+}
+
+.policy-settings-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.policies-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.policy-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 0;
+}
+
+
+
+
+
+.policy-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.policy-description {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.policy-controls {
+  display: flex;
+  align-items: center;
+  min-width: 200px;
+}
+
+.spend-limit-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+::ng-deep .spend-limit-container .form-input{
+  border: 1px solid var(--third-bg) !important;
+}
+.spend-limit-container .currency-suffix {
+  background: var(--secondary-border-color);
+  color: var(--secoundary-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+.add-new-btn {
+  background: none;
+  border: none;
+  color: var(--user-theme-color);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.add-new-btn:hover {
+  color: var(--user-theme-color);
+  opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .policy-item {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .policy-info {
+    margin-right: 0;
+  }
+
+  .policy-controls {
+    min-width: auto;
+    width: 100%;
+  }
+}

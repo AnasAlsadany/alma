@@ -1,0 +1,244 @@
+.esim-policy-form {
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 1rem;
+}
+
+.form-header {
+  margin-bottom: 1rem;
+}
+
+.policy-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #1f2937);
+  margin: 0;
+}
+
+.policy-card {
+  background: var(--main-bg, #fff);
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.policy-card-head {
+  margin-bottom: 1rem;
+}
+
+.policy-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--main-text);
+}
+
+.policy-card-body {
+  padding-top: 0;
+}
+
+.policy-card-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+  margin-bottom: 4px;
+}
+
+.policy-card-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.policy-card-exception .section-subtitle {
+  margin-bottom: 4px;
+}
+
+.exception-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.exception-link:hover {
+  color: var(--third-bg, #dc2626);
+  text-decoration: underline;
+}
+
+.exception-header {
+  margin-bottom: 0;
+}
+
+.exception-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 35%;
+  margin-inline-end: auto;
+}
+
+.exception-list .item {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exception-list .card-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exception-list .policy-item-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.exception-list .action {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.exception-list .action button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--svg-color);
+}
+
+.exception-list .action button:hover {
+  color: var(--secoundary-text);
+}
+
+.exception-list .card-body {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.exception-list .policy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exception-list .value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.section-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.section-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.exception-dialog-body {
+  padding-top: 0;
+}
+
+.exception-dialog-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0 0 1.25rem 0;
+}
+
+.exception-field {
+  margin-bottom: 1.25rem;
+}
+
+.exception-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-bottom: 0.5rem;
+}
+
+.exception-select {
+  width: 100%;
+}
+
+.exception-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.exception-actions app-custom-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.exception-actions ::ng-deep .custom-btn {
+  width: 100%;
+}
+
+
+.input-unit-group {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--main-bg, #fff);
+  height: 44px;
+}
+
+.input-unit-group-full {
+  width: 100%;
+}
+
+.input-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.75rem;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  color: var(--secoundary-text, #1f2937);
+  background: transparent;
+}
+
+.unit-badge {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--forth-bg);
+  font-size: 14px;
+  color: var(--main-text, #6b7280);
+  border-inline-start: 1px solid var(--main-border, #e5e7eb);
+}

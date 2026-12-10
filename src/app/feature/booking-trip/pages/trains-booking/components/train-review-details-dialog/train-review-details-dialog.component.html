@@ -1,0 +1,146 @@
+<div>
+  <header class="mb-4">
+    <h3 class="fw-bold text-main mb-3">
+      {{ 'FLIGHT_BOOKING.REVIEW_DETAILS.TITLE' | translate }}
+    </h3>
+    <p class="text-mainsmall text-secondary">
+      {{ 'FLIGHT_BOOKING.REVIEW_DETAILS.DESCRIPTION' | translate }}
+    </p>
+  </header>
+
+  <hr>
+
+  @if (isLoading()) {
+    <div class="mt-3 text-center py-4">
+      <p class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.LOADING' | translate }}</p>
+    </div>
+  }
+
+  @if (error() && !isLoading()) {
+    <div class="mt-3 alert alert-danger">
+      <p class="mb-0">{{ error() }}</p>
+    </div>
+  }
+
+  @if (isLoaded() && !isLoading() && !error()) {
+    @if (traveler(); as t) {
+      @let p = profile();
+      @let identity = $any(p)?.identity;
+      <div class="mt-3">
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.TITLE' | translate }}</span>
+          <span class="text-secondary">{{ field(p?.['title'] ?? p?.['salutation']) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.FIRST_NAME' | translate }}</span>
+          <span class="text-secondary">{{ field(p?.['first_name'] ?? p?.['firstName']) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.MIDDLE_NAME' | translate }}</span>
+          <span class="text-secondary">{{ field(p?.['middle_name'] ?? p?.['middleName']) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.LAST_NAME' | translate }}</span>
+          <span class="text-secondary">{{ field(p?.['last_name'] ?? p?.['lastName']) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.PASSPORT_NUMBER' | translate }}</span>
+          <span class="text-secondary">{{
+            field(
+              p?.['passport_number'] ??
+                p?.['passportNumber'] ??
+                p?.['document_number'] ??
+                p?.['identity_number'] ??
+                identity?.['number']
+            )
+          }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.ISSUING_COUNTRY' | translate }}</span>
+          <span class="text-secondary">{{
+            field(
+              p?.['issuing_country'] ??
+                p?.['issuingCountry'] ??
+                p?.['document_issuing_country'] ??
+                identity?.['issuing_country']
+            )
+          }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.EXPIRATION_DATE' | translate }}</span>
+          <span class="text-secondary">{{
+            dateField(
+              p?.['expiration_date'] ??
+                p?.['expirationDate'] ??
+                p?.['document_expiry_date'] ??
+                identity?.['expiry_date']
+            )
+          }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.ISSUE_DATE' | translate }}</span>
+          <span class="text-secondary">{{
+            dateField(
+              p?.['issue_date'] ??
+                p?.['issueDate'] ??
+                p?.['document_issue_date'] ??
+                identity?.['issue_date']
+            )
+          }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.BIRTH_DATE' | translate }}</span>
+          <span class="text-secondary">{{
+            dateField(p?.['birth_date'] ?? p?.['birthDate'] ?? p?.['date_of_birth'])
+          }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.NATIONALITY' | translate }}</span>
+          <span class="text-secondary">{{ field(p?.['nationality']) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.RESIDENCE' | translate }}</span>
+          <span class="text-secondary">{{
+            field(p?.['residence'] ?? p?.['country_of_residence'])
+          }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.MOBILE' | translate }}</span>
+          <span class="text-secondary">{{ field(t['phone'] ?? p?.['mobile'] ?? p?.['mobile_number']) }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-secondary">{{ 'FLIGHT_BOOKING.REVIEW_DETAILS.PERSONAL_INFO.EMAIL' | translate }}</span>
+          <span class="text-secondary">{{ field(t['email'] ?? p?.['email']) }}</span>
+        </div>
+      </div>
+    }
+  }
+
+  <div class="mt-3 d-flex flex-column flex-md-row gap-3">
+    <app-custom-btn
+      [text]="'FLIGHT_BOOKING.REVIEW_DETAILS.EDIT' | translate"
+      [variant]="'secondary'"
+      [customClass]="'px-5'"
+      (buttonClick)="onEdit()"
+    />
+
+    <app-custom-btn
+      [text]="'FLIGHT_BOOKING.REVIEW_DETAILS.CONFIRM' | translate"
+      [variant]="'primary'"
+      [customClass]="'px-5'"
+      (buttonClick)="onConfirm()"
+    />
+  </div>
+</div>

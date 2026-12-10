@@ -1,0 +1,150 @@
+.expense-request-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}
+
+.expense-request-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-container {
+  margin-top: 24px;
+}
+
+.loading-container,
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  color: var(--secoundary-text);
+}
+
+:host ::ng-deep .status-pending {
+  background-color: #fff3cd !important;
+  color: #856404 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-accepted {
+  background-color: #d4edda !important;
+  color: #155724 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-modified {
+  background-color: #e2e3e5 !important;
+  color: #383d41 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-rejected {
+  background-color: #f8d7da !important;
+  color: #721c24 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-paid {
+  background-color: #d4edda !important;
+  color: #155724 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .filter-container .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .filter-container .date-filter {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-container .show-items {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-container .search-filter {
+    min-width: unset !important;
+    width: 100%;
+  }
+}

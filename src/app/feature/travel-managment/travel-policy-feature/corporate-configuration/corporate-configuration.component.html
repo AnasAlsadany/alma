@@ -1,0 +1,233 @@
+<div class="section mt-3">
+  <nav class="breadcrumb " aria-label="Breadcrumb">
+    <a routerLink=".." class="breadcrumb-link">{{ 'TRAVEL_POLICY' | translate }}</a>
+    <span class="breadcrumb-sep">&gt;</span>
+    <span class="breadcrumb-current">{{ 'ADVANCE_CORPORATE_CONFIGURATION' | translate }}</span>
+  </nav>
+
+  <h1 class="page-title">{{ 'ADVANCE_CORPORATE_CONFIGURATION' | translate }}</h1>
+
+  @if (savings.error() || restrict.error()) {
+    <p class="restrict-api-error" role="alert">{{ savings.error() ?? restrict.error() }}</p>
+  }
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="config-card savings-card">
+        <h3 class="config-card-heading">{{ 'SAVINGS_CRITERIA' | translate }}</h3>
+        <p class="config-card-desc">
+          {{ 'SAVINGS_CRITERIA_DESC' | translate }}
+        </p>
+        <form [formGroup]="savingsForm" (ngSubmit)="onSaveDetails()">
+          <app-select-input
+            formControlName="short_haul_time_window"
+            [label]="'SHORTHAUL' | translate"
+            [required]="true"
+            [options]="timeWindowOptions"
+            [customStyle]="true"
+            [placeholder]="'SELECT_TIME_WINDOW_PREFERENCE' | translate"
+          />
+          <app-select-input
+            formControlName="long_haul_time_window"
+            [label]="'LONGHAUL' | translate"
+            [required]="true"
+            [customStyle]="true"
+            [options]="timeWindowOptions"
+            [placeholder]="'SELECT_TIME_WINDOW_PREFERENCE' | translate"
+          />
+          <app-custom-btn
+            type="submit"
+            [text]="'SAVE_DETAILS' | translate"
+            variant="secondary"
+            padding="12px 24px"
+            fontSize="14px"
+            fontWeight="500"
+          />
+        </form>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="config-card restrict-card">
+            <div class="restrict-card-head">
+              <div class="restrict-card-content">
+                <h3 class="config-card-heading">{{ 'RESTRICT_COUNTRIES' | translate }}</h3>
+                <p class="config-card-desc">
+                  {{ 'RESTRICT_COUNTRIES_DESC' | translate }}
+                </p>
+              </div>
+              @if (restrict.hasRestrictedCountries()) {
+                <a
+                  class="restrict-edit-link restrict-edit-link-head"
+                  role="button"
+                  tabindex="0"
+                  (click)="onResetCountries()"
+                  (keydown.enter)="onResetCountries()"
+                >{{ 'RESET' | translate }}</a>
+
+                <a class="restrict-edit-link restrict-edit-link-head" (click)="onAddCountry()">{{ 'EDIT' | translate }}</a>
+              } @else {
+                <app-custom-btn
+                  type="button"
+                  icon="fa-solid fa-plus"
+                  [text]="'ADD_COUNTRY' | translate"
+                  variant="primary"
+                  padding="8px 12px"
+                  fontSize="12px"
+                  fontWeight="500"
+                  customClass="btn-add-outline"
+                  (buttonClick)="onAddCountry()"
+                />
+              }
+            </div>
+            @if (restrict.hasRestrictedCountries()) {
+              <div class="restrict-card-body">
+                <div class="restrict-tags-row">
+                  <div class="restrict-tags">
+                    @for (country of restrict.restrictedCountries()!.countries; track country.country_id) {
+                      <span class="restrict-tag">
+                        {{ country.country_name }}
+                      </span>
+                    }
+                  </div>
+                </div>
+                @if (restrict.restrictedCountries()?.remark) {
+                  <p class="restrict-reason">{{ 'REASON' | translate }}: {{ restrict.restrictedCountries()!.remark }}</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="config-card restrict-card">
+            <div class="restrict-card-head">
+              <div class="restrict-card-content">
+                <h3 class="config-card-heading">{{ 'RESTRICT_AIRLINES' | translate }}</h3>
+                <p class="config-card-desc">
+                  {{ 'RESTRICT_AIRLINES_DESC' | translate }}
+                </p>
+              </div>
+              @if (restrict.hasRestrictedAirlines()) {
+                <a
+                  class="restrict-edit-link restrict-edit-link-head"
+                  role="button"
+                  tabindex="0"
+                  (click)="onResetAirlines()"
+                  (keydown.enter)="onResetAirlines()"
+                >{{ 'RESET' | translate }}</a>
+
+                <a class="restrict-edit-link restrict-edit-link-head" (click)="onAddAirlines()">{{ 'EDIT' | translate }}</a>
+
+              } @else {
+                <app-custom-btn
+                  type="button"
+                  icon="fa-solid fa-plus"
+                  [text]="'ADD_AIRLINES' | translate"
+                  variant="primary"
+                  padding="8px 12px"
+                  fontSize="12px"
+                  fontWeight="500"
+                  customClass="btn-add-outline"
+                  (buttonClick)="onAddAirlines()"
+                />
+              }
+            </div>
+            @if (restrict.hasRestrictedAirlines()) {
+              <div class="restrict-card-body">
+                <div class="restrict-tags-row">
+                  <div class="restrict-tags">
+                    @for (airline of restrict.restrictedAirlines()!.airlines; track airline.airline_id) {
+                      <span class="restrict-tag">
+                        {{ airline.airline_name }}
+                      </span>
+                    }
+                  </div>
+                </div>
+                @if (restrict.restrictedAirlines()?.reason) {
+                  <p class="restrict-reason">{{ 'REASON' | translate }}: {{ restrict.restrictedAirlines()!.reason }}</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="config-card restrict-card">
+            <div class="restrict-card-head">
+              <div class="restrict-card-content">
+                <h3 class="config-card-heading">{{ 'RESTRICT_SECTORS' | translate }}</h3>
+                <p class="config-card-desc">
+                  {{ 'RESTRICT_SECTORS_DESC' | translate }}
+                </p>
+              </div>
+              @if (restrict.hasRestrictedSectors()) {
+                <a
+                  class="restrict-edit-link restrict-edit-link-head"
+                  role="button"
+                  tabindex="0"
+                  (click)="onResetSectors()"
+                  (keydown.enter)="onResetSectors()"
+                >{{ 'RESET' | translate }}</a>
+
+                <a class="restrict-edit-link restrict-edit-link-head" (click)="onAddSectors()">{{ 'EDIT' | translate }}</a>
+              } @else {
+                <app-custom-btn
+                  type="button"
+                  icon="fa-solid fa-plus"
+                  [text]="'ADD_SECTORS' | translate"
+                  variant="primary"
+                  padding="8px 12px"
+                  fontSize="12px"
+                  fontWeight="500"
+                  customClass="btn-add-outline"
+                  (buttonClick)="onAddSectors()"
+                />
+              }
+            </div>
+            @if (restrict.hasRestrictedSectors()) {
+              <div class="restrict-card-body">
+                <div class="restrict-tags-row">
+                  <div class="restrict-tags">
+                    @for (sector of restrict.restrictedSectors(); track sector.id) {
+                      <span class="restrict-tag">
+                        {{ sector.from_location }}-{{ sector.to_location }}
+                      </span>
+                    }
+                  </div>
+                </div>
+                @for (sector of restrict.restrictedSectors(); track sector.id) {
+                  @if (sector.reason) {
+                    <p class="restrict-reason">
+                      {{ sector.from_location }}-{{ sector.to_location }} — {{ 'REASON' | translate }}: {{ sector.reason }}
+                    </p>
+                  }
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-restrict-countries-dialog
+    [open]="restrictCountriesDialogOpen()"
+    [existing]="restrict.restrictedCountries()"
+    (closeDialog)="onRestrictCountriesDialogClose()"
+    (save)="onRestrictCountrySave($event)"
+  />
+
+  <app-restrict-airlines-dialog
+    [open]="restrictAirlinesDialogOpen()"
+    [existing]="restrict.restrictedAirlines()"
+    (closeDialog)="onRestrictAirlinesDialogClose()"
+    (save)="onRestrictAirlinesSave($event)"
+  />
+
+  <app-restrict-sectors-dialog
+    [open]="restrictSectorsDialogOpen()"
+    (closeDialog)="onRestrictSectorsDialogClose()"
+    (save)="onRestrictSectorsSave($event)"
+  />
+</div>

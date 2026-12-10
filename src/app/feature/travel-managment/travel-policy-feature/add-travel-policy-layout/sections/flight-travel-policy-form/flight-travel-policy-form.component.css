@@ -1,0 +1,56 @@
+.header-section {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 24px 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.readonly-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.flight-policy-section {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 24px 16px;
+}
+
+.flight-policy-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #1f2937);
+}
+
+.tab-panels {
+  position: relative;
+  min-height: 200px;
+}
+
+.actions {
+  text-align: end;
+}
+
+.scope-group-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.scope-group-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.scope-group-radio {
+  display: inline-flex;
+}

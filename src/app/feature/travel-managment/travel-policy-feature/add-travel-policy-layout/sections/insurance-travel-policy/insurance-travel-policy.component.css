@@ -1,0 +1,58 @@
+.insurance-policy-form {
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 1rem;
+}
+
+.form-header {
+  margin-bottom: 1rem;
+}
+
+.policy-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #1f2937);
+  margin: 0;
+}
+
+.policy-card {
+  border-bottom: 1px solid var(--main-border, #e5e7eb);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.policy-card:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.policy-card-head {
+  margin-bottom: 1rem;
+}
+
+.policy-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--main-text);
+}
+
+.policy-card-body {
+  padding-top: 0;
+}
+
+.policy-card-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+  margin-bottom: 4px;
+}
+
+.policy-card-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  line-height: 1.5;
+}

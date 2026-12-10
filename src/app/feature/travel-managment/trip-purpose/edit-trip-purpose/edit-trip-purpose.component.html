@@ -1,0 +1,73 @@
+@if (isVisible) {
+  <div class="create-module" (click)="onClose()">
+    <form class="modal-content" [formGroup]="tripPurposeForm" (ngSubmit)="onSubmit()" (click)="$event.stopPropagation()">
+      <div class="header-content">
+        <h1>{{ 'EDIT_TRIP_PURPOSE' | translate }}</h1>
+        <p>
+          {{ 'UPDATE_TRIP_PURPOSE' | translate }}
+        </p>
+      </div>
+      <div class="inputs">
+        <div>
+          <app-select-input [label]="'TRIP_FOR' | translate" [options]="tripsFor" formControlName="trip_for"
+            [searchable]="true"></app-select-input>
+        </div>
+        <div>
+          <app-input-text [label]="'TRIP_CODE' | translate" [placeholder]="'ENTER_TRIP_CODE' | translate"
+            [style]="'padding : 8px 16px'" formControlName="trip_code"></app-input-text>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="define">
+          <h2>{{ 'DEFINE_TRIP_PURPOSE' | translate }}</h2>
+          <p>
+            {{ 'CHOOSE_PREDEFINED_OPTIONS' | translate }}
+          </p>
+        </div>
+        <div class="check-choise">
+          <div>
+            <input type="radio" name="trip_purpose_type" id="client" value="client_meeting"
+              formControlName="trip_purpose_type" />
+            <label for="client">{{ 'CLIENT_MEETING' | translate }}</label>
+          </div>
+          <div>
+            <input type="radio" name="trip_purpose_type" id="sales" value="sales_call"
+              formControlName="trip_purpose_type" />
+            <label for="sales">{{ 'SALES_CALL' | translate }}</label>
+          </div>
+          <div>
+            <input type="radio" name="trip_purpose_type" id="travel" value="relocation_travel"
+              formControlName="trip_purpose_type" />
+            <label for="travel">{{ 'RELOCATION_TRAVEL' | translate }}</label>
+          </div>
+          <div>
+            <input type="radio" name="trip_purpose_type" id="conference" value="conference"
+              formControlName="trip_purpose_type" />
+            <label for="conference">{{ 'CONFERENCE' | translate }}</label>
+          </div>
+        </div>
+        <div class="trip-purpose-text">
+          <label for="purpose-text">{{ 'TRIP_PURPOSE_TYPE' | translate }}</label>
+          <app-textarea-input [placeholder]="'WRITE_HERE' | translate"
+            formControlName="trip_purpose_description"></app-textarea-input>
+        </div>
+        <div class="select-section-create">
+          <label>
+            <input type="checkbox" formControlName="mandatory_for_all_trips" />
+            <span><i class="fas fa-check"></i></span>
+            {{ 'MANDATORY_FOR_ALL_TRIPS' | translate }}
+          </label>
+        </div>
+      </div>
+      <div class="btn-action">
+        <app-custom-btn [text]="'CANCEL' | translate" (buttonClick)="onClose()" [variant]="'secondary'"
+          type="button"></app-custom-btn>
+        <app-custom-btn [text]="loading ? ('UPDATING' | translate) : ('SUBMIT' | translate)" [variant]="'primary'"
+          type="submit" [disabled]="tripPurposeForm.invalid || loading"></app-custom-btn>
+      </div>
+
+      <span class="close-icon" (click)="onClose()"> <i class="fas fa-close"></i> </span>
+    </form>
+  </div>
+}

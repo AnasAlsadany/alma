@@ -1,0 +1,166 @@
+<div class="filters-container">
+  <div class="section mb-2">
+    <label class="section-label mb-2">{{ 'HOLIDAY_LIST.SORT_BY' | translate }}</label>
+    <app-select-input
+      [options]="sortOptions()"
+      [ngModel]="selectedSortBy()"
+      (ngModelChange)="onSortChange($event)"
+      [placeholder]="'HOLIDAY_LIST.SELECT' | translate"
+      [customStyle]="true">
+    </app-select-input>
+  </div>
+
+  <div class="section d-flex justify-content-between align-items-center py-2 mb-2 border-top">
+    <h6 class="filter-header mb-0">{{ 'HOLIDAY_LIST.FILTERS' | translate }}</h6>
+    <button class="btn-reset" (click)="resetFilters()">{{ 'HOLIDAY_LIST.RESET' | translate }}</button>
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('packageCategory')">
+      <span>{{ 'HOLIDAY_LIST.PACKAGE_CATEGORY' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['packageCategory'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['packageCategory']) {
+      <div class="accordion-content">
+        @for (category of packageCategories(); track category.value) {
+          <div class="check-item d-flex justify-content-between align-items-center">
+            <app-checkbox-input
+              [label]="category.label"
+              [ngModel]="isCategoryChecked(category.value)"
+              (ngModelChange)="toggleCategory(category.value, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('daysDuration')">
+      <span>{{ 'HOLIDAY_LIST.DAYS_OF_DURATION' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['daysDuration'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['daysDuration']) {
+      <div class="accordion-content">
+        @for (day of durationRanges(); track day.value) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="day.label"
+              [ngModel]="isDurationChecked(day.value)"
+              (ngModelChange)="toggleDuration(day.value, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('budgetPerPerson')">
+      <span>{{ 'HOLIDAY_LIST.BUDGET_PER_PERSON' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['budgetPerPerson'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['budgetPerPerson']) {
+      <div class="accordion-content">
+        <div class="price-chip-container">
+          <span class="price-chip">SAR {{ budgetPerPerson() | number }}</span>
+        </div>
+        <div class="slider-container">
+          <div class="slider-track-bg"></div>
+          <div class="slider-track-fill" [style.width.%]="budgetFillPercent()"></div>
+          <input
+            type="range"
+            [min]="budgetMin()"
+            [max]="budgetMax()"
+            [value]="budgetPerPerson()"
+            (input)="onBudgetChange($any($event.target).value)"
+            class="slider-input" />
+        </div>
+        <div class="price-range-labels d-flex justify-content-between mt-1">
+          <span>SAR {{ budgetMin() | number }}</span>
+          <span>SAR {{ budgetMax() | number }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('source')">
+      <span>{{ 'HOLIDAY_LIST.SOURCE' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['source']) {
+      <div class="accordion-content">
+        @for (source of sources(); track source.value) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="source.label"
+              [ngModel]="isSourceChecked(source.value)"
+              (ngModelChange)="toggleSource(source.value, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('hotelRating')">
+      <span>{{ 'HOLIDAY_LIST.HOTEL_RATING' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['hotelRating'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['hotelRating']) {
+      <div class="accordion-content">
+        @for (rating of hotelCategories(); track rating.value) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="rating.label"
+              [ngModel]="isHotelCategoryChecked(rating.value)"
+              (ngModelChange)="toggleHotelCategory(rating.value, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('themes')">
+      <span>Themes</span>
+      <i class="fa" [ngClass]="expanded()['themes'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['themes']) {
+      <div class="accordion-content">
+        @for (theme of themes(); track theme.value) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="theme.label"
+              [ngModel]="isThemeChecked(theme.value)"
+              (ngModelChange)="toggleTheme(theme.value, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="accordion-item border-top">
+    <div class="accordion-header" (click)="toggle('policy')">
+      <span>{{ 'HOLIDAY_LIST.POLICY' | translate }}</span>
+      <i class="fa" [ngClass]="expanded()['policy'] ? 'fa-minus' : 'fa-plus'"></i>
+    </div>
+    @if (expanded()['policy']) {
+      <div class="accordion-content">
+        @for (option of policyOptions(); track option.value) {
+          <div class="check-item">
+            <app-checkbox-input
+              [label]="option.label"
+              [ngModel]="isPolicyChecked(option.value)"
+              (ngModelChange)="togglePolicy(option.value, $event)">
+            </app-checkbox-input>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

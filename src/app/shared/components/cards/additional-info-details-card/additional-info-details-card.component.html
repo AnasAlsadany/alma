@@ -1,0 +1,12 @@
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass">
+    <h3>{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="additional-info-content" *ngIf="additionalTRNumber">
+    <div class="info-item">
+      <span class="label">{{ "ADDITIONAL_TR_NUMBER" | translate }}:</span>
+      <span class="value">{{ additionalTRNumber }}</span>
+    </div>
+  </div>
+</div>

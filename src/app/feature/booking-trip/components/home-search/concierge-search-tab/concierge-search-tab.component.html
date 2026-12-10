@@ -1,0 +1,320 @@
+<div class="support-assistance-desk">
+  <div class="">
+    <!-- Header -->
+    <div class="header-section mb-4">
+      <h2 class="page-title">{{ 'SUPPORT_ASSISTANCE_DESK.WELCOME_TITLE' | translate }}</h2>
+    </div>
+
+    <!-- Trip Type Selection -->
+    <div class="trip-type-section mb-4">
+      <p class="section-label mb-3">{{ 'SUPPORT_ASSISTANCE_DESK.CHOOSE_OPTION' | translate }}</p>
+      <form [formGroup]="trip_mode() === 'new_trip' ? newTripForm : existingTripForm">
+        <app-radio-input
+          [options]="tripTypeOptions"
+          [name]="'trip_mode'"
+          [direction]="'horizontal'"
+          (valueChange)="onTripTypeChange($event)"
+          formControlName="trip_mode">
+        </app-radio-input>
+      </form>
+    </div>
+
+    <!-- New Trip Form -->
+    @if (trip_mode() === 'new_trip') {
+      <form [formGroup]="newTripForm" class="new-trip-form">
+        <div class="row g-3 mb-3">
+          <!-- Service Type -->
+          <div class="col-md-4">
+            <app-select-input
+              [label]="'SUPPORT_ASSISTANCE_DESK.SERVICE_TYPE' | translate"
+              [options]="serviceTypeOptions()"
+              [required]="true"
+              formControlName="service_type"
+              [customStyle]="true"
+              [placeholder]="'SUPPORT_ASSISTANCE_DESK.SELECT_SERVICE_TYPE' | translate">
+            </app-select-input>
+          </div>
+
+          <!-- Traveler Name -->
+          <div class="col-md-4">
+            @if (isCorporateAdmin()) {
+              <app-select-input
+                [label]="'SUPPORT_ASSISTANCE_DESK.ENTER_TRAVELER_NAME' | translate"
+                [options]="travelerOptions()"
+                [required]="true"
+                formControlName="traveler_id"
+                [customStyle]="true"
+                [placeholder]="'SUPPORT_ASSISTANCE_DESK.ENTER_TRAVELER_NAME_PLACEHOLDER' | translate">
+              </app-select-input>
+            } @else {
+              <app-input-text
+                [label]="'SUPPORT_ASSISTANCE_DESK.ENTER_TRAVELER_NAME' | translate"
+                [required]="true"
+                [placeholder]="'SUPPORT_ASSISTANCE_DESK.ENTER_TRAVELER_NAME_PLACEHOLDER' | translate">
+              </app-input-text>
+            }
+          </div>
+
+          <!-- Trip Start Date -->
+          <div class="col-md-4">
+            <app-custom-date-picker
+              [label]="'SUPPORT_ASSISTANCE_DESK.TRIP_START_DATE' | translate"
+              [required]="true"
+
+              [placeholder]="'SUPPORT_ASSISTANCE_DESK.SELECT_DATE' | translate"
+              formControlName="trip_start_date">
+            </app-custom-date-picker>
+          </div>
+        </div>
+
+        <!-- Message and File Upload Row -->
+        <div class="row g-3 mb-3">
+          <!-- Message -->
+          <div class="col-md-4 ">
+<app-textarea-input
+              [label]="'SUPPORT_ASSISTANCE_DESK.MESSAGE' | translate"
+              [required]="true"
+              [placeholder]="'SUPPORT_ASSISTANCE_DESK.ENTER_MESSAGE' | translate"
+              [rows]="4"
+              formControlName="initial_message">
+            </app-textarea-input>
+
+          </div>
+
+          <!-- File Upload -->
+          <div class="col-md-4">
+            <label class="file-upload-label">
+              {{ 'SUPPORT_ASSISTANCE_DESK.ATTACHMENT' | translate }}
+              <span class="required-asterisk">*</span>
+            </label>
+            <div class="file-upload-area" (click)="$any($event.target).closest('.file-upload-area')?.querySelector('input[type=file]')?.click()">
+              <input
+                #fileUpload
+                type="file"
+                id="file-upload"
+                class="file-input"
+                accept=".png,.jpeg,.jpg,.gif,.pdf"
+                (change)="onFileChange($event)"
+                style="display: none;">
+
+              @if (!selectedFile()) {
+                <div class="file-upload-content">
+
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="30" height="30" rx="5" fill="#FFE9E9"/>
+                    <path d="M22.6705 15.7669C22.467 15.7669 22.2719 15.8477 22.1281 15.9915C21.9842 16.1354 21.9034 16.3305 21.9034 16.5339V19.7655C21.9028 20.3322 21.6774 20.8756 21.2766 21.2764C20.8758 21.6772 20.3324 21.9026 19.7657 21.9032H10.2343C9.66757 21.9026 9.12417 21.6772 8.7234 21.2764C8.32262 20.8756 8.0972 20.3322 8.09659 19.7655V16.5339C8.09659 16.3305 8.01578 16.1354 7.87193 15.9915C7.72808 15.8477 7.53298 15.7669 7.32955 15.7669C7.12611 15.7669 6.93101 15.8477 6.78716 15.9915C6.64331 16.1354 6.5625 16.3305 6.5625 16.5339V19.7655C6.56352 20.739 6.9507 21.6723 7.63908 22.3607C8.32747 23.0491 9.26082 23.4363 10.2343 23.4373H19.7657C20.7392 23.4363 21.6725 23.0491 22.3609 22.3607C23.0493 21.6723 23.4365 20.739 23.4375 19.7655V16.5339C23.4375 16.3305 23.3567 16.1354 23.2128 15.9915C23.069 15.8477 22.8739 15.7669 22.6705 15.7669Z" fill="#818181"/>
+                    <path d="M10.9401 12.474L14.233 9.18103V18.8351C14.233 19.0385 14.3138 19.2336 14.4576 19.3774C14.6015 19.5213 14.7966 19.6021 15 19.6021C15.2035 19.6021 15.3986 19.5213 15.5424 19.3774C15.6863 19.2336 15.7671 19.0385 15.7671 18.8351V9.18103L19.06 12.474C19.2047 12.6137 19.3984 12.691 19.5995 12.6892C19.8007 12.6875 19.993 12.6068 20.1353 12.4646C20.2775 12.3224 20.3581 12.13 20.3599 11.9289C20.3616 11.7278 20.2843 11.534 20.1446 11.3894L15.5423 6.78708C15.3985 6.64328 15.2034 6.5625 15 6.5625C14.7966 6.5625 14.6016 6.64328 14.4577 6.78708L9.85546 11.3894C9.71573 11.534 9.63842 11.7278 9.64017 11.9289C9.64192 12.13 9.72259 12.3224 9.8648 12.4646C10.007 12.6068 10.1994 12.6875 10.4005 12.6892C10.6016 12.691 10.7954 12.6137 10.9401 12.474Z" fill="#818181"/>
+                    </svg>
+
+                  <p class="upload-hint">{{ 'SUPPORT_ASSISTANCE_DESK.BROWSE_FILES' | translate }}</p>
+                </div>
+              } @else {
+                <div class="file-selected-content">
+                  <div class="file-info">
+                    <i class="fas fa-file-alt file-icon"></i>
+                    <div class="file-details">
+                      <p class="file-name">{{ getFileName() }}</p>
+                      <p class="file-size">{{ selectedFile()?.size | fileSize }}</p>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-remove-file" (click)="removeFile(); $event.stopPropagation()">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="note-section mb-4">
+          <p class="note-text">
+            <strong>{{ 'SUPPORT_ASSISTANCE_DESK.NOTE' | translate }}:</strong> {{ 'SUPPORT_ASSISTANCE_DESK.NOTE_MESSAGE' | translate }}
+          </p>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-end">
+          <app-custom-btn
+            [text]="'SUPPORT_ASSISTANCE_DESK.SEND_REQUEST' | translate"
+            type="submit"
+            variant="primary"
+            [padding]="'12px 100px'"
+            [borderRadius]="'8px'"
+            [fontWeight]="'600'"
+            [fontSize]="'14px'"
+            [disabled]="isNewTripFormInvalid() || submitting()"
+            (buttonClick)="sendRequest()">
+          </app-custom-btn>
+        </div>
+      </form>
+    }
+
+    <!-- Existing Trip Form -->
+    @if (trip_mode() === 'existing_trip') {
+      <div class="existing-trip-form">
+        @if (loadingExistingTrips()) {
+          <p class="section-label mb-0">{{ 'SUPPORT_ASSISTANCE_DESK.LOADING_TRIPS' | translate }}</p>
+        } @else if (!existingTrips().length) {
+          <p class="section-label mb-0">{{ 'SUPPORT_ASSISTANCE_DESK.NO_EXISTING_TRIPS' | translate }}</p>
+        } @else {
+          <!-- Bootstrap Accordion for Existing Trips -->
+          <div class="accordion" id="existingTripsAccordion">
+            @for (trip of existingTrips(); track trip.id) {
+              <div class="accordion-item">
+                <span class="status-badge" [ngClass]="getStatusClass(trip.status)">
+                  {{ trip.status }}
+                </span>
+                <h2 class="accordion-header" [id]="'heading' + trip.id">
+
+                  <button
+                    class="accordion-button"
+                    [class.collapsed]="!isTripExpanded(trip.id)"
+                    type="button"
+                    [attr.data-bs-toggle]="'collapse'"
+                    [attr.data-bs-target]="'#collapse' + trip.id"
+                    [attr.aria-expanded]="isTripExpanded(trip.id)"
+                    [attr.aria-controls]="'collapse' + trip.id"
+                    (click)="toggleTrip(trip.id)">
+
+
+                    <div class="trip-card-header w-100 d-flex align-items-center justify-content-between">
+                      <!-- Left Side: Logo and Trip Info -->
+                      <div class="d-flex align-items-center gap-3">
+                        @if (trip.airline_logo) {
+                          <img [src]="trip.airline_logo" [alt]="trip.airline" class="airline-logo">
+                        }
+                        <div class="trip-info">
+                          <div class="d-flex align-items-center gap-2 mb-1">
+
+                            <span class="trip-id-text">{{ 'SUPPORT_ASSISTANCE_DESK.TRIP_ID' | translate }}: {{ trip.trip_id }}</span>
+                            <span class="line-separator">|</span>
+                            <span class="trip-name">{{ trip.trip_name }}</span>
+
+                          </div>
+                          <div class="trip-details">
+                            <span class="trip-dates">{{ trip.start_date }} - {{ trip.end_date }}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Right Side: Traveler Info -->
+                      <div class="traveler-info text-end">
+                        <div class="traveler-name">{{ trip.traveler_name }}@if (trip.traveler_count && trip.traveler_count > 1) { +{{ trip.traveler_count - 1 }} }</div>
+                        <div class="traveler-role">{{ 'SUPPORT_ASSISTANCE_DESK.EMPLOYEE' | translate }}</div>
+                      </div>
+                    </div>
+
+                  </button>
+                </h2>
+              <div
+                [id]="'collapse' + trip.id"
+                class="accordion-collapse collapse"
+                [class.show]="isTripExpanded(trip.id)"
+                [attr.aria-labelledby]="'heading' + trip.id"
+                data-bs-parent="#existingTripsAccordion">
+                <div class="accordion-body">
+                  <form [formGroup]="existingTripForm">
+                    <!-- Support Type Selection -->
+                    <div class="mb-3">
+                      <p class="support-question mb-2">{{ 'SUPPORT_ASSISTANCE_DESK.WHAT_SUPPORT_NEEDED' | translate }}</p>
+                      <app-radio-input
+                        [options]="supportTypeOptions"
+                        [name]="'existing_action' + trip.id"
+                        [direction]="'horizontal'"
+                        (valueChange)="onSupportTypeChange($event)"
+                        formControlName="existing_action">
+                      </app-radio-input>
+                    </div>
+
+                    <!-- Message and File Upload Row -->
+                    <div class="row g-3 mb-3">
+                      <!-- Message -->
+                      <div class="col-md-4">
+                        <app-textarea-input
+                        [label]="'SUPPORT_ASSISTANCE_DESK.MESSAGE' | translate"
+                        [required]="true"
+                        [placeholder]="'SUPPORT_ASSISTANCE_DESK.ENTER_MESSAGE' | translate"
+                        [rows]="4"
+                        formControlName="initial_message">
+                      </app-textarea-input>
+                      </div>
+
+                      <!-- File Upload -->
+                      <div class="col-md-4">
+                        <label class="file-upload-label">
+                          {{ 'SUPPORT_ASSISTANCE_DESK.ATTACHMENT' | translate }}
+                          <span class="required-asterisk">*</span>
+                        </label>
+                        <div class="file-upload-area" (click)="$any($event.target).closest('.file-upload-area')?.querySelector('input[type=file]')?.click()">
+                          <input
+                            #fileUploadExisting
+                            type="file"
+                            id="file-upload-existing"
+                            class="file-input"
+                            accept=".png,.jpeg,.jpg,.gif,.pdf"
+                            (change)="onFileChange($event)"
+                            style="display: none;">
+
+                          @if (!selectedFile()) {
+                            <div class="file-upload-content">
+
+                              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="30" height="30" rx="5" fill="#FFE9E9"/>
+                                <path d="M22.6705 15.7669C22.467 15.7669 22.2719 15.8477 22.1281 15.9915C21.9842 16.1354 21.9034 16.3305 21.9034 16.5339V19.7655C21.9028 20.3322 21.6774 20.8756 21.2766 21.2764C20.8758 21.6772 20.3324 21.9026 19.7657 21.9032H10.2343C9.66757 21.9026 9.12417 21.6772 8.7234 21.2764C8.32262 20.8756 8.0972 20.3322 8.09659 19.7655V16.5339C8.09659 16.3305 8.01578 16.1354 7.87193 15.9915C7.72808 15.8477 7.53298 15.7669 7.32955 15.7669C7.12611 15.7669 6.93101 15.8477 6.78716 15.9915C6.64331 16.1354 6.5625 16.3305 6.5625 16.5339V19.7655C6.56352 20.739 6.9507 21.6723 7.63908 22.3607C8.32747 23.0491 9.26082 23.4363 10.2343 23.4373H19.7657C20.7392 23.4363 21.6725 23.0491 22.3609 22.3607C23.0493 21.6723 23.4365 20.739 23.4375 19.7655V16.5339C23.4375 16.3305 23.3567 16.1354 23.2128 15.9915C23.069 15.8477 22.8739 15.7669 22.6705 15.7669Z" fill="#818181"/>
+                                <path d="M10.9401 12.474L14.233 9.18103V18.8351C14.233 19.0385 14.3138 19.2336 14.4576 19.3774C14.6015 19.5213 14.7966 19.6021 15 19.6021C15.2035 19.6021 15.3986 19.5213 15.5424 19.3774C15.6863 19.2336 15.7671 19.0385 15.7671 18.8351V9.18103L19.06 12.474C19.2047 12.6137 19.3984 12.691 19.5995 12.6892C19.8007 12.6875 19.993 12.6068 20.1353 12.4646C20.2775 12.3224 20.3581 12.13 20.3599 11.9289C20.3616 11.7278 20.2843 11.534 20.1446 11.3894L15.5423 6.78708C15.3985 6.64328 15.2034 6.5625 15 6.5625C14.7966 6.5625 14.6016 6.64328 14.4577 6.78708L9.85546 11.3894C9.71573 11.534 9.63842 11.7278 9.64017 11.9289C9.64192 12.13 9.72259 12.3224 9.8648 12.4646C10.007 12.6068 10.1994 12.6875 10.4005 12.6892C10.6016 12.691 10.7954 12.6137 10.9401 12.474Z" fill="#818181"/>
+                                </svg>
+
+                              <p class="upload-hint">{{ 'SUPPORT_ASSISTANCE_DESK.BROWSE_FILES' | translate }}</p>
+                            </div>
+                          } @else {
+                            <div class="file-selected-content">
+                              <div class="file-info">
+                                <i class="fas fa-file-alt file-icon"></i>
+                                <div class="file-details">
+                                  <p class="file-name">{{ getFileName() }}</p>
+                                  <p class="file-size">{{ selectedFile()?.size | fileSize }}</p>
+                                </div>
+                              </div>
+                              <button type="button" class="btn-remove-file" (click)="removeFile(); $event.stopPropagation()">
+                                <i class="fas fa-times"></i>
+                              </button>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div class="note-section mb-3">
+                      <p class="note-text">
+                        <strong>{{ 'SUPPORT_ASSISTANCE_DESK.NOTE' | translate }}:</strong> {{ 'SUPPORT_ASSISTANCE_DESK.NOTE_MESSAGE' | translate }}
+                      </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-flex ">
+
+                      <app-custom-btn
+                      [text]="'SUPPORT_ASSISTANCE_DESK.SEND_REQUEST' | translate"
+                      type="submit"
+                      variant="primary"
+                      [padding]="'12px 100px'"
+                      [borderRadius]="'8px'"
+                      [fontWeight]="'600'"
+                      [fontSize]="'14px'"
+                      [disabled]="isExistingTripFormInvalid() || submitting()"
+                      (buttonClick)="sendRequest()">
+                    </app-custom-btn>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

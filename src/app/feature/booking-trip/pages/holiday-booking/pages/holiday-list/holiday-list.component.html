@@ -1,0 +1,40 @@
+<app-searchbar-holiday-list class="mb-4" />
+
+<section class="row mt-4">
+  <div class="col-md-3">
+    <app-filters-sidebar-holiday-list class="sidebar" />
+  </div>
+
+  <div class="col-md-9">
+    @if (loading()) {
+      <div class="d-flex justify-content-center py-5">
+        <span>{{ 'HOLIDAY_LIST.LOADING' | translate }}</span>
+      </div>
+    } @else if (holidays().length > 0) {
+      <app-holiday-list-card
+        [holidays]="holidays()"
+        [showPagination]="true"
+        [itemsPerPage]="itemsPerPage()"
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        (pageChange)="onPageChange($event)"
+        (bookNow)="onBookNow($event)">
+      </app-holiday-list-card>
+    } @else {
+      <div class="no-holidays-container mt-5 pt-5">
+        <app-no-data
+          [svgComponent]="noDataHolidaySvg"
+          [title]="'HOLIDAY_LIST.NO_HOLIDAYS_TITLE' | translate"
+          [desc]="'HOLIDAY_LIST.NO_HOLIDAYS_DESC' | translate"
+          [isBtn]="false">
+        </app-no-data>
+
+        <div class="d-flex justify-content-center mt-4">
+          <button class="back-to-search-btn" (click)="onBackToSearch()">
+            {{ 'HOLIDAY_LIST.BACK_TO_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</section>

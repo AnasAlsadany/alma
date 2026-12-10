@@ -1,0 +1,115 @@
+section{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.invoice-header{
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.download-btn-uppercase {
+  text-transform: uppercase;
+}
+.no-data{
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.invoice-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-container .search-filter {
+  min-width: 220px;
+}
+
+.pagination-container {
+  margin-top: 24px;
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}
+
+::ng-deep .custom-table tbody tr td.table-cell.underline-cell .cell-content {
+  text-decoration: underline;
+  cursor: pointer;
+  color : #0382E9 !important ;
+}
+
+.invoice-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px ;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  border: 1px solid var(--secondary-border-color);
+}
+
+.invoice-status-badge--paid {
+  color: #15803d;
+  background-color: #E5F9ED;
+}
+
+.invoice-status-badge--pending {
+  color: #a16207;
+  background-color: #fef9c3;
+}
+
+.invoice-status-badge--failed {
+  color: #b91c1c;
+  background-color: #fee2e2;
+}
+
+.invoice-status-badge--neutral {
+  color: var(--secoundary-text, #71717a);
+  background-color: var(--secondary-background, #f4f4f5);
+  border-color: var(--secondary-border-color, #e4e4e7);
+}

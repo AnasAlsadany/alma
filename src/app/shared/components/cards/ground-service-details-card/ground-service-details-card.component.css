@@ -1,0 +1,97 @@
+.section-card {
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid var(--main-border);
+  margin-bottom: 16px;
+  margin-top: 16px;
+}
+
+.section-header {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.section-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text, #000);
+  margin: 0;
+}
+
+/* Primary traveller: avatar + name + role pill */
+.primary-traveller {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.primary-traveller-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--secondary-border-color);
+  flex-shrink: 0;
+}
+
+.primary-traveller-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary-traveller-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text, #000);
+}
+
+.primary-traveller-role {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--main-text, #6b7280);
+  background: var(--muted-bg, #e5e7eb);
+}
+
+.details-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 24px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--main-text, #6b7280);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.value {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+
+@media (max-width: 768px) {
+  .details-info-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .section-card {
+    padding: 20px;
+  }
+}

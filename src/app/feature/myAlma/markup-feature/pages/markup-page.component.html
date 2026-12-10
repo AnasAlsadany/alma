@@ -1,0 +1,69 @@
+<div class="markup-page">
+  <header class="markup-page-header">
+    <app-page-head
+      [title]="'MARKUP_CONFIGURATION' | translate"
+      [description]="'MARKUP_CONFIGURATION_DESCRIPTION' | translate"
+    />
+    <app-custom-btn
+      [text]="'ADD_MARKUP' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      [icon]="'fas fa-plus'"
+      (buttonClick)="onAddMarkup()"
+    />
+  </header>
+
+  <div class="markup-page-body">
+    <aside class="markup-page-sidebar">
+      <h2 class="markup-page-sidebar-title">{{ 'CONFIGURATION_NAME' | translate }}</h2>
+      <app-markup-filter
+        [configs]="state.configs()"
+        [selectedConfigId]="state.selectedConfig()?.id ?? null"
+        [searchTerm]="''"
+        [searchPlaceholder]="'SELECT_CORPORATE' | translate"
+        [loading]="state.isLoading()"
+        (configSelect)="onConfigSelect($event)"
+        (searchChange)="onSearchChange($event)"
+      />
+    </aside>
+
+    <main class="markup-page-main">
+      @if (state.isError()) {
+        <div class="markup-page-alert markup-page-alert--error" role="alert">
+          <span>{{ state.errorMessage() }}</span>
+        </div>
+      } @else {
+        @if (state.selectedConfig(); as config) {
+          <div class="markup-page-content">
+            <h2 class="markup-page-content-title">{{ config.name }}</h2>
+            <app-tabs
+              [tabs]="tabs"
+              [(activeTab)]="activeTabModel"
+            />
+            <section class="markup-page-section">
+              <h3 class="markup-page-section-title">{{ 'DEFAULT' | translate }}</h3>
+              @if (state.isEmpty() && !state.isLoading()) {
+                <div class="markup-page-empty">
+                  <p class="text-muted mb-0">No markup data for this configuration.</p>
+                </div>
+              } @else {
+                <app-markup-table
+                  [data]="state.rows()"
+                  [columns]="state.currentColumns()"
+                  [loading]="state.isLoading()"
+                  [emptyMessage]="'NO_DATA_AVAILABLE' | translate"
+                  [actions]="tableActions"
+                  (rowAction)="onRowAction($event)"
+                />
+              }
+            </section>
+          </div>
+        } @else {
+          <div class="markup-page-empty markup-page-empty--center">
+            <p class="text-muted mb-0">Select a configuration from the sidebar.</p>
+          </div>
+        }
+      }
+    </main>
+  </div>
+</div>

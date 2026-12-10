@@ -1,0 +1,103 @@
+.cancellation-drawer-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--secoundary-text);
+}
+
+.section {
+  width: 100%;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.checkbox-row {
+  cursor: pointer;
+  user-select: none;
+}
+
+
+.card-section {
+  padding: 1rem;
+  background-color: var(--card-bg);
+  border-radius: 0.5rem;
+}
+
+.charges-header {
+  flex-wrap: wrap;
+}
+
+.charges-subtitle {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  color:var(--main-text)
+}
+
+.drawer-footer {
+  border-top: 1px solid var(--main-border);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.price-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--user-theme-color);
+}
+
+/* Cancellation date/charge table card */
+.cancellation-table-card {
+  padding: 0;
+  background-color: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cancellation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cancellation-table thead {
+  background-color: var(--forth-bg);
+}
+
+.cancellation-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--main-text);
+  border-bottom: 1px solid var(--main-border);
+}
+
+.cancellation-table th span:first-child {
+  margin-right: 0.35rem;
+}
+
+.cancellation-table .sort-icon {
+  font-size: 0.6em;
+  opacity: 0.7;
+  vertical-align: middle;
+}
+
+.cancellation-table td {
+  padding: 0.75rem 1rem;
+  color: var(--secoundary-text);
+  border-bottom: 1px solid var(--main-border);
+}
+
+.cancellation-table tbody tr:last-child td {
+  border-bottom: none;
+}

@@ -1,0 +1,108 @@
+<div class="announcement-feature">
+  <header class="announcement-feature-header">
+    <app-page-head
+      [title]="'ANNOUNCEMENT' | translate"
+      [description]="'ANNOUNCEMENT_DESCRIPTION' | translate"
+    />
+    <app-custom-btn
+      type="button"
+      [text]="'ANNOUNCEMENT_PAGE.CREATE_NEW' | translate"
+      variant="primary"
+      icon="fas fa-plus"
+      fontSize="14px"
+      fontWeight="600"
+      padding="10px 16px"
+      (buttonClick)="onAddAnnouncement()"
+    />
+  </header>
+
+  <div class="announcement-feature-toolbar">
+    <app-tabs [tabs]="tabKeys" [(activeTab)]="activeTab" />
+
+    <div class="announcement-feature-filters filter-container">
+      <div class="filter-group">
+        <div class="date-filter">
+          <app-select-input
+            [ngModel]="selectedDateRange()"
+            [options]="dateRangeOptions"
+            [placeholder]="dateRangePlaceholder"
+            [customStyle]="true"
+            (valueChange)="onDateRangeChange($event)"
+          ></app-select-input>
+          @if (showCustomRange()) {
+            <app-custom-date-picker
+              [ngModel]="dateFrom()"
+              [placeholder]="'FROM_DATE' | translate"
+              (dateChange)="onDateFromChange($event?.toISOString?.() || '')"
+            ></app-custom-date-picker>
+            <app-custom-date-picker
+              [ngModel]="dateTo()"
+              [placeholder]="'TO_DATE' | translate"
+              (dateChange)="onDateToChange($event?.toISOString?.() || '')"
+            ></app-custom-date-picker>
+          }
+        </div>
+        <div class="search-filter">
+          <app-input-text
+            [ngModel]="searchQuery()"
+            [placeholder]="'SEARCH' | translate"
+            (ngModelChange)="onSearchChange($event)"
+            [icon]="'search'"
+            [iconPosition]="'right'"
+          ></app-input-text>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (facade.loading()) {
+    <div class="announcement-feature-state">
+      <app-loading-spinner size="medium" />
+    </div>
+  } @else {
+    @if (facade.error()) {
+      <div
+        class="announcement-feature-state announcement-feature-state--error"
+        role="alert"
+      >
+        <span>{{ facade.error()! | translate }}</span>
+        <button
+          type="button"
+          class="announcement-feature-retry"
+          (click)="retryLoad()"
+        >
+          {{ 'ANNOUNCEMENT_PAGE.RETRY' | translate }}
+        </button>
+      </div>
+    } @else if (showCreateEmpty()) {
+      <app-announcement-no-data (addAnnouncement)="onAddAnnouncement()" />
+    } @else if (showFilteredEmpty()) {
+      <p class="announcement-feature-empty-filter">
+        {{ 'ANNOUNCEMENT_PAGE.NO_FILTER_RESULTS' | translate }}
+      </p>
+    } @else {
+      <div class="row g-4 announcement-feature-grid">
+        @for (item of facade.items(); track item.id) {
+          <div class="col-12 col-lg-6">
+            <app-announcement-card [announcement]="item" />
+          </div>
+        }
+      </div>
+
+      @if (paginationData().last_page > 1) {
+        <div class="announcement-feature-pagination">
+          <app-pagination
+            [paginationData]="paginationData()"
+            (pageChange)="onPageChange($event)"
+          />
+        </div>
+      }
+    }
+  }
+
+  <app-add-announcement-drawer
+    [(openAddAnnouncementDrawer)]="openAddAnnouncementDrawer"
+    [announcement]="editingAnnouncement()"
+    (submitted)="onAnnouncementSubmitted()"
+  />
+</div>

@@ -1,0 +1,19 @@
+<section>
+  <div class="header">
+    <app-page-head
+      [title]="'Staff' | translate"
+      [description]="'ADD STAFF DESC ' | translate | translate"
+    ></app-page-head>
+
+    <app-custom-btn
+      [text]="'Save' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      (buttonClick)="onSave()"
+    ></app-custom-btn>
+  </div>
+
+  <div>
+    <app-create-staff #createStaffForm></app-create-staff>
+  </div>
+</section>

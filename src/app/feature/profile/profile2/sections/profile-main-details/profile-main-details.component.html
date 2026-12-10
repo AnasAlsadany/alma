@@ -1,0 +1,331 @@
+<div class="right-content">
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">{{ "BASIC_DETAILS" | translate }}</span>
+            <span class="edit-link" (click)="editSection.emit('basic')">{{
+                "Edit" | translate
+                }}</span>
+        </div>
+        <div class="section-content">
+            <div class="detail-row">
+                <span class="detail-label">{{ "NAME" | translate }}</span>
+                <span class="detail-value">{{ userProfile?.profile?.first_name }}
+                    {{ userProfile?.profile?.last_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{ "GENDER" | translate }}</span>
+                <span class="detail-value">{{ userProfile?.profile?.gender || ("N_A" | translate) }}
+                </span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{ "DATE_OF_BIRTH" | translate }}</span>
+                <span class="detail-value">{{
+                    formattedDateOfBirth || ("N_A" | translate)
+                    }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{ "ROLE" | translate }}</span>
+                <span class="detail-value">{{
+                    userProfile?.profile?.role_name
+                    }}</span>
+            </div>
+
+        </div>
+    </div>
+    <div class="line"></div>
+
+    <div class="section" *ngIf="userProfile?.profile">
+        <div class="section-header">
+            <span class="section-title">{{ "IDENTITY_PROOF" | translate }}</span>
+        </div>
+        <div class="section-content">
+            <div class="card-list">
+
+                <div class="card" *ngIf="hasPassportData">
+                    <div class="card-content">
+                        <div class="card-row row-actions">
+                            <span class="card-value">{{
+                                userProfile?.profile?.passport_name || ("N_A" | translate)
+                                }}</span>
+                            <div class="card-actions">
+                                <button class="action-btn edit-btn" (click)="editIdentity.emit()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "PASSPORT_NUMBER" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                userProfile?.profile?.passport_number || ("N_A" | translate)
+                                }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "ISSUE_DATE" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                formattedIssueDate || ("N_A" | translate)
+                                }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "EXPIRY_DATE" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                formattedPassportExpiryDate ||
+                                ("N_A" | translate)
+                                }}</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card" *ngIf="hasNationalData">
+                    <div class="card-content">
+                        <div class="card-row row-actions">
+                            <span class="card-value">{{
+                                userProfile?.profile?.national_name || ("N_A" | translate)
+                                }}</span>
+                            <div class="card-actions">
+                                <button class="action-btn edit-btn" (click)="editIdentity.emit()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "NATIONAL_ID_NUMBER" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                userProfile?.profile?.national_number || ("N_A" | translate)
+                                }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "NATIONAL_ISSUE_DATE" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                formattedNationalIssueDate ||
+                                ("N_A" | translate)
+                                }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "NATIONAL_EXPIRY_DATE" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                formattedNationalExpiryDate ||
+                                ("N_A" | translate)
+                                }}</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card" *ngIf="hasIqamaData">
+                    <div class="card-content">
+                        <div class="card-row row-actions">
+                            <span class="card-value">{{
+                                userProfile?.profile?.iqama_name || ("N_A" | translate)
+                                }}</span>
+                            <div class="card-actions">
+                                <button class="action-btn edit-btn" (click)="editIqama.emit()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "IQAMA_NUMBER" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                userProfile?.profile?.iqama_number || ("N_A" | translate)
+                                }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "IQAMA_ISSUE_DATE" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                formattedIqamaIssueDate || ("N_A" | translate)
+                                }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span class="card-label">{{
+                                "IQAMA_EXPIRY_DATE" | translate
+                                }}</span>
+                            <span class="card-value">{{
+                                formattedIqamaExpiryDate || ("N_A" | translate)
+                                }}</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="no-data-message" *ngIf="
+            !hasPassportData && !hasNationalData && !hasIqamaData
+          ">
+                    <p>{{ "NO_IDENTITY_DATA_AVAILABLE" | translate }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="line"></div>
+
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">{{ "LOGIN_DETAILS" | translate }}</span>
+            <span class="edit-link" (click)="editSection.emit('pass')">{{
+                "CHANGE_PASSWORD" | translate
+                }}</span>
+        </div>
+        <div class="section-content">
+            <div class="detail-row">
+                <span class="detail-label">{{ "EMAIL" | translate }}</span>
+                <span class="detail-value">{{
+                    userProfile?.profile?.email || ("N_A" | translate)
+                    }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{ "PASSWORD" | translate }}</span>
+                <span class="detail-value">{{
+                    userProfile?.profile?.password || "*********"
+                    }}</span>
+
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{ "MOBILE_NUMBER" | translate }}</span>
+                <span class="detail-value">{{
+                    userProfile?.profile?.phone_number || ("N_A" | translate)
+                    }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="line"></div>
+
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">{{ "PREFERENCES" | translate }}</span>
+            <span class="edit-link" (click)="editSection.emit('preferences')">{{
+                "Edit" | translate
+                }}</span>
+        </div>
+        <div class="section-content">
+            <div class="detail-row">
+                <span class="detail-label">{{
+                    "SEAT_PREFERENCES" | translate
+                    }}</span>
+                <span class="detail-value">{{
+                    profileData?.preferences?.seatPreferences
+                    }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{
+                    "MEAL_PREFERENCES" | translate
+                    }}</span>
+                <span class="detail-value">{{ profileData?.preferences?.meal }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{
+                    "FREQUENT_FLYER_NUMBER" | translate
+                    }}</span>
+                <span class="detail-value">{{
+                    profileData?.preferences?.frequentFlyerNumber
+                    }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{
+                    "FREQUENT_FLYER_AIRLINES" | translate
+                    }}</span>
+                <span class="detail-value">{{
+                    profileData?.preferences?.frequentFlyerAirlines
+                    }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{ "TRAVEL_ALERTS" | translate }}</span>
+                <span class="detail-value">{{
+                    profileData?.preferences?.travelAlerts ? ("ON" | translate) : ("OFF" | translate)
+                    }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">{{
+                    "ALL_BILLING_ENTITIES" | translate
+                    }}</span>
+                <span class="detail-value">{{
+                    profileData?.preferences?.allBillingEntities ? ("ON" | translate) : ("OFF" | translate)
+                    }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="line"></div>
+
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">{{ "FAMILY_MEMBERS" | translate }}</span>
+            <span class="edit-link" (click)="editSection.emit('member')">{{
+                "ADD_MEMBER" | translate
+                }}</span>
+        </div>
+        <div class="section-content">
+            <div class="card-list">
+                <ng-container
+                    *ngIf="profileData && profileData.familyMembers && profileData.familyMembers.length > 0; else noFamily">
+                    <div class="card"
+                        *ngFor="let member of profileData.familyMembers; let i = index; trackBy: trackByFamilyMember">
+                        <div class="card-content">
+                            <div class="card-row">
+                                <span class="card-value">{{
+                                    member.basic.firstName + " " + member.basic.lastName
+                                    }}</span>
+                                <div class="card-actions">
+                                    <button class="action-btn delete-btn" (click)="deleteFamilyMember.emit(i)">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="3,6 5,6 21,6"></polyline>
+                                            <path
+                                                d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn edit-btn" (click)="editFamilyMember.emit(i)">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <span class="card-value">{{ member.relationship }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-template #noFamily>
+                    <div class="no-data-message">
+                        <span class="no-data-text">{{ "NO_MEMBER_FOR_NOW" | translate }}</span>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="lf-container" [formGroup]="form">
+
+  <nav class="breadcrumb">
+    <a class="breadcrumb-link" routerLink="/alma/label-management">
+      {{ "LABEL_MANAGEMENT.TITLE" | translate }}
+    </a>
+    <i class="fa-solid fa-chevron-right breadcrumb-sep"></i>
+    <span class="breadcrumb-current">{{ pageTitle() | translate }}</span>
+  </nav>
+
+  <div class="lf-header">
+    <h1 class="lf-title">{{ pageTitle() | translate }}</h1>
+    <div class="lf-actions">
+      <button class="btn-cancel" type="button" (click)="onCancel()">
+        {{ "CANCEL" | translate }}
+      </button>
+      <button class="btn-submit" type="button" (click)="onSubmit()">
+        {{ submitKey() | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="lf-card">
+    <div class="fields-row">
+
+      <app-input-text
+        formControlName="labelKey"
+        [label]="'LABEL_MANAGEMENT.LABEL_KEY' | translate"
+        [placeholder]="'LABEL_MANAGEMENT.LABEL_KEY_PLACEHOLDER' | translate"
+        [required]="true"
+        [showError]="isInvalid('labelKey')"
+        [errorMessage]="'REQUIRED' | translate"
+      ></app-input-text>
+
+      <app-input-text
+        formControlName="labelValue"
+        [label]="'LABEL_MANAGEMENT.LABEL_VALUE' | translate"
+        [placeholder]="'LABEL_MANAGEMENT.LABEL_VALUE_PLACEHOLDER' | translate"
+        [required]="true"
+        [showError]="isInvalid('labelValue')"
+        [errorMessage]="'REQUIRED' | translate"
+      ></app-input-text>
+
+      <app-input-text
+        formControlName="labelType"
+        [label]="'LABEL_MANAGEMENT.LABEL_TYPE' | translate"
+        [placeholder]="'LABEL_MANAGEMENT.LABEL_TYPE_PLACEHOLDER' | translate"
+        [required]="true"
+        [showError]="isInvalid('labelType')"
+        [errorMessage]="'REQUIRED' | translate"
+      ></app-input-text>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,11 @@
+.role-container{
+  padding: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  gap: 20px;
+}
+.role-page-page{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

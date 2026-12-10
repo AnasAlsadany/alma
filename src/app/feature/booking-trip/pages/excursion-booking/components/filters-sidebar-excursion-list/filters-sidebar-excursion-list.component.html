@@ -1,0 +1,463 @@
+<div class="filters-container">
+  @if (showMapSection()) {
+    <div class="map-section mb-4">
+      <div class="map-preview">
+        <button class="btn-map" (click)="exploreMap()">
+          <i class="fa-solid fa-location-dot"></i>
+          {{ 'HOTEL_LIST.EXPLORE_ON_MAP' | translate }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (usesApiFilters() && loading()) {
+    <div class="filters-loading text-muted small py-3">
+      {{ 'FLIGHT_BOOKING.LOADING' | translate }}
+    </div>
+  } @else if (usesApiFilters() && error()) {
+    <div class="filters-error text-danger small py-3">{{ error() }}</div>
+  } @else {
+    <div class="section mb-2">
+      <label class="section-label mb-2">{{ 'EXCURSION_LIST.SORT_BY' | translate }}</label>
+      <app-select-input
+        [options]="sortOptions()"
+        [ngModel]="usesApiFilters() ? selectedSort() : selectedSortBy()"
+        (ngModelChange)="onSortChange($event)"
+        [placeholder]="'EXCURSION_LIST.SELECT' | translate"
+        [customStyle]="true">
+      </app-select-input>
+    </div>
+
+    <div class="section d-flex justify-content-between align-items-center py-2 mb-2 border-top">
+      <h6 class="filter-header mb-0">{{ 'EXCURSION_LIST.FILTERS' | translate }}</h6>
+      <button type="button" class="btn-reset" (click)="resetFilters()">
+        {{ 'EXCURSION_LIST.RESET' | translate }}
+      </button>
+    </div>
+
+    @if (isAllActivity()) {
+      @if (providers().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('source')">
+            <span>{{ 'EXCURSION_LIST.SOURCE' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['source']) {
+            <div class="accordion-content">
+              @for (source of providers(); track source.id) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="source.name"
+                    [ngModel]="isProviderSelected(source.id)"
+                    (ngModelChange)="onProviderToggle(source.id, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (categories().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('categories')">
+            <span>{{ 'EXCURSION_LIST.CATEGORIES' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['categories'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['categories']) {
+            <div class="accordion-content">
+              @for (category of visibleCategories(); track category.id) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="category.name"
+                    [ngModel]="isCategorySelected(category.id)"
+                    (ngModelChange)="onCategoryToggle(category.id, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+              @if (categories().length > 5) {
+                <button type="button" class="view-more-link" (click)="showMoreCategories.set(!showMoreCategories())">
+                  {{ 'EXCURSION_LIST.VIEW_MORE' | translate }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (durations().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('duration')">
+            <span>{{ 'EXCURSION_LIST.DURATION' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['duration'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['duration']) {
+            <div class="accordion-content">
+              @for (duration of durations(); track duration.id) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="duration.label"
+                    [ngModel]="isDurationSelected(duration.id)"
+                    (ngModelChange)="onDurationToggle(duration.id, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (priceRange(); as price) {
+        @if (price.max > price.min) {
+          <div class="accordion-item border-top">
+            <div class="accordion-header" (click)="toggle('price')">
+              <span>{{ 'EXCURSION_LIST.PRICE' | translate }}</span>
+              <i class="fa" [ngClass]="expanded()['price'] ? 'fa-minus' : 'fa-plus'"></i>
+            </div>
+            @if (expanded()['price']) {
+              <div class="accordion-content">
+                <div class="price-chip-container">
+                  <span class="price-chip">
+                    SAR {{ priceMaxSelected() | number }}
+                  </span>
+                </div>
+                <div class="slider-container">
+                  <div class="slider-track-bg"></div>
+                  <div class="slider-track-fill" [style.width.%]="priceFillPercent()"></div>
+                  <input
+                    type="range"
+                    [min]="price.min"
+                    [max]="price.max"
+                    [value]="priceMaxSelected()"
+                    (input)="onPriceChange($any($event.target).value)"
+                    class="slider-input" />
+                </div>
+                <div class="price-range-labels d-flex justify-content-between mt-1">
+                  <span>SAR {{ price.min | number }}</span>
+                  <span>SAR {{ price.max | number }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+
+      @if (languages().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('language')">
+            <span>{{ 'EXCURSION_LIST.LANGUAGE' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['language'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['language']) {
+            <div class="accordion-content">
+              @for (language of visibleLanguages(); track language) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="language"
+                    [ngModel]="isLanguageSelected(language)"
+                    (ngModelChange)="onLanguageToggle(language, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+              @if (languages().length > 5) {
+                <button type="button" class="view-more-link" (click)="showMoreLanguages.set(!showMoreLanguages())">
+                  {{ 'EXCURSION_LIST.VIEW_MORE' | translate }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    } @else if (isDining()) {
+      @if (providers().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('source')">
+            <span>{{ 'EXCURSION_LIST.SOURCE' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['source']) {
+            <div class="accordion-content">
+              @for (source of providers(); track source.id) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="source.name"
+                    [ngModel]="isProviderSelected(source.id)"
+                    (ngModelChange)="onProviderToggle(source.id, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (cuisine().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('cuisine')">
+            <span>{{ 'EXCURSION_LIST.CUISINE' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['cuisine'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['cuisine']) {
+            <div class="accordion-content">
+              @for (item of cuisine(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isCuisineSelected(item)"
+                    (ngModelChange)="onCuisineToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (diningOptions().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('diningOptions')">
+            <span>{{ 'EXCURSION_LIST.DINING_OPTIONS' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['diningOptions'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['diningOptions']) {
+            <div class="accordion-content">
+              @for (item of diningOptions(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isDiningOptionSelected(item)"
+                    (ngModelChange)="onDiningOptionToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (seatingOptions().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('seating')">
+            <span>{{ 'EXCURSION_LIST.SEATING' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['seating'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['seating']) {
+            <div class="accordion-content">
+              @for (item of seatingOptions(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isSeatingSelected(item)"
+                    (ngModelChange)="onSeatingToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (accessibility().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('accessibility')">
+            <span>{{ 'EXCURSION_LIST.ACCESSIBILITY' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['accessibility'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['accessibility']) {
+            <div class="accordion-content">
+              @for (item of accessibility(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isAccessibilitySelected(item)"
+                    (ngModelChange)="onAccessibilityToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (areas().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('areas')">
+            <span>{{ 'EXCURSION_LIST.AREA' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['areas'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['areas']) {
+            <div class="accordion-content">
+              @for (item of areas(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isAreaSelected(item)"
+                    (ngModelChange)="onAreaToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (priceRange(); as price) {
+        @if (price.max > price.min) {
+          <div class="accordion-item border-top">
+            <div class="accordion-header" (click)="toggle('price')">
+              <span>{{ 'EXCURSION_LIST.PRICE' | translate }}</span>
+              <i class="fa" [ngClass]="expanded()['price'] ? 'fa-minus' : 'fa-plus'"></i>
+            </div>
+            @if (expanded()['price']) {
+              <div class="accordion-content">
+                <div class="price-chip-container">
+                  <span class="price-chip">
+                    SAR {{ priceMaxSelected() | number }}
+                  </span>
+                </div>
+                <div class="slider-container">
+                  <div class="slider-track-bg"></div>
+                  <div class="slider-track-fill" [style.width.%]="priceFillPercent()"></div>
+                  <input
+                    type="range"
+                    [min]="price.min"
+                    [max]="price.max"
+                    [value]="priceMaxSelected()"
+                    (input)="onPriceChange($any($event.target).value)"
+                    class="slider-input" />
+                </div>
+                <div class="price-range-labels d-flex justify-content-between mt-1">
+                  <span>SAR {{ price.min | number }}</span>
+                  <span>SAR {{ price.max | number }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+    } @else if (isMovie()) {
+      @if (providers().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('source')">
+            <span>{{ 'EXCURSION_LIST.SOURCE' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['source'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['source']) {
+            <div class="accordion-content">
+              @for (source of providers(); track source.id) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="source.name"
+                    [ngModel]="isProviderSelected(source.id)"
+                    (ngModelChange)="onProviderToggle(source.id, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (genres().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('genres')">
+            <span>{{ 'EXCURSION_LIST.CATEGORIES' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['genres'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['genres']) {
+            <div class="accordion-content">
+              @for (item of genres(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isGenreSelected(item)"
+                    (ngModelChange)="onGenreToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (movieLanguages().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('language')">
+            <span>{{ 'EXCURSION_LIST.LANGUAGE' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['language'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['language']) {
+            <div class="accordion-content">
+              @for (item of movieLanguages(); track item) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item"
+                    [ngModel]="isMovieLanguageSelected(item)"
+                    (ngModelChange)="onMovieLanguageToggle(item, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (movieFormats().length) {
+        <div class="accordion-item border-top">
+          <div class="accordion-header" (click)="toggle('formats')">
+            <span>{{ 'EXCURSION_MOVIE_SHOWTIME.SELECT_FORMAT' | translate }}</span>
+            <i class="fa" [ngClass]="expanded()['formats'] ? 'fa-minus' : 'fa-plus'"></i>
+          </div>
+          @if (expanded()['formats']) {
+            <div class="accordion-content">
+              @for (item of movieFormats(); track item.id) {
+                <div class="check-item">
+                  <app-checkbox-input
+                    [label]="item.name"
+                    [ngModel]="isFormatSelected(item.id)"
+                    (ngModelChange)="onFormatToggle(item.id, $event)">
+                  </app-checkbox-input>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (priceRange(); as price) {
+        @if (price.max > price.min) {
+          <div class="accordion-item border-top">
+            <div class="accordion-header" (click)="toggle('price')">
+              <span>{{ 'EXCURSION_LIST.PRICE' | translate }}</span>
+              <i class="fa" [ngClass]="expanded()['price'] ? 'fa-minus' : 'fa-plus'"></i>
+            </div>
+            @if (expanded()['price']) {
+              <div class="accordion-content">
+                <div class="price-chip-container">
+                  <span class="price-chip">
+                    SAR {{ priceMaxSelected() | number }}
+                  </span>
+                </div>
+                <div class="slider-container">
+                  <div class="slider-track-bg"></div>
+                  <div class="slider-track-fill" [style.width.%]="priceFillPercent()"></div>
+                  <input
+                    type="range"
+                    [min]="price.min"
+                    [max]="price.max"
+                    [value]="priceMaxSelected()"
+                    (input)="onPriceChange($any($event.target).value)"
+                    class="slider-input" />
+                </div>
+                <div class="price-range-labels d-flex justify-content-between mt-1">
+                  <span>SAR {{ price.min | number }}</span>
+                  <span>SAR {{ price.max | number }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+    }
+  }
+</div>

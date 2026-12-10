@@ -1,0 +1,102 @@
+.booking-details-container {
+  padding: 0;
+}
+
+.booking-details-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.page-description {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.page-trip-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.page-description-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.status-badge {
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-block;
+}
+
+.status-cancelled {
+  background: #FFEBEE;
+  color: #D32F2F;
+}
+
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-spinner i {
+  font-size: 48px;
+  color: #1976D2;
+}
+
+.loading-spinner p {
+  font-size: 16px;
+  color: #666;
+}
+
+
+@media (max-width: 1200px) {
+  .booking-details-content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-details-container {
+    padding: 16px;
+  }
+}
+

@@ -1,0 +1,91 @@
+<div class="add-markup-container">
+  <div class="header-row">
+    <div>
+      <h1 class="page-title">{{ 'ADD_MARKUP' | translate }}</h1>
+      <p class="page-description">{{ 'ADD_MARKUP_DESCRIPTION' | translate }}</p>
+    </div>
+    <div class="header-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [type]="'button'"
+        [variant]="'secondary'"
+        (click)="onCancel()"
+      />
+      <app-custom-btn
+        [text]="'SAVE' | translate"
+        [type]="'button'"
+        [variant]="'primary'"
+        (click)="onSave()"
+      />
+    </div>
+  </div>
+
+  <form [formGroup]="addForm" class="add-markup-core section-card">
+    <div class="core-section-inner">
+      <div class="core-field-block">
+        <label class="core-label">{{ 'MARKUP_NAME' | translate }}</label>
+        <app-input-text
+          [label]="'NAME' | translate"
+          [type]="'text'"
+          [required]="true"
+          formControlName="markupName"
+          [placeholder]="'ENTER_MARKUP_NAME' | translate"
+        />
+      </div>
+      <div class="core-field-block">
+        <label class="core-label">{{ 'ASSIGN_CORPORATE' | translate }}</label>
+        <app-select-input
+          [label]="'CORPORATE' | translate"
+          [options]="corporateOptions()"
+          [required]="true"
+          formControlName="corporate"
+          [customStyle]="true"
+          [placeholder]="'SELECT' | translate"
+        />
+      </div>
+    </div>
+  </form>
+
+  <app-tabs
+    [tabs]="tabLabels"
+    [(activeTab)]="activeTabBinding"
+  />
+
+  <div class="tab-content">
+    @switch (editType()) {
+      @case ('flight') {
+        <app-flight-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('hotel') {
+        <app-hotel-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('cab') {
+        <app-cab-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('train') {
+        <app-train-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('cruise') {
+        <app-cruise-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('holidays') {
+        <app-holidays-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('visa') {
+        <app-visa-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('insurance') {
+        <app-insurance-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('esim') {
+        <app-esim-form [id]="undefined" [isAddMode]="true" />
+      }
+      @case ('excursion') {
+        <app-excursion-form [id]="undefined" [isAddMode]="true" />
+      }
+      @default {
+        <app-flight-form [id]="undefined" [isAddMode]="true" />
+      }
+    }
+  </div>
+</div>

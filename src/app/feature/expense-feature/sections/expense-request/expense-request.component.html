@@ -1,0 +1,70 @@
+<section class="expense-request-container">
+  <div class="section-header">
+    <app-page-head
+      [title]="'EXPENSE_REQUEST' | translate"
+      [description]="'EXPENSE_REQUEST_DESCRIPTION' | translate"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'ADD_EXPENSE_REQUEST' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (buttonClick)="onAddExpenseRequest()"
+      [icon]="'fas fa-plus'"
+    ></app-custom-btn>
+  </div>
+
+  @if (loading() && !hasLoaded()) {
+    <div class="loading-container">
+      <p>{{ 'LOADING' | translate }}...</p>
+    </div>
+  } @else if (requests().length > 0) {
+    <div class="expense-request-body">
+      <app-expense-table-filters
+        (filterChange)="onFilterChange($event)"
+      ></app-expense-table-filters>
+
+      <app-custom-table
+        [data]="requests()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="config"
+        [loading]="loading()"
+        (rowClick)="onRowAction('view', $event)"
+        (bulkAction)="onRowAction($event.action, $event.selectedRows[0])"
+      >
+        <ng-template #statusTemplate let-row>
+          <span [class]="row.statusClass || getStatusClass(row.status)">{{
+            row.status
+          }}</span>
+        </ng-template>
+      </app-custom-table>
+
+      <div class="pagination-container">
+        <app-pagination
+          [paginationData]="paginationData()"
+          [showInfo]="true"
+          [showControls]="true"
+          (pageChange)="onPageChange($event)"
+        ></app-pagination>
+      </div>
+    </div>
+  } @else if (hasLoaded()) {
+    <div class="empty-state">
+      <app-no-data
+        [svgComponent]="emptySvgComponent"
+        [title]="'NO_EXPENSE_REQUESTS_RECORDED' | translate"
+        [desc]="'NO_EXPENSE_REQUESTS_RECORDED_DESCRIPTION' | translate"
+        [isBtn]="true"
+        [btnText]="'ADD_EXPENSE_REQUEST' | translate"
+        (buttonClick)="onAddExpenseRequest()"
+      ></app-no-data>
+    </div>
+  }
+
+  <app-expense-managment-form
+    [isVisible]="showAddExpenseSlider"
+    mode="add"
+    (close)="onCloseAddExpenseSlider()"
+    (submit)="onSubmitExpense()"
+  ></app-expense-managment-form>
+</section>

@@ -1,0 +1,153 @@
+.cab-card-container {
+  background-color: var(--main-bg) !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  box-shadow: 0 4px 12px #0000000F !important;
+  border: 1px solid var(--main-border) !important;
+}
+
+.card-body {
+  padding: 0;
+}
+
+.cab-image {
+  width: 112px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  margin-right: 15px;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-block: 16px;
+}
+
+.head-theme {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.text-theme {
+  color: var(--user-theme-color) !important;
+}
+
+.location-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.text-muted-theme {
+  color: var(--main-text);
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+}
+
+.cab-type {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+
+
+.rating-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.star-icon {
+  color: #EF4137;
+  font-size: 12px;
+}
+.border-top-card{
+  border-top: 1px solid var(--main-border);
+  padding-top: 16px;
+}
+
+.model-text {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400 !important;
+}
+
+.policy-bullet {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EF4137;
+}
+
+.refundable-text {
+  font-size: 12px;
+  color: #00B652;
+  font-weight: 600;
+}
+
+.non-refundable-text {
+  font-size: 12px;
+  color: var(--main-text);
+  font-weight: 500;
+}
+
+.policy-check {
+  color: #00B652;
+  font-size: 12px;
+}
+
+.policy-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: #EF4137;
+}
+
+.policy-status {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.green-color {
+  color: #00B652;
+}
+
+.out-of-policy-color {
+  color: var(--user-theme-color);
+
+}
+
+.edit-icon {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .cab-card-container {
+    flex-direction: column;
+  }
+
+  .cab-image {
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+    height: auto;
+  }
+}

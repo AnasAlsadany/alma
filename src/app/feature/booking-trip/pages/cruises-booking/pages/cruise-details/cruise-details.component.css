@@ -1,0 +1,57 @@
+.itinerary-picker {
+  scroll-snap-type: x mandatory;
+}
+
+.itinerary-picker app-cruise-summary-card {
+  scroll-snap-align: start;
+}
+
+.section-title {
+  color: var(--secoundary-text);
+}
+
+.description-text {
+  color: var(--secoundary-text) !important;
+ font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+
+/* Override app-tabs specifically for CruiseDetailsComponent */
+:host ::ng-deep app-tabs .tabs-container {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0 !important;
+  width: 100%;
+  margin-bottom: 30px;
+  gap: 24px; /* Space between tabs */
+  display: flex !important;
+}
+
+:host ::ng-deep app-tabs .tab-item {
+  background-color: transparent !important;
+  color: var(--forth-text) !important;
+  padding: 12px 4px !important;
+  border-radius: 0 !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  border-bottom: 2px solid transparent !important;
+  transition: all 0.2s ease;
+  margin: 0 !important;
+}
+
+:host ::ng-deep app-tabs .tab-item:hover {
+  background-color: transparent !important;
+  color: var(--secoundary-text) !important;
+}
+
+:host ::ng-deep app-tabs .tab-item.active {
+  background-color: transparent !important;
+  color: var(--third-bg) !important; /* Red color */
+  border-bottom: 2px solid var(--third-bg) !important;
+  font-weight: 500 !important;
+}

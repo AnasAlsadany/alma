@@ -1,0 +1,128 @@
+<section 
+  class="mb-5"
+  role="region"
+  [attr.aria-label]="ariaLabels.HOTEL_SUMMARY">
+  <h3 class="section-header mb-3">{{ translationKeys.HOTEL_SUMMARY | translate }}</h3>
+  
+  <div class="card rounded-4 bg-theme-card border-0">
+    <div class="card-body p-0">
+      <div class="hotel-card-container d-flex">
+        <img 
+          [src]="hotelData().image" 
+          [alt]="hotelData().name"
+          class="hotel-image"
+          loading="lazy"
+          (error)="onImageError($event)">
+
+        <div class="flex-grow-1">
+          <div class="px-2 py-1">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h4 class="fw-bold mb-2 head-theme">{{ hotelData().name }}</h4>
+                  <div class="ms-3">
+                    <a 
+                      href="javascript:void(0)"
+                      class="text-theme text-decoration-underline small"
+                      role="button"
+                      [attr.aria-label]="ariaLabels.CHANGE_HOTEL"
+                      (click)="navigateToHotelsList($event)"
+                      (keydown.enter)="navigateToHotelsList($event)">
+                      {{ translationKeys.CHANGE_HOTEL | translate }}
+                    </a>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-1">
+                  <div class="text-theme" aria-hidden="true">
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      width="11.5" 
+                      height="15" 
+                      fill="currentColor" 
+                      class="bi bi-geo-alt" 
+                      viewBox="0 0 16 16">
+                      <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+                      <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                    </svg>
+                  </div>
+                  <p class="text-muted-theme location-text mb-0">{{ hotelData().location }}</p>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  @if (hasTags()) {
+                    <div class="d-flex gap-2 flex-wrap" role="list" aria-label="Hotel amenities">
+                      @for (tag of hotelData().tags; track trackByTag($index, tag)) {
+                        <span 
+                          class="badge bg-light text-dark border rounded-pill px-3 py-1"
+                          role="listitem">
+                          {{ tag }}
+                        </span>
+                      }
+                    </div>
+                  }
+
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span 
+                      class="rating-badge rating-badge-green"
+                      role="img"
+                      [attr.aria-label]="ariaLabels.STAR_RATING + ': ' + hotelData().rating">
+                      <i class="fa-solid fa-star" aria-hidden="true"></i>
+                      <span>{{ hotelData().rating }}</span>
+                    </span>
+                    
+                    @if (hasScore()) {
+                      <span 
+                        class="rating-badge rating-badge-gray"
+                        role="img"
+                        [attr.aria-label]="ariaLabels.USER_RATING + ': ' + hotelData().score + '/10'">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                        <span>{{ hotelData().score }}/10</span>
+                      </span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-start border-color">
+              <div class="flex-grow-1">
+                <p class="mb-1 room-type head-theme">
+                  {{ translationKeys.ROOM_TYPE | translate }} {{ hotelData().roomType }}
+                </p>
+
+                @if (hasFeatures()) {
+                  <ul class="room-features-list mb-2" role="list">
+                    @for (feature of hotelData().features; track trackByFeature($index, feature)) {
+                      <li class="small theme-text-main" role="listitem">• {{ feature }}</li>
+                    }
+                  </ul>
+                }
+
+                <a 
+                  href="javascript:void(0)" 
+                  class="text-theme text-decoration-underline small"
+                  role="button"
+                  [attr.aria-label]="ariaLabels.VIEW_DETAILS">
+                  {{ translationKeys.VIEW_DETAILS | translate }}
+                </a>
+              </div>
+
+              <div class="ms-3 align-self-end">
+                <a 
+                  href="javascript:void(0)" 
+                  class="text-theme text-decoration-underline small"
+                  role="button"
+                  [attr.aria-label]="ariaLabels.CHANGE_ROOM"
+                  (click)="navigateToHotelDetails($event)"
+                  (keydown.enter)="navigateToHotelDetails($event)">
+                  {{ translationKeys.CHANGE_ROOM | translate }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

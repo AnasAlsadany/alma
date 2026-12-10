@@ -1,0 +1,6 @@
+.policy-container { border: 1px solid var(--border-color); border-radius: 8px; padding: 24px; }
+.policy-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+.policy-title { font-size: 16px; font-weight: 600; color: var(--secoundary-text); margin: 0; }
+.policy-actions { display: flex; gap: 12px; }
+.policy-form { display: flex; flex-direction: column; gap: 24px; }
+.section { background: var(--card-bg); border-radius: 8px; padding: 24px; }       

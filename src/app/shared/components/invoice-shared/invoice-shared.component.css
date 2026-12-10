@@ -1,0 +1,1037 @@
+.invoice-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  max-width: 800px;
+  margin: 20px auto;
+  border: 1px solid var(--main-border);
+  background-color: white;
+}
+
+/* Header */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.logos {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.alma-logo,
+.badael-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alma-logo img,
+.badael-logo img {
+  height: 40px;
+  width: auto;
+}
+
+.alma-logo span,
+.badael-logo span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.invoice-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Invoice Info Section */
+.invoice-info-section {
+  display: flex;
+  flex-direction: row;
+  gap: 42px;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.invoice-details {
+  display: flex;
+  flex-direction: row;
+  gap: 42px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #575757;
+}
+
+.detail-value {
+  font-size: 12px;
+  font-weight: 400;
+  color: black;
+}
+
+.billed-to {
+  max-width: 300px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #575757;
+}
+
+.billed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.billed-info p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: #575757;
+}
+
+.billed-name {
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  color: black !important;
+}
+
+
+/* Invoice Issued Section */
+.invoice-issued-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invoice-issued-section .base-title {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+  color: black;
+}
+
+p.booked-date {
+  color: black;
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.confirmation-message {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.booking-id {
+  margin: 12px 0;
+  color: #575757;
+}
+
+.highlight {
+  color: #575757;
+  font-weight: 600;
+}
+
+/* Tables */
+.invoice-table {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Traveler rows: one row per traveler, label above value per column */
+.traveler-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.traveler-row-block {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.traveler-row-block:last-child {
+  border-bottom: none;
+}
+
+.traveler-row-block .traveler-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.traveler-row-block .traveler_label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #666666;
+}
+
+.traveler-row-block .traveler_value {
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.traveler-row-block .traveler_value.barcode-col {
+  display: flex;
+  align-items: center;
+}
+
+.traveler-row-block .barcode {
+  display: inline-block;
+}
+
+.invoice-table .traveler-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invoice-table .traveler-row .traveler_label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #575757;
+}
+
+.traveler_value {
+  font-size: 14px;
+  font-weight: 400;
+  color: black;
+}
+
+
+/* Traveler Details */
+.traveler-details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E3E5F9;
+}
+
+.traveler-details-section .section-title,
+.service-information-section .section-title,
+.price-details-section .section-title,
+.cancellation-section .section-title,
+.customer-support-section .section-title {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+  color: #030514;
+}
+
+.barcode-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.traveler-col .barcode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Service Information */
+.service-information-section {
+  /* margin-bottom: 32px; */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+}
+
+/* Flight Details Box - Dashed Border Style */
+.flight-details {
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 6px 12PX;
+  background: #fff;
+  /* margin-top: 16px; */
+}
+
+/* Flight Emission Line */
+.flight-emission-line {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.right,
+.left {
+  font-size: 12px;
+  font-weight: 400;
+
+}
+
+.right {
+  background-color: black;
+  color: white;
+  padding: 4px 8px;
+}
+
+.emission-icon {
+  color: #28a745;
+}
+
+/* Flight Details Layout */
+.flight-details .operator-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 0;
+  /* Adjusted for grid layout */
+  width: 190px;
+  /* Fixed width for alignment */
+}
+
+.flight-details {
+  display: flex;
+  flex-wrap: wrap;
+  /* responsive */
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flight-details .operator-info img {
+  height: 48px;
+  width: auto;
+}
+
+.flight-meta {
+  display: flex;
+  flex-direction: column;
+  /* gap: 4px; */
+}
+
+.airline-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+
+}
+
+.flight-class {
+  font-size: 14px;
+  color: #666666;
+}
+
+.flight-meta .aircraft-type {
+  font-size: 12px;
+  color: #666666;
+}
+
+.itinerary {
+  display: flex;
+  align-items: center;
+  flex: 0 0 60%;
+  justify-content: flex-end;
+
+  gap: 12px;
+}
+
+.train-details .operator-info img {
+  height: 40px;
+  width: auto;
+}
+
+.train-number {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #000000;
+}
+
+.bg-card {
+  background-color: #F6F8FA;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.departure {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.arrival {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.departure,
+.arrival {
+  flex: 1;
+}
+
+.date-time {
+  font-weight: 600;
+  color: #000000;
+  margin: 4px 0;
+}
+
+.date-time.location-red {
+  color: #d32f2f;
+}
+
+.location-secondary {
+  color: #333333;
+}
+
+.location {
+  color: #333333;
+  margin: 4px 0;
+}
+
+.train-logo img{
+  width: 60px !important;
+  height: 60px !important;
+
+}
+
+.arrow {
+  width: 80px;
+  height: 2px;
+  background-color: black;
+  position: relative;
+}
+
+.fa-angle-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+}
+
+.line {
+  font-size: 12px;
+  color: black;
+  /* margin: 4px 0; */
+}
+
+.duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #666666;
+  font-size: 14px;
+}
+
+.duration i {
+  font-size: 20px;
+  color: #000000;
+}
+
+.fare-details {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E3E5F9;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E3E5F9;
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item .label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #575757;
+}
+
+.item .value {
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+}
+
+/* Cab Details - full flex structure */
+.cab-details {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
+.cab-details__image {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cab-details__image img {
+  width: 112px;
+  height: 40;
+  max-height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cab-details__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 1 auto;
+}
+
+.cab-details__type {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+}
+
+.cab-details__location {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--user-theme-color);
+  margin: 0;
+}
+
+.cab-details__pickup,
+.cab-details__dropoff {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-width: 100px;
+}
+
+.cab-details__label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  margin: 0;
+}
+
+.cab-details__date {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+}
+
+.cab-details__time {
+  font-size: 13px;
+  font-weight: 400;
+  color: #666666;
+  margin: 0;
+}
+
+.cab-details__duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.cab-details__arrow {
+  font-size: 20px;
+  color: #666666;
+}
+
+.cab-details__duration-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333333;
+}
+
+/* Hotel Details */
+.hotel-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
+.hotel-details .hotel-header {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.hotel-image {
+  flex-shrink: 0;
+
+}
+
+.hotel-image img {
+  width: 82px;
+  height: 61px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hotel-name {
+  font-size: 14px;
+  font-weight: 600;
+  color:var(--secondary-text);
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.hotel-location {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.hotel-dates {
+  display: flex;
+  gap: 32px;
+}
+
+.check-in,
+.check-out,.room-type-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.check-in .label,
+.check-out .label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--main-text);
+  margin: 0 0 4px 0;
+}
+
+.check-in .date-time,
+.check-out .date-time {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-text);
+  margin: 0;
+}
+
+.check-in .time,
+.check-out .time {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0;
+}
+
+.room-type-block .label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #666666;
+  margin: 0 0 4px 0;
+}
+
+.room-type-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+}
+
+.room-type-block .inclusions {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0;
+}
+
+/* Cruise Invoice Card */
+.cruise-invoice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+}
+
+.cruise-invoice-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cruise-invoice-row .hotel-image img {
+  width: 82px;
+  height: 61px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+
+
+.cruise-invoice-dates {
+  display: flex;
+  gap: 70px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.cruise-date-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cruise-date-block .label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #666666;
+  margin: 0;
+}
+
+
+
+.cruise-invoice-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  font-size: 14px;
+  color: #333333;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.cruise-invoice-extra span {
+  white-space: nowrap;
+}
+
+/* Visa/Insurance Details */
+.visa-details .provider-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.visa-details .provider-info img {
+  height: 40px;
+  width: auto;
+}
+
+.plan-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 12px 0;
+}
+
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Price Details */
+.price-details-section {
+  /* margin-bottom: 32px; */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Inclusion Section (same design as Cancellation Details) */
+.inclusion-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inclusion-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #192A56;
+}
+
+.inclusion-separator {
+  height: 1px;
+  background-color: var(--main-border);
+  margin-bottom: 8px;
+}
+
+.inclusion-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.inclusion-grid:last-child {
+  margin-bottom: 0;
+}
+
+.inclusion-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0px 4px ;
+}
+
+.inclusion-detail-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.inclusion-detail-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.inclusion-value-multiline {
+  white-space: pre-line;
+}
+
+/* Cancellation Section */
+.cancellation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cancellation-section .section-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E3E5F9;
+}
+
+.cancellation-section p {
+  margin: 0;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Cancellation Details (image design) */
+.cancellation-details-title {
+  font-size: 16px;
+  font-weight: 600;
+    color: #192A56;
+
+}
+
+.cancellation-details-separator {
+  height: 1px;
+  background-color: var(--main-border);
+  margin-bottom: 8px;
+}
+
+.cancellation-details-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.cancellation-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.cancellation-detail-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.cancellation-detail-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+/* Customer Support */
+.customer-support-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.customer-support-section .section-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E3E5F9;
+}
+
+.customer-content {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.customer-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #575757;
+}
+
+.customer-value {
+  font-size: 14px;
+  color: #000000;
+}
+
+.customer-value-link {
+  font-size: 14px;
+  color: red;
+}
+
+.hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.invoice-footer {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  justify-content: space-between;
+}
+.powered-by {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-download {
+  display: flex;
+  flex-direction: row;
+  gap:4px ;
+}
+
+/* Print: preserve exact design – colors, lines, backgrounds */
+@media print {
+  .invoice-container,
+  .invoice-container * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .invoice-container {
+    background-color: #ffffff !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px;
+  }
+
+  .invoice-header,
+  .invoice-info-section,
+  .invoice-issued-section,
+  .bg-card,
+  .invoice-details,
+  .billed-to,
+  .traveler-details-section,
+  .service-information-section,
+  .price-details-section,
+  .inclusion-section,
+  .cancellation-section,
+  .customer-support-section,
+  .invoice-footer {
+    break-inside: avoid;
+  }
+
+  .flight-emission-line,
+  .service-details,
+  .itinerary,
+  .cancellation-details-grid,
+  .inclusion-grid,
+  .invoice-table {
+    break-inside: avoid;
+  }
+
+  .invoice-container img {
+    max-height: 48px;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

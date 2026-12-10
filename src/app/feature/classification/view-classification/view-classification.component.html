@@ -1,0 +1,68 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>{{ 'VIEW_CLASSIFICATION' | translate }}</h2>
+        <p class="modal-description">{{ 'VIEW_CLASSIFICATION_DESCRIPTION' | translate }}</p>
+      </div>
+      <button class="close-btn" (click)="onClose()">
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="view-content">
+        <div class="field-group">
+          <label class="field-label">{{ 'NAME' | translate }}</label>
+          <div class="field-value">{{ classificationData?.name || ('N_A' | translate) }}</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">{{ 'Description' | translate }}</label>
+          <div class="field-value">{{ classificationData?.description || ('N_A' | translate) }}</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">{{ 'STATUS' | translate }}</label>
+          <div class="field-value">
+            <span [class]="classificationData?.is_active ? 'status-active' : 'status-inactive'">
+              {{ classificationData?.is_active ? ('ACTIVE' | translate) : ('INACTIVE' | translate) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">{{ 'ASSIGNED_USERS' | translate }}</label>
+          <div class="field-value">
+            @if (getEmployeeNames().length > 0) {
+              <div class="employee-list">
+                @for (employeeName of getEmployeeNames(); track $index; let last = $last) {
+                  <span class="employee-tag">
+                    {{ employeeName }}@if (!last) {<span>, </span>}
+                  </span>
+                }
+              </div>
+            } @else {
+              <span class="no-data">{{ 'NO_USERS_ASSIGNED' | translate }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">{{ 'TOTAL_USERS' | translate }}</label>
+          <div class="field-value">{{ getEmployeeNames().length }}</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <app-custom-btn
+          [text]="'CLOSE' | translate"
+          [variant]="'secondary'"
+          [type]="'button'"
+          [customClass]="'text-uppercase'"
+          (buttonClick)="onClose()"
+        ></app-custom-btn>
+      </div>
+    </div>
+  </div>
+</div>

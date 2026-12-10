@@ -1,0 +1,17 @@
+<div class="dashboard-container">
+  <div class="header-section">
+    <app-page-head [title]="'DASHBOARD.TITLE' | translate"></app-page-head>
+    <div class="header-actions">
+      <app-dashboard-search></app-dashboard-search>
+      <app-dashboard-filters></app-dashboard-filters>
+    </div>
+  </div>
+
+  <app-dashboard-nav></app-dashboard-nav>
+
+  <div class="content">
+    <div class="dashboard-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

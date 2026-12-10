@@ -1,0 +1,168 @@
+/**
+ * Hotel Details Component Styles
+ * Main container and state styles for the hotel details page.
+ */
+
+/* =============================================================================
+   CONTAINER STYLES
+   ============================================================================= */
+
+.hotel-details-container {
+  color: var(--secoundary-text);
+}
+
+/* =============================================================================
+   SECTION STYLES
+   ============================================================================= */
+
+.section {
+  margin-bottom: 30px;
+  scroll-margin-top: 100px; /* For sticky nav offset */
+}
+
+/* =============================================================================
+   LOADING STATE
+   ============================================================================= */
+
+.hotel-details-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  padding: 40px;
+}
+
+.loading-spinner {
+  text-align: center;
+  color: var(--primary-color, #1a365d);
+}
+
+.loading-spinner i {
+  color: var(--primary-color, #1a365d);
+}
+
+.loading-spinner p {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 1rem;
+}
+
+/* =============================================================================
+   ERROR STATE
+   ============================================================================= */
+
+.hotel-details-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  padding: 40px;
+}
+
+.error-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.error-content h4 {
+  color: var(--primary-text, #1f2937);
+}
+
+.error-content p {
+  color: var(--secoundary-text, #6b7280);
+}
+
+/* =============================================================================
+   SKELETON LOADERS
+   ============================================================================= */.skeleton-loader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}.skeleton-card {
+  height: 200px;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base, #f0f0f0) 25%,
+    var(--skeleton-highlight, #e0e0e0) 50%,
+    var(--skeleton-base, #f0f0f0) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 12px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}/* Dark mode skeleton */
+:host-context(.dark) .skeleton-card {
+  --skeleton-base: var(--forth-bg, #2d3748);
+  --skeleton-highlight: var(--main-bg, #1a202c);
+}/* =============================================================================
+   ROOMS LOADING STATE
+   ============================================================================= */.rooms-loading-state {
+  padding: 20px 0;
+}.rooms-loading-state .skeleton-card {
+  height: 180px;
+}
+
+.rooms-loading-state .skeleton-card:first-child {
+  animation-delay: 0s;
+}
+
+.rooms-loading-state .skeleton-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+/* =============================================================================
+   ACCESSIBILITY
+   ============================================================================= */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles for accessibility */
+.hotel-details-container :focus-visible {
+  outline: 2px solid var(--user-theme-color, #3182ce);
+  outline-offset: 2px;
+}
+
+/* =============================================================================
+   RESPONSIVE STYLES
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  .section {
+    margin-bottom: 20px;
+    scroll-margin-top: 80px;
+  }
+
+  .hotel-details-loading,
+  .hotel-details-error {
+    min-height: 300px;
+    padding: 20px;
+  }
+
+  .skeleton-card {
+    height: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hotel-details-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

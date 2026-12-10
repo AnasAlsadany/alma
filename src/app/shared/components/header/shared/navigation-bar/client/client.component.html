@@ -1,0 +1,121 @@
+<ul class="list">
+  @if (!isTmcUser()) {
+  <li class="list-item has-menu service-btn" [class.open]="isMenuOpen('services')"
+    [class.active]="isMenuOpen('services')" (click)="toggleMenu('services'); onNavigationClick()">
+    <div class="title">{{ 'MENU.SERVICES.TITLE' | translate }}</div>
+    <span>
+      <app-dropdown-arrow [isOpen]="isMenuOpen('services')"></app-dropdown-arrow>
+    </span>
+    <div class="mega-menu-service" (clickOutside)="closeDropdown()" *ngIf="isMenuOpen('services')">
+      <div class="menu-col service-menu">
+        <a class="menu-link" routerLink="/staff/booking-trip/flight">
+          <app-flight-icon></app-flight-icon>
+          {{ 'MENU.SERVICES.FLIGHT' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/hotel">
+          <app-hotel-icon></app-hotel-icon>
+          {{ 'MENU.SERVICES.HOTEL' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/cab">
+          <app-cab-icon></app-cab-icon>
+          {{ 'MENU.SERVICES.CAB' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/train">
+          <app-train-icon></app-train-icon>
+          {{ 'MENU.SERVICES.TRAIN' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/cruise">
+          <app-cruise-icon></app-cruise-icon>
+          {{ 'MENU.SERVICES.CRUISE' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/holiday">
+          <app-holidays-icon></app-holidays-icon>
+          {{ 'HOLIDAYS' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/visa">
+          <app-visa-icon></app-visa-icon>
+          {{ 'MENU.SERVICES.VISA' | translate }}
+        </a>
+
+        <a class="menu-link" routerLink="/staff/booking-trip/insurance">
+          <app-insurance-icon></app-insurance-icon>
+          {{ 'MENU.SERVICES.INSURANCE' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/esim">
+          <app-esim-icon></app-esim-icon>
+          {{ 'ESIM' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/excursion">
+          <app-excursion-icon></app-excursion-icon>
+          {{ 'MENU.SERVICES.EXCURSION' | translate }}
+        </a>
+        <a class="menu-link" routerLink="/staff/booking-trip/concierge">
+          <app-consierge-icon></app-consierge-icon>
+          {{ 'MENU.SERVICES.CONCIERGE' | translate }}
+        </a>
+      </div>
+    </div>
+  </li>
+  }
+  @if (!delegated.isTmc()) {
+
+  <li class="list-item" routerLink="/" routerLinkActive="active" (click)="onNavigationClick()">
+    <div>{{ 'MENU.DASHBOARD' | translate }}</div>
+  </li>
+  }
+  @if (delegated.isTmc()) {
+  <li class="list-item" routerLink="/staff/select-company" routerLinkActive="active" (click)="onNavigationClick()">
+    <div>{{ 'MENU.SELECT_COMPANY' | translate }}</div>
+  </li>
+  }
+  @if (canBeApprover()) {
+  <li class="list-item" routerLink="/corporate/approval-queue" routerLinkActive="active" (click)="onNavigationClick()">
+    <div class="title">{{ 'APPROVAL_QUEUE' | translate }}</div>
+  </li>
+  }
+
+  @if (!isTmcUser()) {
+  <li class="list-item has-menu" [class.open]="isMenuOpen('expense')" [class.active]="isMenuOpen('expense')"
+    (click)="toggleMenu('expense'); onNavigationClick()">
+    <div class="title">{{ 'MENU.EXPENSE.TITLE' | translate }}</div>
+    <span>
+      <app-dropdown-arrow [isOpen]="isMenuOpen('expense')"></app-dropdown-arrow>
+    </span>
+    <div class="mega-menu mega-menu--single" (clickOutside)="closeDropdown()" *ngIf="isMenuOpen('expense')">
+      <div class="menu-col">
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/expense/managment"
+          (click)="$event.stopPropagation(); closeDropdown(); onNavigationClick()">
+          {{ 'MENU.EXPENSE.EXPENSES' | translate }}
+        </a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/expense/request"
+          (click)="$event.stopPropagation(); closeDropdown(); onNavigationClick()">
+          {{ 'MENU.EXPENSE.REQUEST' | translate }}
+        </a>
+      </div>
+    </div>
+  </li>
+  }
+
+  <li class="list-item has-menu" [class.open]="isMenuOpen('support')" [class.active]="isMenuOpen('support')"
+    (click)="toggleMenu('support'); onNavigationClick()">
+    <div class="title">{{ 'MENU.SUPPORT.TITLE' | translate }}</div>
+    <span>
+      <app-dropdown-arrow [isOpen]="isMenuOpen('support')"></app-dropdown-arrow>
+    </span>
+    <div class="mega-menu" (clickOutside)="closeDropdown()" *ngIf="isMenuOpen('support')">
+      <div class="menu-col">
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/concierge-chat">{{ 'MENU.SUPPORT.CONCIERGE' |
+          translate }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/contact-us">{{ 'MENU.SUPPORT.CONTACT' |
+          translate }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/sos">{{ 'MENU.SUPPORT.SOS' | translate }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/chat">{{ 'LIVE_CHAT' | translate }}</a>
+        <a class="menu-link" routerLinkActive="active" routerLink="/staff/faq">{{ 'MENU.SUPPORT.FAQ' | translate }}</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="list-item" routerLink="/staff/rewards" routerLinkActive="active" (click)="onNavigationClick()">
+    <div class="title">{{ 'MENU.REWARDS.TITLE' | translate }}</div>
+  </li>
+</ul>

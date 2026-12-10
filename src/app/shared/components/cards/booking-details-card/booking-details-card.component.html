@@ -1,0 +1,40 @@
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass">
+    <h3>{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="booking-info-grid">
+    <div class="info-item" *ngIf="requestedBy">
+      <span class="label">{{ "REQUESTED_BY" | translate }}:</span>
+      <span class="value">{{ requestedBy }}</span>
+    </div>
+    <div class="info-item" *ngIf="requestedOn">
+      <span class="label">{{ "REQUESTED_ON" | translate }}:</span>
+      <span class="value">{{ requestedOn }}</span>
+    </div>
+    <div class="info-item" *ngIf="approvalBy">
+      <span class="label">{{ "APPROVAL_BY" | translate }}:</span>
+      <span class="value">{{ approvalBy }}</span>
+    </div>
+    <div class="info-item" *ngIf="approvedOn">
+      <span class="label">{{ "APPROVED_ON" | translate }}:</span>
+      <span class="value">{{ approvedOn }}</span>
+    </div>
+    <div class="info-item" *ngIf="paymentMethod">
+      <span class="label">{{ "PAYMENT_METHOD" | translate }}:</span>
+      <span class="value">{{ paymentMethod }}</span>
+    </div>
+    <div class="info-item" *ngIf="cancelledOn">
+      <span class="label">{{ "CANCELLED_ON" | translate }}:</span>
+      <span class="value">{{ cancelledOn }}</span>
+    </div>
+    <div class="info-item" *ngIf="cancellationReason">
+      <span class="label">{{ "CANCELLATION_REASON" | translate }}:</span>
+      <span class="value">{{ cancellationReason }}</span>
+    </div>
+    <div class="info-item" *ngIf="refundAmount && formatCurrency && currency">
+      <span class="label">{{ "REFUND_AMOUNT" | translate }}:</span>
+      <span class="value">{{ formatCurrency(refundAmount, currency) }}</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<app-searchbar-excursion-list class="mb-4" />
+
+<!-- <div class="d-flex justify-content-between align-items-center complete">
+  <p class="mb-0">
+    {{ 'FLIGHT_BOOKING.COMPLETE_BOOKING_OFFLINE' | translate }}
+  </p>
+  <a class="text-theme cursor-pointer" (click)="onOfflineRequest()">
+    {{ 'FLIGHT_BOOKING.REQUEST_NOW' | translate }}
+  </a>
+</div> -->
+
+<section class="row">
+  <div class="col-md-3">
+    <app-filters-sidebar-excursion-list
+      class="sidebar"
+      [showMapSection]="showMapSection()"
+      [excursionType]="excursionType()"
+    />
+  </div>
+  <div class="col-md-9">
+    @if (isMovie()) {
+      <app-excursion-movie
+        [movies]="excursions()"
+        [loading]="loading()"
+        (selectMovie)="onSelectExcursion($event)"
+        (offlineRequest)="onOfflineRequest()"
+        (backToSearch)="onBackToSearch()"
+      />
+    } @else {
+      <app-excursion-all-activity
+        [showMapSection]="showMapSection()"
+        [excursions]="excursions()"
+        [loading]="loading()"
+        (selectExcursion)="onSelectExcursion($event)"
+        (backToSearch)="onBackToSearch()"
+      />
+    }
+  </div>
+</section>
+
+<app-offline-request-excursion-drawer
+  [visible]="isOfflineRequestDrawerOpen()"
+  (visibleChange)="onOfflineRequestDrawerClose($event)"
+/>

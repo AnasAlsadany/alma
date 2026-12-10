@@ -1,0 +1,21 @@
+<h3 class="section-title">{{ translationKeys.ROOMS | translate }}</h3>
+
+@if (hasRooms()) {
+  <div
+    class="rooms-list d-flex flex-column gap-3"
+    role="list"
+    [attr.aria-label]="ariaLabels.ROOMS_SECTION">
+    @for (room of validatedRooms(); track trackByRoom($index, room)) {
+      <app-room-card
+        [room]="room"
+        [isInPolicy]="isInPolicy()"
+        role="listitem">
+      </app-room-card>
+    }
+  </div>
+} @else {
+  <div class="rooms-empty text-center py-4" role="status">
+    <i class="fa-solid fa-bed fa-2x text-muted mb-3" aria-hidden="true"></i>
+    <p class="text-muted">{{ 'HOTEL_DETAILS.NO_ROOMS_AVAILABLE' | translate }}</p>
+  </div>
+}

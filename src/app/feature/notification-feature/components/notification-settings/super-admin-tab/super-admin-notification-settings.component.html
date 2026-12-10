@@ -1,0 +1,74 @@
+<div class="super-admin-settings">
+    <!-- User Selection Dropdown -->
+    <div class="user-selector" *ngIf="usersList().length > 0">
+        <app-select-input
+            [label]="'SELECT_USER' | translate"
+            [placeholder]="'SELECT_USER' | translate"
+            [options]="getSelectOptions()"
+            [formControl]="selectedUserControl"
+            [customStyle]="true"
+            [clearable]="false">
+        </app-select-input>
+    </div>
+
+    <ng-container *ngIf="!loading(); else loader">
+        <div class="settings-list" *ngIf="categories().length > 0; else noData">
+            <div class="notification-category" *ngFor="let category of categories()">
+                <div class="category-header" (click)="toggleCategory(category)">
+                    <div class="category-title">
+                        <h3>{{ category }}</h3>
+                        <span class="notification-count">{{ groupedSettings()[category].length || 0 }} {{ 'NOTIFICATIONS' | translate }}</span>
+                    </div>
+                    <div class="category-icon" [class.expanded]="isCategoryExpanded(category)">
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="category-content" *ngIf="isCategoryExpanded(category)">
+                    <div class="notification-items-container">
+                        <div *ngFor="let item of groupedSettings()[category]"
+                            class="notification-item"
+                            [class.sos-disabled]="isSOSNotification(item.notification_type)">
+                            <div class="info">
+                                <h3 class="notification-title">
+                                    {{ getNotificationLabel(item.notification_type) }}
+                                </h3>
+                                <p class="notification-description">
+                                    {{ getNotificationDescription(item.notification_type) }}
+                                </p>
+                                <span class="notification-channels">{{ 'CHANNELS_PUSH_IN_APP' | translate }}</span>
+                                <p class="sos-not-editable-message" *ngIf="isSOSNotification(item.notification_type)">
+                                    {{ 'SOS_NOTIFICATION_NOT_EDITABLE' | translate }}
+                                </p>
+                            </div>
+                            <div class="action" *ngIf="!isSOSNotification(item.notification_type)">
+                                <app-toggle-input
+                                    [ngModel]="item.is_enabled"
+                                    (valueChange)="toggleSetting($event, item)"
+                                    size="medium">
+                                </app-toggle-input>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #noData>
+            <div class="flex justify-center items-center h-64">
+                <app-no-data [title]="'NO_SETTINGS_FOUND' | translate"
+                    [desc]="'NO_SETTINGS_DESCRIPTION' | translate" [isBtn]="false"
+                    [svgComponent]="notificationNotFound">
+                </app-no-data>
+            </div>
+        </ng-template>
+    </ng-container>
+
+    <ng-template #loader>
+        <div class="flex justify-center items-center py-10">
+            <div class="loader">Loading...</div>
+        </div>
+    </ng-template>
+</div>

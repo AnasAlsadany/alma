@@ -1,0 +1,61 @@
+<div class="view-pnr-container">
+  <div class="row g-4">
+    <div class="col-12 col-lg-9">
+      <section class="my-3">
+        <app-booking-page-head
+          [title]="'GROUND_SERVICE.TRIP_DETAILS' | translate"
+          [bookingDetails]="bookingDetails"
+          [tripName]="data().tripName"
+          [status]="''"
+        />
+      </section>
+
+      <!-- Flight Summary -->
+      <div class="flight-summary-section">
+        <div class="flight-summary-wrap">
+          <app-personal-tip-details-card [flightData]="data().flight" [titleInBody]="true" />
+        </div>
+      </div>
+
+      <app-ground-service-details-card
+        [title]="'TRAVELLER_DETAILS'"
+        [primaryTraveller]="primaryTraveller"
+        [items]="travellerItems"
+      />
+
+      <app-ground-service-details-card
+        [title]="'BOOKING_DETAILS'"
+        [items]="bookingDetailItems"
+      />
+
+      <app-ground-service-details-card
+        [title]="'COMPANY_BILLING_DETAILS'"
+        [items]="companyBillingItems"
+      />
+
+      <app-ground-service-details-card
+        [title]="'ADDITIONAL_INFORMATION'"
+        [items]="additionalInfoItems"
+      />
+    </div>
+
+    <div class="col-12 col-lg-3">
+      <div class="sticky-sidebar">
+        <app-fars-card-details
+          [baseFare]="{ adult: data().fareSummary.baseFareAdult }"
+          [otherServices]="data().fareSummary.otherServices"
+          [totalTaxes]="data().fareSummary.taxesAndFees"
+          [platformFees]="data().fareSummary.platformFees"
+          [discounts]="data().fareSummary.discounts"
+          [totalCost]="data().fareSummary.totalFare"
+          [currency]="data().fareSummary.currency"
+          [showActionButtons]="true"
+          primaryButtonKey="RE_BOOK"
+          secondaryButtonKey="EDIT"
+          (acceptClick)="onReBook()"
+          (rejectClick)="onEdit()"
+        />
+      </div>
+    </div>
+  </div>
+</div>

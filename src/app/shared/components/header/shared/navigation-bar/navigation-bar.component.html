@@ -1,0 +1,10 @@
+<div class="navigator">
+  <!-- user have role admin -->
+  <app-admin *ngIf="isAdmin()"></app-admin>
+
+  <!-- user have role corporate -->
+  <app-corporate *ngIf="isCorporate()"></app-corporate>
+
+  <!-- user have role staff -->
+  <app-client *ngIf="isStaff()"></app-client>
+</div>

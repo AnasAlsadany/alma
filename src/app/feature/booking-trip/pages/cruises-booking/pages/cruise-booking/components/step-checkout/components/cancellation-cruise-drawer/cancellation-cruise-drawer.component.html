@@ -1,0 +1,87 @@
+<div class="cancellation-container">
+  <h5 class="policy-title">{{ policyData().policyTitle }}</h5>
+
+  <h3 class="trip-name">{{ policyData().tripName }}</h3>
+
+  <div class="divider"></div>
+
+  <section class="backend-policy-section" aria-labelledby="backend-cancellation-heading">
+    <h4 id="backend-cancellation-heading" class="backend-policy-heading">
+      {{ 'HOTEL_BOOKING.CANCELLATION_POLICY' | translate }}
+    </h4>
+    <p class="backend-policy-intro theme-text-main">
+      {{ 'HOTEL_BOOKING.CANCELLATION_POLICY_DESC' | translate }}
+    </p>
+
+    @if (backendCancellationLines().length) {
+      <ul class="rules-list backend-policy-list">
+        @for (line of backendCancellationLines(); track $index) {
+          <li class="rule-item">
+            <i class="fa-solid fa-check check-icon" aria-hidden="true"></i>
+            <span class="rule-text">{{ line }}</span>
+          </li>
+        }
+      </ul>
+    } @else if (backendCancellationPolicy()) {
+      <p class="backend-policy-text">{{ backendCancellationPolicy() }}</p>
+    }
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="fee-section" aria-labelledby="static-fee-heading">
+    <h4 id="static-fee-heading" class="fee-title">{{ policyData().feeTitle }}</h4>
+    <p class="fee-description">{{ policyData().feeDescription }}</p>
+
+    <ul class="rules-list">
+      @for (rule of policyData().rules; track $index) {
+        <li class="rule-item">
+          <i class="fa-solid fa-check check-icon" aria-hidden="true"></i>
+          <span class="rule-text">{{ rule }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <div class="table-container">
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of policyData().feeTable; track $index) {
+          <tr>
+            <td class="date-col">{{ row.dateRange }}</td>
+            <td class="fee-col" [class.text-red]="row.isFeeRed">
+              {{ row.fee }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (backendModificationPolicy(); as modText) {
+    <div class="divider"></div>
+    <section class="backend-policy-section" aria-labelledby="backend-modification-heading">
+      <h4 id="backend-modification-heading" class="backend-policy-heading">
+        {{ 'FLIGHT_BOOKING.CHANGE_FEE' | translate }}
+      </h4>
+      @if (backendModificationLines().length) {
+        <ul class="rules-list backend-policy-list">
+          @for (line of backendModificationLines(); track $index) {
+            <li class="rule-item">
+              <i class="fa-solid fa-check check-icon" aria-hidden="true"></i>
+              <span class="rule-text">{{ line }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="backend-policy-text">{{ modText }}</p>
+      }
+    </section>
+  }
+</div>

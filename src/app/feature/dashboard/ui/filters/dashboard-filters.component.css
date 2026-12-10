@@ -1,0 +1,15 @@
+.filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+:host ::ng-deep app-select-input {
+  min-width: 148px;
+}
+
+:host ::ng-deep app-custom-btn button {
+  white-space: nowrap;
+}

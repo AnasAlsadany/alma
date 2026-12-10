@@ -1,0 +1,77 @@
+<div class="fare-rule-card">
+  <h2 class="fare-rule-title">Fare Rule</h2>
+
+  @if (routes().length > 0) {
+    <div class="route-selector">
+      @for (route of routes(); track route.flightId; let i = $index) {
+        <button
+          type="button"
+          class="route-tab"
+          [class.route-tab-active]="selectedRouteIndex() === i"
+          (click)="selectRoute(i)">
+          <span class="route-codes">
+            {{ route.departureTime }} - {{ route.arrivalTime }} → {{ route.destinationCode }}
+          </span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="fare-rule-loading">
+      <p>{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+    </div>
+  } @else if (selectedRoute()) {
+    @if (selectedRoute()!.fareRules) {
+      <div class="fare-rule-content">
+        <h3 class="non-refundable-title">These Are Non-Refundable Fares.</h3>
+        @let items = getFareItems(selectedRoute()!.fareRules!);
+        @if (items.length > 0) {
+          <ul class="fare-details-list">
+            @for (item of items; track item.label) {
+              <li><strong>{{ item.label }}:</strong> {{ item.value }}</li>
+            }
+          </ul>
+        }
+
+        @if (selectedRoute()!.fareRules!.rule_sections?.length) {
+          @for (section of selectedRoute()!.fareRules!.rule_sections; track section.local_id ?? $index) {
+            <div class="rule-section">
+              @if (section.local_id != null) {
+                <h4 class="rule-section-title">RuleSectionLocalId: {{ section.local_id }}</h4>
+              }
+              @if (section.rule_category_code) {
+                <span class="rule-category">ruleCategoryCode: ({{ section.rule_category_code }})</span>
+              }
+              @if (section.sub_heading) {
+                <h5 class="rule-subheading">{{ section.sub_heading }}</h5>
+              }
+              @if (section.rule_text) {
+                <p class="rule-text">{{ section.rule_text }}</p>
+              }
+            </div>
+          }
+        }
+
+        @if (selectedRoute()!.fareRules!.general_rule_text) {
+          <div class="general-rule">
+            <h4 class="general-rule-title">General Rule:</h4>
+            <p class="rule-text">{{ selectedRoute()!.fareRules!.general_rule_text }}</p>
+          </div>
+        }
+
+        @if (items.length === 0 && !selectedRoute()!.fareRules!.rule_sections?.length && !selectedRoute()!.fareRules!.general_rule_text) {
+          <p class="theme-text-main">{{ 'FLIGHT_BOOKING.FARE_RULE_NO_DETAILS' | translate }}</p>
+        }
+      </div>
+    } @else {
+      <div class="fare-rule-empty">
+        <p class="theme-text-main">{{ 'FLIGHT_BOOKING.FARE_RULE_NO_DATA' | translate }}</p>
+      </div>
+    }
+  } @else {
+    <div class="fare-rule-empty">
+      <p class="theme-text-main">{{ 'FLIGHT_BOOKING.DETAILS_NOT_AVAILABLE' | translate }}</p>
+    </div>
+  }
+</div>

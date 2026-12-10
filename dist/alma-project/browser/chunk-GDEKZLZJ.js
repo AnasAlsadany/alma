@@ -1,0 +1,1 @@
+import"./chunk-C6Q5SG76.js";var e=[{path:"",loadComponent:()=>import("./chunk-MBLSMZFD.js").then(t=>t.TicketsPageComponent),title:"Tickets"},{path:"details/:id",loadComponent:()=>import("./chunk-VXI5APW3.js").then(t=>t.TicketDetailsComponent),title:"Ticket Details"}];export{e as TICKETS_ROUTES};

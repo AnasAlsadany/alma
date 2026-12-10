@@ -1,0 +1,60 @@
+<div class="cancellation-drawer-content" role="region" [attr.aria-label]="ariaLabels.CANCELLATION_DRAWER">
+  <!-- Subtitle: Hotel Room Cancellation Policies -->
+  <p class="subtitle head-theme mb-3">{{ translationKeys.HOTEL_CANCELLATION_POLICIES | translate }}</p>
+
+  <!-- Room Type -->
+  <h6 class="room-type head-theme mb-3">{{ roomName() }}</h6>
+
+  <!-- Cancellation fee section -->
+  <h6 class="section-title head-theme mb-2">{{ translationKeys.CANCELLATION_FEE_PER_PASSENGER | translate }}</h6>
+  <p class="description theme-text-main mb-3">{{ policyDescription() }}</p>
+
+  <!-- Bullet rules with green checkmarks -->
+  <ul class="policy-list mb-4" role="list">
+    @for (rule of bulletRules(); track trackByBullet($index, rule)) {
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main" role="listitem">
+        <i class="fa-solid fa-check green-color mt-1" aria-hidden="true"></i>
+        <span>{{ rule.text }}</span>
+      </li>
+    }
+  </ul>
+
+  <!-- Cancellation fee table -->
+  <div class="table-responsive border theme-bg-main rounded-3 mb-4">
+    <table class="table table-color mb-0 theme-bg-main" role="table">
+      <colgroup>
+        <col style="width: 50%" />
+        <col style="width: 50%" />
+      </colgroup>
+      <thead class="theme-bg-main">
+        <tr class="theme-bg-main">
+          <th scope="col" class="head-table p-3 head-theme">{{ translationKeys.DATE | translate }}</th>
+          <th scope="col" class="head-table p-3 head-theme">{{ translationKeys.FEE | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of tableRows(); track trackByRow($index, row)) {
+          <tr>
+            <td class="p-4 border-0 theme-text-main">{{ row.date }}</td>
+            <td
+              class="p-4 border-0"
+              [class.text-danger]="row.isNonRefundable"
+              [class.green-color]="!row.isNonRefundable">
+              {{ row.fee }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Additional inclusions -->
+  <ul class="policy-list" role="list">
+    @for (inclusion of displayInclusions(); track trackByInclusion($index, inclusion)) {
+      <li class="d-flex align-items-start gap-2 mb-2 theme-text-main" role="listitem">
+        <span aria-hidden="true">•</span>
+        <span>{{ inclusion }}</span>
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,75 @@
+<section class="container-body">
+  <div class="review-booking-container">
+    <div class="container-header">
+      <app-booking-page-head
+        [title]="'REVIEW_YOUR_BOOKING' | translate"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="tripName()"
+        [action]="action()"
+      ></app-booking-page-head>
+    </div>
+    <div class="review-booking-details-body">
+      <app-line-details-card
+        titleKey="TRAVELER_DETAILS"
+        [lineDetails]="bookingData().traveler_name"
+        [editable]="true"
+      ></app-line-details-card>
+      <!-- Departure Flight -->
+      <app-service-booking-card
+        [booking]="bookingData()"
+        serviceType="flight"
+        [showCorporateTag]="false"
+        [titleKey]="'DEPARTURE_INFORMATION' | translate"
+      ></app-service-booking-card>
+
+      <!-- Other Services -->
+      @for(service of bookingData().otherServices || []; track service.service ||
+      service.id) {
+      <app-service-booking-card
+        [booking]="service.attributes || service"
+        [serviceType]="
+          service.attributes?.details?.type ||
+          service.attributes?.service ||
+          service.service
+        "
+        [showCorporateTag]="false"
+      ></app-service-booking-card>
+      }
+
+      <!-- Return Flight -->
+      @if(bookingData().return_trip || (bookingData().details?.return_date &&
+      bookingData().itineraries && bookingData().itineraries.length > 1)) {
+      <app-service-booking-card
+        [booking]="getReturnTripBooking()"
+        serviceType="flight"
+        [showCorporateTag]="false"
+        [titleKey]="'RETURN_INFORMATION' | translate"
+      ></app-service-booking-card>
+      }
+      <app-company-billing-details-form
+        (submitEvent)="onBook()"
+      ></app-company-billing-details-form>
+      <app-additional-booking-information-form
+        (submitEvent)="onBook()"
+      ></app-additional-booking-information-form>
+      <app-approval-required-form
+        (submitEvent)="onBook()"
+      ></app-approval-required-form>
+      <app-payment-options-card [forceShow]="true"></app-payment-options-card>
+    </div>
+  </div>
+  <div class="far-container">
+    <app-fars-card-details
+      [bookings]="bookingData()?.bookings || []"
+      [baseFare]="aggregatedFareSummary().baseFare"
+      [otherServices]="aggregatedFareSummary().otherServices"
+      [totalTaxes]="aggregatedFareSummary().taxesAndFees"
+      [platformFees]="aggregatedFareSummary().platformFees"
+      [showActionButtons]="false"
+      [bookingButtonType]="'Review'"
+      [showBookingButton]="true"
+      (approveClick)="onApprove()"
+      (bookClick)="onBook()"
+    ></app-fars-card-details>
+  </div>
+</section>

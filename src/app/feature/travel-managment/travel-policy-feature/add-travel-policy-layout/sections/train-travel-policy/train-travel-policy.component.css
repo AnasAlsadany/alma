@@ -1,0 +1,177 @@
+.train-policy-form {
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 1rem;}
+
+.form-header {
+  margin-bottom: 1rem;
+}
+
+.policy-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #1f2937);
+  margin: 0;
+}
+
+.policy-card {
+  background: var(--main-bg, #fff);
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.policy-card-head {
+  margin-bottom: 1rem;
+}
+
+.policy-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--main-text);
+}
+
+.policy-card-body {
+  padding-top: 0;
+}
+
+.policy-card-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+  margin-bottom: 4px;
+}
+
+.policy-card-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.policy-card-exception .section-subtitle {
+  margin-bottom: 4px;
+}
+
+.exception-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.exception-link:hover {
+  color: var(--third-bg, #dc2626);
+  text-decoration: underline;
+}
+
+.exception-header {
+  margin-bottom: 0;
+}
+
+.exception-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 35%;
+  margin-inline-end: auto;
+}
+
+.exception-list .item {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exception-list .card-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exception-list .policy-item-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.exception-list .action {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.dialog-actions{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  justify-content: end;
+}
+
+.exception-list .action button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--svg-color);
+}
+
+.exception-list .action button:hover {
+  color: var(--secoundary-text);
+}
+
+.exception-list .card-body {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.exception-list .policy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exception-list .value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.section-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.section-desc {
+  font-size: 0.875rem;
+  color: var(--main-text, #6b7280);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.refund-card{
+  border: none !important;
+  border-bottom: 1px solid var(--main-border, #e5e7eb) !important;
+  padding-bottom: 16px !important;
+}

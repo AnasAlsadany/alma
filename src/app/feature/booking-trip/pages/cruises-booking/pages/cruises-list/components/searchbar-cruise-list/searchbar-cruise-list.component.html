@@ -1,0 +1,103 @@
+<div class="searchbar-container">
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between p-2 m-0" role="alert">
+      <div class="d-flex align-items-center">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>
+        <div>
+          <strong>Error:</strong> {{ error() }}
+        </div>
+      </div>
+      <button class="btn btn-sm btn-outline-danger ms-3" (click)="onRetry()">
+        <i class="fa-solid fa-rotate-right me-1"></i> Retry
+      </button>
+    </div>
+  } @else {
+    <form [formGroup]="cruiseSearchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-center gap-2">
+      <!-- Traveler -->
+      <div class="search-field traveler-field d-flex flex-column">
+        <label class="field-label">{{ 'FLIGHT_BOOKING.TRAVELER' | translate }}</label>
+        <app-select-input
+          formControlName="traveler"
+          [options]="travelerOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          [customStyle]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"
+          placeholder="Select Traveler">
+        </app-select-input>
+        @if (hasTravelerSelection()) {
+          <div class="value-overlay">
+            {{ getSelectedTravelerLabel() }}
+          </div>
+        }
+      </div>
+
+      <!-- From -->
+      <div class="search-field from-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.FROM' | translate }}</label>
+        <app-select-input
+          formControlName="from"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          [customStyle]="true"
+          placeholder="Select From">
+        </app-select-input>
+        @if (cruiseSearchForm.get('from')?.value) {
+          <div class="value-overlay">
+            {{ getSelectedLocationLabel('from') }}
+          </div>
+        }
+      </div>
+
+      <!-- To -->
+      <div class="search-field to-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.TO' | translate }}</label>
+        <app-select-input
+          formControlName="to"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          [customStyle]="true"
+          placeholder="Select To">
+        </app-select-input>
+        @if (cruiseSearchForm.get('to')?.value) {
+          <div class="value-overlay">
+            {{ getSelectedLocationLabel('to') }}
+          </div>
+        }
+      </div>
+
+      <!-- Departure -->
+      <div class="search-field date-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.DEPARTURE' | translate }}</label>
+        <app-custom-date-picker
+          formControlName="departureDate"
+          placeholder="Select Date">
+        </app-custom-date-picker>
+        <div class="value-overlay">
+          {{ getFormattedDate('departureDate') }}
+        </div>
+      </div>
+
+      <!-- Return -->
+      <div class="search-field date-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.RETURN' | translate }}</label>
+        <app-custom-date-picker
+          formControlName="returnDate"
+          placeholder="Select Date">
+        </app-custom-date-picker>
+        <div class="value-overlay">
+          {{ getFormattedDate('returnDate') }}
+        </div>
+      </div>
+
+      <!-- Search Button -->
+      <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+  }
+</div>

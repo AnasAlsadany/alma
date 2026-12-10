@@ -1,0 +1,123 @@
+.section-header {
+  color: var(--secoundary-text);
+}
+
+.section-desc {
+  color: var(--forth-text) !important;
+}
+
+.highlight-card {
+  background-color: var(--main-bg); /* White in light mode */
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 12px;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.highlight-image-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 220px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.highlight-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 0 4px 4px 4px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--main-text);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-icon {
+  color: var(--third-bg); /* Red/Orange accent */
+  font-size: 14px;
+}
+
+.card-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--forth-text);
+  margin: 0;
+}
+
+.icon-placeholder {
+  color: var(--forth-text);
+}
+
+/* Custom Navigation Buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.swiper-button-prev {
+  left: -24px;
+}
+
+.swiper-button-next {
+  right: -24px;
+}
+
+.swiper-button-next.swiper-button-disabled,
+.swiper-button-prev.swiper-button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Specific SVG Styling as requested */
+.swiper-button-next svg,
+.swiper-button-prev svg {
+  width: 24px;
+  height: 24px;
+  stroke: #666; /* Grey color matching image */
+}
+
+/* Dark Mode Styles */
+:host-context(.dark) .highlight-card,
+:host-context(.dark-theme) .highlight-card,
+:host-context([data-theme="dark"]) .highlight-card,
+:host-context(.dark-mode) .highlight-card {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+:host-context(.dark) .swiper-button-next,
+:host-context(.dark) .swiper-button-prev {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(.dark) .swiper-button-next svg,
+:host-context(.dark) .swiper-button-prev svg {
+  stroke: var(--main-text);
+}

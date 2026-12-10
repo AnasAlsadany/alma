@@ -1,0 +1,182 @@
+.flight-card {
+ border-bottom: 1px solid var(--main-border);
+ padding-bottom: 20px;
+}
+
+.flight-card-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline-start: 8px;
+}
+
+.flight-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.flight-airline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.airline-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.airline-name {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--secoundary-text);
+}
+
+.flight-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.route-from,
+.route-to {
+  color: var(--secoundary-text);
+}
+
+.route-arrow {
+  color: var(--third-bg);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.flight-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.flight-meta .flight-date,
+.flight-meta .flight-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.flight-meta i {
+  color: var(--main-text);
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+.flight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* Right block: status + separator + Change */
+.flight-card-right {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.flight-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.status-dot {
+  font-size: 6px;
+  flex-shrink: 0;
+}
+
+.status-badge.non-refundable .status-dot {
+  color: var(--third-bg);
+}
+
+.status-badge.refundable .status-dot {
+  color: var(--secoundary-text);
+}
+
+.status-badge.in-policy {
+  color: #00b652;
+}
+
+.status-badge.in-policy i {
+  color: #00b652;
+  font-size: 12px;
+}
+
+.status-separator {
+  width: 1px;
+  min-height: 36px;
+  background: var(--main-border);
+  margin: 0 20px;
+  align-self: stretch;
+}
+
+.change-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--third-bg);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.change-link:hover {
+  color: var(--third-bg);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .flight-card-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .flight-card-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flight-status {
+    align-items: flex-start;
+  }
+
+  .status-separator {
+    width: 100%;
+    min-height: 1px;
+    margin: 8px 0;
+  }
+}

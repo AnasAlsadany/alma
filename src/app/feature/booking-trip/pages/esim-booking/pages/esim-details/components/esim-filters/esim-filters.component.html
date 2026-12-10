@@ -1,0 +1,188 @@
+<div class="filters-container">
+
+  <div class="sort-section">
+    <label class="section-label">{{ 'ESIM_BOOKING.SORT_BY' | translate }}</label>
+    <app-select-input
+      [options]="sortOptions()"
+      [ngModel]="value()?.sortBy"
+      (ngModelChange)="onSortByChange($event)"
+      [placeholder]="'ESIM_BOOKING.SELECT'"
+      [customStyle]="true">
+    </app-select-input>
+  </div>
+
+
+  <div class="filters-block">
+    <div class="filters-title-group">
+      <div class="filters-header-row">
+        <h6 class="filter-header">{{ 'ESIM_BOOKING.FILTERS' | translate }}</h6>
+        <button class="btn-reset" type="button" (click)="resetFilters()">
+          {{ 'ESIM_BOOKING.RESET' | translate }}
+        </button>
+      </div>
+
+      <div class="filters-divider" aria-hidden="true"></div>
+
+      <div class="search-section">
+        <app-input-text
+          [placeholder]="'ESIM_BOOKING.SEARCH_COUNTRY' | translate"
+          [ngModel]="value()?.search"
+          (ngModelChange)="onSearchChange($event)">
+          <img
+            slot="right-icon"
+            class="search-icon"
+            src="assets/FakeImage/ic_search.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true" />
+        </app-input-text>
+      </div>
+    </div>
+
+
+    <div class="accordion-item">
+      <button
+        type="button"
+        class="accordion-header"
+        (click)="toggle('source')"
+        [attr.aria-expanded]="expanded()['source']">
+        <span>{{ 'ESIM_BOOKING.SOURCE' | translate }}</span>
+        <i
+          class="fa accordion-icon"
+          [class.fa-minus]="expanded()['source']"
+          [class.fa-plus]="!expanded()['source']"
+          aria-hidden="true"></i>
+      </button>
+      @if (expanded()['source']) {
+        <div class="accordion-content">
+          @for (source of sources(); track source.id) {
+            <div class="check-item">
+              <app-checkbox-input
+                [label]="source.name"
+                [ngModel]="source.checked"
+                (ngModelChange)="setSourceChecked(source.id, $event)">
+              </app-checkbox-input>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="filters-divider" aria-hidden="true"></div>
+
+
+    <div class="accordion-item">
+      <button
+        type="button"
+        class="accordion-header"
+        (click)="toggle('dataType')"
+        [attr.aria-expanded]="expanded()['dataType']">
+        <span>{{ 'ESIM_BOOKING.PLAN_TYPE' | translate }}</span>
+        <i
+          class="fa accordion-icon"
+          [class.fa-minus]="expanded()['dataType']"
+          [class.fa-plus]="!expanded()['dataType']"
+          aria-hidden="true"></i>
+      </button>
+      @if (expanded()['dataType']) {
+        <div class="accordion-content">
+          @for (dt of dataTypes(); track dt.id) {
+            <div class="check-item">
+              <app-checkbox-input
+                [label]="dt.name | translate"
+                [ngModel]="dt.checked"
+                (ngModelChange)="setDataTypeChecked(dt.id, $event)">
+              </app-checkbox-input>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="filters-divider" aria-hidden="true"></div>
+
+
+    <div class="accordion-item">
+      <button
+        type="button"
+        class="accordion-header"
+        (click)="toggle('price')"
+        [attr.aria-expanded]="expanded()['price']">
+        <span>{{ 'ESIM_BOOKING.PRICE' | translate }}</span>
+        <i
+          class="fa accordion-icon"
+          [class.fa-minus]="expanded()['price']"
+          [class.fa-plus]="!expanded()['price']"
+          aria-hidden="true"></i>
+      </button>
+      @if (expanded()['price']) {
+        <div class="accordion-content price-content">
+          <div class="price-range">
+            <div class="price-chip-container">
+              <span
+                class="price-chip"
+                [style.inset-inline-start.%]="pricePercent()">
+                {{ currencyLabel() }} {{ price() | number }}
+              </span>
+            </div>
+            <div class="slider-container">
+              <div class="slider-track-bg"></div>
+              <div
+                class="slider-track-fill"
+                [style.width.%]="pricePercent()"></div>
+              <span class="slider-thumb slider-thumb-min" aria-hidden="true"></span>
+              <input
+                type="range"
+                [min]="priceMin()"
+                [max]="priceMax()"
+                [value]="price()"
+                (input)="onPriceInput($event)"
+                class="slider-input"
+                [attr.aria-valuemin]="priceMin()"
+                [attr.aria-valuemax]="priceMax()"
+                [attr.aria-valuenow]="price()" />
+            </div>
+            <div class="price-range-labels">
+              <span>{{ currencyLabel() }} {{ priceMin() | number }}</span>
+              <span>{{ currencyLabel() }} {{ priceMax() | number }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="filters-divider" aria-hidden="true"></div>
+
+
+    <div class="accordion-item">
+      <button
+        type="button"
+        class="accordion-header"
+        (click)="toggle('policy')"
+        [attr.aria-expanded]="expanded()['policy']">
+        <span>{{ 'ESIM_BOOKING.POLICY' | translate }}</span>
+        <i
+          class="fa accordion-icon"
+          [class.fa-minus]="expanded()['policy']"
+          [class.fa-plus]="!expanded()['policy']"
+          aria-hidden="true"></i>
+      </button>
+      @if (expanded()['policy']) {
+        <div class="accordion-content">
+          @for (policy of policies(); track policy.id) {
+            <div class="check-item">
+              <app-checkbox-input
+                [label]="policy.name"
+                [ngModel]="policy.checked"
+                (ngModelChange)="setPolicyChecked(policy.id, $event)">
+              </app-checkbox-input>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="filters-divider" aria-hidden="true"></div>
+  </div>
+</div>

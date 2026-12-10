@@ -1,0 +1,89 @@
+<section>
+  <div class="travel-policy-section">
+    <app-page-head [title]="'TRAVEL_POLICY' | translate"></app-page-head>
+  </div>
+  <div class="travel-policy-content">
+    <!-- Advance Corporate Configuration Item -->
+    <div class="travel-policy-item">
+      <div class="travel-policy-header">
+        <div class="travel-policy-item-title">
+          {{ 'ADVANCE_CORPORATE_CONFIGURATION' | translate }}
+        </div>
+      </div>
+      <ul class="config-content">
+        <li> {{ 'config_1' | translate }} </li>
+        <li> {{ 'config_2' | translate }} </li>
+        <li> {{ 'config_3' | translate }} </li>
+      </ul>
+      <button class="config-button text-uppercase" (click)="navigateToAdvanceConfiguration()"> {{
+        'SET_UP_ACORPRATE_LEVEL' | translate }} </button>
+    </div>
+    <!-- Travel Policy Item -->
+    <div class="travel-policy-item">
+      <div class="travel-policy-header">
+        <div class="travel-policy-item-title">
+          {{ 'TRAVEL_POLICY' | translate }}
+        </div>
+        <app-custom-btn (buttonClick)="navigateToAddTravelPolicy()" [text]="'ADD_TRAVEL_POLICY' | translate"
+          [icon]="'fas fa-plus'" [type]="'button'"></app-custom-btn>
+      </div>
+      <div class="travel-policy-card">
+        <div class="content-header">
+          <div class="title text-captilize">
+            {{"DEFAULT_TRAVEL_POLICY" | translate}}
+          </div>
+          <div class="action">
+            <app-custom-btn [icon]="'fas fa-trash'"></app-custom-btn>
+            <app-custom-btn [icon]="'fas fa-edit'"></app-custom-btn>
+          </div>
+        </div>
+        <div class="content-body">
+          {{ "TRAVEL_POLICY_DESCRIPTION_DEFAULT" | translate }}
+        </div>
+      </div>
+    </div>
+    <!-- Customize Item -->
+    <div class="travel-policy-item">
+      <div class="travel-policy-header">
+        <div class="travel-policy-item-title">
+          {{ 'CUSTOMIZE' | translate }}
+        </div>
+
+
+      </div>
+      <div class="customize-card">
+        <app-select-input [required]="true" [label]="'SHORTHAUL' | translate" [customStyle]="true"
+          [options]="travelPolicyOptions"></app-select-input>
+        <div class="hint">
+          <i class="fas fa-info-circle"></i> {{ "SHORTHAUL_HINT" | translate }}
+        </div>
+      </div>
+      <app-custom-btn [text]="'UPDATE' | translate" [type]="'button'"></app-custom-btn>
+
+    </div>
+    <!-- LTA Policy Item -->
+    <div class="travel-policy-item">
+      <div class="travel-policy-header">
+        <div class="travel-policy-item-title">
+          {{ 'LTA_POLICY' | translate }}
+        </div>
+        <app-custom-btn [text]="'ADD_LTA_POLICY' | translate" [icon]="'fas fa-plus'" [type]="'button'"></app-custom-btn>
+      </div>
+      <div class="travel-policy-card">
+        <div class="content-header">
+          <div class="title text-captilize">
+            {{"DEFAULT_LTA_POLICY" | translate}}
+          </div>
+          <div class="action">
+            <app-custom-btn [icon]="'fas fa-trash'"></app-custom-btn>
+            <app-custom-btn [icon]="'fas fa-edit'"></app-custom-btn>
+          </div>
+        </div>
+        <div class="content-body">
+          {{ "LTA_POLICY_DESCRIPTION_DEFAULT" | translate }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

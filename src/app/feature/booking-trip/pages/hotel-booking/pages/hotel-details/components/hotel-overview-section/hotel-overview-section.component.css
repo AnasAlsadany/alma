@@ -1,0 +1,91 @@
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  margin-top: 12px;
+  color: var(--secoundary-text);
+}
+
+.overview-card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 16px;
+  background-color: var(--main-bg);
+  box-shadow: 0px 4px 12px #0000000F;
+}
+
+.description-text {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--main-text);
+  margin-bottom: 24px;
+}
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.stat-card {
+  width: 300px;
+  height: 72px;
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--main-bg);
+}
+
+.icon-wrapper {
+  color: #6B7280; /* Gray for icons */
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon-img {
+  width: 32px;
+  height: 32px;
+  /* Filter to match the gray icon color if SVG is colored differently */
+  /* filter: grayscale(1); optional depending on SVG */
+}
+
+.rating-number {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.star-tiny {
+  font-size: 10px;
+  color: #16A34A; /* Green star */
+  margin: 0 4px; /* Space around star */
+}
+
+.stat-label {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.rating-text {
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.stat-sublabel {
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* Dark mode handling for icons */
+:host-context([data-theme="dark"]) .stat-icon-img {
+  filter: invert(1) brightness(1); /* Ensure visibility in dark mode */
+}

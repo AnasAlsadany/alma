@@ -1,0 +1,88 @@
+.employee-container {
+  background: var(--section-bg);
+  border-radius: 12px;
+  border: 1px solid var(--secondary-border-color);
+  padding: 20px 24px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.header {
+  margin-bottom: 8px;
+}
+
+.header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 10px 4px 12px;
+  margin-right: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab-button:hover {
+  color: var(--secoundary-text);
+  background: transparent;
+}
+
+.tab-button.active {
+  color: var(--user-theme-color, #e54d42);
+  border-bottom-color: var(--user-theme-color, #e54d42);
+  font-weight: 600;
+}
+
+.employee-container app-savers,
+.employee-container app-policy-breackers {
+  display: block;
+  width: 100%;
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: var(--section-bg) !important;
+  background-color: var(--section-bg) !important;
+}
+
+::ng-deep .custom-table-container .table-wrapper,
+::ng-deep .custom-table-container .table-cell {
+  background: var(--section-bg) !important;
+  background-color: var(--section-bg) !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .custom-table-container table thead th {
+  background: var(--forth-bg) !important;
+  color: var(--main-text) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-bottom: 1px solid var(--secondary-border-color) !important;
+  padding: 12px 14px !important;
+}
+
+::ng-deep .custom-table-container table tbody td {
+  padding: 14px !important;
+  border-bottom: 1px solid var(--main-border) !important;
+  color: var(--secoundary-text) !important;
+  font-size: 14px !important;
+}

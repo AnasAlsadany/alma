@@ -1,0 +1,46 @@
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.help-center-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+.card-item-title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 16px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.card-item:hover {
+  background-color: var(--card-bg);
+}
+.svg{
+  width: 44px;
+  height: 44px;
+  background-color: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+.card-item-title h3{
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+.card-item-description p{
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}

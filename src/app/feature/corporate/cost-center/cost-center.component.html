@@ -1,0 +1,64 @@
+<div class="cost-center-container">
+  <div class="cost-center-header">
+    <app-page-head
+      [title]="'COST_CENTER' | translate"
+      [description]="'COST_CENTER_DESCRIPTION' | translate"
+    />
+    <app-custom-btn
+      [text]="'ADD_COST_CENTER' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (click)="onAddCostCenter()"
+      [icon]="'fas fa-plus'"
+    />
+  </div>
+
+  <div class="table-container-booking-details">
+    <div class="table-controls">
+      <div class="left-controls">
+        <div class="page-size-selector">
+          <span class="control-label">{{ 'SHOW' | translate }}</span>
+          <app-select-input
+            [ngModel]="facade.perPage()"
+            (ngModelChange)="onPageSizeChange($event)"
+            [options]="pageSizeOptions"
+            [customStyle]="true"
+          />
+          <span class="control-label">{{ 'ENTRIES' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="right-controls">
+        <div class="search-container">
+          <app-input-text
+            [ngModel]="facade.searchTerm()"
+            (ngModelChange)="facade.setSearch($event)"
+            [placeholder]="'SEARCH' | translate"
+            [icon]="'search'"
+            [iconPosition]="'right'"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <app-custom-table
+        [data]="facade.items()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="tableConfig()"
+        [loading]="facade.loading()"
+        (tableAction)="onTableAction($event)"
+      />
+    </div>
+
+    @if (!facade.loading() && facade.items().length > 0) {
+      <app-pagination
+        [paginationData]="paginationData()"
+        [showInfo]="true"
+        [showControls]="true"
+        (pageChange)="onPageChange($event)"
+      />
+    }
+  </div>
+</div>

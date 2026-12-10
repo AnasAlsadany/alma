@@ -1,0 +1,292 @@
+<div class="manual-booking-page">
+  <div class="manual-booking-header">
+    <app-page-head
+      [title]="'MANUAL_BOOKINGS' | translate"
+      [description]="'MANUAL_BOOKINGS_DESCRIPTION' | translate"
+    />
+    <app-custom-btn
+      [text]="'IMPORT_OFFLINE_BOOKING' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (buttonClick)="onImportOffline()"
+    />
+  </div>
+
+  <div class="manual-card">
+    <div class="card-body">
+      <label class="section-label">{{ 'BOOKING_TYPE' | translate }}</label>
+      <form [formGroup]="bookingTypeForm">
+        <app-radio-input
+          formControlName="bookingType"
+          [options]="bookingTypeOptions"
+          [name]="'bookingType'"
+          direction="horizontal"
+        />
+      </form>
+    </div>
+  </div>
+
+  <div class="manual-card">
+    <div class="card-body">
+      <label class="section-label">{{ 'TRIP_TYPE' | translate }}</label>
+      <form [formGroup]="tripTypeForm">
+        <app-radio-input
+          formControlName="tripType"
+          [options]="tripTypeOptions"
+          [name]="'tripType'"
+          direction="horizontal"
+        />
+      </form>
+
+      @if (mode === 'existing') {
+        <form [formGroup]="existingForm" class="existing-form">
+          <div class="row g-3 mt-3 pb-3">
+            <div class="col-md-3">
+              <app-input-text
+
+                formControlName="tripId"
+                [label]="'TRIP_ID' | translate"
+                [placeholder]="'ENTER_TRIP_ID' | translate"
+                [showError]="isExistingControlInvalid('tripId')"
+                [errorMessage]="'REQUIRED' | translate"
+              />
+            </div>
+          </div>
+          <div class="mt-3">
+            <app-custom-btn
+              [text]="'RETRIEVE' | translate"
+              [variant]="'secondary'"
+              [type]="'button'"
+              (buttonClick)="onRetrieve()"
+            />
+          </div>
+        </form>
+      }
+
+      @if (mode === 'new') {
+        <form [formGroup]="envelopeForm" class="new-trip-form">
+          <div class="row g-3 mt-3 border-btm pb-3">
+            <div class="col-md-4">
+              <app-select-input
+                formControlName="corporateId"
+                [label]="'CORPORATE' | translate"
+                [required]="true"
+                [options]="facade.corporateOptions()"
+                [searchable]="true"
+                [customStyle]="true"
+                [placeholder]="'SELECT_CORPORATE' | translate"
+                [showError]="isEnvelopeControlInvalid('corporateId')"
+                [errorMessage]="'REQUIRED' | translate"
+                (searchChange)="onCorporateSearch($event)"
+              />
+            </div>
+            <div class="col-md-4">
+              <app-select-input
+                formControlName="travelerIds"
+                [label]="'TRAVELER' | translate"
+                [required]="!isGuestBooking"
+                [multiple]="true"
+                [options]="facade.travelerOptions()"
+                [customStyle]="true"
+                [searchable]="true"
+                [placeholder]="'HOME_SEARCH.TRAVELERS_SELECT.SELECT_TRAVELER' | translate"
+                [showError]="isEnvelopeControlInvalid('travelerIds')"
+                [errorMessage]="'REQUIRED' | translate"
+              />
+            </div>
+          </div>
+
+          <section class="form-section mt-4">
+            <h2 class="section-title">{{ 'CORPORATE_BILLING_INFO' | translate }}</h2>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <app-input-text
+                  [ngModel]="facade.getCombinedBillingEntityLabel()"
+                  [ngModelOptions]="{ standalone: true }"
+                  [label]="'BILLING_ENTITY' | translate"
+                  [disabled]="true"
+                  [placeholder]="'—'"
+                />
+              </div>
+              <div class="col-md-3">
+                <app-input-text
+                  [ngModel]="facade.getCombinedCostCenterLabel()"
+                  [ngModelOptions]="{ standalone: true }"
+                  [label]="'COST_CENTER' | translate"
+                  [disabled]="true"
+                  [placeholder]="'—'"
+                />
+              </div>
+              <div class="col-md-3">
+                <app-select-input
+                  formControlName="paymentMode"
+                  [label]="'PAYMENT_METHOD' | translate"
+                  [required]="true"
+                  [options]="paymentModeOptions"
+                  [customStyle]="true"
+                  [showError]="isEnvelopeControlInvalid('paymentMode')"
+                  [errorMessage]="'REQUIRED' | translate"
+                />
+              </div>
+              <div class="col-md-6">
+                <app-input-text
+                  formControlName="reasonForTravel"
+                  [label]="'REASON_FOR_TRAVEL' | translate"
+                  [required]="true"
+                  [showError]="isEnvelopeControlInvalid('reasonForTravel')"
+                  [errorMessage]="'REQUIRED' | translate"
+                />
+              </div>
+              <div class="col-md-6">
+                <app-input-text
+                  formControlName="travelRemarks"
+                  [label]="'TRAVEL_REMARK' | translate"
+                  [required]="true"
+                  [showError]="isEnvelopeControlInvalid('travelRemarks')"
+                  [errorMessage]="'REQUIRED' | translate"
+                />
+              </div>
+              <div class="col-12">
+                <app-checkbox-input
+                  formControlName="billToClient"
+                  [label]="'BILL_TO_CLIENT' | translate"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section mt-4">
+            <h2 class="section-title">{{ 'TRIP_DETAILS' | translate }}</h2>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <app-select-input
+                  formControlName="serviceType"
+                  [label]="'SERVICE_TYPE' | translate"
+                  [options]="serviceTypeOptions"
+                  [customStyle]="true"
+                />
+              </div>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-md-3">
+                <app-select-input
+                  formControlName="sourceId"
+                  [label]="'SELECT_SOURCE' | translate"
+                  [options]="facade.sourceOptions()"
+                  [searchable]="true"
+                  [customStyle]="true"
+                  [placeholder]="'SELECT_SOURCE' | translate"
+                  [showError]="isEnvelopeControlInvalid('sourceId')"
+                />
+                @if (facade.manualSupplier(); as supplier) {
+                  <p class="manual-supplier-label mt-2 mb-0">{{ supplier.name }} ({{ supplier.code }})</p>
+                }
+                <button type="button" class="add-supplier-link mt-2" (click)="onAddNewSupplier()">
+                  {{ 'ADD_NEW_SUPPLIER' | translate }}
+                </button>
+              </div>
+              @if (currentServiceType === 'flight') {
+                <div class="col-md-3" [formGroup]="detailsForm">
+                  <app-input-text
+                    formControlName="pnr"
+                    [label]="'PNR_NUMBER' | translate"
+                    [placeholder]="'ENTER_PNR' | translate"
+                    [showError]="isDetailsControlInvalid('pnr')"
+                  />
+                </div>
+              }
+            </div>
+          </section>
+
+          <section class="form-section mt-4">
+            <h2 class="section-title">{{ 'SERVICE_DETAILS' | translate }}</h2>
+            @switch (currentServiceType) {
+              @case ('flight') {
+                <app-flight-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('hotel') {
+                <app-hotel-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('train') {
+                <app-train-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('cab') {
+                <app-cab-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('cruise') {
+                <app-cruise-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('excursion') {
+                <app-excursion-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('holiday_package') {
+                <app-holiday-package-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('visa') {
+                <app-visa-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+              @case ('insurance') {
+                <app-insurance-details-form [formGroup]="detailsForm" [showError]="isDetailsControlInvalid" />
+              }
+            }
+          </section>
+
+          <section class="form-section mt-4">
+            <h2 class="section-title">{{ 'FARE_DETAILS' | translate }}</h2>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <app-input-text formControlName="baseFare" [label]="'BASE_FARE' | translate" [required]="true" type="number"
+                  [showError]="isEnvelopeControlInvalid('baseFare')" [errorMessage]="'REQUIRED' | translate" />
+              </div>
+              <div class="col-md-3">
+                <app-input-text formControlName="tax" [label]="'TAX' | translate" [required]="true" type="number"
+                  [showError]="isEnvelopeControlInvalid('tax')" [errorMessage]="'REQUIRED' | translate" />
+              </div>
+              <div class="col-md-3">
+                <app-input-text formControlName="serviceFee" [label]="'SERVICE_FEE' | translate" type="number" />
+              </div>
+              <div class="col-md-3">
+                <app-input-text formControlName="discount" [label]="'DISCOUNT' | translate" type="number" />
+              </div>
+              <div class="col-md-3">
+                <app-input-text formControlName="markup" [label]="'MARK_UP' | translate" type="number" />
+              </div>
+              <div class="col-md-3">
+                <app-input-text formControlName="totalFare" [label]="'TOTAL_FARE' | translate" type="number" />
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions mt-4">
+            <app-custom-btn
+              [text]="'PREVIEW' | translate"
+              [variant]="'secondary'"
+              [type]="'button'"
+              [disabled]="facade.checkLoading()"
+              (buttonClick)="onPreview()"
+            />
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>
+
+<app-upload-manual-booking-popup
+  [open]="openUploadPopup()"
+  [corporateOptions]="facade.corporateOptions()"
+  [bookingTypeOptions]="bookingTypeOptions"
+  [paymentModeOptions]="paymentModeOptions"
+  [serviceTypeOptions]="serviceTypeOptions"
+  [importResult]="facade.importResult()"
+  (closePopup)="onCloseUploadPopup()"
+  (searchCorporate)="onCorporateSearch($event)"
+  (downloadTemplate)="facade.downloadTemplate($event)"
+  (importFile)="facade.importCsv($event.service, $event.corporateId, $event.bookingType, $event.paymentMode, $event.file)"
+/>
+
+<app-add-new-supplier-popup
+  [open]="openAddSupplierPopup()"
+  (closePopup)="onCloseAddSupplierPopup()"
+  (save)="onManualSupplierSaved($event)"
+/>

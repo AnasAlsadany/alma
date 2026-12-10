@@ -1,0 +1,45 @@
+<div class="form-container">
+  <form action="" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2 class="form-title">{{ 'COMPANY_BILLING_DETAILS' | translate }}</h2>
+    <div class="form-row">
+      <div class="form-group">
+
+        <app-input-text
+          [label]="'BILLING_ENTITY' | translate"
+          [placeholder]="'ENTER_BILLING_ENTITY' | translate"
+          [readonly]="form.get('billingEntity')?.disabled ?? false"
+          formControlName="billingEntity"
+        ></app-input-text>
+        <app-input-text
+          [label]="'COST_CENTER' | translate"
+          [placeholder]="'ENTER_COST_CENTER' | translate"
+          [readonly]="form.get('costCenter')?.disabled ?? false"
+          formControlName="costCenter"
+        ></app-input-text>
+      </div>
+      <div class="form-group">
+        <app-textarea-input
+          formControlName="reasonForTravel"
+          [label]="'REASON_FOR_TRAVEL' | translate"
+          [placeholder]="'ENTER_REASON_FOR_TRAVEL' | translate"
+          [required]="true"
+          [errorMessage]="'REASON_FOR_TRAVEL_REQUIRED' | translate"
+          [showError]="form.get('reasonForTravel')?.invalid && form.get('reasonForTravel')?.touched || false ">
+        </app-textarea-input>
+        <app-textarea-input
+          formControlName="travelerRemarks"
+          [label]="'TRAVELER_REMARKS' | translate"
+          [placeholder]="'ENTER_TRAVELER_REMARKS' | translate"
+          [required]="false">
+        </app-textarea-input>
+
+
+      </div>
+      <app-checkbox-input
+      formControlName="billToClient"
+      [label]="'BILL_TO_CLIENT' | translate"
+      [required]="true"
+    ></app-checkbox-input>
+    </div>
+  </form>
+</div>

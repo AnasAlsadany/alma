@@ -1,0 +1,186 @@
+.existing-trip-page {
+  padding: 0 0 24px;
+  margin-top: 20px;
+}
+
+/* --- Cards --- */
+.cardss {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-block: 1rem;
+  background-color: var(--main-bg, #fff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--therdy-text);
+  text-transform: uppercase;
+  margin: 0 0 20px 0;
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 16px 0;
+}
+
+/* --- Trip Number --- */
+.trip-number {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-bottom: 16px;
+}
+
+/* --- Basic Details --- */
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--therdy-text);
+  font-weight: 400;
+}
+
+.detail-value {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+/* --- Traveler Details --- */
+.traveler-field {
+  margin-top: 4px;
+  width: 50%;
+}
+
+.traveler-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-bottom: 8px;
+}
+
+.required {
+  color: var(--user-theme-color);
+}
+
+.traveler-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 50%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--main-border);
+  position: relative;
+}
+
+.traveler-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--forth-bg);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--secoundary-text);
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--therdy-text);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6875rem;
+  transition: color 0.2s;
+}
+
+.tag-remove:hover {
+  color: var(--secoundary-text);
+}
+
+.traveler-add-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0;
+  color: transparent;
+  flex: 0 0 auto;
+}
+
+.traveler-arrow {
+  margin-left: auto;
+  color: #374151;
+  font-size: 0.75rem;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* --- Insurance Details --- */
+.insurance-provider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.insurance-logo {
+  width: 96px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.insurance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.insurance-name {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.insurance-destination {
+  font-size: 14px;
+  color: var(--therdy-text);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 14px;
+  color: var(--therdy-text);
+  font-weight: 400;
+}
+
+.meta-value {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+

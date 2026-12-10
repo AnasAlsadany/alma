@@ -1,0 +1,54 @@
+.esim-booking-details-container {
+  padding: 0;
+}
+
+.back-btn .custom-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--secoundary-text, #666);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
+}
+
+.back-btn .custom-btn:hover {
+  color: var(--user-theme-color, #c62828);
+  box-shadow: none;
+  transform: none;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--secoundary-text);
+}
+
+@media (min-width: 992px) {
+  .esim-booking-details-container .col-lg-9 {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .esim-booking-details-container .col-lg-3 {
+    flex: 0 0 280px;
+    max-width: 280px;
+  }
+}
+
+.esim-sticky-sidebar {
+  position: sticky;
+  top: 30px;
+  z-index: 0;
+}
+
+
+
+:host-context([dir='rtl']) .back-btn ::ng-deep i,
+:host-context(html[dir='rtl']) .back-btn ::ng-deep i {
+  transform: scaleX(-1);
+}

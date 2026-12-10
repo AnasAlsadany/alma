@@ -1,0 +1,75 @@
+<form [formGroup]="form" class="policy-card">
+  <div class="row align-items-center policy-card-head">
+    <div class="col">
+      <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.APPROVAL_AND_WALLET' | translate }}</span>
+    </div>
+    <div class="col-auto">
+      <app-toggle-input formControlName="enabled" />
+    </div>
+  </div>
+
+  <div class="policy-card-body">
+    <div class="approval-section">
+      <div class="row g-3 align-items-start">
+        <div class="col-md-6">
+          <h4 class="section-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BOOKING_AND_APPROVAL' | translate }}</h4>
+          <p class="section-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SET_APPROVAL_RULES' | translate }}</p>
+        </div>
+        <div class="col-md-6">
+          <div class="stacked-selects">
+            <div class="prefixed-select">
+              <span class="select-prefix">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.IN_POLICY' | translate }}</span>
+              <app-select-input
+                formControlName="in_policy"
+                [options]="approvalOptions()"
+                [customStyle]="true"
+              />
+            </div>
+            <div class="prefixed-select">
+              <span class="select-prefix">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.OUT_OF_POLICY' | translate }}</span>
+              <app-select-input
+                formControlName="out_of_policy"
+                [options]="outOfPolicyApprovalOptions()"
+                [customStyle]="true"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="approval-section">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+          <h4 class="section-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.WALLET_ALLOWED' | translate }}</h4>
+          <p class="section-desc mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SET_WALLET_POLICY' | translate }}</p>
+        </div>
+        <div class="col-md-6">
+          <app-select-input
+            formControlName="wallet_allowed"
+            [placeholder]="'SELECT' | translate"
+            [options]="walletOptions()"
+            [customStyle]="true"
+          />
+        </div>
+      </div>
+    </div>
+
+    @if (showOutOfPolicyPayment()) {
+      <div class="approval-section">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6">
+            <h4 class="section-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.OUT_OF_POLICY_PAYMENT' | translate }}</h4>
+            <p class="section-desc mb-0">{{ outOfPolicyPaymentDescKey() | translate }}</p>
+          </div>
+          <div class="col-md-6 mb-auto">
+            <div class="checkbox-row">
+              <app-checkbox-input formControlName="out_of_policy_payment_staff" [label]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.STAFF' | translate" />
+              <app-checkbox-input formControlName="out_of_policy_payment_corporate" [label]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CORPORATE' | translate" />
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</form>

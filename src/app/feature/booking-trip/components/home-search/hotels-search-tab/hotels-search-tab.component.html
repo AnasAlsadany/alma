@@ -1,0 +1,83 @@
+<form class="search-section home-search mb-5" [formGroup]="hotelSearchForm"
+  (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <div class="search-bar">
+      <div class="search-field position-relative" (click)="openLocationDropdown($event)">
+        <app-select-input
+          #locationSelect
+          formControlName="location"
+          [label]="'HOME_SEARCH.LOCATIONS' | translate"
+          [placeholder]="'HOME_SEARCH.LOCATIONS' | translate"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <div class="sub-text">{{ getLocationDetail() || 'Saudi Arabia' }}</div>
+      </div>
+      <div class="search-field position-relative" (click)="openCheckInDatePicker($event)">
+        <app-custom-date-picker
+          #checkInDatePicker
+          formControlName="checkInDate"
+          [label]="'HOME_SEARCH.CHECK_IN_DATE' | translate"
+          [placeholder]="'HOME_SEARCH.CHECK_IN_DATE' | translate"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('checkInDate') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('checkInDate') }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+      <div class="search-field position-relative" (click)="openCheckOutDatePicker($event)">
+        <app-custom-date-picker
+          #checkOutDatePicker
+          formControlName="checkOutDate"
+          [label]="'HOME_SEARCH.CHECK_OUT_DATE' | translate"
+          [placeholder]="'HOME_SEARCH.ADD_END_DATE' | translate"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('checkOutDate') || ('HOME_SEARCH.ADD_END_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('checkOutDate') || '' }}</div>
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+      <div class="search-field position-relative">
+        <app-room-guest-picker
+          #roomAndGuestPicker
+          formControlName="roomAndGuest"
+          [label]="'HOME_SEARCH.ROOM_GUEST' | translate"
+          [placeholder]="'HOME_SEARCH.ROOM_GUEST' | translate"
+          class="w-100"></app-room-guest-picker>
+      </div>
+      <div class="search-field position-relative" (click)="openBookingForDropdown($event)">
+        <app-select-input
+          #bookingForSelect
+          formControlName="bookingFor"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"></app-select-input>
+        <div class="sub-text">{{ getBookingForDetail() || '' }}</div>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+    </div>
+    <!-- <div *appShowIf="{roles: ['corporate', 'staff']}" class="search-addons row">
+      <div class="col-12">
+        <div class="addons-flex">
+          <div class="addon-item">
+            <app-checkbox-input formControlName="addFlight"
+              [label]="'HOME_SEARCH.ADD_FLIGHT' | translate"></app-checkbox-input>
+          </div>
+          <div class="addon-item">
+            <app-checkbox-input formControlName="addCar"
+              [label]="'HOME_SEARCH.ADD_CAR_RENTAL' | translate"></app-checkbox-input>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="search-actions">
+      <app-custom-btn type="submit" [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+  </div>
+</form>

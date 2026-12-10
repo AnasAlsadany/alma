@@ -1,0 +1,45 @@
+@if (day(); as selectedDay) {
+  <div class="mb-5 day-detail">
+    @if (detail(); as dayDetail) {
+      <div class="day-detail-header mb-3">
+        @if (dayDetail.dateLabel) {
+          <div class="day-detail-date text-muted mb-1">{{ dayDetail.dateLabel }}</div>
+        }
+        <h3 class="day-detail-heading fw-bold mb-2">{{ dayDetail.heading }}</h3>
+        @if (dayDetail.statusLine) {
+          <p class="day-detail-status text-muted mb-0">{{ dayDetail.statusLine }}</p>
+        }
+      </div>
+
+      @for (paragraph of dayDetail.descriptionParagraphs; track paragraph) {
+        <p class="text-muted description-text mb-3">{{ paragraph }}</p>
+      }
+
+      @if (dayDetail.tip) {
+        <div class="alert alert-info day-detail-tip">{{ dayDetail.tip }}</div>
+      }
+
+      @for (section of dayDetail.contentSections; track section.heading) {
+        <div class="content-section mb-4">
+          <h5 class="fw-bold mb-3">{{ section.heading }}</h5>
+          <ul class="list-unstyled mb-0">
+            @for (item of section.items; track item) {
+              <li class="mb-2 position-relative ps-3 description-text">
+                <span class="position-absolute start-0 top-0">•</span>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    } @else {
+      <h3 class="fw-bold mb-2">{{ selectedDay.location }}</h3>
+      @if (selectedDay.date) {
+        <p class="text-muted mb-2">{{ selectedDay.date }}</p>
+      }
+      @if (selectedDay.time) {
+        <p class="text-muted description-text mb-0">{{ selectedDay.time }}</p>
+      }
+    }
+  </div>
+}

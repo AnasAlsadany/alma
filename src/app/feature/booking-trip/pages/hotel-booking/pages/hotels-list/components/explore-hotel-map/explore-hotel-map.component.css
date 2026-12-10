@@ -1,0 +1,433 @@
+.explore-map-page {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  /* overflow: hidden; Removed to allow map to break out of container width */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Map Section - Full Screen Background */
+.map-section {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100vh; /* Force full viewport height */
+  z-index: 0;
+}
+
+.map-controls {
+  position: absolute;
+  top: 100px; /* Below search bar */
+  left: 50px;
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
+
+}
+
+.map-control-input {
+  width: auto;
+  min-width: 150px;
+}
+
+/* Override input styles to match design */
+::ng-deep .map-control-input .input-container {
+  margin: 0;
+}
+
+::ng-deep .map-control-input .input-wrapper {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+::ng-deep .map-control-input .form-input {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--main-text);
+  padding: 8px 16px;
+}
+
+::ng-deep .map-control-input .form-input::placeholder {
+  color: var(--secoundary-text);
+  opacity: 0.7;
+}
+
+::ng-deep .map-control-input .form-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+::ng-deep .map-control-input .input-icon {
+  color: var(--secoundary-text);
+  padding-right: 12px;
+}
+
+.hotel-map {
+  width: 100%;
+  height: 110vh;
+}
+
+/* Leaflet map styles */
+::ng-deep .hotel-map .leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: var(--main-bg);
+}
+
+/* Leaflet control styles for dark mode */
+:host-context(.dark) ::ng-deep .hotel-map .leaflet-control-zoom a,
+:host-context(.dark) ::ng-deep .hotel-map .leaflet-bar a {
+  background-color: var(--main-bg);
+  color: var(--main-text);
+  border-color: var(--main-border);
+}
+
+:host-context(.dark) ::ng-deep .hotel-map .leaflet-control-zoom a:hover,
+:host-context(.dark) ::ng-deep .hotel-map .leaflet-bar a:hover {
+  background-color: var(--forth-bg);
+  color: var(--user-theme-color);
+}
+
+:host-context(.dark) ::ng-deep .hotel-map .leaflet-control-attribution {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+:host-context(.dark) ::ng-deep .hotel-map .leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Custom marker styles */
+::ng-deep .custom-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Light theme marker */
+::ng-deep .marker-price {
+  background: #0F172A;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Dark theme marker */
+:host-context(.dark) ::ng-deep .marker-price {
+  background: #1e293b;
+color: var(--main-text);  font-weight: 600;
+  border: 2px solid #475569;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+::ng-deep .marker-price::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #0F172A;
+}
+
+:host-context(.dark) ::ng-deep .marker-price::after {
+  border-top-color: #1e293b;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+/* Highlighted marker styles */
+::ng-deep .marker-highlighted .marker-price {
+  background: var(--user-theme-color, #16A34A);
+  color: #ffffff !important;
+  font-weight: 700;
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+  z-index: 1000;
+  cursor: pointer;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Dark mode highlighted marker - ensure text stays visible */
+:host-context(.dark) ::ng-deep .marker-highlighted .marker-price {
+  color: #ffffff !important;
+  border-color: var(--user-theme-color, #16A34A);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+::ng-deep .marker-highlighted .marker-price::after {
+  border-top-color: var(--user-theme-color, #16A34A);
+}
+
+/* Make markers clickable */
+::ng-deep .custom-marker {
+  cursor: pointer;
+}
+
+::ng-deep .custom-marker:hover .marker-price {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+:host-context(.dark) ::ng-deep .custom-marker:hover .marker-price {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 0 2px rgba(255, 255, 255, 0.2);
+  border-color: #64748b;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+}
+
+::ng-deep .hotel-marker-popup .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  padding: 0;
+  background: var(--main-bg);
+  color: var(--main-text);
+  border: 1px solid var(--main-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Light mode popup - ensure high contrast */
+:host-context(.light) ::ng-deep .hotel-marker-popup .leaflet-popup-content-wrapper,
+:host-context(:not(.dark)) ::ng-deep .hotel-marker-popup .leaflet-popup-content-wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .hotel-marker-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 12px;
+}
+
+/* Light mode - ensure black text */
+:host-context(.light) ::ng-deep .hotel-marker-popup .leaflet-popup-content,
+:host-context(:not(.dark)) ::ng-deep .hotel-marker-popup .leaflet-popup-content {
+  color: #000000;
+}
+
+/* Dark mode - ensure white text */
+:host-context(.dark) ::ng-deep .hotel-marker-popup .leaflet-popup-content {
+  color: #ffffff;
+}
+
+/* Dark mode popup */
+:host-context(.dark) ::ng-deep .hotel-marker-popup .leaflet-popup-content-wrapper {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+::ng-deep .hotel-marker-popup .leaflet-popup-tip {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+:host-context(.light) ::ng-deep .hotel-marker-popup .leaflet-popup-tip,
+:host-context(:not(.dark)) ::ng-deep .hotel-marker-popup .leaflet-popup-tip {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+:host-context(.dark) ::ng-deep .hotel-marker-popup .leaflet-popup-tip {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+/* Content Overlay */
+.content-overlay {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Allow clicks to pass through to map where not covered */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Search Bar - Fixed Top */
+.searchbar-wrapper {
+  pointer-events: auto;
+  width: 100%;
+}
+
+/* Adjust searchbar component styles if needed */
+::ng-deep .searchbar-wrapper app-searchbar-hotel-list .searchbar-container {
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Hotel List Section - Floating Right Panel */
+.hotel-list-section {
+  pointer-events: auto;
+  position: absolute;
+  right: calc(50% - 50vw); /* Align to viewport right edge */
+  top: 100px; /* Align just below searchbar */
+  bottom: 0;
+  width: 900px;
+  /* height: 975px; Removed to prevent overflowing the map vertically */
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-right: none;
+  border-bottom: none;
+  border-radius: 12px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--main-border);
+  background: var(--main-bg);
+  flex-shrink: 0;
+}
+
+.list-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.btn-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--main-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-close:hover {
+  background: var(--forth-bg);
+  color: var(--user-theme-color);
+}
+
+.list-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+/* Override card styles for the list view */
+::ng-deep .list-content .hotels-list-container {
+  padding: 0;
+}
+
+::ng-deep .list-content .section-title {
+  display: none;
+}
+
+::ng-deep .list-content .hotels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+::ng-deep .list-content .hotel-card {
+  margin-bottom: 0;
+  border: 1px solid var(--main-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+::ng-deep .list-content .hotel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .list-content .hotel-card.hotel-card-highlighted {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.3);
+  border-color: var(--user-theme-color, #16A34A);
+  border-width: 2px;
+}
+
+/* Scrollbar styling */
+.list-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.list-content::-webkit-scrollbar-thumb {
+  background-color: var(--main-border);
+  border-radius: 3px;
+}
+
+.list-content::-webkit-scrollbar-thumb:hover {
+  background-color: var(--secoundary-text);
+}
+
+.list-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hotel-list-section {
+    width: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-map-page {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .map-section {
+    position: relative;
+    height: 400px;
+  }
+
+  .content-overlay {
+    height: auto;
+  }
+
+  .hotel-list-section {
+    position: relative;
+    width: 100%;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    margin-top: -20px; /* Overlap map slightly or just flow */
+    z-index: 11;
+  }
+
+  .map-controls {
+    top: 16px;
+  }
+}

@@ -1,0 +1,229 @@
+<div class="basic-details-section">
+  <h3 class="section-title">{{ 'MENU.CORPORATE.BASIC_DETAILS' | translate }}</h3>
+
+  <form [formGroup]="basicDetailsForm" class="form-grid">
+    
+    <div class="form-field">
+      <app-select-input
+        #titleSelect
+        [options]="titleOptions"
+        [label]="'TITLE' | translate"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="false"
+        [customStyle]="true"
+        [clearable]="false"
+        formControlName="title"
+      ></app-select-input>
+      @if (basicDetailsForm.get('title')?.invalid && basicDetailsForm.get('title')?.touched) {
+        <div class="field-error">
+          {{ 'MENU.CORPORATE.TITLE' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_FIRST_NAME' | translate"
+        formControlName="firstName"
+        [required]="true"
+        [label]="'STAFF.FIRST_NAME' | translate"
+      ></app-input-text>
+      @if (basicDetailsForm.get('firstName')?.invalid && basicDetailsForm.get('firstName')?.touched) {
+        <div class="field-error">
+          @if (basicDetailsForm.get('firstName')?.errors?.['required']) {
+            <span>{{ 'MENU.CORPORATE.FIRST_NAME' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+          }
+          @if (basicDetailsForm.get('firstName')?.errors?.['minlength']) {
+            <span>{{ 'MENU.CORPORATE.FIRST_NAME' | translate }} {{ 'MUST_BE_AT_LEAST_2_CHARACTERS' | translate }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_MIDDLE_NAME' | translate"
+        formControlName="middleName"
+        [label]="'STAFF.MIDDLE_NAME' | translate"
+      ></app-input-text>
+    </div>
+
+    
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_LAST_NAME' | translate"
+        formControlName="lastName"
+        [required]="true"
+        [label]="'STAFF.LAST_NAME' | translate"
+      ></app-input-text>
+      @if (basicDetailsForm.get('lastName')?.invalid && basicDetailsForm.get('lastName')?.touched) {
+        <div class="field-error">
+          @if (basicDetailsForm.get('lastName')?.errors?.['required']) {
+            <span>{{ 'MENU.CORPORATE.LAST_NAME' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+          }
+          @if (basicDetailsForm.get('lastName')?.errors?.['minlength']) {
+            <span>{{ 'MENU.CORPORATE.LAST_NAME' | translate }} {{ 'MUST_BE_AT_LEAST_2_CHARACTERS' | translate }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-custom-date-picker
+        [label]="'MENU.CORPORATE.DATE_OF_BIRTH' | translate"
+        [placeholder]="'SELECT_DATE' | translate"
+        [required]="true"
+        formControlName="dateOfBirth"
+        [label]="'STAFF.DATE_OF_BIRTH' | translate"
+      ></app-custom-date-picker>
+      @if (basicDetailsForm.get('dateOfBirth')?.invalid && basicDetailsForm.get('dateOfBirth')?.touched) {
+        <div class="field-error">
+          {{ 'MENU.CORPORATE.DATE_OF_BIRTH' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-phone-input
+        [placeholder]="'000-000-0000'"
+        formControlName="mobileNumber"
+        [required]="true"
+        [label]="'STAFF.MOBILE_NUMBER' | translate"
+      ></app-phone-input>
+      @if (basicDetailsForm.get('mobileNumber')?.errors?.['required'] && basicDetailsForm.get('mobileNumber')?.touched) {
+        <div class="field-error">
+          <span>{{ 'MENU.CORPORATE.MOBILE_NUMBER' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_EMAIL_ADDRESS' | translate"
+        formControlName="workEmail"
+        [type]="'email'"
+        [required]="true"
+        [label]="'STAFF.WORK_EMAIL' | translate"
+        ></app-input-text>
+      @if (basicDetailsForm.get('workEmail')?.invalid && basicDetailsForm.get('workEmail')?.touched) {
+        <div class="field-error">
+          @if (basicDetailsForm.get('workEmail')?.errors?.['required']) {
+            <span>{{ 'MENU.CORPORATE.WORK_EMAIL_ADDRESS' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+          }
+          @if (basicDetailsForm.get('workEmail')?.errors?.['email']) {
+            <span>{{ 'MENU.CORPORATE.WORK_EMAIL_ADDRESS' | translate }} {{ 'INVALID_EMAIL_ADDRESS' | translate }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'MENU.CORPORATE.ENTER_EMPLOYEE_CODE' | translate"
+        formControlName="employeeCode"
+        [required]="true"
+        [label]="'STAFF.EMPLOYEE_CODE' | translate"
+      ></app-input-text>
+      @if (basicDetailsForm.get('employeeCode')?.invalid && basicDetailsForm.get('employeeCode')?.touched) {
+        <div class="field-error">
+          {{ 'MENU.CORPORATE.EMPLOYEE_CODE' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-input-text
+        [placeholder]="'ENTER_BRANCH_CODE' | translate"
+        formControlName="branchCode"
+        [required]="true"
+        [label]="'STAFF.BRANCH_CODE' | translate"
+      ></app-input-text>
+      @if (basicDetailsForm.get('branchCode')?.invalid && basicDetailsForm.get('branchCode')?.touched) {
+        <div class="field-error">
+          {{ 'BRANCH_CODE' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-select-input
+        #genderSelect
+        [options]="genderOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="false"
+        [label]="'GENDER' | translate"
+        formControlName="gender"
+      ></app-select-input>
+      @if (basicDetailsForm.get('gender')?.invalid && basicDetailsForm.get('gender')?.touched) {
+        <div class="field-error">
+          {{ 'GENDER' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-select-input
+        #nationalitySelect
+        [options]="nationalityOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="false"
+        [label]="'NATIONALITY' | translate"
+        formControlName="nationality"
+      ></app-select-input>
+      @if (basicDetailsForm.get('nationality')?.invalid && basicDetailsForm.get('nationality')?.touched) {
+        <div class="field-error">
+          {{ 'MENU.CORPORATE.NATIONALITY' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-select-input
+        #contractTypeSelect
+        [options]="contractTypeOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="false"
+        [customStyle]="true"
+        [clearable]="false"
+        [label]="'STAFF.CONTRACT_TYPE' | translate"
+        formControlName="contractType"
+      ></app-select-input>
+      @if (basicDetailsForm.get('contractType')?.invalid && basicDetailsForm.get('contractType')?.touched) {
+        <div class="field-error">
+          {{ 'STAFF.CONTRACT_TYPE' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-select-input
+        #approvedTravelersSelect
+        [options]="approvedTravelersOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="false"
+        [customStyle]="true"
+        [clearable]="false"
+        [label]="'STAFF.APPROVED_TRAVELERS' | translate"
+        formControlName="approvedTravelers"
+      ></app-select-input>
+      @if (basicDetailsForm.get('approvedTravelers')?.invalid && basicDetailsForm.get('approvedTravelers')?.touched) {
+        <div class="field-error">
+          {{ 'STAFF.APPROVED_TRAVELERS' | translate }} {{ 'IS_REQUIRED' | translate }}
+        </div>
+      }
+    </div>
+  </form>
+</div>

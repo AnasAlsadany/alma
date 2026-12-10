@@ -1,0 +1,94 @@
+<div class="searchbar-container">
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between p-2 m-0" role="alert">
+      <div class="d-flex align-items-center">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>
+        <div>
+          <strong>Error:</strong> {{ error() }}
+        </div>
+      </div>
+      <button class="btn btn-sm btn-outline-danger ms-3" (click)="onRetry()">
+        <i class="fa-solid fa-rotate-right me-1"></i> Retry
+      </button>
+    </div>
+  } @else {
+    <form [formGroup]="hotelSearchForm" (ngSubmit)="onSubmit()" class="search-form d-flex align-items-center gap-2">
+      <!-- Traveler -->
+      <div class="search-field traveler-field d-flex flex-column">
+        <label class="field-label">{{ 'FLIGHT_BOOKING.TRAVELER' | translate }}</label>
+        <app-select-input
+          formControlName="traveler"
+          [options]="travelerOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          [customStyle]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"
+          placeholder="Select Traveler">
+        </app-select-input>
+        @if (hasTravelerSelection()) {
+          <div class="value-overlay">
+            {{ getSelectedTravelerLabel() }}
+          </div>
+        }
+      </div>
+
+      <!-- Location -->
+      <div class="search-field location-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.LOCATIONS' | translate }}</label>
+        <app-select-input
+          formControlName="location"
+          [options]="locationOptions()"
+          [searchable]="true"
+          [clearable]="false"
+          [customStyle]="true"
+          placeholder="Select Location">
+        </app-select-input>
+        @if (hotelSearchForm.get('location')?.value) {
+          <div class="value-overlay">
+            {{ getSelectedLocationLabel() }}
+          </div>
+        }
+      </div>
+
+      <!-- Check-in -->
+      <div class="search-field date-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.CHECK_IN_DATE' | translate }}</label>
+        <app-custom-date-picker
+          formControlName="checkInDate"
+          placeholder="Select Date">
+        </app-custom-date-picker>
+        <div class="value-overlay">
+          {{ getFormattedDate('checkInDate') }}
+        </div>
+      </div>
+
+      <!-- Check-out -->
+      <div class="search-field date-field d-flex flex-column">
+        <label class="field-label">{{ 'HOME_SEARCH.CHECK_OUT_DATE' | translate }}</label>
+        <app-custom-date-picker
+          formControlName="checkOutDate"
+          placeholder="Select Date">
+        </app-custom-date-picker>
+        <div class="value-overlay">
+          {{ getFormattedDate('checkOutDate') }}
+        </div>
+      </div>
+
+      <!-- Rooms & Guests -->
+      <div class="search-field rooms-field d-flex flex-column">
+        <app-room-guest-picker
+          formControlName="roomAndGuest"
+          [label]="'HOME_SEARCH.ROOM_GUEST' | translate"
+          placeholder="Select Rooms & Guests">
+        </app-room-guest-picker>
+      </div>
+
+      <!-- Search Button -->
+      <button type="submit" class="search-btn d-flex align-items-center justify-content-center">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+  }
+</div>

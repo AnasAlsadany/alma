@@ -1,0 +1,120 @@
+<div class="room-card" role="article" [attr.aria-label]="room().name">
+  <div class="left-column">
+    <div class="room-image">
+      <img
+        [src]="roomImage()"
+        [alt]="room().name"
+        loading="lazy"
+        (error)="onImageError($event)">
+      <div class="image-gallery-icon" aria-hidden="true">
+        <i class="fa-solid fa-chevron-left"></i>
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
+    </div>
+
+    <div class="room-details-left">
+      <h4 class="room-title">{{ room().name }}</h4>
+
+      @if (features().length > 0) {
+        <div class="features-list" role="list" aria-label="Room features">
+          @for (feature of features(); track trackByFeature($index, feature)) {
+            <div class="feature-item" role="listitem">
+              <i class="fa-solid fa-check feature-check" aria-hidden="true"></i>
+              <span>{{ feature }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      <a
+        href="javascript:void(0)"
+        class="details-link"
+        (click)="openDrawer(); $event.preventDefault()"
+        (keydown.enter)="openDrawer(); $event.preventDefault()"
+        role="button"
+        aria-haspopup="dialog"
+        [attr.aria-label]="(translationKeys.ROOM_DETAILS | translate) + ' ' + room().name">
+        {{ translationKeys.ROOM_DETAILS | translate }}
+      </a>
+    </div>
+  </div>
+
+  <div class="room-options">
+    @if (hasOptions()) {
+      @for (opt of options(); track trackByOption($index, opt)) {
+        <div class="option-row" role="group" [attr.aria-label]="opt.name">
+          <div class="option-info">
+            <div class="opt-name">{{ opt.name }}</div>
+
+            <ul class="opt-inclusions" role="list">
+              <li class="non-refund" role="listitem">
+                <span aria-hidden="true">•</span>
+                @if (opt.refundable) {
+                  {{ translationKeys.REFUNDABLE | translate }}
+                } @else {
+                  {{ translationKeys.NON_REFUNDABLE | translate }}
+                }
+              </li>
+
+              @if (hasInclusions(opt)) {
+                <li role="listitem">
+                  <span aria-hidden="true">•</span>
+                  {{ formatInclusions(opt.inclusions) }}
+                </li>
+              } @else {
+                <li role="listitem">
+                  <span aria-hidden="true">•</span>
+                  {{ translationKeys.NO_INCLUSIONS | translate }}
+                </li>
+              }
+            </ul>
+
+            <a
+              href="javascript:void(0)"
+              class="view-more"
+              (click)="openDrawer(); $event.preventDefault()"
+              (keydown.enter)="openDrawer(); $event.preventDefault()"
+              role="button"
+              [attr.aria-label]="(translationKeys.VIEW_MORE | translate) + ' ' + opt.name">
+              {{ translationKeys.VIEW_MORE | translate }}
+            </a>
+          </div>
+
+          <div class="option-action">
+            <div class="price-block">
+              <i
+                class="fa-solid fa-flag price-flag me-1"
+                [class.flag-green]="opt.isInPolicy === true"
+                [class.flag-red]="opt.isInPolicy !== true"
+                [attr.aria-label]="opt.isInPolicy ? ('IN_POLICY' | translate) : ('OUT_OF_POLICY' | translate)"
+              ></i>
+              <span class="currency">{{ opt.currency }}</span>
+              <span class="amount">{{ opt.price }}</span>
+              @if (opt.taxIncluded) {
+                <span class="tax">({{ translationKeys.TAX_INCLUDED | translate }})</span>
+              }
+            </div>
+
+            <button
+              class="btn-select"
+              type="button"
+              (click)="navigateToBooking(opt)"
+              [attr.aria-label]="(translationKeys.SELECT_ROOM | translate) + ' - ' + opt.name + ' - ' + opt.currency + ' ' + opt.price">
+              {{ translationKeys.SELECT_ROOM | translate }}
+            </button>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="no-options" role="status">
+        <p class="text-muted">{{ 'HOTEL_DETAILS.NO_OPTIONS' | translate }}</p>
+      </div>
+    }
+  </div>
+</div>
+
+<app-hotel-details-drawer
+  [visible]="isDrawerOpen()"
+  [room]="room()"
+  (visibleChange)="onDrawerVisibleChange($event)">
+</app-hotel-details-drawer>

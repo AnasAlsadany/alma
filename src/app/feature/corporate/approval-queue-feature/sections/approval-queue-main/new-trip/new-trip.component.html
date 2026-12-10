@@ -1,0 +1,320 @@
+<div class="new-trip-container">
+  @if (!loading() && approvalData()?.trips?.length) {
+    <div class="approval-list">
+      @for (trip of approvalData()?.trips; track trip) {
+        <div class="trip-card">
+          <div class="card-header">
+            <div class="trip-badge">
+              <span class="badge-text">New Trip</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="trip-title">
+              <div class="right-side">
+                <div class="trip-image">
+                  <i [class]="getTripIcon(trip.type)"></i>
+                </div>
+                <div class="trip-info">
+                  <div class="top">
+                    <div class="trip-type">
+                      @if (trip.type) {
+                        <p>{{ trip.type }} :</p>
+                      }
+                    </div>
+                    <div class="trip-name">
+                      @if (getTripName(trip)) {
+                        <p>{{ getTripName(trip) }}</p>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="bottom">
+                    <div class="trip-direction" >
+                      @if (isFlight(trip) && trip.from && trip.to) {
+                        <p>
+                          {{ trip.from }} <span class="arrow">→</span> {{ trip.to }}
+                        </p>
+                      }
+                    </div>
+                    @if (isHotel(trip) && trip.rating) {
+                      <div class="trip-rating">
+                        @if (trip.rating) {
+                          <p>
+                              <i class="fas fa-star"></i>
+                            {{ trip.rating }}</p>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="left-side">
+                <div class="trip-info">
+                  <span class="requester">{{ getRequesterName() }}</span>
+                  <span class="requester-role"> Employee </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trip-details">
+              <div class="detail-row">
+                <span class="label">Trip ID</span>
+                <span class="value">{{ trip.trip_id }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Trip Name</span>
+                <span class="value">
+                  {{  trip.type }}
+                </span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Cost Center</span>
+                <span class="value">{{ approvalData()?.employee?.department }}</span>
+              </div>
+              @if (trip.requested_on) {
+                <div class="detail-row">
+                  <span class="label">Requested On</span>
+                  <span class="value">{{ formatDate(trip.requested_on) }}</span>
+                </div>
+              }
+
+              @if (isFlight(trip)) {
+                @if (trip.from && trip.to) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'ROUTE' | translate }}</span>
+                    <span class="value">{{ trip.from }} → {{ trip.to }}</span>
+                  </div>
+                }
+                @if (trip.departure_date) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'DEPARTURE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.departure_date) }}</span>
+                  </div>
+                }
+                @if (trip.fare_class) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'FARE_CLASS' | translate }}</span>
+                    <span class="value">{{ trip.fare_class }}</span>
+                  </div>
+                }
+              }
+
+              @if (isHotel(trip)) {
+                @if (trip.check_in && trip.check_out) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'CHECK_IN_CHECKOUT_DATE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.check_in) }} - {{ formatDate(trip.check_out) }}</span>
+                  </div>
+                }
+                @if (trip.meal_plan) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'MEAL_PLAN' | translate }}</span>
+                    <span class="value">{{ trip.meal_plan }}</span>
+                  </div>
+                }
+                @if (trip.rating) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'RATING' | translate }}</span>
+                    <span class="value">{{ trip.rating }} {{ 'STARS' | translate }}</span>
+                  </div>
+                }
+              }
+
+              @if (isCarRental(trip)) {
+                @if (trip.departure_date) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'DEPARTURE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.departure_date) }}</span>
+                  </div>
+                }
+                @if (trip.fare_class) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'FARE_CLASS' | translate }}</span>
+                    <span class="value">{{ trip.fare_class }}</span>
+                  </div>
+                }
+              }
+
+              @if (isVisa(trip)) {
+                @if (trip.applied_on) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'APPLIED_ON' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.applied_on) }}</span>
+                  </div>
+                }
+                @if (trip.visa_type) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'VISA_TYPE' | translate }}</span>
+                    <span class="value">{{ trip.visa_type }}</span>
+                  </div>
+                }
+                @if (trip.visa_plan) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'VISA_PLAN' | translate }}</span>
+                    <span class="value">{{ trip.visa_plan }}</span>
+                  </div>
+                }
+              }
+
+              @if (isInsurance(trip)) {
+                @if (trip.booked_on) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'BOOKED_ON' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.booked_on) }}</span>
+                  </div>
+                }
+                @if (trip.insurance_type) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'INSURANCE_TYPE' | translate }}</span>
+                    <span class="value">{{ trip.insurance_type }}</span>
+                  </div>
+                }
+              }
+
+              @if (isCruise(trip)) {
+                @if (trip.start_date && trip.end_date) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'DEPART_ARRIVAL_DATE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.start_date) }} - {{ formatDate(trip.end_date) }}</span>
+                  </div>
+                }
+              }
+
+              @if (isHolidays(trip)) {
+                @if (trip.start_date && trip.end_date) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'START_END_DATE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.start_date) }} - {{ formatDate(trip.end_date) }}</span>
+                  </div>
+                }
+              }
+
+              @if (isEsim(trip)) {
+                @if (trip.plan_type) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'PLAN_TYPE' | translate }}</span>
+                    <span class="value">{{ trip.plan_type }}</span>
+                  </div>
+                }
+                @if (trip.data_type) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'DATA_TYPE' | translate }}</span>
+                    <span class="value">{{ trip.data_type }}</span>
+                  </div>
+                }
+              }
+
+              @if (isExcursion(trip)) {
+                @if (trip.departure_date) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'DEPARTURE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.departure_date) }}</span>
+                  </div>
+                }
+              }
+
+              @if (isTrain(trip)) {
+                @if (trip.from && trip.to) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'ROUTE' | translate }}</span>
+                    <span class="value">{{ trip.from }} → {{ trip.to }}</span>
+                  </div>
+                }
+                @if (trip.departure_date) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'DEPARTURE' | translate }}</span>
+                    <span class="value">{{ formatDate(trip.departure_date) }}</span>
+                  </div>
+                }
+                @if (trip.fare_class) {
+                  <div class="detail-row">
+                    <span class="label">{{ 'FARE_CLASS' | translate }}</span>
+                    <span class="value">{{ trip.fare_class }}</span>
+                  </div>
+                }
+              }
+
+              @if (hasTripPrice(trip)) {
+                <div class="detail-row">
+                  <span class="label">{{ 'PRICE' | translate }}</span>
+                  <span class="value">{{ formatTripPrice(trip) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+          <hr />
+          <div class="card-footer">
+            <div class="policy-message">
+              <i class="fas fa-info-circle"></i>
+              <p>{{ approvalData()?.policy?.note }}</p>
+            </div>
+            <div class="btn-action-container">
+              <button
+                type="button"
+                class="btn btn-decline"
+                (click)="onDecline(trip)"
+              >
+                {{ "DECLINE" | translate }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-approve"
+                (click)="onApprove(trip)"
+              >
+                {{ "APPROVE" | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && !approvalData()?.trips?.length) {
+    <div class="empty-state">
+      <div class="empty-icon">
+        <i class="fas fa-inbox"></i>
+      </div>
+      <h3>{{ "No pending requests" | translate }}</h3>
+      <p>
+        {{ "There are no new trip requests to review at this time." | translate }}
+      </p>
+    </div>
+  }
+
+  @if (showRejectDialog()) {
+    <div
+      class="reject-dialog-overlay"
+      (click)="closeRejectDialog()"
+    >
+      <div class="reject-dialog" (click)="$event.stopPropagation()">
+        <div class="reject-dialog-header">
+          <h3>{{ "DECLINE" | translate }}</h3>
+          <button class="close-btn" (click)="closeRejectDialog()">&times;</button>
+        </div>
+        <div class="reject-dialog-body">
+          <app-textarea-input
+            [label]="'REJECT_REASON' | translate"
+            [placeholder]="'REJECT_REASON' | translate"
+            [rows]="3"
+            [required]="true"
+            [maxLength]="255"
+            [ngModel]="rejectReason()"
+            (ngModelChange)="rejectReason.set($event)"
+            [errorMessage]="'REJECT_REASON_REQUIRED' | translate"
+            [showError]="rejectReasonError()"
+          ></app-textarea-input>
+        </div>
+        <div class="reject-dialog-footer">
+          <button class="btn btn-cancel" (click)="closeRejectDialog()">
+            {{ "CANCEL" | translate }}
+          </button>
+          <button class="btn btn-reject" (click)="confirmReject()">
+            {{ "SUBMIT" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

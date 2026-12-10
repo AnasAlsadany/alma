@@ -1,0 +1,34 @@
+/* No Excursions Container */
+.no-excursions-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+  padding: 40px 20px;
+}
+
+/* Side-by-side actions matching flight/hotel empty state */
+::ng-deep .no-excursions-container .no-data-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+  gap: 12px;
+  width: auto;
+}
+
+::ng-deep .no-excursions-container .no-data-actions app-custom-btn {
+  width: auto;
+}
+
+::ng-deep .no-excursions-container .no-data-actions .custom-btn {
+  width: auto;
+  min-width: 160px;
+}
+
+/* BACK TO SEARCH - outlined */
+::ng-deep .no-excursions-container app-custom-btn .custom-btn {
+  background: var(--main-bg) !important;
+  color: var(--secoundary-text) !important;
+  border: 1px solid var(--secoundary-text) !important;
+}

@@ -1,0 +1,22 @@
+<div class="role">
+  <div *ngIf="roles.length === 0" class="empty-component">
+    <app-no-data
+      [title]="'NO_ROLES_ADDED' | translate"
+      [desc]="'CREATE_ROLE_DESC' | translate"
+      [btnText]="'ADD_NEW_ROLE' | translate"
+      (buttonClick)="onAddRole()"
+      [svgComponent]="NoRolesComponent"
+    >
+
+    </app-no-data>
+  </div>
+  <div *ngIf="roles.length > 0" class="role-list">
+    <app-custom-table
+      [data]="roles"
+      [columns]="columns"
+      [actions]="actions"
+      [config]="config"
+      (rowClick)="onRowClick($event)"
+    ></app-custom-table>
+  </div>
+</div>

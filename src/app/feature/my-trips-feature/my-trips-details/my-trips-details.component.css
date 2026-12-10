@@ -1,0 +1,166 @@
+.my-trips-details {
+  padding: 1rem 0;
+}
+
+.fare-summary-sticky {
+  position: sticky;
+  top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-self: flex-start;
+  width: 100%;
+  z-index: 2;
+}
+
+.fare-summary-sticky ::ng-deep .fare-summary-container {
+  position: static;
+  top: auto;
+}
+
+.flight-summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.flight-summary-wrap ::ng-deep .card-header {
+  display: none;
+}
+
+.refund-amount-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--card-bg);
+  border-radius: 12px;
+}
+
+.refund-amount-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.refund-amount-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.refund-amount-card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.refund-amount-card-amount {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #00B652;
+}
+
+.my-trips-details-loading,
+.my-trips-details-error,
+.my-trips-details-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--main-text, #333);
+}
+
+.my-trips-details-error {
+  color: var(--user-theme-color);
+}
+
+.cancel-request-link {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 0;
+  padding-bottom: 0.5rem;
+  background: var(--page-bg, var(--body-bg, transparent));
+}
+
+.cancel-request-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  padding: 0;
+  transition: opacity 0.2s ease;
+  text-decoration: underline !important;
+}
+
+.cancel-request-btn:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.cancel-request-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-request-error {
+  margin-top: 0.5rem;
+  font-size: 12px;
+  color: var(--danger-color, #ef4137);
+}
+
+/* Trip status badge colors (scoped to my-trips, not changing shared) */
+:host ::ng-deep .status-badge.upcoming {
+  background-color: #E3F2FD;
+  color: #1976D2;
+}
+
+:host ::ng-deep .status-badge.pending {
+  background-color: #FFF3E0;
+  color: #F57C00;
+}
+
+:host ::ng-deep .status-badge.hold {
+  background-color: #E3F2FD;
+  color: #1976D2;
+}
+
+:host ::ng-deep .status-badge.completed {
+  background-color: #E5F9ED;
+  color: #00B652;
+}
+
+:host ::ng-deep .status-badge.cancelled {
+  background-color: #FFE9E9;
+  color: #E33939;
+}
+
+
+.fare-summary-sticky-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: #00B652;
+  margin-bottom: 0;
+  background: #E8F5E9;
+  padding: 8px 30px 16px 30px;
+  text-align: center;
+  margin-inline: auto;
+  border-radius: 12px 12px 0 12px;
+  position: absolute;
+  top: -55px;
+  left: 0;
+  right: 0;
+  z-index: 0;
+}
+
+@media (max-width: 991.98px) {
+  .fare-summary-sticky {
+    position: static;
+  }
+}

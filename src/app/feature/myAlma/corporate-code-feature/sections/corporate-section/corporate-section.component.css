@@ -1,0 +1,303 @@
+.corporate-container{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.corporate-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.corporate-body {
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.search-control {
+  display: flex;
+  align-items: center;
+}
+
+.search-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  padding: 8px 35px 8px 12px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 4px;
+  font-size: 14px;
+  width: 250px;
+  outline: none;
+  background: var(--secondary-bg);
+  transition: border-color 0.2s ease;
+  color: var(--secoundary-text);
+}
+
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  color: var(--secondary-text);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Corporate Cards Grid */
+.corporate-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+/* Corporate Card */
+.corporate-card {
+  border-radius: 12px;
+  padding: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--secondary-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.corporate-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.corporate-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.corporate-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.corporate-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+
+}
+
+.add-action-btn {
+  background: none;
+  border: none;
+  color: var(--svg-color);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+
+
+
+
+.airlines-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.airline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.airline-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+.airline-value {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+/* Card Footer */
+.card-footer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.view-more-btn {
+  background: none;
+  border: none;
+  color: var(--user-theme-color);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+
+/* Side Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.side-modal-content {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 80%;
+  background: var(--main-bg);
+  max-width: 1200px;
+  height: 100%;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  animation: slideInFromRight 0.3s ease-in-out;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  background: none;
+  border: none;
+  color: var(--svg-color);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background-color: var(--main-bg);
+  border-radius: 5px 0 0 5px;
+  -webkit-border-radius: 5px 0 0 5px;
+  -moz-border-radius: 5px 0 0 5px;
+  -ms-border-radius: 5px 0 0 5px;
+  -o-border-radius: 5px 0 0 5px;
+}
+
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.modal-body {
+  overflow-y: auto;
+  flex: 1;
+}
+
+
+/* Status Badge - Keep for custom table status display */
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.status-active {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-inactive {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .corporate-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .airlines-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .corporate-name {
+    font-size: 14px;
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .side-modal-content {
+    width: 95%;
+    max-width: none;
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+}

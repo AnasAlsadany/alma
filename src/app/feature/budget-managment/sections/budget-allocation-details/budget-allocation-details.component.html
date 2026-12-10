@@ -1,0 +1,101 @@
+<div class="department-allocation-details-container">
+  <div class="department-allocation-header">
+    <app-page-head
+      [subTitle]="'Budget Management' | translate"
+      [title]="budgetAllocation().department"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'Edit_Budget' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (click)="onEdit()"
+      [icon]="'fas fa-edit'"
+    ></app-custom-btn>
+  </div>
+
+  <div class="budget-allocation-details-container">
+    <div class="budget-allocation-card">
+      <!-- Budget Allocation To Section -->
+      <div class="allocation-section">
+        <h3 class="section-title">{{ "BUDGET_ALLOCATION_TO" | translate }}</h3>
+        <div class="field-group">
+          <span class="field-label">{{ "DEPARTMENT" | translate }}</span>
+          <div class="field-value">{{ budgetAllocation().department }}</div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Budget Details Section -->
+      <div class="allocation-section">
+        <h3 class="section-title">{{ "BUDGET_DETAILS" | translate }}</h3>
+        <div class="budget-details-grid">
+          <div class="field-group">
+            <span class="field-label">{{ "BUDGET_NAME" | translate }}</span>
+            <div class="field-value">{{ budgetAllocation().budgetName }}</div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">{{ "POLICY" | translate }}</span>
+            <div class="field-value">{{ budgetAllocation().policy }}</div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">{{ "BUDGET_PERIOD" | translate }}</span>
+            <div class="field-value">{{ budgetAllocation().budgetPeriod }}</div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">{{ "START_DATE" | translate }}</span>
+            <div class="field-value">
+              {{ formatDate(budgetAllocation().startDate) }}
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">{{ "END_DATE" | translate }}</span>
+            <div class="field-value">
+              {{ formatDate(budgetAllocation().endDate) }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Budget Amount Section -->
+      <div class="allocation-section">
+        <h3 class="section-title">{{ "BUDGET_AMOUNT" | translate }}</h3>
+        <div class="field-group">
+          <span class="field-label">{{ "TOTAL_AMOUNT" | translate }}</span>
+          <div class="field-value amount-value">
+            {{ formatCurrency(budgetAllocation().totalAmount) }}
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Employees Section -->
+      <div class="allocation-section">
+        <h3 class="section-title">{{ "EMPLOYEES" | translate }}</h3>
+        <div class="employees-container">
+          <div
+            class="employee-card"
+            *ngFor="let employee of budgetAllocation().employees"
+          >
+            <div class="employee-name">{{ employee.name }}</div>
+            <div class="employee-details">
+              <div class="employee-detail">
+                <span class="detail-label">{{ "GRADE" | translate }}:</span>
+                <span class="detail-value">{{ employee.grade }}</span>
+              </div>
+              <div class="employee-detail">
+                <span class="detail-label">{{ "BUDGET" | translate }}:</span>
+                <span class="detail-value">{{
+                  formatCurrency(employee.budget)
+                }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

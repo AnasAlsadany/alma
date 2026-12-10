@@ -1,0 +1,55 @@
+<section class="reports-feature-container">
+  <div class="reports-feature-header">
+    <app-page-head
+      [title]="'REPORTS' | translate"
+      [description]="'REPORTS_DESCRIPTION' | translate"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'DOWNLOAD_REPORT' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      [icon]="'fas fa-download'"
+      (click)="onDownloadReport()"
+    ></app-custom-btn>
+  </div>
+
+  <div class="reports-content">
+    <app-reports-filters
+      [value]="filters()"
+      [services]="serviceOptions()"
+      [periods]="periodOptions()"
+      [perPageOptions]="perPageOptions()"
+      (filtersChange)="onFiltersChange($event)"
+    ></app-reports-filters>
+
+    @if (listings().length > 0) {
+      <app-custom-table
+        [data]="listings()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="config"
+        (rowSelect)="onRowSelect($event)"
+      ></app-custom-table>
+
+      @if (paginationData.total > 0) {
+        <div class="pagination-container">
+          <app-pagination
+            [paginationData]="paginationData"
+            [showInfo]="true"
+            [showControls]="true"
+            (pageChange)="onPageChange($event)"
+          ></app-pagination>
+        </div>
+      }
+    } @else if (!loading()) {
+      <div class="no-reports-container">
+        <app-no-data
+          [title]="'NO_REPORTS' | translate"
+          [isBtn]="false"
+          [desc]="'NO_REPORTS_DESCRIPTION' | translate"
+          [svgComponent]="noReports"
+        ></app-no-data>
+      </div>
+    }
+  </div>
+</section>

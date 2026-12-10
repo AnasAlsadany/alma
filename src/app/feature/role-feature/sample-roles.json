@@ -1,0 +1,299 @@
+{
+  "roles": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "description": "Full access to all platform features and settings",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": true, "delete": true },
+          "expensePolicies": { "view": true, "manage": true, "delete": true },
+          "walletManagement": { "view": true, "manage": true, "delete": true },
+          "expenseClaims": { "view": true, "manage": true, "delete": true },
+          "staffManagement": { "view": true, "manage": true, "delete": true },
+          "approvalWorkflows": { "view": true, "manage": true, "delete": true },
+          "reportsAnalytics": { "view": true, "manage": true, "delete": true },
+          "rolePermissionSetup": { "view": true, "manage": true, "delete": true },
+          "notificationsAlerts": { "view": true, "manage": true, "delete": true },
+          "categoryManagement": { "view": true, "manage": true, "delete": true },
+          "budgetRules": { "view": true, "manage": true, "delete": true },
+          "platformSettings": { "view": true, "manage": true, "delete": true }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": true, "delete": true },
+          "conciergeOfflineBooking": { "view": true, "manage": true, "delete": true },
+          "integrationsHRMSERP": { "view": true, "manage": true, "delete": true },
+          "supportToolsLogs": { "view": true, "manage": true, "delete": true },
+          "serviceRequestCenter": { "view": true, "manage": true, "delete": true },
+          "helpdeskKnowledgeBase": { "view": true, "manage": true, "delete": true }
+        }
+      },
+      "createdAt": "2024-01-15T10:30:00Z",
+      "updatedAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "HR",
+      "description": "Human resources management with staff and role permissions",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": false, "delete": false },
+          "expensePolicies": { "view": true, "manage": false, "delete": false },
+          "walletManagement": { "view": true, "manage": false, "delete": false },
+          "expenseClaims": { "view": true, "manage": false, "delete": false },
+          "staffManagement": { "view": true, "manage": true, "delete": false },
+          "approvalWorkflows": { "view": true, "manage": false, "delete": false },
+          "reportsAnalytics": { "view": true, "manage": false, "delete": false },
+          "rolePermissionSetup": { "view": true, "manage": false, "delete": false },
+          "notificationsAlerts": { "view": true, "manage": false, "delete": false },
+          "categoryManagement": { "view": true, "manage": false, "delete": false },
+          "budgetRules": { "view": true, "manage": false, "delete": false },
+          "platformSettings": { "view": true, "manage": false, "delete": false }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": false, "delete": false },
+          "conciergeOfflineBooking": { "view": true, "manage": true, "delete": false },
+          "integrationsHRMSERP": { "view": true, "manage": false, "delete": false },
+          "supportToolsLogs": { "view": true, "manage": false, "delete": false },
+          "serviceRequestCenter": { "view": true, "manage": false, "delete": false },
+          "helpdeskKnowledgeBase": { "view": true, "manage": false, "delete": false }
+        }
+      },
+      "createdAt": "2024-01-16T09:15:00Z",
+      "updatedAt": "2024-01-16T09:15:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Finance",
+      "description": "Financial management and expense oversight",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": false, "delete": false },
+          "expensePolicies": { "view": true, "manage": true, "delete": false },
+          "walletManagement": { "view": true, "manage": true, "delete": false },
+          "expenseClaims": { "view": true, "manage": true, "delete": false },
+          "staffManagement": { "view": true, "manage": false, "delete": false },
+          "approvalWorkflows": { "view": true, "manage": true, "delete": false },
+          "reportsAnalytics": { "view": true, "manage": true, "delete": false },
+          "rolePermissionSetup": { "view": true, "manage": false, "delete": false },
+          "notificationsAlerts": { "view": true, "manage": false, "delete": false },
+          "categoryManagement": { "view": true, "manage": true, "delete": false },
+          "budgetRules": { "view": true, "manage": true, "delete": false },
+          "platformSettings": { "view": true, "manage": false, "delete": false }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": false, "delete": false },
+          "conciergeOfflineBooking": { "view": true, "manage": false, "delete": false },
+          "integrationsHRMSERP": { "view": true, "manage": false, "delete": false },
+          "supportToolsLogs": { "view": true, "manage": false, "delete": false },
+          "serviceRequestCenter": { "view": true, "manage": false, "delete": false },
+          "helpdeskKnowledgeBase": { "view": true, "manage": false, "delete": false }
+        }
+      },
+      "createdAt": "2024-01-17T14:20:00Z",
+      "updatedAt": "2024-01-17T14:20:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Sales",
+      "description": "Sales team with booking and client management access",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": true, "delete": false },
+          "expensePolicies": { "view": true, "manage": false, "delete": false },
+          "walletManagement": { "view": true, "manage": false, "delete": false },
+          "expenseClaims": { "view": true, "manage": false, "delete": false },
+          "staffManagement": { "view": true, "manage": false, "delete": false },
+          "approvalWorkflows": { "view": true, "manage": false, "delete": false },
+          "reportsAnalytics": { "view": true, "manage": false, "delete": false },
+          "rolePermissionSetup": { "view": false, "manage": false, "delete": false },
+          "notificationsAlerts": { "view": true, "manage": false, "delete": false },
+          "categoryManagement": { "view": true, "manage": false, "delete": false },
+          "budgetRules": { "view": true, "manage": false, "delete": false },
+          "platformSettings": { "view": false, "manage": false, "delete": false }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": true, "delete": false },
+          "conciergeOfflineBooking": { "view": true, "manage": true, "delete": false },
+          "integrationsHRMSERP": { "view": false, "manage": false, "delete": false },
+          "supportToolsLogs": { "view": false, "manage": false, "delete": false },
+          "serviceRequestCenter": { "view": true, "manage": false, "delete": false },
+          "helpdeskKnowledgeBase": { "view": true, "manage": false, "delete": false }
+        }
+      },
+      "createdAt": "2024-01-18T11:45:00Z",
+      "updatedAt": "2024-01-18T11:45:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Operational",
+      "description": "Operations team with booking and service management",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": false, "delete": false },
+          "expensePolicies": { "view": true, "manage": false, "delete": false },
+          "walletManagement": { "view": true, "manage": false, "delete": false },
+          "expenseClaims": { "view": true, "manage": false, "delete": false },
+          "staffManagement": { "view": true, "manage": false, "delete": false },
+          "approvalWorkflows": { "view": true, "manage": false, "delete": false },
+          "reportsAnalytics": { "view": true, "manage": false, "delete": false },
+          "rolePermissionSetup": { "view": false, "manage": false, "delete": false },
+          "notificationsAlerts": { "view": true, "manage": false, "delete": false },
+          "categoryManagement": { "view": true, "manage": false, "delete": false },
+          "budgetRules": { "view": true, "manage": false, "delete": false },
+          "platformSettings": { "view": false, "manage": false, "delete": false }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": true, "delete": false },
+          "conciergeOfflineBooking": { "view": true, "manage": true, "delete": false },
+          "integrationsHRMSERP": { "view": false, "manage": false, "delete": false },
+          "supportToolsLogs": { "view": true, "manage": false, "delete": false },
+          "serviceRequestCenter": { "view": true, "manage": true, "delete": false },
+          "helpdeskKnowledgeBase": { "view": true, "manage": true, "delete": false }
+        }
+      },
+      "createdAt": "2024-01-19T08:30:00Z",
+      "updatedAt": "2024-01-19T08:30:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Development",
+      "description": "Development team with technical access",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": false, "delete": false },
+          "expensePolicies": { "view": true, "manage": false, "delete": false },
+          "walletManagement": { "view": true, "manage": false, "delete": false },
+          "expenseClaims": { "view": true, "manage": false, "delete": false },
+          "staffManagement": { "view": true, "manage": false, "delete": false },
+          "approvalWorkflows": { "view": true, "manage": false, "delete": false },
+          "reportsAnalytics": { "view": true, "manage": false, "delete": false },
+          "rolePermissionSetup": { "view": false, "manage": false, "delete": false },
+          "notificationsAlerts": { "view": true, "manage": false, "delete": false },
+          "categoryManagement": { "view": true, "manage": false, "delete": false },
+          "budgetRules": { "view": true, "manage": false, "delete": false },
+          "platformSettings": { "view": true, "manage": false, "delete": false }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": false, "delete": false },
+          "conciergeOfflineBooking": { "view": true, "manage": false, "delete": false },
+          "integrationsHRMSERP": { "view": true, "manage": true, "delete": false },
+          "supportToolsLogs": { "view": true, "manage": true, "delete": false },
+          "serviceRequestCenter": { "view": true, "manage": false, "delete": false },
+          "helpdeskKnowledgeBase": { "view": true, "manage": false, "delete": false }
+        }
+      },
+      "createdAt": "2024-01-20T16:15:00Z",
+      "updatedAt": "2024-01-20T16:15:00Z"
+    },
+    {
+      "id": 7,
+      "name": "Design",
+      "description": "Design team with limited platform access",
+      "permissions": {
+        "platform": {
+          "corporateAccounts": { "view": true, "manage": false, "delete": false },
+          "expensePolicies": { "view": true, "manage": false, "delete": false },
+          "walletManagement": { "view": true, "manage": false, "delete": false },
+          "expenseClaims": { "view": true, "manage": false, "delete": false },
+          "staffManagement": { "view": true, "manage": false, "delete": false },
+          "approvalWorkflows": { "view": false, "manage": false, "delete": false },
+          "reportsAnalytics": { "view": true, "manage": false, "delete": false },
+          "rolePermissionSetup": { "view": false, "manage": false, "delete": false },
+          "notificationsAlerts": { "view": true, "manage": false, "delete": false },
+          "categoryManagement": { "view": true, "manage": false, "delete": false },
+          "budgetRules": { "view": true, "manage": false, "delete": false },
+          "platformSettings": { "view": true, "manage": false, "delete": false }
+        },
+        "service": {
+          "travelBookingEngine": { "view": true, "manage": false, "delete": false },
+          "conciergeOfflineBooking": { "view": true, "manage": false, "delete": false },
+          "integrationsHRMSERP": { "view": false, "manage": false, "delete": false },
+          "supportToolsLogs": { "view": false, "manage": false, "delete": false },
+          "serviceRequestCenter": { "view": true, "manage": false, "delete": false },
+          "helpdeskKnowledgeBase": { "view": true, "manage": false, "delete": false }
+        }
+      },
+      "createdAt": "2024-01-21T13:00:00Z",
+      "updatedAt": "2024-01-21T13:00:00Z"
+    }
+  ],
+  "permissionCategories": {
+    "platform": {
+      "corporateAccounts": {
+        "name": "Corporate Accounts",
+        "description": "Manage business info, contacts, and user access."
+      },
+      "expensePolicies": {
+        "name": "Expense Policies",
+        "description": "Set corporate travel and spend rules."
+      },
+      "walletManagement": {
+        "name": "Wallet Management",
+        "description": "Manage wallet limits, funding, and transactions."
+      },
+      "expenseClaims": {
+        "name": "Expense Claims",
+        "description": "View and process expense submissions."
+      },
+      "staffManagement": {
+        "name": "Staff Management",
+        "description": "Add/manage users and assign access roles."
+      },
+      "approvalWorkflows": {
+        "name": "Approval Workflows",
+        "description": "Configure multi-level request approvals."
+      },
+      "reportsAnalytics": {
+        "name": "Reports & Analytics",
+        "description": "Access platform usage, financial, and audit reports."
+      },
+      "rolePermissionSetup": {
+        "name": "Role & Permission Setup",
+        "description": "Set access levels and assign features to users."
+      },
+      "notificationsAlerts": {
+        "name": "Notifications & Alerts",
+        "description": "Manage alerts for booking, violations, and thresholds."
+      },
+      "categoryManagement": {
+        "name": "Category Management",
+        "description": "Manage spending categories for claims and reports."
+      },
+      "budgetRules": {
+        "name": "Budget Rules",
+        "description": "Create and assign budget limits to teams."
+      },
+      "platformSettings": {
+        "name": "Platform Settings",
+        "description": "Update branding, tax policies, and platform-wide configurations."
+      }
+    },
+    "service": {
+      "travelBookingEngine": {
+        "name": "Travel Booking Engine",
+        "description": "Enable or restrict booking APIs, display rules, and filters."
+      },
+      "conciergeOfflineBooking": {
+        "name": "Concierge / Offline Booking",
+        "description": "Assign requests manually to agents and SLAs."
+      },
+      "integrationsHRMSERP": {
+        "name": "Integrations (HRMS, ERP)",
+        "description": "Connect tools like SAP, Zoho, and sync finance/HR data."
+      },
+      "supportToolsLogs": {
+        "name": "Support Tools & Logs",
+        "description": "Access to impersonate, debug sessions, and view logs."
+      },
+      "serviceRequestCenter": {
+        "name": "Service Request Center",
+        "description": "Create and assign internal service requests."
+      },
+      "helpdeskKnowledgeBase": {
+        "name": "Helpdesk & Knowledge Base",
+        "description": "Add help articles, chat scripts, or FAQs for support."
+      }
+    }
+  }
+}

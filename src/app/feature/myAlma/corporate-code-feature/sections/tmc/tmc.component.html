@@ -1,0 +1,64 @@
+<div class="tmc-container">
+  <div class="tmc-header">
+    <div class="title">
+      <app-page-head
+        [title]="'TMC' | translate"
+        [description]="'TMC_DESC' | translate"
+      ></app-page-head>
+    </div>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'ADD_TMC' | translate"
+        [variant]="'primary'"
+        [customClass]="'text-uppercase'"
+        [icon]="'fas fa-plus'"
+        (click)="onAddTmc()"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="tmc-body">
+    <div class="external-controls">
+      <div class="entries-control">
+        <span class="entries-label">{{ 'Show' | translate }}</span>
+        <app-select-input
+          [(ngModel)]="entriesPerPage"
+          [options]="entriesOptions"
+          [customStyle]="true"
+          (valueChange)="onEntriesChange($event)"
+        ></app-select-input>
+        <span class="entries-label">{{ 'entries' | translate }}</span>
+      </div>
+
+      <div class="search-control">
+        <div class="search-input-container">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="{{ 'SEARCH' | translate }}"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <app-custom-table
+        [data]="filteredData"
+        [columns]="tmcColumns"
+        [actions]="tmcActions"
+        [config]="tmcConfig"
+        [useExternalFilters]="true"
+        [externalFilterValues]="externalFilterValues"
+      ></app-custom-table>
+    </div>
+
+    <app-pagination
+      [paginationData]="paginationData"
+      [showInfo]="true"
+      [showControls]="true"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+</div>

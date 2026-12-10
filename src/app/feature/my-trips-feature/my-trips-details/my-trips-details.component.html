@@ -1,0 +1,232 @@
+@if (store.loading()) {
+  <div class="my-trips-details-loading">
+    <p>{{ loadingMessageKey() | translate }}</p>
+  </div>
+} @else if (store.error()) {
+  <div class="my-trips-details-error">
+    <p>{{ store.error()! | translate }}</p>
+  </div>
+} @else {
+  @if (store.details(); as d) {
+    <div class="my-trips-details">
+      <div class="row g-4">
+        <!-- Left Column -->
+        <div class="col-12 col-lg-9">
+          <section class="my-3">
+            <app-booking-page-head
+              [title]="pageTitleKey() | translate"
+              [bookingDetails]="bookingDetailsHead()"
+              [tripName]="d.tripName"
+              [status]="d.status"
+            />
+          </section>
+
+          @if (cancelledRefundInfo(); as refund) {
+            <div class="refund-amount-card" role="region" [attr.aria-label]="'MY_TRIPS.DETAILS.REFUNDABLE_AMOUNT' | translate">
+              <div class="refund-amount-card-left">
+                <div class="refund-amount-card-title">{{ 'MY_TRIPS.DETAILS.REFUNDABLE_AMOUNT' | translate }}</div>
+                <div class="refund-amount-card-subtitle">
+                  {{ 'MY_TRIPS.DETAILS.CANCELLED_ON' | translate: { date: refund.cancelledOn } }}
+                </div>
+              </div>
+              <div class="refund-amount-card-amount">{{ refund.refundAmount }}</div>
+            </div>
+          }
+
+          @switch (d.serviceType) {
+            @case ('flight') {
+              @for (flight of d.flights ?? []; track $index) {
+                <div class="flight-summary-section">
+                  <div class="flight-summary-wrap">
+                    <app-personal-tip-details-card
+                      [flightData]="flight"
+                      [titleInBody]="true"
+                      [flagTitle]="true"
+                    />
+                  </div>
+                </div>
+              }
+            }
+            @case ('hotels') {
+              @if (d.hotel) {
+                <app-hotel-ground-service-card
+                  [name]="d.hotel.hotelName"
+                  [location]="d.hotel.location"
+                  [image]="d.hotel.image"
+                  [bedType]="d.hotel.bedType"
+                  [mealPlan]="d.hotel.mealPlan"
+                  [checkIn]="d.hotel.checkIn"
+                  [checkOut]="d.hotel.checkOut"
+                  [policy]="d.hotel.refundPolicy"
+                  [inPolicy]="d.hotel.inPolicy"
+                />
+              }
+            }
+            @case ('cabs') {
+              @if (d.cab) {
+                <app-cab-compleate-card
+                  [cabData]="d.cab"
+                  [refundable]="d.cab.refundable"
+                  [cabType]="d.cab.type"
+                />
+              }
+            }
+            @case ('train') {
+              @if (d.train) {
+                <app-train-ground-service-card
+                  [titleKey]="'GROUND_SERVICE.TRAIN_SUMMARY'"
+                  [from]="d.train.from"
+                  [to]="d.train.to"
+                  [trainNumber]="d.train.trainNumber"
+                  [currency]="d.fareSummary.currency"
+                  [travelClass]="d.train.travelClass"
+                  [cabinBagIncluded]="d.train.cabinBagIncluded"
+                  [checkInBaggageIncluded]="d.train.checkInBaggageIncluded"
+                  [lastTicketDateUtc]="d.train.lastTicketDateUtc"
+                  [refundable]="d.train.refundable"
+                  [inPolicy]="d.train.inPolicy"
+                />
+              }
+            }
+            @case ('cruise') {
+              @if (d.cruise) {
+                <app-cruise-ground-service-card
+                  [titleKey]="'GROUND_SERVICE.CRUISE_SUMMARY'"
+                  [title]="d.cruise.title"
+                  [shipName]="d.cruise.shipName"
+                  [location]="d.cruise.location"
+                  [image]="d.cruise.image"
+                  [deck]="d.cruise.deck"
+                  [roomType]="d.cruise.roomType"
+                  [bedType]="d.cruise.bedType"
+                  [mealPlan]="d.cruise.mealPlan"
+                  [departure]="d.cruise.departure"
+                  [arrival]="d.cruise.arrival"
+                  [policy]="d.cruise.refundPolicy"
+                  [policyStatus]="d.cruise.policyStatus"
+                />
+              }
+            }
+            @case ('holiday_packages') {
+              @if (d.holiday) {
+                <app-booking-summary-card
+                  [holiday]="true"
+                  title="HOLIDAY_DETAILS.PACKAGE_INFORMATION"
+                  [hotelData]="d.holiday"
+                  [editIcon]="false"
+                />
+              }
+            }
+            @case ('visa') {
+              @if (d.visa) {
+                <app-booking-summary-card
+                  [type]="'visa'"
+                  title="VISA_BOOKING.VISA_SUMMARY"
+                  [hotelData]="d.visa"
+                  [editIcon]="false"
+                />
+              }
+            }
+            @case ('insurance') {
+              @if (d.insurance) {
+                <app-booking-summary-card
+                  [type]="'insurance'"
+                  title="INSURANCE_DETAILS.INSURANCE_SUMMARY"
+                  [hotelData]="d.insurance"
+                  [editIcon]="false"
+                />
+              }
+            }
+          }
+
+          <app-ground-service-details-card
+            [title]="'GROUND_SERVICE.TRAVELLER_DETAILS'"
+            [primaryTraveller]="primaryTraveller()"
+            [items]="travellerItems()"
+          />
+
+          <app-ground-service-details-card
+            [title]="'BOOKING_DETAILS'"
+            [items]="bookingDetailItems()"
+          />
+
+          <app-ground-service-details-card
+            [title]="'COMPANY_BILLING_DETAILS'"
+            [items]="companyBillingItems()"
+          />
+
+          <app-ground-service-details-card
+            [title]="'ADDITIONAL_INFORMATION'"
+            [items]="additionalInfoItems()"
+          />
+        </div>
+
+        <!-- Right Column: Fare Summary -->
+        <div class="col-12 col-lg-3">
+          <div class="fare-summary-sticky position-relative">
+            @if (d.approval_status === 'true') {
+              <p class="fare-summary-sticky-title">Your trip request is approved, now you can proceed further</p>
+            }
+            @if (fareSummaryCommon(); as fs) {
+               <app-fars-card-details
+                [titleKey]="fareTitleKey()"
+                [baseFare]="baseFare()"
+                [otherServices]="fs.otherServices"
+                [totalTaxes]="fs.taxesAndFees"
+                [platformFees]="fs.platformFees"
+                [discounts]="fs.discounts"
+                [totalCost]="fs.totalFare"
+                [currency]="fs.currency"
+                [showActionButtons]="showFareActionButtons()"
+                [showSecondaryButton]="false"
+                [primaryButtonKey]="primaryFareButtonKey()"
+                (acceptClick)="onPrimaryFareAction()"
+                (rejectClick)="onDownloadInvoice()"
+              />
+
+
+            }
+
+
+            @if (showCancelRequest()) {
+              <div class="cancel-request-link">
+                <button
+                  type="button"
+                  class="cancel-request-btn"
+                  [disabled]="cancelSubmitting()"
+                  (click)="onCancelRequest()"
+                >
+                  {{ 'MY_TRIPS.BOOKING.CANCEL_REQUEST' | translate }}
+                </button>
+                @if (cancelError(); as errorKey) {
+                  <p class="cancel-request-error">{{ errorKey | translate }}</p>
+                }
+              </div>
+              }
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- @if (isChangeMode() && viewRequestTrip(); as trip) {
+        <app-my-trips-view-request
+          [(open)]="showViewRequestDrawer"
+          [trip]="trip"
+        />
+      } -->
+
+      <app-cancellation-request-ground-popup
+        [(open)]="showCancelConfirmPopup"
+        (confirmCancel)="onCancelPopupConfirm()"
+        (dismiss)="onCancelPopupDismiss()"
+      />
+    </div>
+  } @else {
+    <div class="my-trips-details-empty">
+      <p>{{ emptyMessageKey() | translate }}</p>
+    </div>
+  }
+}
+

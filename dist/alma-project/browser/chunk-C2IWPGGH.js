@@ -1,0 +1,1 @@
+function o(t,n){let e=t?.error;if(e?.errors){let s=Object.values(e.errors).flatMap(r=>Array.isArray(r)?r:[r]).map(r=>String(r).trim()).filter(Boolean);if(s.length>0)return s.join(" ")}return e?.message?e.message:n}export{o as a};

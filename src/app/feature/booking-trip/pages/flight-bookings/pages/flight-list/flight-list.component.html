@@ -1,0 +1,378 @@
+@if (displayedSearchType() !== 'multi_city') {
+<app-searchbar-list-flights
+  class="mb-4"
+  [layoutSearchType]="displayedSearchType()"
+  (browseSearchTypeChange)="onBrowseSearchTypeChange($event)"
+  (search)="handleQuickSearch($event)"></app-searchbar-list-flights>
+}
+@if (displayedSearchType() === 'multi_city') {
+  <app-searchbar-multi-city (search)="handleQuickSearch($event)"></app-searchbar-multi-city>
+}
+
+
+
+<section class="row">
+  <div class="col-md-3">
+    <app-filters-sidebar class="sidebar"
+      (filtersChanged)="handleFilterChange($event)"
+      (flightSelectionChanged)="onFlightSelectionChanged($event)"
+      [showFilters]="searchState().tripType"
+      [bookingType]="bookingType()"
+      [initialFlightSelection]="combindFlight() ? 'combined' : 'individual'"></app-filters-sidebar>
+  </div>
+  <div class="col-md-9">
+
+    @if (displayedSearchType() === 'round_trip') {
+    <div class="mb-4">
+      <div class="trip-segments-wrapper">
+
+        <button
+          type="button"
+          [class.trip-segment-active]="selectedSegment() === 0"
+          [class.trip-segment-inactive]="selectedSegment() !== 0"
+          class="trip-segment"
+          (click)="selectSegment(0)">
+          {{ searchState().from }} → {{ searchState().to }} ,{{ getFormattedDateShort(searchState().departureDate) }}
+        </button>
+
+
+        <button
+          type="button"
+          [class.trip-segment-active]="selectedSegment() === 1"
+          [class.trip-segment-inactive]="selectedSegment() !== 1"
+          class="trip-segment"
+          (click)="selectSegment(1)">
+          {{ searchState().to }} → {{ searchState().from }} ,{{ getFormattedDateShort(searchState().returnDate) }}
+        </button>
+      </div>
+    </div>
+    }
+
+    @if (displayedSearchType() === 'multi_city') {
+    <div class="mb-4">
+      <div class="trip-segments-wrapper">
+        @for (segment of searchState().segments; track $index) {
+        <button
+          type="button"
+          [class.trip-segment-active]="selectedSegment() === $index"
+          [class.trip-segment-inactive]="selectedSegment() !== $index"
+          class="trip-segment"
+          (click)="selectSegment($index)">
+          {{ optionsFacade.getCityNameById(segment.from_city_id) }} → {{ optionsFacade.getCityNameById(segment.to_city_id) }}, {{ getFormattedDateShort(segment.departure_date) }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+  @if (combindFlight() === false) {
+    @if (loadingDataFlight()) {
+      <div class="mt-5 pt-5">
+        <app-loading-data-flight></app-loading-data-flight>
+      </div>
+    } @else {
+      <div class="results-header">
+        @if (recommendedFlights().length > 0) {
+        <div>
+          <p class="eyebrow">{{ 'FLIGHT_BOOKING.RECOMMENDED' | translate }}</p>
+        </div>
+        }
+      </div>
+
+      @if (searchError()) {
+      <div class="mt-5 pt-5">
+        <app-no-data
+          [svgComponent]="noAllBookingDataSvg"
+          [title]="'FLIGHT_BOOKING.ERROR_LOADING_FLIGHTS' | translate"
+          [desc]="searchError() || ''"
+          [isBtn]="false"></app-no-data>
+      </div>
+      }
+
+      @if (!searchError() && recommendedFlights().length === 0 && otherFlights().length === 0) {
+      <div class="mt-5 pt-5">
+        <app-no-data
+          [svgComponent]="noAllBookingDataSvg"
+          [title]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_TITLE' | translate"
+          [desc]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_DESC' | translate"
+          [isBtn]="false"></app-no-data>
+
+        <div class="d-flex justify-content-center mt-4">
+          <button type="button" class="back-to-search-btn small" (click)="backToPreviousPage()">{{ 'FLIGHT_BOOKING.BACK_TO_SEARCH' | translate }}</button>
+        </div>
+      </div>
+      }
+
+      @if (!searchError() && (recommendedFlights().length > 0 || otherFlights().length > 0)) {
+        <div class="recommended-grid">
+          @if (recommendedFlights().length) {
+          @for (flight of recommendedFlights(); track trackByFlight($index,
+          flight)) {
+          <flight-main-card
+            [flight]="flight"
+            [expanded]="isFlightExpanded(flight.id.toString())"
+            [featured]="true"
+            (expandChange)="toggleFlightExpanded(flight.id.toString())"
+            (detailsClick)="openModal(flight)"
+            (shareClick)="openShareDialog(flight)"
+            (navigateClick)="navigateToTripDetails($event)">
+          </flight-main-card>
+          }
+          }
+        </div>
+        @if (otherFlights().length > 0) {
+        <div class="divider my-2 mt-5 d-flex justify-content-between align-items-center">
+          <span class="h6 eyebrow ">{{ 'FLIGHT_BOOKING.OTHER_FLIGHTS' | translate
+            }}</span>
+            <div class="show-options">
+            <app-checkbox-input
+              [label]="'CAB_BOOKING.SHOW_OPTIONS' | translate"
+              [(ngModel)]="showOtherFlightsValue"
+              [ngModelOptions]="{standalone: true}">
+            </app-checkbox-input>
+          </div>
+        </div>
+        }
+
+        @if (showOtherFlights()) {
+          <div class="other-list ">
+            @if (otherFlights().length) {
+            @for (flight of paginatedOther(); track $index) {
+            <flight-main-card
+              [flight]="flight"
+              [expanded]="isFlightExpanded(flight.id.toString())"
+              [compact]="true"
+              (expandChange)="toggleFlightExpanded(flight.id.toString())"
+              (detailsClick)="openModal(flight)"
+              (shareClick)="openShareDialog(flight)"
+              (navigateClick)="navigateToTripDetails($event)">
+            </flight-main-card>
+            }
+            }
+          </div>
+        }
+      }
+    }
+  }
+    @if (displayedSearchType() === 'round_trip' && combindFlight() === true) {
+      @if (loadingDataFlight()) {
+        <div class="mt-5 pt-5">
+          <app-loading-data-flight></app-loading-data-flight>
+        </div>
+      } @else {
+        @if (searchError()) {
+        <div class="mt-5 pt-5">
+          <app-no-data
+            [svgComponent]="noAllBookingDataSvg"
+            [title]="'FLIGHT_BOOKING.ERROR_LOADING_FLIGHTS' | translate"
+            [desc]="searchError() || ''"
+            [isBtn]="false"></app-no-data>
+        </div>
+        }
+
+        @if (!searchError() && recommendedRoundTrip().length === 0 && otherRoundTrip().length === 0) {
+        <div class="mt-5 pt-5">
+          <app-no-data
+            [svgComponent]="noAllBookingDataSvg"
+            [title]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_TITLE' | translate"
+            [desc]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_DESC' | translate"
+            [isBtn]="false"></app-no-data>
+        </div>
+        }
+
+        @if (!searchError() && (recommendedRoundTrip().length > 0 || otherRoundTrip().length > 0)) {
+          <div class="results-header">
+            @if (recommendedRoundTrip().length > 0) {
+            <div>
+              <p class="eyebrow">{{ 'FLIGHT_BOOKING.RECOMMENDED' | translate }}</p>
+            </div>
+            }
+          </div>
+
+          <div class="recommended-grid">
+            @if (recommendedRoundTrip().length) {
+            @for (trip of recommendedRoundTrip(); track trip.departure.id) {
+            <app-round-trip-card-list
+              [departureFlight]="trip.departure"
+              [returnFlight]="trip.return"
+              (viewDetailsClick)="openModal(trip.departure)"
+              (shareClick)="onRoundTripShare(trip.departure)"
+              (selectClick)="onRoundTripSelect(trip.departure.id.toString())">
+            </app-round-trip-card-list>
+            }
+            }
+          </div>
+
+          @if (otherRoundTrip().length > 0) {
+          <div class="divider my-2 mt-5 ">
+            <span class="h6 eyebrow">{{ 'FLIGHT_BOOKING.OTHER_FLIGHTS' | translate }}</span>
+          </div>
+          }
+
+          <div class="other-list ">
+            @if (otherRoundTrip().length) {
+            @for (trip of paginatedOther(); track trip.departure.id) {
+            <app-round-trip-card-list
+              [departureFlight]="trip.departure"
+              [returnFlight]="trip.return"
+              (viewDetailsClick)="openModal(trip.departure)"
+              (shareClick)="onRoundTripShare(trip.departure)"
+              (selectClick)="onRoundTripSelect(trip.departure.id.toString())">
+            </app-round-trip-card-list>
+            }
+            }
+          </div>
+        }
+      }
+    }
+
+    @if (displayedSearchType() === 'multi_city' && combindFlight() === true) {
+      @if (loadingDataFlight()) {
+        <div class="mt-5 pt-5">
+          <app-loading-data-flight></app-loading-data-flight>
+        </div>
+      } @else {
+        @if (searchError()) {
+        <div class="mt-5 pt-5">
+          <app-no-data
+            [svgComponent]="noAllBookingDataSvg"
+            [title]="'FLIGHT_BOOKING.ERROR_LOADING_FLIGHTS' | translate"
+            [desc]="searchError() || ''"
+            [isBtn]="false"></app-no-data>
+        </div>
+        }
+
+        @if (!searchError() && recommendedMultiCity().length === 0 && otherMultiCity().length === 0) {
+        <div class="mt-5 pt-5">
+          <app-no-data
+            [svgComponent]="noAllBookingDataSvg"
+            [title]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_TITLE' | translate"
+            [desc]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_DESC' | translate"
+            [isBtn]="false"></app-no-data>
+        </div>
+        }
+
+        @if (!searchError() && (recommendedMultiCity().length > 0 || otherMultiCity().length > 0)) {
+          <div class="results-header">
+            @if (recommendedMultiCity().length > 0) {
+            <div>
+              <p class="eyebrow">{{ 'FLIGHT_BOOKING.RECOMMENDED' | translate }}</p>
+            </div>
+            }
+          </div>
+
+          <div class="recommended-grid">
+            @if (recommendedMultiCity().length) {
+            @for (trip of recommendedMultiCity(); track trip.segments[0].id) {
+            <flight-main-card
+              [flight]="trip.segments[0]"
+              [expanded]="isFlightExpanded(trip.segments[0].id.toString())"
+              [featured]="true"
+              (expandChange)="toggleFlightExpanded(trip.segments[0].id.toString())"
+              (detailsClick)="openModal(trip.segments[0])"
+              (shareClick)="openShareDialog(trip.segments[0])"
+              (navigateClick)="navigateToTripDetails($event)">
+            </flight-main-card>
+            }
+            }
+          </div>
+
+          @if (otherMultiCity().length > 0) {
+          <div class="divider my-2 mt-5 ">
+            <span class="h6 eyebrow">{{ 'FLIGHT_BOOKING.OTHER_FLIGHTS' | translate }}</span>
+          </div>
+          }
+
+          <div class="other-list ">
+            @if (otherMultiCity().length) {
+            @for (trip of paginatedOther(); track trip.segments[0].id) {
+            <flight-main-card
+              [flight]="trip.segments[0]"
+              [expanded]="isFlightExpanded(trip.segments[0].id.toString())"
+              [compact]="true"
+              (expandChange)="toggleFlightExpanded(trip.segments[0].id.toString())"
+              (detailsClick)="openModal(trip.segments[0])"
+              (shareClick)="openShareDialog(trip.segments[0])"
+              (navigateClick)="navigateToTripDetails($event)">
+            </flight-main-card>
+            }
+            }
+          </div>
+        }
+      }
+    }
+
+
+
+
+    @if (!loadingDataFlight() && !searchError() && (otherFlights().length > 0 || recommendedFlights().length > 0 || recommendedRoundTrip().length > 0 || otherRoundTrip().length > 0 || recommendedMultiCity().length > 0 || otherMultiCity().length > 0) && totalPages() > 1) {
+      <div class="pagination-container">
+        <div class="pagination-controls">
+          <button
+            class="pagination-btn"
+            [disabled]="currentPage() === 1"
+            (click)="onPageChange(currentPage() - 1)"
+            title="Previous page">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+
+          @for ( page of pageNumbers() ;track $index) {
+          <button
+            class="pagination-btn page-number"
+            [class.active]="page === currentPage()"
+            (click)="onPageChange(page)">
+            {{ page }}
+          </button>
+          }
+
+          <button
+            class="pagination-btn"
+            [disabled]="currentPage() === totalPages()"
+            (click)="onPageChange(currentPage() + 1)"
+            title="Next page">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+</section>
+
+
+@if (shareDialogState().open && getCurrentShareFlight()) {
+  <app-dialog
+    [open]="shareDialogState().open"
+    (close)="closeShareDialog()"
+    [width]="'600px'">
+    <app-share-dialog
+      [flight]="getCurrentShareFlight()!"
+      (closeDialog)="closeShareDialog()"
+      (openShareItinerar)="openShareItinerarDialog($event)">
+    </app-share-dialog>
+  </app-dialog>
+}
+
+
+@if (shareItinerarDialogState().open) {
+  <app-dialog
+    [open]="shareItinerarDialogState().open"
+    (close)="closeShareItinerarDialog()"
+    [width]="'600px'">
+    <app-share-itinerar-dialog
+      [flightId]="getShareItineraryFlightId()"
+      (closeDialog)="closeShareItinerarDialog()">
+    </app-share-itinerar-dialog>
+  </app-dialog>
+}
+
+
+<div class="p-4">
+  <app-drawer
+    [visible]="showDetails()"
+    (visibleChange)="showDetails.set($event)"
+    [header]="'FLIGHT_BOOKING.FLIGHTS_DETAILS' | translate"
+    width="1100px"
+    styleClass="flight-details-drawer">
+    <app-flight-details-drawer [flight]="selectedFlight()" />
+  </app-drawer>
+</div>

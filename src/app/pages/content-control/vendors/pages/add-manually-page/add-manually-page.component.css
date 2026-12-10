@@ -1,0 +1,224 @@
+/* ── Page header ── */
+.add-manually__page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.add-manually__page-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0 0 0.2rem;
+}
+
+.add-manually__page-subtitle {
+  font-size: 0.875rem;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.add-manually__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.add-manually__btn-cancel {
+  background: none;
+  border: none;
+  color: var(--secoundary-text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.15s;
+}
+.add-manually__btn-cancel:hover { color: var(--user-theme-color); }
+
+.add-manually__btn-save {
+  border: 1px solid var(--main-border);
+  color: #374151;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.add-manually__btn-save:hover:not(:disabled) { background: #f3f4f6; }
+
+.add-manually__btn-save:disabled {
+  background: #d1d5db;
+  border-color: #d1d5db;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.add-manually__btn-save:disabled:hover {
+  background: #d1d5db;
+}
+
+/* ── Card ── */
+.add-manually__card {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  padding: 0 1.5rem;
+}
+
+/* ── Section ── */
+.am-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.am-section--last { border-bottom: none; }
+
+.am-section__title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--main-text);
+  margin: 0 0 1.25rem;
+}
+
+/* ── Upload zone ── */
+.am-upload { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.am-upload__label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.am-upload__zone {
+  border: 2px dashed var(--main-border);
+  border-radius: 8px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.am-upload__zone:hover { border-color: var(--user-theme-color); }
+
+.am-upload__icon { font-size: 1.75rem; color: var(--user-theme-color); }
+
+.am-upload__text {
+  font-size: 0.8125rem;
+  color: var(--main-text);
+  margin: 0;
+  text-align: center;
+}
+
+.am-upload__hint {
+  font-size: 0.75rem;
+
+  color: var(--main-text);
+  margin: 0;
+}
+
+.am-upload__input { display: none; }
+
+/* ── Rating stars ── */
+.am-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.am-rating__label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.am-stars { display: flex; gap: 0.25rem; }
+
+.am-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 61px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 6px;
+  background: var(--main-bg, #fff);
+  color: var(--main-text, #9ca3af);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.am-star-btn.filled {
+  color: var(--user-theme-color);
+  background: var(--forth-bg, #f3f4f6);
+}
+
+.am-star-number {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+  margin-inline-start: 8px;
+}
+
+.am-star-btn .fa-star {
+  font-size: 1rem;
+}
+
+/* ── Add More link ── */
+.am-add-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--user-theme-color, #dc2626);
+  cursor: pointer;
+  margin-top: 0.25rem;
+  transition: opacity 0.15s;
+}
+.am-add-more:hover { opacity: 0.75; }
+
+/* ── Visa requirements ── */
+.am-visa-req-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Visa plans radio ── */
+.am-section__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secoundary-text, #374151);
+  margin-bottom: 0.5rem;
+}
+
+.am-radio-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+.am-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--secoundary-text, #374151);
+  cursor: pointer;
+}
+.am-radio input { margin: 0; }

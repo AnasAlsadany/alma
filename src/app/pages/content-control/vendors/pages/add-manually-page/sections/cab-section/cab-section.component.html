@@ -1,0 +1,51 @@
+<section class="am-section">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.CAB_DETAILS' | translate }}</h3>
+
+  @for (row of rows().controls; track $index) {
+    <div class="row g-3 mb-3" [formGroup]="row">
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="vehicleType"
+          [label]="'ADD_MANUALLY.VEHICLE_TYPE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_VEHICLE_TYPE' | translate"
+          [required]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="seatingCapacity"
+          [label]="'ADD_MANUALLY.SEATING_CAPACITY' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_SEATING_CAPACITY' | translate"
+          [required]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="fuelType"
+          [label]="'ADD_MANUALLY.FUEL_TYPE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_FUEL_TYPE' | translate"
+          [required]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="pickUpLocation"
+          [label]="'ADD_MANUALLY.PICK_UP_LOCATION' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PICK_UP_LOCATION' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="dropOffLocation"
+          [label]="'ADD_MANUALLY.DROP_OFF_LOCATION' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_DROP_OFF_LOCATION' | translate"
+        />
+      </div>
+    </div>
+  }
+
+  <button type="button" class="am-add-more" (click)="addRow()">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    {{ 'ADD_MANUALLY.ADD_MORE' | translate }}
+  </button>
+</section>

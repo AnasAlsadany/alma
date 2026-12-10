@@ -1,0 +1,41 @@
+.reports-feature-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.reports-feature-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.reports-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.pagination-container {
+  margin-top: 24px;
+}
+
+.no-reports-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40vh;
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}

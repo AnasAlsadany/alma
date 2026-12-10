@@ -1,0 +1,1 @@
+import{b as n}from"./chunk-GTWZP4P7.js";import{ub as i}from"./chunk-LQPEZAPJ.js";var t=class e{transform(r){return r==null?"":n(r)}static \u0275fac=function(m){return new(m||e)};static \u0275pipe=i({name:"fileSize",type:e,pure:!0})};export{t as a};

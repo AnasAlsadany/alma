@@ -1,0 +1,53 @@
+<div class="visa-policy-form">
+  <form [formGroup]="form">
+    <div class="row align-items-center form-header mb-4">
+      <div class="col">
+        <h3 class="policy-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.VISA.VISA_POLICY' | translate }}</h3>
+      </div>
+      <div class="col-auto">
+        <div class="form-actions d-inline-flex gap-2">
+          <app-custom-btn
+            type="button"
+            [text]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CANCEL' | translate"
+            variant="secondary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            (buttonClick)="onCancel()"
+          />
+          <app-custom-btn
+            type="button"
+            [text]="(state.mode() === 'edit' ? 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPDATE' : 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SAVE') | translate"
+            variant="primary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            [disabled]="saving()"
+            (buttonClick)="onSave()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <app-booking-fare-card
+      [policyType]="'visa'"
+      [preset]="bookingFarePreset()"
+    />
+
+    <app-booking-rules-card
+      [advanceBookingDaysDescKey]="'ADD_TRAVEL_POLICY_LAYOUT.VISA.ADVANCE_BOOKING_DAYS_DESC'"
+      [preset]="bookingRulesPreset()"
+    />
+
+    <app-budget-payment-card
+      [layout]="'flexibilityOnly'"
+      [preset]="budgetPreset()"
+    />
+
+    <app-approval-wallet-card
+      [showOutOfPolicyPayment]="true"
+      [outOfPolicyPaymentDescKey]="'ADD_TRAVEL_POLICY_LAYOUT.VISA.OUT_OF_POLICY_PAYMENT_DESC'"
+      [preset]="approvalPreset()"
+    />
+  </form>
+</div>

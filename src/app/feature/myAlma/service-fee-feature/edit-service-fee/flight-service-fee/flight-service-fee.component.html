@@ -1,0 +1,439 @@
+<div class="flight-service-fee-container">
+  <div class="haeder-content">
+    <app-page-head
+      [title]="
+        isEditMode
+          ? ('EDIT_FLIGHT_SERVICE_FEE' | translate)
+          : ('CREATE_FLIGHT_SERVICE_FEE' | translate)
+      "
+      [description]="'SET_UP_FLIGHT_SERVICE_FEES_DESCRIPTION' | translate"
+    >
+    </app-page-head>
+    <div class="header-actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [type]="'button'"
+        [variant]="'secondary'"
+        (click)="onCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="isEditMode ? ('UPDATE' | translate) : ('CREATE' | translate)"
+        [type]="'button'"
+        (click)="onSave()"
+        [variant]="'primary'"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <form [formGroup]="flightServiceFeeForm" class="service-fee-form">
+    <div class="form-section">
+      <h3 class="section-title">{{ "DISPLAY_SERVICE_FEE" | translate }}</h3>
+      <div class="radio-group">
+        @for (option of displayOptions; track option.value) {
+        <label class="radio-option">
+          <input
+            type="radio"
+            [value]="option.value"
+            formControlName="displayServiceFee"
+            [checked]="
+              flightServiceFeeForm.get('displayServiceFee')?.value ===
+              option.value
+            "
+          />
+          <span class="radio-label">{{ option.label | translate }}</span>
+        </label>
+        }
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="form-section">
+      <h3 class="section-title">{{ "FLIGHT_BASIC_DETAILS" | translate }}</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <app-select-input
+            [label]="'CATEGORY' | translate"
+            [options]="categoryOptions"
+            [required]="true"
+            formControlName="category"
+            [showError]="isFieldInvalid('category')"
+            [errorMessage]="getFieldError('category')"
+            [customStyle]="true"
+          ></app-select-input>
+        </div>
+        <div class="form-field">
+          <app-select-input
+            [label]="'MODE' | translate"
+            [options]="modeOptions"
+            [required]="true"
+            formControlName="mode"
+            [showError]="isFieldInvalid('mode')"
+            [errorMessage]="getFieldError('mode')"
+            [customStyle]="true"
+          ></app-select-input>
+        </div>
+        <div class="form-field">
+          <app-select-input
+            [label]="'CLASS' | translate"
+            [options]="classOptions"
+            [required]="true"
+            formControlName="class"
+            [showError]="isFieldInvalid('class')"
+            [errorMessage]="getFieldError('class')"
+            [customStyle]="true"
+          ></app-select-input>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+    <div class="form-section">
+      <h3 class="section-title">{{ "SERVICE_FEE" | translate }}</h3>
+
+      <div class="radio-group">
+        <label class="radio-option">
+          <input
+            type="radio"
+            value="flat"
+            formControlName="feeType"
+            (change)="toggleFeeType('flat')"
+          />
+          <span class="radio-label">{{ "FLAT" | translate }}</span>
+        </label>
+        <label class="radio-option">
+          <input
+            type="radio"
+            value="range"
+            formControlName="feeType"
+            (change)="toggleFeeType('range')"
+          />
+          <span class="radio-label">{{ "RANGE" | translate }}</span>
+        </label>
+      </div>
+
+      @if (flightServiceFeeForm.get('feeType')?.value === 'flat') {
+      <div>
+        <div class="form-field-currency col-lg-3">
+          <app-input-text
+            [label]="'AMOUNT' | translate"
+            [type]="'text'"
+            [required]="true"
+            formControlName="serviceFeeAmount"
+            [showError]="isFieldInvalid('serviceFeeAmount')"
+            [errorMessage]="getFieldError('serviceFeeAmount')"
+          ></app-input-text>
+          <div class="currency-toggle">
+            <button
+              type="button"
+              class="currency-btn"
+              [class.active]="
+                flightServiceFeeForm.get('serviceFeeCurrency')?.value === 'SAR'
+              "
+              (click)="toggleCurrencyType('serviceFeeCurrency', 'SAR')"
+            >
+              SAR
+            </button>
+            <button
+              type="button"
+              class="currency-btn"
+              [class.active]="
+                flightServiceFeeForm.get('serviceFeeCurrency')?.value === '%'
+              "
+              (click)="toggleCurrencyType('serviceFeeCurrency', '%')"
+            >
+              %
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+
+      @if (flightServiceFeeForm.get('feeType')?.value === 'range') {
+      <div
+        class="range-fee-section"
+      >
+        <div formArrayName="serviceFeeRanges" class="range-list">
+          @for (range of serviceFeeRanges.controls; track $index; let i = $index) {
+          <div
+            [formGroupName]="i"
+            class="range-item"
+          >
+            <div class="form-field">
+              <app-input-text
+                [label]="'RANGE' | translate"
+                [type]="'text'"
+                [required]="true"
+                formControlName="range"
+                [showError]="isFieldInvalid('range')"
+                [errorMessage]="getFieldError('range')"
+              ></app-input-text>
+            </div>
+            <div class="form-field-currency">
+              <app-input-text
+                [label]="'AMOUNT' | translate"
+                [type]="'text'"
+                [required]="true"
+                formControlName="amount"
+                [showError]="isFieldInvalid('amount')"
+                [errorMessage]="getFieldError('amount')"
+              ></app-input-text>
+              <div class="currency-toggle">
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="range.get('currency')?.value === 'SAR'"
+                  (click)="range.patchValue({ currency: 'SAR' })"
+                >
+                  SAR
+                </button>
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="range.get('currency')?.value === '%'"
+                  (click)="range.patchValue({ currency: '%' })"
+                >
+                  %
+                </button>
+              </div>
+            </div>
+
+            <div class="range-actions">
+              @if (serviceFeeRanges.length > 1) {
+              <button
+                type="button"
+                class="action-btn delete-btn"
+                (click)="removeServiceFeeRange(i)"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+              }
+              <button
+                type="button"
+                class="action-btn add-btn"
+                (click)="addServiceFeeRange()"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      }
+
+    </div>
+
+    <hr />
+    <div class="form-row">
+      <div class="form-field">
+        <h3 class="section-title">{{ "BOOKING_FEE" | translate }}</h3>
+        <div>
+          <div class="form-field-currency">
+            <app-input-text
+              [label]="'AMOUNT' | translate"
+              [type]="'text'"
+              [required]="true"
+              formControlName="bookingFeeAmount"
+              [showError]="isFieldInvalid('bookingFeeAmount')"
+              [errorMessage]="getFieldError('bookingFeeAmount')"
+            ></app-input-text>
+            <div class="currency-toggle">
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  flightServiceFeeForm.get('bookingFeeCurrency')?.value ===
+                  'SAR'
+                "
+                (click)="toggleCurrencyType('bookingFeeCurrency', 'SAR')"
+              >
+                SAR
+              </button>
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  flightServiceFeeForm.get('bookingFeeCurrency')?.value === '%'
+                "
+                (click)="toggleCurrencyType('bookingFeeCurrency', '%')"
+              >
+                %
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-field">
+        <h3 class="section-title">{{ "CANCELLATION_FEE" | translate }}</h3>
+        <div>
+          <div class="form-field-currency">
+            <app-input-text
+              [label]="'AMOUNT' | translate"
+              [type]="'text'"
+              [required]="true"
+              formControlName="cancellationFeeAmount"
+              [showError]="isFieldInvalid('cancellationFeeAmount')"
+              [errorMessage]="getFieldError('cancellationFeeAmount')"
+            ></app-input-text>
+            <div class="currency-toggle">
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  flightServiceFeeForm.get('cancellationFeeCurrency')?.value ===
+                  'SAR'
+                "
+                (click)="toggleCurrencyType('cancellationFeeCurrency', 'SAR')"
+              >
+                SAR
+              </button>
+              <button
+                type="button"
+                class="currency-btn"
+                [class.active]="
+                  flightServiceFeeForm.get('cancellationFeeCurrency')?.value ===
+                  '%'
+                "
+                (click)="toggleCurrencyType('cancellationFeeCurrency', '%')"
+              >
+                %
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    @if (exceptions.length === 0) {
+    <div class="form-section">
+      <div class="add-exception-link">
+        <a href="#" (click)="addException(); $event.preventDefault()">
+          {{ "ADD_EXCEPTION" | translate }}
+        </a>
+      </div>
+    </div>
+    }
+
+    @if (exceptions.length > 0) {
+    <hr />
+    }
+
+    @if (exceptions.length > 0) {
+    <div
+      formArrayName="exceptions"
+      class="exceptions-section">
+      @for (exception of exceptions.controls; track $index; let i = $index) {
+      <div
+        [formGroupName]="i"
+        class="exception-item"
+      >
+
+
+
+        <div class="form-section">
+          <h3 class="section-title">
+            {{ "FLIGHT_BASIC_DETAILS" | translate }}
+          </h3>
+          <div class="form-row">
+            <div class="form-field">
+              <app-select-input
+                [label]="'CATEGORY' | translate"
+                [options]="categoryOptions"
+                [required]="true"
+                formControlName="category"
+                [customStyle]="true"
+              ></app-select-input>
+            </div>
+            <div class="form-field">
+              <app-select-input
+                [label]="'MODE' | translate"
+                [options]="modeOptions"
+                [required]="true"
+                formControlName="mode"
+                [customStyle]="true"
+              ></app-select-input>
+            </div>
+            <div class="form-field">
+              <app-select-input
+                [label]="'COUNTRY' | translate"
+                [options]="countryOptions"
+                [required]="true"
+                formControlName="country"
+                [customStyle]="true"
+              ></app-select-input>
+            </div>
+            <div class="form-field">
+              <app-select-input
+                [label]="'CLASS' | translate"
+                [options]="classOptions"
+                [required]="true"
+                formControlName="class"
+                [customStyle]="true"
+              ></app-select-input>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+        <div class="form-section">
+          <h3 class="section-title">{{ "SERVICE_FEE" | translate }}</h3>
+          <div class="form-row">
+            <div class="form-field-currency ">
+              <app-input-text
+                [label]="'AMOUNT' | translate"
+                [type]="'text'"
+                [required]="true"
+                formControlName="serviceFeeAmount"
+              ></app-input-text>
+              <div class="currency-toggle">
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="
+                    exception.get('serviceFeeCurrency')?.value === 'SAR'
+                  "
+                  (click)="exception.patchValue({ serviceFeeCurrency: 'SAR' })"
+                >
+                  SAR
+                </button>
+                <button
+                  type="button"
+                  class="currency-btn"
+                  [class.active]="
+                    exception.get('serviceFeeCurrency')?.value === '%'
+                  "
+                  (click)="exception.patchValue({ serviceFeeCurrency: '%' })"
+                >
+                  %
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="exception-actions">
+          <button
+            type="button"
+            class="remove-exception-btn"
+            (click)="removeException(i)"
+          >
+            {{ "REMOVE_EXCEPTION" | translate }}
+          </button>
+        </div>
+
+        @if (i === exceptions.length - 1) {
+        <div class="add-exception-link">
+          <a href="#" (click)="addException(); $event.preventDefault()">
+            {{ "ADD_EXCEPTION" | translate }}
+          </a>
+        </div>
+        }
+      </div>
+      }
+    </div>
+    }
+  </form>
+</div>

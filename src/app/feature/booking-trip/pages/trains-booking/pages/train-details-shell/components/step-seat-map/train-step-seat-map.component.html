@@ -1,0 +1,326 @@
+<div class="container mt-4 mb-5">
+  <header>
+    <app-booking-page-head
+      [title]="'TRAIN_BOOKING.SEAT_MEAL' | translate"
+      [bookingDetails]="bookingDetails()"
+      [tripName]="tripNameHead()"
+      [action]="''"
+    ></app-booking-page-head>
+  </header>
+
+  <main class="row mt-4">
+    <div class="col-lg-12">
+      @if (isLoadingDetails() && !legs().length) {
+        <p class="text-muted py-4">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+      } @else {
+        @if (tripCardsLayout(); as layout) {
+          @switch (layout.mode) {
+            @case ('single') {
+              @if (tripCardVms()[0]; as vm) {
+                @let h0 = tripCardHeading(0);
+                <div class="mb-4">
+                  <app-trip-details-card
+                    [flight]="vm"
+                    [title]="h0.key | translate: (h0.params ?? {})"
+                    (backClick)="onBackClick()"
+                  ></app-trip-details-card>
+                </div>
+              }
+            }
+            @case ('round') {
+              @if (tripCardVms()[0]; as vm0) {
+                @let hr0 = tripCardHeading(0);
+                <div class="mb-4">
+                  <app-trip-details-card
+                    [flight]="vm0"
+                    [title]="hr0.key | translate: (hr0.params ?? {})"
+                    (backClick)="onBackClick()"
+                  ></app-trip-details-card>
+                </div>
+              }
+              @if (tripCardVms()[1]; as vm1) {
+                @let hr1 = tripCardHeading(1);
+                <div class="mb-4">
+                  <app-trip-details-card
+                    [flight]="vm1"
+                    [title]="hr1.key | translate: (hr1.params ?? {})"
+                    (backClick)="onBackClick()"
+                  ></app-trip-details-card>
+                </div>
+              }
+            }
+            @default {
+              @for (vm of tripCardVms(); track $index; let idx = $index) {
+                @let hm = tripCardHeading(idx);
+                <div class="mb-4">
+                  <app-trip-details-card
+                    [flight]="vm"
+                    [title]="hm.key | translate: (hm.params ?? {})"
+                    (backClick)="onBackClick()"
+                  ></app-trip-details-card>
+                </div>
+              }
+            }
+          }
+        }
+      }
+
+      <div class="mb-4">
+        <app-line-details-card
+          [titleKey]="'TRAIN_BOOKING.TRAVELER_DETAILS'"
+          [lineDetails]="travelerLine()"
+          [editable]="true"
+          (editClick)="onTravelerEditClick()"
+        ></app-line-details-card>
+      </div>
+
+      <div class="d-flex  tab mb-4 gap-4">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab() === 'seat'"
+          (click)="setTab('seat')">
+          {{ 'FLIGHT_BOOKING.SEAT' | translate }}
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab() === 'meal'"
+          (click)="setTab('meal')">
+          {{ 'FLIGHT_BOOKING.MEAL' | translate }}
+        </button>
+      </div>
+
+      @if (activeTab() === 'seat') {
+        <div class="card border-0 shadow-sm bg-light-blue">
+          <div class="card-body p-4">
+            @if (activeLeg(); as leg) {
+              <div
+                class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <div>
+                  <div class="seat-route-title mb-1">
+                    {{ leg.from_station.name }}
+                    <i class="fa-solid fa-arrow-right text-danger mx-2"></i>
+                    {{ leg.to_station.name }} ({{ leg.to_station.code }})
+                  </div>
+                  <div class="seat-route-subtitle">
+                    {{ selectedCountActiveLeg() }} / {{ passengerCount() }}
+                    {{ 'FLIGHT_BOOKING.SEATS' | translate }} —
+                    {{ 'FLIGHT_BOOKING.SELECTED' | translate }}
+                  </div>
+                </div>
+
+                <div class="d-flex flex-column align-items-end gap-2">
+                  @if (legs().length > 1) {
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="page-pill">{{ activeSegmentIndex() + 1 }}/{{ legs().length }}</div>
+                      @if (activeSegmentIndex() > 0) {
+                        <button type="button" class="arrow-next border-0 bg-transparent" (click)="setActiveSegment(activeSegmentIndex() - 1)">
+                          <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                      }
+                      @if (activeSegmentIndex() < legs().length - 1) {
+                        <button type="button" class="arrow-next border-0 bg-transparent" (click)="setActiveSegment(activeSegmentIndex() + 1)">
+                          <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                      }
+                    </div>
+                  }
+
+                  <div class=" p-1 rounded-3 d-inline-flex" role="group" aria-label="Deck selector">
+                    <button
+                      type="button"
+                      class="btn btn-sm fw-bold px-3 me-1 theme-main-text"
+                      [ngClass]="activeDeck() === 'downstairs' ? 'active-up-down' : 'not-active-up-down'"
+                      (click)="setDeck('downstairs')">
+                      {{ 'TRAIN_BOOKING.DOWNSTAIRS' | translate }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm fw-bold px-3"
+                      [ngClass]="activeDeck() === 'upstairs' ? 'active-up-down' : 'not-active-up-down'"
+                      (click)="setDeck('upstairs')">
+                      {{ 'TRAIN_BOOKING.UPSTAIRS' | translate }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row justify-content-between">
+                <div class="col-md-5 mb-4 mb-md-0">
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="seat-legend booked">00</div>
+                      <span class="seat-legend-label">{{ 'FLIGHT_BOOKING.BOOKED' | translate }}</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="seat-legend free">00</div>
+                      <span class="seat-legend-label">{{ 'FLIGHT_BOOKING.FREE' | translate }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-5">
+                  <div class="bg-white p-4 rounded-3 shadow-sm">
+                    <div class="mb-4">
+                      <h6 class="seat-train-number mb-1">{{ leg.train_number }}</h6>
+                      <div class="seat-train-meta">
+                        {{ availableSeatsCount() }}
+                        {{ 'FLIGHT_BOOKING.SEATS' | translate }}  Available
+                      </div>
+                    </div>
+
+                    @if (seatRows().length === 0) {
+                      <p class="seat-train-meta mb-0">
+                        {{ 'FLIGHT_BOOKING.SEAT_MAP_NOT_AVAILABLE' | translate }}
+                      </p>
+                    } @else {
+                      <div class="d-flex flex-column gap-3">
+                        @for (row of seatRows(); track row.rowId) {
+                          <div class="d-flex justify-content-between">
+                            <div class="d-flex gap-2">
+                              @if (row.seats.length > 0) {
+                                <div
+                                  class="seat-box"
+                                  [class.booked]="row.seats[0].status === 'booked'"
+                                  [class.free]="row.seats[0].status === 'free'"
+                                  [class.hidden]="row.seats[0].status === 'hidden'"
+                                  [class.selected]="isSeatSelected(row.seats[0].id)"
+                                  (click)="toggleSeat(row.seats[0])">
+                                  {{
+                                    row.seats[0].status !== 'hidden'
+                                      ? row.seats[0].label
+                                      : ''
+                                  }}
+                                </div>
+                              }
+                            </div>
+                            <div class="aisle-gap" aria-hidden="true"></div>
+                            <div class="d-flex gap-2">
+                              @for (seat of row.seats.slice(1); track $index) {
+                                <div
+                                  class="seat-box"
+                                  [class.booked]="seat.status === 'booked'"
+                                  [class.free]="seat.status === 'free'"
+                                  [class.hidden]="seat.status === 'hidden'"
+                                  [class.selected]="isSeatSelected(seat.id)"
+                                  (click)="toggleSeat(seat)">
+                                  {{
+                                    seat.status !== 'hidden' ? seat.label : ''
+                                  }}
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <p class="text-muted mb-0">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'meal') {
+        <div class="card meal-preview-card rounded-4 shadow-sm p-0 overflow-hidden">
+          <div class="d-flex align-items-start justify-content-between p-4">
+            @if (activeLeg(); as leg) {
+              <div>
+                <div class="d-flex align-items-center gap-2">
+                  <h5 class="mb-0 route-title samll">{{ leg.from_station.code }}</h5>
+                  <i class="fa-solid fa-arrow-right theme-main"></i>
+                  <h5 class="mb-0 route-title samll">{{ leg.to_station.code }}</h5>
+                </div>
+                <div class="seat-route-subtitle mt-2">
+                  {{ selectedMealsCountForTraveler(mealTargetTravelerIndex()) }} of {{ passengerCount() }} Meal(s) Selected
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="page-pill">{{ activeSegmentIndex() + 1 }}/{{ legs().length }}</div>
+                @if (activeSegmentIndex() > 0) {
+                  <button type="button" class="arrow-next border-0 bg-transparent" (click)="setActiveSegment(activeSegmentIndex() - 1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                }
+                @if (activeSegmentIndex() < legs().length - 1) {
+                  <button type="button" class="arrow-next border-0 bg-transparent" (click)="setActiveSegment(activeSegmentIndex() + 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="px-4">
+            <div class="d-flex gap-4 align-items-center mb-3 pt-3 meal">
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="checkbox" class="me-2 custom-checkbox" />
+                <span class="meal-filter">Veg</span>
+              </label>
+              <label class="d-flex align-items-center gap-2 mb-0">
+                <input type="checkbox" class="me-2 custom-checkbox" />
+                <span class="meal-filter">Non-Veg</span>
+              </label>
+            </div>
+
+            <div class="list-group-flush list-group-bg">
+              @if (activeMealOptions().length === 0) {
+                <div class="alert alert-info">
+                  {{ 'FLIGHT_BOOKING.NO_MEALS_AVAILABLE' | translate }}
+                </div>
+              } @else {
+                @for (meal of activeMealOptions(); track meal.id) {
+                  <div class="list-group-item border-0 p-0 py-3 meal-row d-flex align-items-center">
+                    <div class="d-flex meal-border align-items-center col-8 col-md-3 p-0">
+                      <div class="meal-thumb me-4 d-flex align-items-center justify-content-center">
+                        <img src="/assets/FakeImage/ic_meal_seat.svg" alt="meal" class="img-fluid" />
+                        <div
+                          class="veg-dot"
+                          [class.veg]="meal.meal_type.toLowerCase().includes('veg')"
+                          [class.nonveg]="!meal.meal_type.toLowerCase().includes('veg')"></div>
+                      </div>
+                      <div>
+                        <div class="item-title">{{ meal.meal_type }}</div>
+                      </div>
+                    </div>
+
+                    <div class="price col-md-2 ps-5">{{ activeLeg()?.currency }} {{ meal.price }}</div>
+
+                    <div class="d-flex align-items-center justify-content-end col-md-7 p-0">
+                      @if (mealUnitsForTraveler(meal.id, mealTargetTravelerIndex()) > 0) {
+                        <div class="qty-control">
+                          <button
+                            type="button"
+                            class="qty-btn"
+                            (click)="decrementMeal(meal.id, mealTargetTravelerIndex())">
+                            −
+                          </button>
+                          <span class="qty-num">{{ mealUnitsForTraveler(meal.id, mealTargetTravelerIndex()) }}</span>
+                          <button
+                            type="button"
+                            class="qty-btn"
+                            (click)="addMeal(meal.id, mealTargetTravelerIndex())">
+                            +
+                          </button>
+                        </div>
+                      } @else {
+                        <button type="button" class="btn add-btn" (click)="addMeal(meal.id, mealTargetTravelerIndex())">
+                          ADD
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </main>
+</div>

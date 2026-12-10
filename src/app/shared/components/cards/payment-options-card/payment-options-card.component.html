@@ -1,0 +1,39 @@
+@if (isVisible()) {
+<div [ngClass]="cardClass">
+  <div [ngClass]="headerClass">
+    <h3 class="m-3">{{ titleKey | translate }}</h3>
+  </div>
+
+  <div class="payment-options">
+    <div class="corporate-wallet-option selectable-wallet-item">
+      <app-checkbox-input
+        [ngModel]="useCorporateWallet"
+        (ngModelChange)="onCorporateWalletToggle($event)"
+        [label]="'CORPORATE_WALLET' | translate"
+        class="wallet-checkbox"
+      ></app-checkbox-input>
+
+      <div class="wallet-balance-container">
+        <span class="balance-label">{{ 'BALANCE' | translate }}:</span>
+        <span class="balance-amount">{{ walletCurrency() }} {{ walletBalance() }}</span>
+        <i class="fas fa-wallet wallet-icon"></i>
+      </div>
+    </div>
+
+    @if (isPersonalBooking()) {
+    <div class="corporate-wallet-option selectable-wallet-item amazon-pay-option">
+      <app-checkbox-input
+        [ngModel]="useAmazonPay"
+        (ngModelChange)="onAmazonPayToggle($event)"
+        [label]="'AMAZON_PAY' | translate"
+        class="wallet-checkbox"
+      ></app-checkbox-input>
+
+      <div class="wallet-balance-container">
+        <i class="fab fa-amazon-pay wallet-icon"></i>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}

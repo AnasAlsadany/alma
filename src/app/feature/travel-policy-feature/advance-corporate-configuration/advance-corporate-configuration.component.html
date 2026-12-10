@@ -1,0 +1,189 @@
+<div class="advance-corporate-configuration">
+  <div class="header-container">
+    <app-page-head [title]="'ADVANCE_CORPORATE_CONFIGURATION' | translate" [subTitle]="'TRAVEL_POLICY' | translate"></app-page-head>
+  </div>
+  <div class="configuration-container">
+    <!-- Left Column - Savings Criteria -->
+    <div class="left-column">
+      <div class="savings-criteria-card">
+        <h2 class="card-title">{{ 'SAVINGS_CRITERIA' | translate }}</h2>
+        <p class="card-description">
+          {{ 'SAVINGS_CRITERIA_DESCRIPTION' | translate }}
+        </p>
+
+        <form [formGroup]="configurationForm" class="savings-form">
+          <div class="form-field">
+            <app-select-input
+              [label]="'SHORTHAUL' | translate"
+              [placeholder]="'SELECT_PREFERRED_FARE' | translate"
+              [options]="timeWindowOptions"
+              [customStyle]="true"
+              [required]="true"
+              formControlName="shorthaul"
+              [clearable]="false">
+            </app-select-input>
+          </div>
+
+          <div class="form-field">
+            <app-select-input
+              [label]="'LONGHAUL' | translate"
+              [placeholder]="'SELECT_PREFERRED_FARE' | translate"
+              [options]="timeWindowOptions"
+              [customStyle]="true"
+              [required]="true"
+              formControlName="longhaul"
+              [clearable]="false">
+            </app-select-input>
+          </div>
+
+          <button
+            type="button"
+            class="save-details-btn"
+            (click)="onSaveDetails()">
+            {{ 'SAVE_DETAILS' | translate }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column - Restrictions -->
+    <div class="right-column">
+      <!-- Restrict Countries Card -->
+      <div class="restriction-card">
+        <div class="restriction-header">
+          <h3 class="restriction-title">{{ 'RESTRICT_COUNTRIES' | translate }}</h3>
+          <div class="restriction-actions">
+            <app-custom-btn
+              [text]="restrictedCountries.length > 0 ? ('EDIT' | translate) : ('ADD_COUNTRY' | translate)"
+              [icon]="restrictedCountries.length > 0 ? 'fas fa-edit' : 'fas fa-plus'"
+              [type]="'button'"
+              [variant]="'secondary'"
+              (buttonClick)="onAddCountry()">
+            </app-custom-btn>
+          </div>
+        </div>
+        <p class="restriction-description">
+          {{ 'RESTRICT_COUNTRIES_DESCRIPTION' | translate }}
+        </p>
+        
+        <!-- Tags Display -->
+        <div class="tags-container" *ngIf="restrictedCountries.length > 0">
+          <span *ngFor="let country of restrictedCountries" class="restriction-tag">
+            {{ country.name }}
+            <button 
+              type="button" 
+              class="tag-remove" 
+              (click)="onRemoveCountry(country.id)"
+              [title]="'REMOVE' | translate">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </span>
+        </div>
+
+        <!-- Reason Display -->
+        <div class="reason-container" *ngIf="restrictedCountries.length > 0 && getCountriesReason()">
+          <div class="reason-label">{{ 'REASON' | translate }}</div>
+          <div class="reason-text">{{ getCountriesReason() }}</div>
+        </div>
+      </div>
+
+      <!-- Restrict Airlines Card -->
+      <div class="restriction-card">
+        <div class="restriction-header">
+          <h3 class="restriction-title">{{ 'RESTRICT_AIRLINES' | translate }}</h3>
+          <div class="restriction-actions">
+            <app-custom-btn
+              [text]="restrictedAirlines.length > 0 ? ('EDIT' | translate) : ('ADD_AIRLINES' | translate)"
+              [icon]="restrictedAirlines.length > 0 ? 'fas fa-edit' : 'fas fa-plus'"
+              [type]="'button'"
+              [variant]="'secondary'"
+              (buttonClick)="onAddAirlines()">
+            </app-custom-btn>
+          </div>
+        </div>
+        <p class="restriction-description">
+          {{ 'RESTRICT_AIRLINES_DESCRIPTION' | translate }}
+        </p>
+        
+        <!-- Tags Display -->
+        <div class="tags-container" *ngIf="restrictedAirlines.length > 0">
+          <span *ngFor="let airline of restrictedAirlines" class="restriction-tag">
+            {{ airline.name }}
+            <button type="button" class="tag-remove" (click)="onRemoveAirline(airline.id)">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </span>
+        </div>
+
+        <!-- Reason Display -->
+        <div class="reason-container" *ngIf="restrictedAirlines.length > 0 && getAirlinesReason()">
+          <div class="reason-label">{{ 'REASON' | translate }}</div>
+          <div class="reason-text">{{ getAirlinesReason() }}</div>
+        </div>
+      </div>
+
+      <!-- Restrict Sectors Card -->
+      <div class="restriction-card">
+        <div class="restriction-header">
+          <h3 class="restriction-title">{{ 'RESTRICT_SECTORS' | translate }}</h3>
+          <div class="restriction-actions">
+            <app-custom-btn
+              [text]="restrictedSectors.length > 0 ? ('EDIT' | translate) : ('ADD_SECTORS' | translate)"
+              [icon]="restrictedSectors.length > 0 ? 'fas fa-edit' : 'fas fa-plus'"
+              [type]="'button'"
+              [variant]="'secondary'"
+              (buttonClick)="onAddSectors()">
+            </app-custom-btn>
+          </div>
+        </div>
+        <p class="restriction-description">
+          {{ 'RESTRICT_SECTORS_DESCRIPTION' | translate }}
+        </p>
+        
+        <!-- Tags Display -->
+        <div class="tags-container" *ngIf="restrictedSectors.length > 0">
+          <span *ngFor="let sector of restrictedSectors" class="restriction-tag">
+            {{ sector.name }}
+            <button type="button" class="tag-remove" (click)="onRemoveSector(sector.id)">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </span>
+        </div>
+
+        <!-- Reason Display -->
+        <div class="reason-container" *ngIf="restrictedSectors.length > 0 && getSectorsReason()">
+          <div class="reason-label">{{ 'REASON' | translate }}</div>
+          <div class="reason-text">{{ getSectorsReason() }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popups -->
+  <app-restrict-countries
+    [open]="isRestrictCountriesOpen"
+    [editingItem]="editingCountry"
+    (close)="onCloseRestrictCountries()"
+    (save)="onSaveRestrictCountries($event)">
+  </app-restrict-countries>
+
+  <app-restrict-airlines
+    [open]="isRestrictAirlinesOpen"
+    [editingItem]="editingAirline"
+    (close)="onCloseRestrictAirlines()"
+    (save)="onSaveRestrictAirlines($event)">
+  </app-restrict-airlines>
+
+  <app-restrict-sectors
+    [open]="isRestrictSectorsOpen"
+    [editingItem]="editingSector"
+    (close)="onCloseRestrictSectors()"
+    (save)="onSaveRestrictSectors($event)">
+  </app-restrict-sectors>
+</div>

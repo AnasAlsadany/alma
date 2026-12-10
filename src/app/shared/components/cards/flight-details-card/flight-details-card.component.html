@@ -1,0 +1,129 @@
+<div class="flight-details-card">
+  <div class="flight-segment">
+    <div class="flight-segment-header">
+      <div class="pnr-badge">PNR: {{ flight.pnr }}</div>
+      @if (showDownloadTicket) {
+        <button type="button" class="download-ticket-link" (click)="onDownloadTicket(); $event.stopPropagation()">
+          {{ 'TICKETS_PAGE.DOWNLOAD_TICKET' | translate }}
+          <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="ms-1" aria-hidden="true">
+            <path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      }
+    </div>
+
+    <div class="row g-0 align-items-center flight-route">
+      <div class="col-md-3">
+        <div class="flight-airline">
+          <img [src]="flight.airlineLogo" [alt]="flight.airlineName" class="airline-logo" />
+          <div class="airline-info">
+            <span class="airline-name">{{ flight.airlineName }}</span>
+            <span class="flight-number">{{ flight.flightNumber }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2">
+            <div class="flight-location">
+              <span class="flight-datetime">{{ flight.departureDate }}</span>
+              <span class="flight-airport">{{ flight.departureCity }}, {{ flight.departureAirport }}</span>
+              <span class="flight-terminal">{{ flight.departureTerminal }}</span>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="flight-duration-line">
+              <svg class="duration-arrow-svg" width="81" height="15" viewBox="0 0 81 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M80.7071 8.07039C81.0976 7.67986 81.0976 7.0467 80.7071 6.65617L74.3431 0.292213C73.9526 -0.0983109 73.3195 -0.0983109 72.9289 0.292213C72.5384 0.682738 72.5384 1.3159 72.9289 1.70643L78.5858 7.36328L72.9289 13.0201C72.5384 13.4107 72.5384 14.0438 72.9289 14.4343C73.3195 14.8249 73.9526 14.8249 74.3431 14.4343L80.7071 8.07039ZM0 7.36328V8.36328H80V7.36328V6.36328H0V7.36328Z" fill="#EF4137" />
+              </svg>
+              <span class="duration-text">{{ flight.duration }}</span>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="flight-location">
+              <span class="flight-datetime">{{ flight.arrivalDate }}</span>
+              <span class="flight-airport">{{ flight.arrivalCity }}, {{ flight.arrivalAirport }}</span>
+              <span class="flight-terminal">{{ flight.arrivalTerminal }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="segment-divider" />
+
+    <div class="row g-0 flight-meta">
+      @if (manualBooking()) {
+
+      }@else {
+      <div [class]="showDownloadTicket ? 'col' : 'col-md-3'">
+        <div class="meta-item">
+          <span class="meta-label">{{ 'TICKETS_PAGE.TRIP_ID' | translate }}</span>
+          <span class="meta-value">{{ flight.pnr }}</span>
+        </div>
+      </div>
+    }
+      <div [class]="showDownloadTicket ? 'col' : 'col-md-3'">
+        <div class="meta-item">
+          <span class="meta-label">{{ 'TICKETS_PAGE.BOOKED_ON' | translate }}</span>
+          <span class="meta-value">{{ flight.bookedOn }}</span>
+        </div>
+      </div>
+      @if (flight.travelerName) {
+        <div [class]="showDownloadTicket ? 'col' : 'col-md-3'">
+          <div class="meta-item">
+            <span class="meta-label">{{ 'TICKETS_PAGE.TRAVELER_NAME' | translate }}</span>
+            <span class="meta-value">{{ flight.travelerName }}</span>
+          </div>
+        </div>
+      }
+      <div [class]="showDownloadTicket ? 'col' : 'col-md-3'">
+        <div class="meta-item">
+          <span class="meta-label">{{ 'TICKETS_PAGE.FARE_CLASS' | translate }}</span>
+          <span class="meta-value">{{ flight.fareClass }}</span>
+        </div>
+      </div>
+      <div [class]="showDownloadTicket ? 'col' : 'col-md-3'">
+        <div class="meta-item">
+          <span class="meta-label">{{ 'TICKETS_PAGE.SEAT' | translate }}</span>
+          <span class="meta-value">{{ flight.seat }}</span>
+        </div>
+      </div>
+      <div [class]="showDownloadTicket ? 'col' : 'col-md-3'">
+        <div class="meta-item">
+          <span class="meta-label">{{ 'TICKETS_PAGE.PRICE' | translate }}</span>
+          <span class="meta-value meta-price">{{ flight.price }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (!showDownloadTicket) {
+    <div class="rounded-4 bg-theme-card policies-card">
+      <div
+        class="policy-item d-flex justify-content-between align-items-center p-3"
+        (click)="onCancellationFee()"
+      >
+        <div>
+          <h6 class="mb-1 theme-color">{{ 'FLIGHT_BOOKING.CANCELLATION_FEE' | translate }}</h6>
+          <p class="mb-0 text-muted-theme small">{{ flight.cancellationFee }}</p>
+        </div>
+        <i class="fa-solid fa-chevron-right text-muted-theme flip-rtl"></i>
+      </div>
+
+      <div
+        class="policy-item d-flex justify-content-between align-items-center p-3 border-top"
+        (click)="onChangeFee()"
+      >
+        <div>
+          <h6 class="mb-1 theme-color">{{ 'FLIGHT_BOOKING.CHANGE_FEE' | translate }}</h6>
+          <p class="mb-0 text-muted-theme small">{{ flight.changeFee }}</p>
+        </div>
+        <i class="fa-solid fa-chevron-right text-muted-theme flip-rtl"></i>
+      </div>
+    </div>
+  }
+</div>

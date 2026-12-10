@@ -1,0 +1,218 @@
+.main-card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  background-color: var(--main-bg);
+}
+
+/* airline */
+.airline-logo {
+  width: 48px;
+  height: 48px;
+  background: #D32F2F;
+}
+
+.airline-title {
+  font-size: 16px;
+  color: var(--secoundary-text);
+
+}
+
+.airline-code {
+  border: 1px solid #D3D3D3;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 2px;
+  color: var(--main-text);
+}
+
+/* timeline */
+.time {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.progress-main {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centers the bar */
+  gap: 8px; /* space between dot and bar */
+}
+
+.progress-main .bar {
+  height: 2px;
+  background: #0A8A37;
+
+  width: 140px;
+}
+
+
+
+.plus {
+  font-size: 10px;
+  color: #888;
+}
+sup{
+    top:-1.2em
+}
+
+/* duration & stops */
+.duration {
+  font-size: 15px;
+  color: var(--secoundary-text);
+}
+
+.stops {
+  background: var(--main-bg);
+  padding: 2px 8px;
+  border-radius: 9px;
+  border: 1px solid #D3D3D3;
+  font-size: 10px;
+  color: var(--main-text);
+}
+
+.upgrade-badge {
+  color: #00B652;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 0 !important;
+}
+
+/* price box */
+.price {
+  font-size: 18px;
+  color: var(--secoundary-text);
+
+}
+.upgrade-icon{
+width: 16px;
+}
+
+.price i{
+    color: var(--user-theme-color);
+}
+
+.upgrade {
+  color:#00B652;
+  font-size: 12px;
+font-weight: 600;
+
+}
+.green-color{
+  color: #00B652 !important;
+}
+
+.flag-red {
+  color: #dc2626 !important;
+}
+
+/* select button */
+.select-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--secoundary-text);
+  background: var(--main-bg);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  text-transform: uppercase;
+}
+
+/* meta */
+.dot-separator {
+  width: 4px;
+  height: 4px;
+  background: #BBB;
+  border-radius: 50%;
+}
+
+.view-details {
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.border-end {
+  display: inline-flex;
+  align-items: center;
+  border-right: 1px solid var(--main-border) !important;
+  padding-right: 0.5rem !important;
+  margin-right: 0 !important;
+}
+
+.refundable-dot {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* share */
+.btn-share {
+  background: none;
+  border: none;
+  padding: 6px;
+}
+
+/* promo box */
+.promo {
+  background: #E8F5E9;
+  border: 1px solid #C8E6C9;
+  color: #0A8A37;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 10px;
+  font-weight: 400;
+}
+
+/* hide options button */
+.toggle-btn {
+  background: var(--user-theme-color);          /* نفس اللون الأحمر */
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 0 0 24px 24px;           /* نفس rounded */
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15); /* نفس shadow */
+  transition: 0.2s ease;
+
+}
+
+.toggle-btn:hover {
+  background: var(--user-theme-color); /* hover darker */
+}
+
+.toggle-btn svg {
+  transition: transform 0.2s ease;
+}
+
+
+
+.toggle-btn-main{
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    z-index: 0;
+
+}
+
+.theme-color{
+    color: var(--user-theme-color);
+}
+.theme-color-secondary{
+  color: var(--secoundary-text);
+}
+
+.theme-color-main{
+    color: var(--main-text);
+}
+
+.border-color{
+  border-color: var(--main-border) !important;
+}

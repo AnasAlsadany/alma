@@ -1,0 +1,119 @@
+:host {
+  --feature-icon-color: var(--secoundary-text);
+}
+
+/* Other Rooms Header (adapted from CruisesListComponent) */
+.other-cruises-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+.other-cruises-header .section-title {
+  margin-bottom: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.toggle-options-btn {
+  background: transparent;
+  border: none;
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.toggle-options-btn:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.toggle-options-btn i {
+  color: #F44336; /* Red checkmark color */
+  font-size: 16px;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  min-height: 400px;
+}
+
+/* Error State */
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 400px;
+}
+
+.error-message {
+  text-align: center;
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.error-message i {
+  font-size: 48px;
+  color: #dc2626;
+}
+
+.error-message p {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  margin: 0;
+}
+
+.retry-btn {
+  background: var(--user-theme-color);
+  color: var(--forth-text);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+.retry-btn:hover {
+  opacity: 0.9;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: var(--main-bg);
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+  margin-top: 24px;
+}
+
+.empty-state p {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  margin: 0;
+}

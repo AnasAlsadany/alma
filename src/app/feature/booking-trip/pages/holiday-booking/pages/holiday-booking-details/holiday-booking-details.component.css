@@ -1,0 +1,106 @@
+.back-btn {
+  background: transparent;
+  border: none;
+  color: var(--user-theme-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-block: 16px;
+  padding-left: 2px;
+  transition: opacity 0.2s;
+}
+
+.back-btn:hover {
+  opacity: 0.7;
+}
+::ng-deep .page-trip-name-text {
+  color: var(--secoundary-text) !important;
+}
+
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.head-theme {
+  color: var(--secoundary-text) !important;
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.bg-theme-card {
+  background-color: var(--main-bg);
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+}
+
+.border-color {
+  border-top: 1px solid var(--border-color);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.card {
+  box-shadow: 10px 10px 10px 10px var(--card-shadow) !important;
+}
+
+::ng-deep .traveler-form-container {
+  background-color: none !important;
+  border-radius: 12px !important;
+}
+
+.bullet {
+  color: var(--user-theme-color);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.sticky-top {
+  position: sticky;
+  z-index: 10;
+}
+
+.insurance-icon {
+  width: 35px;
+  height: 40px;
+}
+
+.green-color {
+  color: #00B652;
+}
+
+.insurance-gradient-bg {
+  background: linear-gradient(135deg, #f0fdfa 0%, #e2f6f1 50%, #d6f5ef 100%);
+}
+
+.insurance-gradient-bg h4 {
+  color: #030514 !important;
+}
+
+.padd {
+  padding-right: 10rem !important;
+}
+
+.link {
+  color: var(--user-theme-color);
+}
+
+@media (max-width: 992px) {
+  .sticky-top {
+    position: relative;
+    top: 0;
+  }
+}
+
+::ng-deep .form-check-input:checked {
+  background-color: var(--user-theme-color) !important;
+  border-color: var(--user-theme-color) !important;
+}

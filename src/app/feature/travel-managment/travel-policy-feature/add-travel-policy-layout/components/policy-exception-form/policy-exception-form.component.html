@@ -1,0 +1,94 @@
+<div class="exception-form">
+
+  <div class="exception-notice" role="note">
+    {{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.EXCEPTION_NOTICE' | translate }}
+  </div>
+
+  <form [formGroup]="form" class="policy-card">
+
+    <div class="card-header">
+      <span class="card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ROUTE_AND_BUDGET' | translate }}</span>
+      <app-toggle-input formControlName="enabled" />
+    </div>
+
+    <div class="card-body">
+
+      <div class="section">
+        <h4 class="section-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FLIGHT_ROUTE' | translate }}</h4>
+        <p class="section-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FLIGHT_ROUTE_DESC' | translate }}</p>
+
+        <div formArrayName="routes">
+          @for (route of routes.controls; track $index) {
+            <div class="route-row" [formGroupName]="$index">
+
+              <div class="route-cell route-cell--wide">
+                <span class="cell-prefix">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FROM' | translate }}</span>
+                <div class="cell-select-wrap">
+                  <app-select-input
+                    formControlName="from_id"
+                    [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_CITY_COUNTRY' | translate"
+                    [options]="airportOptions()"
+                    [customStyle]="true"
+                  ></app-select-input>
+                </div>
+              </div>
+
+              <div class="route-cell route-cell--wide">
+                <span class="cell-prefix">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.TO' | translate }}</span>
+                <div class="cell-select-wrap">
+                  <app-select-input
+                    formControlName="to_id"
+                    [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.AIRPORT_CITY_COUNTRY' | translate"
+                    [options]="airportOptions()"
+                    [customStyle]="true"
+                  ></app-select-input>
+                </div>
+              </div>
+
+              <div class="route-cell route-cell--budget">
+                <span class="cell-prefix">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUDGET' | translate }}</span>
+                <span class="budget-sar">SAR</span>
+                <app-input-text
+                  formControlName="budget"
+                  type="number"
+                  placeholder="0"
+                ></app-input-text>
+              </div>
+
+              <div class="route-cell route-cell--trip">
+                <span class="cell-prefix">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.TRIP' | translate }}</span>
+                <div class="cell-select-wrap">
+                  <app-select-input
+                    formControlName="trip"
+                    [options]="tripOptions()"
+                    [customStyle]="true"
+                  ></app-select-input>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="removeRoute($index)"
+                [attr.aria-label]="'DELETE' | translate"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14.1a2 2 0 0 1-2 1.9H8a2 2 0 0 1-2-1.9L5 6h14Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+            </div>
+          }
+        </div>
+
+        <button type="button" class="add-route-btn" (click)="addRoute()">
+          {{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.ADD_ROUTE' | translate }}
+        </button>
+      </div>
+
+    </div>
+  </form>
+
+  <app-allow-budget-class-card [preset]="allowBudgetClassPreset()" />
+
+</div>

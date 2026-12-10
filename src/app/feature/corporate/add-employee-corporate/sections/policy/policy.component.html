@@ -1,0 +1,105 @@
+<div class="policy-section">
+  <h3 class="section-title">{{ "MENU.CORPORATE.POLICY" | translate }}</h3>
+
+  <form [formGroup]="policyForm" class="form-grid">
+    
+    <div class="form-field">
+      <app-select-input
+        #travelPolicySelect
+        [options]="travelPolicyOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="travelPolicy"
+        [label]="'MENU.CORPORATE.TRAVEL_POLICY' | translate"
+      ></app-select-input>
+      @if (
+        policyForm.get('travelPolicy')?.invalid &&
+        policyForm.get('travelPolicy')?.touched
+      ) {
+        <div class="field-error">
+          {{ "MENU.CORPORATE.TRAVEL_POLICY" | translate }}
+          {{ "IS_REQUIRED" | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-select-input
+        #classificationSelect
+        [options]="classificationOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="classification"
+        [label]="'MENU.CORPORATE.CLASSIFICATION' | translate"
+      ></app-select-input>
+      @if (
+        policyForm.get('classification')?.invalid &&
+        policyForm.get('classification')?.touched
+      ) {
+        <div class="field-error">
+          {{ "MENU.CORPORATE.CLASSIFICATION" | translate }}
+          {{ "IS_REQUIRED" | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field">
+      <app-select-input
+        #gradeSelect
+        [options]="gradeOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="false"
+        [customStyle]="true"
+        formControlName="grade"
+        [label]="'MENU.CORPORATE.GRADE' | translate"
+      ></app-select-input>
+      @if (
+        policyForm.get('grade')?.invalid && policyForm.get('grade')?.touched
+      ) {
+        <div class="field-error">
+          {{ "MENU.CORPORATE.GRADE" | translate }} {{ "IS_REQUIRED" | translate }}
+        </div>
+      }
+    </div>
+    
+    <div class="form-field">
+      <app-select-input
+        #roleSelect
+        [options]="roleOptions"
+        [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+        [searchable]="true"
+        [clearable]="true"
+        formControlName="role"
+        [label]="'MENU.CORPORATE.ROLE' | translate"
+      ></app-select-input>
+      @if (
+        policyForm.get('role')?.invalid && policyForm.get('role')?.touched
+      ) {
+        <div class="field-error">
+          {{ "MENU.CORPORATE.ROLE" | translate }}
+          {{ "IS_REQUIRED" | translate }}
+        </div>
+      }
+    </div>
+
+    
+    <div class="form-field permissions-field column-2">
+      <div class="permissions-group">
+        <app-checkbox-input
+          [label]="'MENU.CORPORATE.CAN_BOOK_TRAVEL_FOR_OTHERS' | translate"
+          formControlName="canBookForOthers"
+        ></app-checkbox-input>
+
+        <app-checkbox-input
+          [label]="'MENU.CORPORATE.DO_NOT_SEND_INVITATION_EMAIL' | translate"
+          formControlName="doNotSendInvitation"
+        ></app-checkbox-input>
+      </div>
+    </div>
+  </form>
+</div>

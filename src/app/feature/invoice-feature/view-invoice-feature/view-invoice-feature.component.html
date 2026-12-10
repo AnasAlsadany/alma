@@ -1,0 +1,99 @@
+<div class="invoice-detail-container">
+  <div class="invoice-header">
+    <app-page-head
+      [subTitle]="'INVOICE' | translate"
+      [subTitleLink]="facade.invoiceListRoute()"
+      [title]="facade.pageTitle()"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'DOWNLOAD' | translate"
+      [variant]="'primary'"
+      [icon]="'fas fa-download'"
+      (buttonClick)="facade.downloadCurrentInvoice()"
+    ></app-custom-btn>
+  </div>
+
+  @if (facade.loading()) {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>{{ 'LOADING' | translate }}...</p>
+    </div>
+  } @else if (facade.invoice()) {
+    @let invoice = facade.invoice()!;
+    <div class="invoice-details-card">
+      <div class="details-section">
+        <h2 class="section-title">{{ 'BASIC_DETAILS' | translate }}</h2>
+        <div class="details-grid">
+          <div class="detail-item">
+            <label class="detail-label">{{ 'INVOICE_ID' | translate }}</label>
+            <span class="detail-value">#{{ invoice.id }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'INVOICE_NUMBER' | translate }}</label>
+            <span class="detail-value">{{ invoice.invoice_number }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'TRAVELER_NAME' | translate }}</label>
+            <span class="detail-value">{{ invoice.traveler_name }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'CORPORATE_NAME' | translate }}</label>
+            <span class="detail-value">{{ invoice.corporate_name }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'SERVICE_TYPE' | translate }}</label>
+            <span class="detail-value">{{ invoice.service_type }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'AMOUNT' | translate }}</label>
+            <span class="detail-value">{{ invoice.amount }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'INVOICE_UPLOAD_DATE' | translate }}</label>
+            <span class="detail-value">{{ invoice.invoice_date }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h2 class="section-title">{{ 'CORPORATE_BILLING_INFO' | translate }}</h2>
+        <div class="details-grid">
+          <div class="detail-item">
+            <label class="detail-label">{{ 'BILLING_ENTITY' | translate }}</label>
+            <span class="detail-value">{{ invoice.billed_to.entity }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'BILLING_NAME' | translate }}</label>
+            <span class="detail-value">{{ invoice.billed_to.name }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'ENTITY_CODE' | translate }}</label>
+            <span class="detail-value">{{ invoice.billed_to.entity_code }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'CURRENCY' | translate }}</label>
+            <span class="detail-value">{{ invoice.billed_to.currency }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h2 class="section-title">{{ 'TAX_DETAILS' | translate }}</h2>
+        <div class="details-grid">
+          <div class="detail-item">
+            <label class="detail-label">{{ 'VAT_RATE' | translate }}</label>
+            <span class="detail-value">{{ invoice.tax.vat_rate }}</span>
+          </div>
+          <div class="detail-item">
+            <label class="detail-label">{{ 'NOTES' | translate }}</label>
+            <span class="detail-value">{{ invoice.tax.notes }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>{{ 'NO_INVOICE_DETAIL_FOUND' | translate }}</p>
+    </div>
+  }
+</div>

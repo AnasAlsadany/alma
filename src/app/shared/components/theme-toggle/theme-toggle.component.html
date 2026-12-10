@@ -1,0 +1,7 @@
+<div class="theme-toggle">
+  <span class="toggle-label">{{"LIGHT" | translate}}</span>
+  <div class="toggle-switch" [class.dark-mode]="isDarkMode" (click)="toggleDarkMode()">
+    <div class="toggle-handle" [class.dark]="isDarkMode"></div>
+  </div>
+  <span class="toggle-label">{{"DARK" | translate}}</span>
+</div>

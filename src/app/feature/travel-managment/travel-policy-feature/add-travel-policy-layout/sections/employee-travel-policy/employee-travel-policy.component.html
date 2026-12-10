@@ -1,0 +1,90 @@
+<div class="employee-policy-form">
+  <form [formGroup]="form">
+    <div class="row align-items-center form-header mb-4">
+      <div class="col">
+        <h3 class="policy-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.EMPLOYEE_POLICY' | translate }}</h3>
+      </div>
+      <div class="col-auto">
+        <div class="form-actions d-inline-flex gap-2">
+          <app-custom-btn
+            type="button"
+            [text]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CANCEL' | translate"
+            variant="secondary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            (buttonClick)="onCancel()"
+          />
+          <app-custom-btn
+            type="button"
+            [text]="(state.mode() === 'edit' ? 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPDATE' : 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SAVE') | translate"
+            variant="primary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            [disabled]="saving()"
+            (buttonClick)="onSave()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-card-head">
+        <span class="policy-card-title">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.BOOKING_AND_ELIGIBILITY' | translate }}</span>
+      </div>
+      <div class="policy-card-body">
+        <p class="policy-card-desc mb-3">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.BOOKING_ELIGIBILITY_DESC' | translate }}</p>
+
+        <div class="row align-items-center g-3 mb-4 eligibility-mode-row">
+          <div class="col-md-6">
+            <span class="policy-card-desc mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.ELIGIBILITY_MODE_DESC' | translate }}</span>
+          </div>
+          <div class="col-md-6 d-flex align-items-center justify-content-md-end">
+            <app-radio-input
+              class="eligibility-mode-radio"
+              formControlName="eligibilityMode"
+              [options]="eligibilityModeOptions"
+              name="employeeEligibilityMode"
+              direction="horizontal"
+            />
+          </div>
+        </div>
+
+        @if (selectionMode === 'employees') {
+          <div class="row align-items-center g-3">
+            <div class="col-md-6">
+              <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.EMPLOYEE_ELIGIBILITY' | translate }}</h4>
+              <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.SELECT_ASSIGNED_EMPLOYEE' | translate }}</span>
+            </div>
+            <div class="col-md-6">
+              <app-select-input
+                formControlName="employeeIds"
+                [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.SELECT_EMPLOYEE' | translate"
+                [customStyle]="true"
+                [multiple]="true"
+                [options]="employeeOptions()"
+              />
+            </div>
+          </div>
+        } @else {
+          <div class="row align-items-center g-3">
+            <div class="col-md-6">
+              <h4 class="policy-card-subtitle">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.GRADES_DESIGNATION' | translate }}</h4>
+              <span class="policy-card-desc">{{ 'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.SELECT_ASSIGNED_GRADES' | translate }}</span>
+            </div>
+            <div class="col-md-6">
+              <app-select-input
+                formControlName="gradeIds"
+                [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.EMPLOYEE.SELECT_CLASSIFICATION' | translate"
+                [customStyle]="true"
+                [multiple]="true"
+                [options]="gradeOptions()"
+              />
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </form>
+</div>

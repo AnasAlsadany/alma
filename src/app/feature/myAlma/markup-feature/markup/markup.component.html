@@ -1,0 +1,84 @@
+<div class="markup-container">
+  <div class="header-section">
+    <app-page-head
+      [title]="'MARKUP_CONFIGURATION' | translate"
+      [description]="'MARKUP_CONFIGURATION_DESCRIPTION' | translate"
+    />
+    <app-custom-btn
+      [text]="'ADD_MARKUP' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      [icon]="'fas fa-plus'"
+      (click)="onAddMarkup()"
+    />
+  </div>
+
+  <div class="main-content">
+    <div class="config-sidebar">
+      <div class="sidebar-header">
+        <h3 class="sidebar-title">{{ "CONFIGURATION_NAME" | translate }}</h3>
+      </div>
+      <div class="config-name-input">
+        <input
+          type="text"
+          class="search-input"
+          [ngModel]="configName()"
+          (ngModelChange)="configName.set($event)"
+          [placeholder]="'CONFIGURATION_NAME' | translate"
+        />
+      </div>
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            [placeholder]="'SELECT_CORPORATE' | translate"
+            [ngModel]="searchTerm()"
+            (ngModelChange)="onSearch($event)"
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+      <div class="config-list">
+        @for (config of configs; track config.id) {
+          <div
+            class="config-item"
+            [class.selected]="selectedConfig()?.id === config.id"
+            (click)="selectConfig(config)"
+          >
+            {{ config.name }}
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (selectedConfig(); as config) {
+      <div class="markup-content">
+        <div class="content-header">
+          <h2 class="config-name-title">{{ config.name }}</h2>
+        </div>
+
+        <app-tabs
+          [tabs]="bookingTabs"
+          [(activeTab)]="activeTabBinding"
+        />
+
+        <div class="markup-body">
+          <div class="default-section">
+            <h3 class="section-title">{{ "DEFAULT" | translate }}</h3>
+            @defer (when currentTableData().length >= 0) {
+              <div class="table-container">
+                <app-custom-table
+                  [data]="currentTableData()"
+                  [columns]="currentTableColumns()"
+                  [actions]="tableActions"
+                  [config]="tableConfig"
+                />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

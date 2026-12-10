@@ -1,0 +1,57 @@
+@switch (editType()) {
+  @case ('flight') {
+    @defer (when editType() === 'flight') {
+      <app-flight-form [id]="editId()" />
+    }
+  }
+  @case ('hotel') {
+    @defer (when editType() === 'hotel') {
+      <app-hotel-form [id]="editId()" />
+    }
+  }
+  @case ('cab') {
+    @defer (when editType() === 'cab') {
+      <app-cab-form [id]="editId()" />
+    }
+  }
+  @case ('train') {
+    @defer (when editType() === 'train') {
+      <app-train-form [id]="editId()" />
+    }
+  }
+  @case ('cruise') {
+    @defer (when editType() === 'cruise') {
+      <app-cruise-form [id]="editId()" />
+    }
+  }
+  @case ('holidays') {
+    @defer (when editType() === 'holidays') {
+      <app-holidays-form [id]="editId()" />
+    }
+  }
+  @case ('insurance') {
+    @defer (when editType() === 'insurance') {
+      <app-insurance-form [id]="editId()" />
+    }
+  }
+  @case ('excursion') {
+    @defer (when editType() === 'excursion') {
+      <app-excursion-form [id]="editId()" />
+    }
+  }
+  @case ('visa') {
+    @defer (when editType() === 'visa') {
+      <app-visa-form [id]="editId()" />
+    }
+  }
+  @case ('esim') {
+    @defer (when editType() === 'esim') {
+      <app-esim-form [id]="editId()" />
+    }
+  }
+  @default {
+    @defer (when editType()) {
+      <app-flight-form [id]="editId()" />
+    }
+  }
+}

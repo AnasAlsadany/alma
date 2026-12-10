@@ -1,0 +1,50 @@
+.chat-wrapper {
+  display: flex;
+  height: calc(100vh - 200px);
+  min-height: 520px;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 25px;
+}
+
+.chat-panel-sidebar,
+.chat-panel-thread {
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .chat-wrapper {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chat-wrapper {
+    flex-direction: column;
+    height: calc(100dvh - 160px);
+    min-height: 0;
+    gap: 0;
+  }
+
+  .chat-panel-sidebar,
+  .chat-panel-thread {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Master-detail: list XOR thread on small screens */
+  .chat-wrapper:not(.chat-wrapper--thread-open) .chat-panel-thread {
+    display: none;
+  }
+
+  .chat-wrapper.chat-wrapper--thread-open .chat-panel-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-wrapper {
+    height: calc(100dvh - 140px);
+    border-radius: 0;
+  }
+}

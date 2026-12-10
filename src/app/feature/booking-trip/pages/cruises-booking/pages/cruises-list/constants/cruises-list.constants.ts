@@ -1,0 +1,5 @@
+export const CRUISES_LIST_DEFAULTS = {
+  CURRENT_PAGE: 1,
+  TOTAL_PAGES: 1,
+  ITEMS_PER_PAGE: 10,
+} as const;

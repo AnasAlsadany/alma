@@ -1,0 +1,80 @@
+<div class="faq-edit-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <p>{{ 'Loading...' | translate }}</p>
+  </div>
+
+  <!-- Edit Form -->
+  <div *ngIf="!isLoading" class="faq-edit-content">
+    <form [formGroup]="faqForm" (ngSubmit)="onSubmit()" class="faq-form">
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">{{ 'Question' | translate }} *</label>
+            <app-input-text
+              formControlName="name"
+              [placeholder]="'Enter question' | translate"
+            ></app-input-text>
+            <div class="error-message" *ngIf="getFieldError('name')">
+              {{ getFieldError('name') }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">{{ 'Answer' | translate }} *</label>
+            <app-textarea-input
+              formControlName="description"
+              [placeholder]="'Enter answer' | translate"
+              [rows]="6"
+            ></app-textarea-input>
+            <div class="error-message" *ngIf="getFieldError('description')">
+              {{ getFieldError('description') }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-select-row">
+          <div class="form-field" (click)="onDropdownClick('status')">
+            <app-select-input
+              #statusDropdown
+              formControlName="is_active"
+              [label]="'Status'"
+              [options]="status"
+              [customStyle]="true"
+            ></app-select-input>
+          </div>
+
+          <div class="form-field" (click)="onDropdownClick('service')">
+            <app-select-input
+              #serviceDropdown
+              formControlName="service"
+              [label]="'Service'"
+              [options]="services"
+              [customStyle]="true"
+            ></app-select-input>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          [customClass]="'cancel-btn'"
+          (click)="onCancel()"
+          type="button"
+        ></app-custom-btn>
+
+        <app-custom-btn
+          [text]="isSubmitting ? ('SAVING' | translate) : ('SAVE' | translate)"
+          [variant]="'primary'"
+          [disabled]="isSubmitting"
+          [customClass]="'save-btn'"
+          type="submit"
+        ></app-custom-btn>
+      </div>
+    </form>
+  </div>
+</div>

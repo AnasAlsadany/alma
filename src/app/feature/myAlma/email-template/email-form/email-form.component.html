@@ -1,0 +1,55 @@
+<div class="ef-container" [formGroup]="form">
+
+  <nav class="breadcrumb">
+    <a class="breadcrumb-link" routerLink="/alma/email-template">
+      {{ "EMAIL_TEMPLATE.TITLE" | translate }}
+    </a>
+    <i class="fa-solid fa-chevron-right breadcrumb-sep"></i>
+    <span class="breadcrumb-current">{{ pageTitle() | translate }}</span>
+  </nav>
+
+  <div class="ef-header">
+    <h1 class="ef-title">{{ pageTitle() | translate }}</h1>
+    <div class="ef-actions">
+      <button class="btn-cancel" type="button" (click)="onCancel()">
+        {{ "CANCEL" | translate }}
+      </button>
+      <button class="btn-submit" type="button" (click)="onSubmit()">
+        {{ submitKey() | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="ef-card">
+
+    <div class="fields-row">
+      <div class="field-col">
+        <app-input-text
+          formControlName="title"
+          [label]="'EMAIL_TEMPLATE.TITLE_COL' | translate"
+          [placeholder]="'EMAIL_TEMPLATE.TITLE_PLACEHOLDER' | translate"
+          [required]="true"
+          [showError]="isInvalid('title')"
+          [errorMessage]="'REQUIRED' | translate"
+        ></app-input-text>
+      </div>
+      <div class="field-col">
+        <app-input-text
+          formControlName="subject"
+          [label]="'EMAIL_TEMPLATE.SUBJECT' | translate"
+          [placeholder]="'EMAIL_TEMPLATE.SUBJECT_PLACEHOLDER' | translate"
+          [required]="true"
+          [showError]="isInvalid('subject')"
+          [errorMessage]="'REQUIRED' | translate"
+        ></app-input-text>
+      </div>
+    </div>
+
+    <app-rich-text-editor
+      [content]="editorContent()"
+      [placeholder]="'EMAIL_TEMPLATE.BODY_PLACEHOLDER' | translate"
+      (contentChange)="onEditorChange($event)"
+    ></app-rich-text-editor>
+
+  </div>
+</div>

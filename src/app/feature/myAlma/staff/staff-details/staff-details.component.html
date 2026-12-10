@@ -1,0 +1,187 @@
+<div class="staff-container">
+  @if (!loading && staff) {
+    <div class="staff-details-card">
+      <div class="profile-photo-section">
+        <h2 class="section-title">
+          {{ "STAFF.DETAILS.PROFILE_PHOTO" | translate }}
+        </h2>
+        <div class="profile-photo-container">
+          <img
+            [src]="getStaffProfileImageUrl()"
+            [alt]="staff.staff_profile?.first_name || staff?.user?.name"
+            class="profile-photo"
+            (error)="onImageError($event)"
+          />
+        </div>
+      </div>
+
+      <div class="basic-details-section section-group">
+        <h2 class="section-title">
+          {{ "STAFF.DETAILS.BASIC_DETAILS" | translate }}
+        </h2>
+        <div class="details-grid">
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.TITLE" | translate }}</span>
+            <span class="value">{{
+              titles && titles.length > 0 ? getTitleName(staff.staff_profile?.title_id) : ''
+            }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.FIRST_NAME" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.first_name }}</span>
+          </div>
+          @if (staff.middle_name) {
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.DETAILS.MIDDLE_NAME" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.middle_name }}</span>
+            </div>
+          }
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.LAST_NAME" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.last_name }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.GENDER" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.gender | titlecase }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.DATE_OF_BIRTH" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.date_of_birth }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.MOBILE_NUMBER" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.phone_number }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.WORK_EMAIL" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.email }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.EMP_CODE" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.employee_code }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.BRANCH_CODE" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.branch_code }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.SKIP_INVITATION" | translate }}</span>
+            <span class="value">{{
+              staff.staff_profile?.skipInvitationEmail
+                ? ("STAFF.DETAILS.YES" | translate)
+                : ("STAFF.DETAILS.NO" | translate)
+            }}</span>
+          </div>
+        </div>
+        @if (staff.staff_profile?.remark) {
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.REMARK" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.remark }}</span>
+          </div>
+        }
+      </div>
+
+      <hr />
+
+      <div class="identity-proof-section section-group">
+        <h2 class="section-title">
+          {{ "STAFF.DETAILS.IDENTITY_PROOF" | translate }}
+        </h2>
+        <div class="details-grid">
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.NATIONALITY" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.nationality || 'N/A' }}</span>
+          </div>
+
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.IDENTITY_NAME" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.identity_name }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.PASSPORT_NUMBER" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.passport_number }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.EXPIRY_DATE" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.passport_expiry_date }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">{{ "STAFF.DETAILS.ISSUE_DATE" | translate }}</span>
+            <span class="value">{{ staff.staff_profile?.issue_date }}</span>
+          </div>
+
+          @if (staff.staff_profile?.national_name || staff.staff_profile?.national_number) {
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.NATIONAL_ID_NAME" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.national_name || "N/A" }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.NATIONAL_ID_NUMBER" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.national_number || "N/A" }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.NATIONAL_ID_EXPIRY_DATE" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.national_expiry_date || "N/A" }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.NATIONAL_ID_ISSUE_DATE" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.national_issue_date || "N/A" }}</span>
+            </div>
+          }
+
+          @if (staff.staff_profile?.iqama_name || staff.staff_profile?.iqama_number) {
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.IQAMA_NAME" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.iqama_name || "N/A" }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.IQAMA_NUMBER" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.iqama_number || "N/A" }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.IQAMA_EXPIRY_DATE" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.iqama_expiry_date || "N/A" }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">{{ "STAFF.IQAMA_ISSUE_DATE" | translate }}</span>
+              <span class="value">{{ staff.staff_profile?.iqama_issue_date || "N/A" }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="corporate-section section-group">
+        <div class="details-grid two-columns">
+          <div class="detail-row corporate-row">
+            <h2 class="section-title">
+              {{ "STAFF.DETAILS.CORPORATE" | translate }}
+            </h2>
+            @if (hasCorporateIds()) {
+              <div class="corporate-tags">
+                @for (corporate of getCorporateIdsArray(); track corporate) {
+                  <span class="corporate-tag">
+                    {{ getCorporateName(+corporate) }}
+                  </span>
+                }
+              </div>
+            } @else {
+              <div class="corporate-tags">
+                <span class="corporate-tag">
+                  {{ "DETAILS.NO_CORPORATE" | translate }}
+                </span>
+              </div>
+            }
+          </div>
+          <div class="detail-row role-row">
+            <h2 class="section-title">{{ "STAFF.DETAILS.ROLE" | translate }}</h2>
+            <span class="value role-value">{{
+              roles && roles.length > 0 ? getRoleName(staff.staff_profile?.role_id) : ''
+            }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

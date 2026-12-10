@@ -1,0 +1,53 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+.esim-details-page {
+  padding: 24px 0 16px;
+}
+
+.row {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .col-md-3 {
+    flex: 0 0 280px;
+    max-width: 280px;
+  }
+
+  .col-md-9 {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}
+
+.col-md-3 {
+  padding-inline-end: 0;
+}
+
+.col-md-9 {
+  padding-inline-start: 30px;
+}
+
+.load-more-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.esim-empty-plans {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.esim-empty-plans__title {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary, #1a1a1a);
+}
+
+.esim-empty-plans__hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary, #6b7280);
+}

@@ -1,0 +1,59 @@
+@if (segment(); as seg) {
+  <div class="flight-card">
+    <div class="flight-card-inner">
+      <div class="flight-card-left">
+        <div class="flight-airline">
+          <div class="align-items-start">
+            <img [src]="seg.airline.logo" [alt]="seg.airline.name" class="airline-logo" />
+
+          </div>
+         <div class="flight-info">
+          <span class="airline-name">{{ seg.airline.name }}</span>
+
+          <div class="flight-route">
+            <span class="route-from">{{ seg.departure.city }} ({{ seg.departure.airportCode }})</span>
+            <span class="route-arrow">→</span>
+            <span class="route-to">{{ seg.arrival.city }} ({{ seg.arrival.airportCode }})</span>
+          </div>
+          <div class="flight-meta">
+            <span class="flight-date">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z" fill="#818181"/>
+                </svg>
+                              {{ seg.departure.date }}
+            </span>
+            <span class="flight-time">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.9992 19.7992C15.8509 19.7992 19.7992 15.8509 19.7992 10.9992C19.7992 6.14749 15.851 2.19922 10.9992 2.19922C6.14745 2.19922 2.19922 6.14749 2.19922 10.9992C2.19922 15.8509 6.14749 19.7992 10.9992 19.7992ZM10.9992 3.37253C15.2056 3.37253 18.6259 6.79279 18.6259 10.9992C18.6259 15.2057 15.2057 18.6259 10.9992 18.6259C6.79279 18.6259 3.37253 15.2057 3.37253 10.9992C3.37253 6.79279 6.79284 3.37253 10.9992 3.37253Z" fill="#818181"/>
+                <path d="M13.5674 13.803C13.6759 13.891 13.805 13.9321 13.9341 13.9321C14.1071 13.9321 14.2772 13.8558 14.3916 13.7121C14.594 13.4598 14.5529 13.0902 14.3007 12.8878L11.5874 10.7171V6.30541C11.5874 5.98274 11.3234 5.71875 11.0007 5.71875C10.678 5.71875 10.4141 5.98274 10.4141 6.30541V10.9988C10.4141 11.1777 10.4962 11.3449 10.6341 11.4563L13.5674 13.803Z" fill="#818181"/>
+                </svg>
+                              {{ getTimeRange(seg) }}
+            </span>
+          </div>
+         </div>
+        </div>
+
+      </div>
+      <div class="flight-card-right">
+        <div class="flight-status">
+          <span class="status-badge" [class.refundable]="seg.isRefundable" [class.non-refundable]="!seg.isRefundable">
+            <i class="fas fa-circle status-dot"></i>
+            {{ seg.isRefundable ? ('GROUND_SERVICE.REFUNDABLE' | translate) : ('NON_REFUNDABLE' | translate) }}
+          </span>
+          @if (seg.inPolicy) {
+            <span class="status-badge in-policy">
+              <i class="fa-solid fa-circle-check"></i>
+              {{ 'GROUND_SERVICE.IN_POLICY' | translate }}
+            </span>
+          }
+        </div>
+        @if (showChangeButton()) {
+          <span class="status-separator" aria-hidden="true"></span>
+          <button type="button" class="change-link" (click)="onChange()">
+            {{ 'MY_TRIPS.CHANGE' | translate | titlecase}}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

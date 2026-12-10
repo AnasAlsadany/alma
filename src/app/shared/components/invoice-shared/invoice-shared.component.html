@@ -1,0 +1,476 @@
+<div class="invoice-container " id="invoice-content">
+  <!-- Header -->
+  <div class="invoice-header">
+    <div class="header-left">
+      <div class="logos">
+        <div class="corporate-logo">
+          <img [src]="corporateDetails.corporate_logo" alt="corporate" />
+          <span>{{ corporateDetails.corporate_name }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <h1 class="invoice-title">{{ 'TAX_INVOICE' | translate }}</h1>
+    </div>
+  </div>
+
+  <!-- Invoice Details and Billed To -->
+  <div class="invoice-info-section">
+    <div class="invoice-details">
+      <div class="column">
+        <div class="detail-row">
+          <span class="detail-label">{{ 'BOOKING_REF' | translate }}:</span>
+          <span class="detail-value">{{ invoiceData?.invoiceDetails?.bookingRef }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'BILLING_DATE' | translate }}:</span>
+          <span class="detail-value">{{ invoiceData?.invoiceDetails?.billingDate }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'DOCUMENT_TYPE' | translate }}:</span>
+          <span class="detail-value">{{ invoiceData?.invoiceDetails?.documentType }}</span>
+        </div>
+      </div>
+      <div class="column">
+        <div class="detail-row">
+          <span class="detail-label">{{ 'INVOICE_NUMBER' | translate }}:</span>
+          <span class="detail-value">{{ invoiceData?.invoiceDetails?.invoiceNumber }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'SERVICE_TAX_NO' | translate }}:</span>
+          <span class="detail-value">{{ invoiceData?.invoiceDetails?.serviceTaxNo }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="billed-to">
+      <h3 class="section-title">{{ 'BILLED_TO' | translate }}</h3>
+      <div class="billed-info">
+        <p class="billed-name">{{ invoiceData?.billedTo?.name }}</p>
+        <p class="billed-address">{{ invoiceData?.billedTo?.address }}</p>
+        <p class="billed-email">{{ invoiceData?.billedTo?.email }}</p>
+        <p class="billed-phone">{{ invoiceData?.billedTo?.phone }}</p>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- Invoice Issued For -->
+  <div class="invoice-issued-section">
+    <h2 class="base-title">
+      {{ 'INVOICE_ISSUED_FOR' | translate }} {{ invoiceData?.serviceType | translate }}
+    </h2>
+    <div class="booked-info">
+      <p class="booked-date">
+        {{ 'BOOKED_DATE' | translate }}
+        {{ formatDateTime(invoiceData?.bookedDate) }}
+      </p>
+      <p class="confirmation-message">{{ invoiceData?.confirmationMessage }}</p>
+
+    </div>
+  </div>
+
+  <div class="flight-emission-line" *ngIf="invoiceData?.serviceInformation?.flightEmission">
+    <div class="left"> <i class="fas fa-leaf emission-icon"></i>
+      <span>{{ 'FLIGHT_EMISSION' | translate }}: <strong>{{ invoiceData?.serviceInformation?.flightEmission
+          }}</strong></span>
+    </div>
+    <div class="right">
+      {{ 'BOOKING_REF' | translate }} : {{ invoiceData?.bookingId }}
+    </div>
+  </div>
+
+  <div class="bg-card">
+    <!-- Traveler Details -->
+    <div class="traveler-details-section">
+      <h3 class="section-title">{{ 'TRAVELER_DETAILS' | translate }}</h3>
+      <div class="traveler-rows">
+        @for (traveler of invoiceData?.travelerDetails; track traveler.bookingRefNumber) {
+          <div class="traveler-row-block">
+            <div class="traveler-col">
+              <div class="traveler_label">{{ 'TRAVELER_NAME' | translate }}</div>
+              <div class="traveler_value">{{ traveler.name }}</div>
+            </div>
+            <div class="traveler-col">
+              <div class="traveler_label">{{ 'TRAVELER_TYPE' | translate }}</div>
+              <div class="traveler_value">{{ traveler.type }}</div>
+            </div>
+            <div class="traveler-col">
+              <div class="traveler_label">{{ 'CONTACT_NUMBER' | translate }}</div>
+              <div class="traveler_value">{{ traveler.contactNumber || '---' }}</div>
+            </div>
+            <div class="traveler-col">
+              <div class="traveler_label">{{ 'BOOKING_REF_NUMBER' | translate }}</div>
+              <div class="traveler_value">{{ traveler.bookingRefNumber }}</div>
+            </div>
+            <div class="traveler-col">
+              <div class="traveler_label">{{ 'BARCODE' | translate }}</div>
+              <div class="traveler_value barcode-col">
+                @if (traveler.barcode) {
+                  <span class="barcode">{{ traveler.barcode }}</span>
+                } @else {
+                  —
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Service Information -->
+    <div class="service-information-section">
+      <h3 class="section-title">{{ invoiceData?.serviceInformation?.serviceType | translate }} {{ 'INFORMATION' |
+        translate }}</h3>
+
+      <!-- Flight Information -->
+      @if (invoiceData?.serviceInformation?.serviceType === 'flight' || invoiceData?.serviceInformation?.serviceType === 'train') {
+
+      <div class="service-details flight-details">
+        <div class="operator-info">
+          <img [src]="invoiceData?.serviceInformation?.airlineLogo" [alt]="invoiceData?.serviceInformation?.airline" />
+          <div class="flight-meta">
+            <span class="airline-name">{{ invoiceData?.serviceInformation?.airline }} | {{
+              invoiceData?.serviceInformation?.flightNumber }}</span>
+            <span class="flight-class">{{ invoiceData?.serviceInformation?.flightClass }}</span>
+            @if (invoiceData?.serviceInformation?.aircraftType) {
+              <span class="aircraft-type">{{ invoiceData?.serviceInformation?.aircraftType }}</span>
+            }
+          </div>
+        </div>
+        <div class="itinerary">
+          <div class="departure">
+            <p class="date-time">{{ invoiceData?.serviceInformation?.departure?.date }}</p>
+            <p class="date-time" style="color: #d32f2f;">
+              <ng-container *ngIf="invoiceData?.serviceInformation?.departure?.location  as depLoc">
+                <ng-container *ngIf="depLoc.split(',').length > 1; else singleDepLoc">
+                  {{ depLoc.split(',')[0] }}<span style="color: black;">, {{ depLoc.split(',')[1] }}</span>
+                </ng-container>
+                <ng-template #singleDepLoc>{{ depLoc }}</ng-template>
+              </ng-container>
+            </p>
+            <p class="line">{{ invoiceData?.serviceInformation?.departure?.time }}</p>
+          </div>
+          <div class="duration">
+            <span class="arrow"> <i class="fas fa-angle-right"></i> </span>
+            <span>{{ invoiceData?.serviceInformation?.duration }}</span>
+          </div>
+          <div class="arrival">
+            <p class="date-time">{{ invoiceData?.serviceInformation?.arrival?.date }}</p>
+            <p class="date-time" style="color: #d32f2f;">
+              <ng-container *ngIf="invoiceData?.serviceInformation?.arrival?.location as arrLoc">
+                <ng-container *ngIf="arrLoc.split(',').length > 1; else singleArrLoc">
+                  {{ arrLoc.split(',')[0] }}<span style="color: black;">, {{ arrLoc.split(',')[1] }}</span>
+                </ng-container>
+                <ng-template #singleArrLoc>{{ arrLoc }}</ng-template>
+              </ng-container>
+            </p>
+            <p class="line">{{ invoiceData?.serviceInformation?.arrival?.time }}</p>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- Train Information -->
+      <!-- @if (invoiceData?.serviceInformation?.serviceType === 'train') {
+      <div class="service-details train-details">
+        <div class="operator-info">
+          <img [src]="invoiceData?.serviceInformation?.providerLogo"
+            [alt]="invoiceData?.serviceInformation?.trainOperator" />
+          <span>{{ invoiceData?.serviceInformation?.trainOperator }}</span>
+        </div>
+        <div class="train-number">
+          {{ invoiceData?.serviceInformation?.trainNumber }}. {{ invoiceData?.serviceInformation?.trainClass }}
+        </div>
+        <div class="itinerary">
+          <div class="departure">
+            <p class="date-time">{{ formatDateTime(invoiceData?.serviceInformation?.departure?.date || '',
+              invoiceData?.serviceInformation?.departure?.time) }}</p>
+            <p class="location">{{ invoiceData?.serviceInformation?.departure?.location }}</p>
+            <p class="line" *ngIf="invoiceData?.serviceInformation?.departure?.line">{{
+              invoiceData?.serviceInformation?.departure?.line }}</p>
+          </div>
+          <div class="duration">
+            <i class="fas fa-arrow-right"></i>
+            <span>{{ invoiceData?.serviceInformation?.duration }}</span>
+          </div>
+          <div class="arrival">
+            <p class="date-time">{{ formatDateTime(invoiceData?.serviceInformation?.arrival?.date || '',
+              invoiceData?.serviceInformation?.arrival?.time) }}</p>
+            <p class="location">{{ invoiceData?.serviceInformation?.arrival?.location }}</p>
+            <p class="line" *ngIf="invoiceData?.serviceInformation?.arrival?.line">{{
+              invoiceData?.serviceInformation?.arrival?.line }}</p>
+          </div>
+        </div>
+      </div>
+      } -->
+
+      <!-- Cab Information - full flex structure -->
+      @if (invoiceData?.serviceInformation?.serviceType === 'cab') {
+      <div class="cab-details">
+        @if (invoiceData?.serviceInformation?.cabImage) {
+          <div class="cab-details__image">
+            <img [src]="invoiceData?.serviceInformation?.cabImage" [alt]="invoiceData?.serviceInformation?.cabType" />
+          </div>
+        }
+        <div class="cab-details__info">
+          <p class="cab-details__type">{{ invoiceData?.serviceInformation?.cabType }}</p>
+          <p class="cab-details__location">{{ invoiceData?.serviceInformation?.pickup?.location }}</p>
+        </div>
+        <div class="cab-details__pickup">
+          <p class="cab-details__label">{{ 'PICK_UP' | translate }}</p>
+          <p class="cab-details__date">{{ formatDateShort(invoiceData?.serviceInformation?.pickup?.date || '') }}</p>
+          <p class="cab-details__time">{{ formatTime(invoiceData?.serviceInformation?.pickup?.time) }}</p>
+        </div>
+        <div class="cab-details__duration">
+          <i class="fas fa-arrow-right cab-details__arrow"></i>
+          <span class="cab-details__duration-text">{{ invoiceData?.serviceInformation?.duration }}</span>
+        </div>
+        <div class="cab-details__dropoff">
+          <p class="cab-details__label">{{ 'DROP_OFF' | translate }}</p>
+          <p class="cab-details__date">{{ formatDateShort(invoiceData?.serviceInformation?.dropoff?.date || '') }}</p>
+          <p class="cab-details__time">{{ formatTime(invoiceData?.serviceInformation?.dropoff?.time) }}</p>
+        </div>
+      </div>
+      }
+
+      <!-- Hotel Information -->
+      @if (invoiceData?.serviceInformation?.serviceType === 'hotel') {
+      <div class="service-details hotel-details">
+        <div class="hotel-header">
+          <div class="hotel-image" *ngIf="invoiceData?.serviceInformation?.hotelImage">
+            <img [src]="'./assets/FakeImage/hotel1.svg'"
+              [alt]="invoiceData?.serviceInformation?.hotelName" />
+          </div>
+          <div class="hotel-info">
+            <h4 class="hotel-name">{{ invoiceData?.serviceInformation?.hotelName }}</h4>
+            <p class="hotel-location">{{ 'HOTEL_DETAILS.LOCATION' | translate }}: {{ invoiceData?.serviceInformation?.hotelLocation }}</p>
+          </div>
+        </div>
+        <div class="hotel-dates">
+          <div class="check-in">
+            <p class="label">{{ 'CHECK_IN' | translate }}:</p>
+            <p class="date-time">{{ formatDateShort(invoiceData?.serviceInformation?.checkIn?.date || '') }}</p>
+            <p class="time">{{ formatTime(invoiceData?.serviceInformation?.checkIn?.time) }}</p>
+          </div>
+          <div class="check-out">
+            <p class="label">{{ 'CHECK_OUT' | translate }}:</p>
+            <p class="date-time">{{ formatDateShort(invoiceData?.serviceInformation?.checkOut?.date || '') }}</p>
+            <p class="time">{{ formatTime(invoiceData?.serviceInformation?.checkOut?.time) }}</p>
+          </div>
+        </div>
+        <div class="room-type-block" *ngIf="invoiceData?.serviceInformation?.roomType">
+          <p class="label">{{ 'ROOM_TYPE' | translate }}:</p>
+          <p class="room-type-value">{{ invoiceData?.serviceInformation?.roomType }}</p>
+          @if (invoiceData?.serviceInformation?.mealPlan) {
+            <p class="inclusions">{{ invoiceData?.serviceInformation?.mealPlan }} included</p>
+          }
+        </div>
+      </div>
+      }
+
+      <!-- Cruise / Holiday / Insurance / Visa / eSIM Information (same card design) -->
+      @if (invoiceData?.serviceInformation?.serviceType === 'cruise' || invoiceData?.serviceInformation?.serviceType === 'holiday' || invoiceData?.serviceInformation?.serviceType === 'insurance' || invoiceData?.serviceInformation?.serviceType === 'visa' || invoiceData?.serviceInformation?.serviceType === 'esim' ) {
+      <div class="service-details cruise-details cruise-invoice-card">
+        <div class="cruise-invoice-row">
+          <div class="hotel-image" *ngIf="getCruiseHolidayCardImage()">
+            <img [src]="getCruiseHolidayCardImage()"
+              [alt]="getCruiseHolidayCardTitle()" />
+          </div>
+          <div class="cruise-invoice-info">
+            <h4 class="hotel-name">{{ getCruiseHolidayCardTitle() }}</h4>
+            @if (getCruiseHolidayCardSubtitle(); as subtitle) {
+              <p class="hotel-location">{{ subtitle }}</p>
+            }
+          </div>
+          <div class="cruise-invoice-dates">
+            <div class="cruise-date-block">
+              <p class="label">{{ getCruiseHolidayStartLabel() | translate }}</p>
+              <p class="hotel-name">{{ getCruiseHolidayStartDate() }}</p>
+            </div>
+            <div class="cruise-date-block">
+              <p class="label">{{ getCruiseHolidayEndLabel() | translate }}</p>
+              <p class="hotel-name">{{ getCruiseHolidayEndDate() }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      @if (invoiceData?.serviceInformation?.serviceType === 'excursion') {
+        <div class="excursion-invoice-card">
+          <div class="excursion-invoice-left">
+            <div class="hotel-image">
+              <img [src]="invoiceData?.serviceInformation?.excursionImage" alt="Excursion Image">
+            </div>
+            <div class="excursion-info">
+              <h4 class="excursion-name">{{ invoiceData?.serviceInformation?.excursionName }}</h4>
+              <p class="excursion-location">Location: {{ invoiceData?.serviceInformation?.excursionLocation }}</p>
+            </div>
+          </div>
+          <div class="excursion-invoice-right">
+            <div class="date-time-block">
+              <span class="label">Date & Time</span>
+              <span class="date">{{ invoiceData?.serviceInformation?.startDate | date:'EEE, d MMM y' }}</span>
+              <span class="time">{{ invoiceData?.serviceInformation?.startDate | date:'HH:mm' }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (invoiceData?.serviceInformation?.serviceType != 'flight') {
+
+  <div class="bg-card">
+    <!-- Price Details -->
+    <div class="price-details-section">
+      <div class="fare-details">
+        <h3 class="section-title">Fare Details</h3>
+        <p class="section-title">Amount(SAR)</p>
+
+      </div>
+      <div class="content">
+        <div class="item">
+          <div class="label">Base Fare(1 Traveler) </div>
+          <div class="value">
+            200
+          </div>
+        </div>
+        <div class="item">
+          <div class="label">Taxes & Fees </div>
+          <div class="value">
+            200
+          </div>
+        </div>
+        <div class="item">
+          <div class="label">Convenience Fee* </div>
+          <div class="value">
+            200
+          </div>
+        </div>
+        <div class="item">
+          <div class="label"> Discount </div>
+          <div class="value">
+            200
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="item">
+          <div class="section-title ">Total Booking amount</div>
+          <div class="value">200</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Inclusion -->
+  @if (invoiceData?.inclusionDetails?.length) {
+    <div class="inclusion-section bg-card">
+      <h3 class="inclusion-section-title">Inclusion</h3>
+      <div class="inclusion-separator"></div>
+      @for (item of invoiceData?.inclusionDetails; track $index) {
+        <div class="inclusion-grid">
+          <div class="inclusion-detail-item">
+            <span class="inclusion-detail-label">Traveler Type</span>
+            <span class="inclusion-detail-value">{{ item.travelerType }}</span>
+          </div>
+          <div class="inclusion-detail-item">
+            <span class="inclusion-detail-label">Sector</span>
+            <span class="inclusion-detail-value">{{ item.sector }}</span>
+          </div>
+          <div class="inclusion-detail-item">
+            <span class="inclusion-detail-label">Baggage</span>
+            <span class="inclusion-detail-value inclusion-value-multiline">{{ item.baggage }}</span>
+          </div>
+          <div class="inclusion-detail-item">
+            <span class="inclusion-detail-label">Meal</span>
+            <span class="inclusion-detail-value">{{ item.meal }}</span>
+          </div>
+          <div class="inclusion-detail-item">
+            <span class="inclusion-detail-label">Seat</span>
+            <span class="inclusion-detail-value">{{ item.seat }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Cancellation Details / Cancellation Charges -->
+  <div class="cancellation-section bg-card">
+    @if (invoiceData?.cancellationDetails) {
+      <h3 class="cancellation-details-title">Cancellation Details</h3>
+      <div class="cancellation-details-separator"></div>
+      <div class="cancellation-details-grid">
+        <div class="cancellation-detail-item">
+          <span class="cancellation-detail-label">Changes Fee</span>
+          <span class="cancellation-detail-value">{{ invoiceData?.cancellationDetails?.changesFee }}</span>
+        </div>
+        <div class="cancellation-detail-item">
+          <span class="cancellation-detail-label">Cancellation Fee</span>
+          <span class="cancellation-detail-value">{{ invoiceData?.cancellationDetails?.cancellationFee }}</span>
+        </div>
+        <div class="cancellation-detail-item">
+          <span class="cancellation-detail-label">Fare Type</span>
+          <span class="cancellation-detail-value">{{ invoiceData?.cancellationDetails?.fareType }}</span>
+        </div>
+      </div>
+    } @else {
+      <h3 class="section-title">Cancellation Charges</h3>
+      <p>{{ invoiceData?.cancellationCharges }}</p>
+    }
+  </div>
+
+  <!-- Customer Support -->
+  <div class="customer-support-section bg-card">
+    <h3 class="section-title">{{ 'CUSTOMER_SUPPORT' | translate }}</h3>
+    <div class="customer-content">
+      <div class="customer-item">
+        <div class="customer-label">Email</div>
+        <a href="mailto:support@alma.com" class="customer-value-link">supporalma.com</a>
+      </div>
+      <div class="customer-item">
+        <div class="customer-label">Contact No</div>
+        <div class="customer-value">+966551234567</div>
+      </div>
+      <div class="customer-item">
+        <div class="customer-label">Contact Person</div>
+        <div class="customer-value">Amjad Abrar</div>
+      </div>
+      <div class="customer-item">
+        <div class="customer-label">Working days & Timings </div>
+        <div class="customer-value">24*7</div>
+      </div>
+      <div class="customer-item">
+        <div class="customer-label">Alma Travel </div>
+        <div class="customer-value">2786 Prince Saud AI Faisal, AI Khalidiyyah, Jedddah 23422, Saudi Arabia</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- hint -->
+  <p class="hint">This is a computer generated invoice and does not require Signature/Stamp.</p>
+
+  <!-- Footer -->
+  <div class="invoice-footer">
+    <div class="powered-by">
+      <span>{{ 'POWERED_BY' | translate }}:</span>
+      <img src="/assets/FakeImage/logoAlma.svg" alt="Alma Travel" />
+    </div>
+    <div class="app-downloads">
+      <a href="#" class="app-link">
+        <img src="/assets/FakeImage/Google_Play_Store.png" alt="GET IT ON Google Play" />
+      </a>
+      <a href="#" class="app-link">
+        <img src="/assets/FakeImage/App_Store.png" alt="Download on the App Store" />
+      </a>
+    </div>
+  </div>
+
+
+</div>

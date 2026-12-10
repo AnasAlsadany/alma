@@ -1,0 +1,61 @@
+<div class="corp-list-page">
+  @if (!loaded() && loading()) {
+    <p class="corp-list-page__loading">{{ 'CORPORAT.LOADING' | translate }}</p>
+  } @else if (isEmpty()) {
+    <app-content-empty-state
+      variant="corporate"
+      (addVendor)="onAddVendor()"
+    />
+  } @else {
+    <div class="corp-list-page__card">
+      <!-- Filter row -->
+      @if (form) {
+        <div class="corp-list-page__filter" [formGroup]="form">
+          <!-- <div class="corp-list-page__filter-country">
+            <app-select-input
+              formControlName="country"
+              [options]="countryOptions"
+              [placeholder]="'CORPORAT.FILTER_COUNTRY_PLACEHOLDER' | translate"
+              [customStyle]="true"
+            />
+          </div> -->
+          <div class="corp-list-page__filter-status">
+            <app-select-input
+              formControlName="status"
+              [options]="getStatusSelectOptions()"
+              [placeholder]="'VENDORS.FILTER_STATUS_PLACEHOLDER' | translate"
+              [customStyle]="true"
+            />
+          </div>
+          <div class="corp-list-page__filter-search">
+            <app-input-text formControlName="search"
+ [placeholder]="'VENDORS.SEARCH_PLACEHOLDER' | translate" [icon]="'fa-solid fa-search'" iconPosition="right" />
+          </div>
+        </div>
+      }
+
+      <!-- Grid -->
+      <div class="corp-list-page__grid">
+        @for (corp of filteredCorporates(); track trackById($index, corp)) {
+          <app-content-card
+            [item]="{ type: 'corporate', data: corp }"
+            [actions]="corporateActions"
+            (viewDetails)="onViewDetails($any($event))"
+            (assign)="onAssign($event)"
+            (actionSelected)="onCorporateAction($event, corp)"
+          />
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Assign Vendor Drawer -->
+@if (assignTarget()) {
+  <app-assign-vendor-drawer
+    [corporateAdminId]="assignTarget()!.id"
+    [corporateName]="assignTarget()!.companyName ?? assignTarget()!.name"
+    (cancel)="assignTarget.set(null)"
+    (assigned)="assignTarget.set(null)"
+  />
+}

@@ -1,0 +1,83 @@
+.modification-drawer-content {
+  padding: 1.5rem;
+  border: 1px solid var(--main-border);
+  border-radius: 14px;
+  background-color: var(--main-bg);
+}
+
+.subtitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.package-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.policy-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.policy-list li {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.head-theme {
+  color: var(--secoundary-text);
+}
+
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.green-color {
+  color: #00B652;
+}
+
+.table-wrap {
+  border: 1px solid var(--main-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card-bg, var(--main-bg));
+}
+
+.modification-table thead th {
+  background: var(--card-bg, var(--muted-bg));
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 18px 22px;
+  border-bottom-color: var(--main-border) !important;
+}
+
+.modification-table tbody td {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  padding: 20px 22px;
+  background: var(--main-bg);
+  border-bottom-color: var(--main-border) !important;
+}
+
+.modification-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.fee-text {
+  color: var(--user-theme-color) !important;
+  font-weight: 500;
+}

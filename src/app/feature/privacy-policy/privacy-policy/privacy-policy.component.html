@@ -1,0 +1,53 @@
+<div class="terms-conditions-container">
+  <div class="terms-conditions-header">
+    <h1>Privacy Policy</h1>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading privacy policy...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <div class="error-message">
+      <h3>Error</h3>
+      <p>{{ error }}</p>
+      <button (click)="loadPrivacyPolicy()" class="retry-button">
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- No Terms State -->
+  <div
+    *ngIf="
+      allPrivacyPolicy &&
+      allPrivacyPolicy.length === 0 &&
+      !loading &&
+      !error
+    "
+    class="no-terms"
+  >
+    <div class="no-terms-message">
+      <h3>No Privacy Policy Available</h3>
+        <p>No privacy policy have been published yet.</p>
+    </div>
+  </div>
+
+  <!-- Content State -->
+  <div
+    *ngIf="allPrivacyPolicy && !loading && !error"
+    class="terms-conditions-content"
+  >
+    <div *ngFor="let term of allPrivacyPolicy; let i = index" class="terms-section">
+      <div class="section-header">
+        <h2>{{ i + 1 }}. {{ term.name }}</h2>
+      </div>
+      <div class="section-content">
+        <p>{{ term.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>

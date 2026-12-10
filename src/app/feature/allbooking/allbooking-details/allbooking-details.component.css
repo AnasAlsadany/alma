@@ -1,0 +1,140 @@
+.allbooking-details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.container-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.container-body {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+}
+
+.allbooking-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.completion-status {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  background-color: var(--card-secondary-bg);
+  border-radius: 10px;
+  border: 1px solid var(--secondary-border-color);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+
+}
+
+.cancellation-status {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--secondary-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.status-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.refundable-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--user-theme-color);
+}
+
+.btn-action {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .container-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.view-request-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.557);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.view-request-container {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  width: fit-content;
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 520px;
+}
+
+.view-request-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: start;
+
+}
+.view-request-header .title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+.view-request-header .title span:first-child {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+.view-request-header .title span:last-child {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+.view-request-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  color: var(--secoundary-text);
+}

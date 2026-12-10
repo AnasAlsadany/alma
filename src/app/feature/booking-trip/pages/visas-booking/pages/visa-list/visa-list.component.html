@@ -1,0 +1,35 @@
+<app-searchbar-visa-list class="mb-4" />
+
+<section class="visa-list-section mt-4">
+  @if (loading()) {
+    <div class="d-flex justify-content-center py-5">
+      <span>{{ 'VISA_LIST.LOADING' | translate }}</span>
+    </div>
+  } @else if (destinations().length > 0) {
+    <app-visa-list-card
+      [destinations]="destinations()"
+      [showPagination]="true"
+      [itemsPerPage]="itemsPerPage()"
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
+      (pageChange)="onPageChange($event)">
+    </app-visa-list-card>
+  } @else {
+    <div class="no-visas-container">
+      <app-no-data
+        [title]="'VISA_LIST.NO_VISAS_TITLE' | translate"
+        [desc]="'VISA_LIST.NO_VISAS_DESC' | translate"
+        [isBtn]="true"
+        [isBtn2]="false"
+        [btnText]="'VISA_LIST.BACK_TO_SEARCH' | translate"
+        [btnPadding]="'12px 24px'"
+        [btnFontSize]="'14px'"
+        [btnBorderRadius]="'8px'"
+        [btnFontWeight]="'600'"
+        icon=""
+        [svgComponent]="emptyStateSvg"
+        (buttonClick)="onBackToSearch()">
+      </app-no-data>
+    </div>
+  }
+</section>

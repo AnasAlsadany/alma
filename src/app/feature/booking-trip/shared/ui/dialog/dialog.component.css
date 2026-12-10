@@ -1,0 +1,49 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.dialog-overlay.dialog-overlay--visible {
+  display: flex;
+  pointer-events: auto;
+}
+
+.dialog-card {
+  background-color: var(--main-bg);
+  border-radius: 12px;
+  padding: 24px;
+  width: 480px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  scrollbar-width: none;
+}
+
+/* Cinema Entry Terms — match design: softer card, generous padding */
+.dialog-card.dialog-card--cinema-terms {
+  border-radius: 16px;
+  padding: 28px 32px 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+  color: var(--secoundary-text) !important;
+}

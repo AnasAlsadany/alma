@@ -1,0 +1,53 @@
+<div class="listing-container">
+  <app-esim-search-bar
+    [planTypeOptions]="planTypeOptions()"
+    [locationOptions]="locationOptions()"
+    [locationPlaceholder]="selectedCountryName()"
+    [bookingForOptions]="bookingForOptions()"
+    [bookingFor]="bookingFor()"
+    [initialPlanType]="activeTab()"
+    (planTypeChanged)="onPlanTypeChanged($event)"
+    (locationChanged)="onLocationChanged($event)"
+    (searchTextChanged)="onSearchTextChanged($event)"
+    (bookingForChanged)="onBookingForChanged($event)"
+    (locationFocused)="onLocationFocused()"
+    (searchClicked)="onSearchClicked()">
+  </app-esim-search-bar>
+
+  <div class="tabs-wrapper">
+    <div class="tabs-container" role="tablist">
+      @for (tab of tabs; track tab.value) {
+        <button
+          type="button"
+          class="tab-item"
+          [class.active]="activeTab() === tab.value"
+          (click)="setTab(tab.value)"
+          role="tab"
+          [attr.aria-selected]="activeTab() === tab.value">
+          {{ tab.label | translate }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (searchDone() && !isSearching() && activeGroupProducts().length === 0) {
+    <p>{{ 'ESIM_BOOKING.NO_PLANS' | translate }}</p>
+  } @else {
+    <app-esim-country-grid
+      [products]="activeGroupProducts()"
+      [destination]="searchDestination()"
+      (productSelected)="selectCountry($event)">
+    </app-esim-country-grid>
+  }
+
+  @if (canLoadMore()) {
+    <div class="load-more-wrapper">
+      <app-custom-btn
+        [text]="'LOAD_MORE' | translate"
+        [variant]="'primary'"
+        [disabled]="isLoadingMore()"
+        (buttonClick)="onLoadMore()">
+      </app-custom-btn>
+    </div>
+  }
+</div>

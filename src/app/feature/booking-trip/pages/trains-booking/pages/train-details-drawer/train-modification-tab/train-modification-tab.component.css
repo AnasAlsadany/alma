@@ -1,0 +1,89 @@
+.modification-card {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 14px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.train-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.fare-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--secoundary-text);
+}
+
+.route-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.route-arrow {
+  color: var(--user-theme-color);
+  font-size: 16px;
+}
+
+.section-divider {
+  border-color: var(--main-border);
+  opacity: 1;
+  margin: 24px 0;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.section-note,
+.info-list {
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.table-wrap {
+  border: 1px solid var(--main-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.modification-table thead th {
+  background: var(--card-bg);
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 18px 22px;
+  border-bottom-color: var(--main-border) !important;
+}
+
+.modification-table tbody td {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  padding: 20px 22px;
+  background: var(--main-bg);
+  border-bottom-color: var(--main-border) !important;
+}
+
+.sub-row {
+  margin-top: 2px;
+}
+
+.fee-text {
+  color: var(--user-theme-color) !important;
+  font-weight: 500;
+}

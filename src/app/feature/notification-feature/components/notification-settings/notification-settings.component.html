@@ -1,0 +1,30 @@
+<div class="notification-settings-container">
+    <div class="header">
+        <button class="back-btn" (click)="goBack()">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <h1>{{ 'NOTIFICATION_SETTINGS' | translate }}</h1>
+    </div>
+
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)"
+        animationDuration="0ms" mat-stretch-tabs="false" class="custom-tabs">
+
+        <mat-tab [label]="'SUPER_ADMIN' | translate">
+            <div class="tab-content-wrapper">
+                <app-super-admin-notification-settings></app-super-admin-notification-settings>
+            </div>
+        </mat-tab>
+
+        <mat-tab [label]="'CORPORATE' | translate">
+            <div class="tab-content-wrapper">
+                <app-corporate-notification-settings></app-corporate-notification-settings>
+            </div>
+        </mat-tab>
+
+        <mat-tab [label]="'EMPLOYEES' | translate">
+            <div class="tab-content-wrapper">
+                <app-employee-notification-settings></app-employee-notification-settings>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>

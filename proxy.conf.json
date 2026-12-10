@@ -1,0 +1,15 @@
+{
+  "/auth": {
+    "target": "https://staging.codetech-sa-dev.com",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api": {
+    "target": "https://staging.codetech-sa-dev.com",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
+

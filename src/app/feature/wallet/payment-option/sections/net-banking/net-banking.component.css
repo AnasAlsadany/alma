@@ -1,0 +1,186 @@
+.net-banking-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.banks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.bank-option {
+  display: block;
+  cursor: pointer;
+  position: relative;
+}
+
+.bank-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bank-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--secondary-border-color);
+  background: var(--main-bg);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.bank-option:hover .bank-content {
+  border-color: var(--user-theme-color);
+  background: var(--forth-bg);
+}
+
+.bank-option.selected .bank-content {
+  border-color: var(--user-theme-color);
+  background: var(--main-bg);
+  box-shadow: 0 2px 8px rgba(229, 57, 53, 0.1);
+}
+
+.bank-option input[type="radio"]:checked + .bank-content::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--user-theme-color);
+  background: var(--user-theme-color);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M10 3L4.5 8.5L2 6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px;
+}
+
+.bank-logo,
+.bank-logo-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--forth-bg);
+}
+
+.bank-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.bank-logo-placeholder span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.bank-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  flex: 1;
+}
+
+.bank-abbreviation {
+  font-size: 13px;
+  color: var(--forth-text);
+  font-weight: 400;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--secondary-border-color);
+}
+
+.btn-cancel,
+.btn-primary {
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-cancel {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+.btn-cancel:hover {
+  background: #f0f0f0;
+  border-color: #ccc;
+}
+
+.btn-primary {
+  background: #e53935;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #d32f2f;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bank-content {
+    padding: 12px 14px;
+  }
+
+  .bank-logo,
+  .bank-logo-placeholder {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bank-name {
+    font-size: 13px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-cancel,
+  .btn-primary {
+    width: 100%;
+  }
+}
+

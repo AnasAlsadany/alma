@@ -1,0 +1,20 @@
+<div class="header">
+  <app-page-head
+    [subTitle]="'MENU.HELP.STAFF' | translate"
+    [title]="staffUpdatedName"
+    [padge]="staffStatus"
+    [padgeClass]="padgeClass"
+  ></app-page-head>
+
+  <app-custom-btn
+    [text]="'EDIT_STAFF' | translate"
+    [variant]="'primary'"
+    [customClass]="'text-uppercase'"
+    (buttonClick)="onEdit()"
+    [icon]="'fas fa-edit'"
+  ></app-custom-btn>
+</div>
+
+<div>
+  <app-staff-details (staffData)="onStaffData($event)"></app-staff-details>
+</div>

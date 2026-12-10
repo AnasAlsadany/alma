@@ -1,0 +1,290 @@
+<div class="excursion-booking-details-container">
+  <div class="mb-6">
+    <button class="back-btn mb-3" (click)="goBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+  </div>
+
+  <div class="">
+    <div class="row">
+      <div class="col-lg-9">
+        <app-booking-page-head
+          [title]="'HOTEL_BOOKING.TRIP_DETAILS' | translate"
+          [bookingDetails]="bookingDetails()"
+          [tripName]="excursionSummary().name"
+          [action]="'HOTEL_BOOKING.CHANGE_FARE' | translate"
+          [status]="''"
+          (actionClick)="onChangeFare()"
+        >
+
+        </app-booking-page-head>
+
+        <app-dialog [open]="openUpdateNameDialog()" (close)="openUpdateNameDialog.set(false)">
+          <div>
+            <h5 class="mb-3 text-mid head-theme">{{ 'FLIGHT_BOOKING.TRIP_NAME' | translate }}</h5>
+            <p class="theme-text-main mb-4 dialog-description small-text">{{ 'FLIGHT_BOOKING.ASSIGN_TRIP_NAME_DESC' | translate }}</p>
+            <form [formGroup]="tripForm" (ngSubmit)="onSaveName()">
+              <div class="mb-4">
+                <app-input-text
+                  [label]="'FLIGHT_BOOKING.TRIP_NAME' | translate"
+                  [placeholder]="'FLIGHT_BOOKING.ENTER_TRIP_NAME' | translate"
+                  [required]="true"
+                  [errorMessage]="'FLIGHT_BOOKING.TRIP_NAME_REQUIRED' | translate"
+                  [showError]="(tripForm.get('tripName')?.invalid && tripForm.get('tripName')?.touched) || false"
+                  formControlName="tripName"
+                />
+              </div>
+              <div class="d-flex gap-2 justify-content-center">
+                <div class="flex-fill">
+                  <app-custom-btn [text]="'FLIGHT_BOOKING.CANCEL' | translate" [variant]="'secondary'" [customClass]="'w-100'" (buttonClick)="openUpdateNameDialog.set(false)"/>
+                </div>
+                <div class="flex-fill">
+                  <app-custom-btn [text]="'FLIGHT_BOOKING.SAVE' | translate" [variant]="'primary'" [customClass]="'w-100'" (buttonClick)="onSaveName()" [disabled]="tripForm.invalid"/>
+                </div>
+              </div>
+            </form>
+          </div>
+        </app-dialog>
+
+        <!-- Excursion Summary Card -->
+        <section class="mb-5">
+          @if (isAllActivity()) {
+            <!-- All-Activity Summary (match design) -->
+            <h3 class="section-header head-theme mb-3 mt-3">{{ 'HOTEL_BOOKING.SUMMARY' | translate }}</h3>
+            <div class="card summary-card-all-activity">
+              <div class="card-body p-0">
+                <div class="excursion-card-all-activity">
+                  <div class="excursion-image-wrapper">
+                    <img [src]="excursionSummary().image" [alt]="excursionSummary().name" class="excursion-image-all-activity" />
+                  </div>
+                  <div class="excursion-details-all-activity">
+                    <div class="excursion-details-top">
+                      <div class="excursion-title-row">
+                        <h4 class="excursion-title-all-activity">{{ excursionSummary().name }}</h4>
+                        <a
+                          href="javascript:void(0)"
+                          class="excursion-action-link"
+                          role="button"
+                          (click)="onChangePlace($event)"
+                          (keydown.enter)="onChangePlace($event)"
+                        >{{ 'HOTEL_BOOKING.CHANGE_PLACE' | translate }}</a>
+                      </div>
+                      <p class="excursion-location">
+                        <i class="fa-solid fa-location-dot excursion-pin-icon"></i>
+                        <span>{{ excursionSummary().location }}</span>
+                      </p>
+                      <div class="excursion-tags-row">
+                        @if (displayTags().length) {
+                          <div class="excursion-tags">
+                            @for (tag of displayTags(); track tag; let last = $last) {
+                              <span class="excursion-tag-pill">{{ tag }}</span>
+                              @if (!last) {
+                                <span class="excursion-tag-separator" aria-hidden="true"></span>
+                              }
+                            }
+                          </div>
+                        }
+                        @if (excursionSummary().rating != null) {
+                          <span class="excursion-rating-pill">
+                            <i class="fa-regular fa-star"></i> {{ excursionSummary().rating }} ({{ excursionSummary().reviewCount ?? 0 }})
+                          </span>
+                        }
+                      </div>
+                      <div class="excursion-datetime">
+                        <span><i class="fa-regular fa-calendar"></i> {{ excursionSummary().date }}</span>
+                        <span><i class="fa-regular fa-clock"></i> {{ excursionSummary().time }}</span>
+                      </div>
+                    </div>
+                    <div class="excursion-details-divider"></div>
+                    <div class="excursion-details-bottom">
+                      <div class="excursion-package-row">
+                        <h6 class="excursion-package-title">Package: {{ excursionSummary().package }}</h6>
+                        <a
+                          href="javascript:void(0)"
+                          class="excursion-action-link"
+                          role="button"
+                          (click)="onChangePackage($event)"
+                          (keydown.enter)="onChangePackage($event)"
+                        >{{ 'HOTEL_BOOKING.CHANGE_PACKAGE' | translate }}</a>
+                      </div>
+                      @if (excursionSummary().packageDetails?.length) {
+                        <ul class="excursion-package-list">
+                          @for (detail of excursionSummary().packageDetails; track detail) {
+                            <li>{{ detail }}</li>
+                          }
+                        </ul>
+                      }
+                      <div class="excursion-view-details-wrap">
+                        <a href="#" class="excursion-action-link excursion-view-details" (click)="openCancellationDrawer.set(true); $event.preventDefault()">{{ 'HOTEL_BOOKING.VIEW_DETAILS' | translate }}</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <h3 class="section-header head-theme mb-3 mt-3">{{ 'HOTEL_BOOKING.TRIP_DETAILS' | translate }}</h3>
+            <div class="card rounded-4 bg-theme-card border-0">
+              <div class="card-body p-0">
+                <div class="excursion-card-container d-flex">
+                  <img [src]="excursionSummary().image" [alt]="excursionSummary().name" class="excursion-image" />
+                  <div class="flex-grow-1 px-3 py-2">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                      <h4 class="fw-bold mb-0 head-theme excursion-title-all-activity">{{ excursionSummary().name }}</h4>
+                      <a
+                        href="javascript:void(0)"
+                        class="excursion-action-link text-nowrap"
+                        role="button"
+                        (click)="onChangePlace($event)"
+                        (keydown.enter)="onChangePlace($event)"
+                      >{{ 'HOTEL_BOOKING.CHANGE_PLACE' | translate }}</a>
+                    </div>
+                    <p class="text-muted-theme small mb-1">{{ excursionSummary().location }}</p>
+                    <p class="small theme-text-main mb-1">{{ excursionSummary().date }} · {{ excursionSummary().time }}</p>
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <p class="small theme-text-main mb-0">{{ excursionSummary().package }}</p>
+                      @if (!isMovie()) {
+                        <a
+                          href="javascript:void(0)"
+                          class="excursion-action-link text-nowrap"
+                          role="button"
+                          (click)="onChangePackage($event)"
+                          (keydown.enter)="onChangePackage($event)"
+                        >{{ 'HOTEL_BOOKING.CHANGE_PACKAGE' | translate }}</a>
+                      }
+                    </div>
+                    <a href="#" class="text-theme text-decoration-underline small" (click)="openCancellationDrawer.set(true); $event.preventDefault()">{{ 'HOTEL_BOOKING.VIEW_MORE' | translate }}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </section>
+
+        <!-- Traveler Details -->
+        <section class="mb-5">
+          <h3 class="section-header head-theme mb-3">{{ 'HOTEL_BOOKING.TRAVELER_DETAILS' | translate }}</h3>
+          <app-travelar-details
+            [travelersDetails]="travelersDetails()"
+            [availableTravelers]="travelers()"
+            [loading]="travelersDetailsLoading()"
+            [error]="travelersDetailsError()"
+            [readOnly]="false"
+            [apiMode]="true"
+            (travelerDelete)="onTravelerDelete($event)"
+            (travelersDetailsChange)="travelersDetails.set($event)"
+          ></app-travelar-details>
+        </section>
+
+        <!-- Seat, Food & Beverages (movie only) -->
+        @if (isMovie()) {
+          <section class="mb-5">
+            <h3 class="section-header head-theme mb-3">{{ 'EXCURSION_BOOKING.SEAT_FOOD_BEVERAGES' | translate }}</h3>
+            <div class="bg-theme-card rounded-4">
+              <div class="seat-food-item d-flex align-items-center p-3">
+                <div class="seat-food-icon-wrap me-3">
+                  <img src="assets/icons/seat-food.svg" alt="seat & food" class="seat-food-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+                  <span class="seat-food-icon-fallback">
+                    <i class="fa-solid fa-utensils"></i>
+                  </span>
+                </div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-1 head-theme fw-semibold">{{ 'EXCURSION_BOOKING.SEAT_FOOD_TITLE' | translate }}</h6>
+                  <p class="mb-0 theme-text-main small">{{ 'EXCURSION_BOOKING.SEAT_FOOD_DESC' | translate }}</p>
+                </div>
+                <button type="button" class="seat-food-edit-btn" (click)="onFareAction('continue')" [attr.aria-label]="('HOTEL_BOOKING.CHANGE_FARE' | translate)">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="booking-edit-icon booking-edit-icon--sm"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+                      fill="currentColor"
+                    />
+                    <path
+                      d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        }
+
+        <!-- Cancellation Policies -->
+        <section class="mb-5">
+          <h3 class="section-header head-theme mb-3">{{ 'FLIGHT_BOOKING.POLICIES_TITLE' | translate }}</h3>
+          <div class="rounded-4 bg-theme-card">
+            <div class="policy-item d-flex justify-content-between align-items-center p-3 cursor-pointer" (click)="openCancellationDrawer.set(true)">
+              <div>
+                <h6 class="mb-1 head-theme">{{ 'FLIGHT_BOOKING.CANCELLATION_FEE' | translate }}</h6>
+                <p class="mb-0 theme-text-main small">{{ 'EXCURSION_BOOKING.CANCELLATION_FEE_DESC' | translate }}</p>
+              </div>
+              <i class="fa-solid fa-chevron-right head-theme flip-rtl"></i>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="sticky-top" style="top: 30px">
+          <div class="free-cancellation-banner">
+            <p class="mb-0">
+              {{ 'FLIGHT_BOOKING.FREE_CANCELLATION' | translate }}
+              {{ excursionSummary().date }}
+            </p>
+          </div>
+          <app-fare-summary
+            [titleKey]="'HOTEL_BOOKING.PRICE_SUMMARY'"
+            [baseFare]="baseFare()"
+            [baseFareTranslateParams]="baseFareParams()"
+            [otherServices]="otherServices()"
+            [discounts]="discounts()"
+            [totalCost]="totalCost()"
+            [currency]="currency()"
+            [currentStep]="1"
+            [isLoading]="fareLoading()"
+            (action)="onFareAction($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-drawer [visible]="openCancellationDrawer()" (visibleChange)="openCancellationDrawer.set($event)" [header]="'HOTEL_BOOKING.CANCELLATION_POLICY' | translate" width="928px">
+  <div class="cancellation-policy-content p-3">
+
+    <div class="policy-section-card mb-3">
+      <h6 class="policy-section-title">{{ 'EXCURSION_BOOKING.CANCEL_TICKET_TITLE' | translate }}</h6>
+      <ul class="policy-section-list">
+        <li>{{ 'EXCURSION_BOOKING.CANCEL_TICKET_P1' | translate }}</li>
+        <li>{{ 'EXCURSION_BOOKING.CANCEL_TICKET_P2' | translate }}</li>
+        <li>{{ 'EXCURSION_BOOKING.CANCEL_TICKET_P3' | translate }}</li>
+      </ul>
+    </div>
+
+    <div class="policy-section-card mb-3">
+      <h6 class="policy-section-title">{{ 'EXCURSION_BOOKING.VOX_CANCELLATION_TITLE' | translate }}</h6>
+      <ul class="policy-section-list">
+        <li>{{ 'EXCURSION_BOOKING.VOX_CANCELLATION_P1' | translate }}</li>
+      </ul>
+    </div>
+
+    <div class="policy-section-card">
+      <h6 class="policy-section-title">{{ 'EXCURSION_BOOKING.REFUND_TITLE' | translate }}</h6>
+      <ul class="policy-section-list">
+        <li>{{ 'EXCURSION_BOOKING.REFUND_P1' | translate }}</li>
+      </ul>
+    </div>
+
+  </div>
+</app-drawer>

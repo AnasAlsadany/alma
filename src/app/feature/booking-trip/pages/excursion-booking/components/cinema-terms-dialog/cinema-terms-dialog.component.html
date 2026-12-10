@@ -1,0 +1,59 @@
+<app-dialog
+  [open]="open()"
+  (close)="closed.emit()"
+  [width]="'540px'"
+  [variant]="'cinema-terms'">
+
+  @if (termsData(); as data) {
+    <div class="terms-body">
+
+      <h2 class="terms-title">{{ data.title }}</h2>
+
+      <div class="terms-rating-row">
+        <span class="terms-rating-badge">{{ data.contentRating }}</span>
+        <span class="terms-rating-label">{{ data.contentRatingBadge }}</span>
+      </div>
+
+      @if (data.acknowledge) {
+        <p class="terms-acknowledge">{{ data.acknowledge }}</p>
+      }
+
+      @if (data.terms.length) {
+        <ul class="terms-list">
+          @for (item of data.terms; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
+
+      <div class="terms-actions">
+        <button
+          type="button"
+          class="btn-change-showtime"
+          (click)="changeShowtime.emit()">
+          {{ data.changeShowtimeLabel }}
+        </button>
+        <button type="button" class="btn-agree" (click)="agree.emit()">
+          {{ data.agreeLabel }}
+        </button>
+      </div>
+
+    </div>
+  } @else {
+    <div class="terms-body terms-body--loading">
+      <h2 class="terms-title">Cinema Entry Terms &amp; Conditions</h2>
+      <p class="terms-loading-text">Loading terms…</p>
+      <div class="terms-actions">
+        <button
+          type="button"
+          class="btn-change-showtime"
+          (click)="changeShowtime.emit()">
+          Change Showtime
+        </button>
+        <button type="button" class="btn-agree" disabled>
+          I agree
+        </button>
+      </div>
+    </div>
+  }
+</app-dialog>

@@ -1,0 +1,28 @@
+@if (isEditMode()) {
+  @if (loading()) {
+    <div class="vendor-form-page__loading">
+      <p>{{ 'VENDORS.LOADING' | translate }}</p>
+    </div>
+  } @else {
+    @if (vendorService(); as v) {
+      <app-vendor-form
+        mode="edit"
+        [initialVendorService]="v"
+        [submitting]="saving()"
+        (cancel)="onCancel()"
+        (save)="onSave($event)"
+      />
+    } @else {
+      <div class="vendor-form-page__not-found">
+        <p>{{ 'VENDORS.NOT_FOUND' | translate }}</p>
+      </div>
+    }
+  }
+} @else {
+  <app-vendor-form
+    mode="add"
+    [submitting]="saving()"
+    (cancel)="onCancel()"
+    (save)="onSave($event)"
+  />
+}

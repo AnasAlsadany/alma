@@ -1,0 +1,261 @@
+.pg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pg-form__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.pg-form__title {
+  margin: 0;
+  font-size: 32px;
+}
+
+.pg-form__subtitle {
+  margin: 4px 0 0;
+  color: #6b7280;
+}
+
+:host ::ng-deep app-page-head h2 {
+  margin-bottom: 4px !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  color: var(--main-text) !important;
+}
+
+:host ::ng-deep app-page-head p {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--secoundary-text, #6b7280) !important;
+}
+
+.pg-form__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pg-form__card {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.pg-form__section {
+  border-bottom: 1px solid var(--secondary-border-color);
+  padding: 16px 0;
+
+}
+
+.pg-form__section:last-child {
+  border-bottom: none;
+}
+
+.pg-form__section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.file-upload-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  margin-bottom: 8px;
+}
+
+.file-upload-area {
+  border: 2px dashed var(--main-border);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: var(--main-bg);
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-upload-area:hover {
+  border-color: var(--user-theme-color);
+  background-color: var(--forth-bg);
+}
+
+.file-upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.file-selected-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-icon {
+  font-size: 24px;
+  color: var(--user-theme-color);
+  flex-shrink: 0;
+}
+
+.file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name,
+.file-size {
+  margin: 0;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.btn-remove-file {
+  background: none;
+  border: none;
+  color: var(--main-text);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-remove-file:hover {
+  background-color: var(--forth-bg);
+  color: var(--user-theme-color);
+}
+
+.pg-form__radio-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+
+.status-sec {
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.file-input--hidden {
+  display: none;
+}
+
+/* Fee fields: input group + SAR suffix (local to payment gateway form; shared input unchanged) */
+.pg-fee-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.pg-fee-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.pg-fee-required {
+  color: var(--user-theme-color);
+  font-weight: bold;
+}
+
+.pg-fee-input-group {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.pg-fee-input-group:focus-within {
+  border-color: var(--user-theme-color);
+}
+
+.pg-fee-input-group--error {
+  border-color: var(--third-bg);
+}
+
+.pg-fee-input-group--error:focus-within {
+  border-color: var(--third-bg);
+}
+
+.pg-fee-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  background-color: var(--secondary-bg);
+  box-sizing: border-box;
+}
+
+.pg-fee-input:focus {
+  outline: none;
+}
+
+.pg-fee-input::placeholder {
+  color: var(--forth-text);
+}
+
+.pg-fee-suffix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 0 14px;
+  border-inline-start: 1px solid var(--secondary-border-color);
+  font-size: 14px;
+  font-weight: 400;
+  color: black;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color:#E9ECEE;
+}

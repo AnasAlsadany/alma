@@ -1,0 +1,205 @@
+<app-drawer
+  [(visible)]="openAddAnnouncementDrawer"
+  [header]="drawerHeaderKey | translate"
+  width="520px"
+>
+  <form class="announcement-drawer-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-stack">
+      <div class="radio-field">
+        <span class="radio-field-label">
+          {{ 'ANNOUNCEMENT_FORM.AUDIENCE' | translate }}
+          <span class="required-asterisk">*</span>
+        </span>
+        <div class="radio-group" role="radiogroup">
+          @for (option of audienceOptions; track option.value) {
+            <label class="radio-option">
+              <input
+                type="radio"
+                formControlName="targetAudience"
+                [value]="option.value"
+              />
+              <span class="radio-label">{{ option.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      @if (showCorporateSelect) {
+        <app-select-input
+          formControlName="corporateIds"
+          [label]="'ANNOUNCEMENT_FORM.CORPORATES' | translate"
+          [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+          [options]="corporateOptions"
+          [required]="true"
+          [multiple]="true"
+          [customStyle]="true"
+          [showError]="!!form.get('corporateIds')?.touched && !!form.get('corporateIds')?.invalid"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      }
+
+      @if (showTravelerSelect) {
+        <app-select-input
+          formControlName="travelerIds"
+          [label]="'ANNOUNCEMENT_FORM.TRAVELERS' | translate"
+          [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+          [options]="travelerOptions"
+          [required]="true"
+          [multiple]="true"
+          [customStyle]="true"
+          [showError]="!!form.get('travelerIds')?.touched && !!form.get('travelerIds')?.invalid"
+          [errorMessage]="'REQUIRED' | translate"
+        />
+      }
+
+      <app-select-input
+        formControlName="type"
+        [label]="'ANNOUNCEMENT_FORM.TYPE' | translate"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [options]="typeOptions"
+        [required]="true"
+        [customStyle]="true"
+        [showError]="!!form.get('type')?.touched && !!form.get('type')?.invalid"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+
+      <app-input-text
+        formControlName="title"
+        [label]="'ANNOUNCEMENT_FORM.ANNOUNCEMENT_TITLE' | translate"
+        [placeholder]="'ANNOUNCEMENT_FORM.ANNOUNCEMENT_TITLE_PLACEHOLDER' | translate"
+        [required]="true"
+        [showError]="!!form.get('title')?.touched && !!form.get('title')?.invalid"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+
+      <app-textarea-input
+        formControlName="description"
+        [label]="'ANNOUNCEMENT_FORM.MESSAGE' | translate"
+        [placeholder]="'ANNOUNCEMENT_FORM.MESSAGE_PLACEHOLDER' | translate"
+        [required]="true"
+        [rows]="6"
+        [showError]="!!form.get('description')?.touched && !!form.get('description')?.invalid"
+        [errorMessage]="'REQUIRED' | translate"
+      />
+
+      <div class="attachment-field">
+        <span class="attachment-label">
+          {{ 'ANNOUNCEMENT_FORM.IMAGE' | translate }}
+        </span>
+        <div class="attachment-row">
+          <span class="attachment-filename">
+            @if (form.get('image')?.value; as file) {
+              {{ file.name }}
+            } @else if (announcement()?.imageUrl) {
+              {{ 'ANNOUNCEMENT_FORM.EXISTING_IMAGE' | translate }}
+            } @else {
+              {{ 'ANNOUNCEMENT_FORM.BROWSE_FILE_HERE' | translate }}
+            }
+          </span>
+          <button type="button" class="attachment-browse" (click)="imageInput.click()">
+            {{ 'ANNOUNCEMENT_FORM.BROWSE' | translate }}
+          </button>
+          <input
+            #imageInput
+            type="file"
+            accept="image/*"
+            class="attachment-input"
+            (change)="onImageSelected($event)"
+            [attr.aria-label]="'ANNOUNCEMENT_FORM.IMAGE' | translate"
+          />
+        </div>
+        @if (form.get('image')?.touched && form.get('image')?.hasError('maxSize')) {
+          <span class="attachment-error" role="alert">
+            {{ 'ANNOUNCEMENT_FORM.IMAGE_MAX_SIZE' | translate }}
+          </span>
+        }
+      </div>
+
+      <div class="attachment-field">
+        <span class="attachment-label">
+          {{ 'ANNOUNCEMENT_FORM.ATTACHMENT' | translate }}
+        </span>
+        <div class="attachment-row">
+          <span class="attachment-filename">
+            @if (form.get('attachment')?.value; as file) {
+              {{ file.name }}
+            } @else if (existingAttachmentName) {
+              {{ existingAttachmentName }}
+            } @else {
+              {{ 'ANNOUNCEMENT_FORM.BROWSE_FILE_HERE' | translate }}
+            }
+          </span>
+          <button type="button" class="attachment-browse" (click)="fileInput.click()">
+            {{ 'ANNOUNCEMENT_FORM.BROWSE' | translate }}
+          </button>
+          <input
+            #fileInput
+            type="file"
+            class="attachment-input"
+            (change)="onFileSelected($event)"
+            [attr.aria-label]="'ANNOUNCEMENT_FORM.ATTACHMENT' | translate"
+          />
+        </div>
+        @if (form.get('attachment')?.touched && form.get('attachment')?.hasError('maxSize')) {
+          <span class="attachment-error" role="alert">
+            {{ 'ANNOUNCEMENT_FORM.ATTACHMENT_MAX_SIZE' | translate }}
+          </span>
+        }
+      </div>
+
+      <div class="radio-field">
+        <span class="radio-field-label">
+          {{ 'ANNOUNCEMENT_FORM.PUBLISH_MODE' | translate }}
+          <span class="required-asterisk">*</span>
+        </span>
+        <div class="radio-group" role="radiogroup">
+          @for (option of publishModeOptions; track option.value) {
+            <label class="radio-option">
+              <input
+                type="radio"
+                formControlName="publishMode"
+                [value]="option.value"
+              />
+              <span class="radio-label">{{ option.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      @if (showScheduledDate) {
+        <app-date-input
+          formControlName="scheduledAt"
+          [label]="'ANNOUNCEMENT_FORM.SCHEDULED_DATE' | translate"
+          [placeholder]="'ANNOUNCEMENT_FORM.SCHEDULED_DATE_PLACEHOLDER' | translate"
+          [required]="true"
+          format="datetime-local"
+          [minDate]="minDateTime"
+          [showError]="!!form.get('scheduledAt')?.touched && !!form.get('scheduledAt')?.invalid"
+          [errorMessage]="'REQUIRED' | translate"
+          [showCalendarIcon]="true"
+        />
+      }
+    </div>
+
+    <div class="form-actions">
+      <app-custom-btn
+        type="button"
+        [text]="'CANCEL' | translate"
+        variant="secondary"
+        padding="10px 20px"
+        fontSize="12px"
+        fontWeight="600"
+        (buttonClick)="onCancel()"
+      />
+      <app-custom-btn
+        type="submit"
+        [text]="(isEditMode ? 'ANNOUNCEMENT_FORM.UPDATE' : 'ANNOUNCEMENT_FORM.SUBMIT') | translate"
+        variant="primary"
+        padding="10px 20px"
+        fontSize="12px"
+        fontWeight="600"
+        [disabled]="isSaving"
+      />
+    </div>
+  </form>
+</app-drawer>

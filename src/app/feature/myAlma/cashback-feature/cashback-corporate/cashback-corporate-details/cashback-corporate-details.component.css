@@ -1,0 +1,194 @@
+.cashback-corporate-details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cashback-corporate-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cashback-corporate-details-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.cashback-corporate-details-breadcrumb-link {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cashback-corporate-details-breadcrumb-link:hover {
+  color: var(--main-text);
+  text-decoration: none;
+}
+
+.cashback-corporate-details-breadcrumb-sep {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+}
+
+.cashback-corporate-details-breadcrumb-current {
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.cashback-corporate-details-title-wrap {
+  margin-bottom: 4px;
+}
+
+.cashback-corporate-details-title {
+  margin: 0;
+  color: var(--secoundary-text);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--main-border);
+  padding: 24px;
+  background-color: var(--main-bg, #ffffff);
+}
+
+.details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--secondary-border-color);
+  margin: 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline-end: 20px;
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.detail-value {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+  word-break: break-word;
+}
+
+.amount-value {
+
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.status-value {
+  display: inline-block;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.status-value.issued {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-value.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+@media (max-width: 1200px) {
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-item.full-width {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .cashback-corporate-details-container {
+    padding: 16px;
+  }
+
+  .cashback-corporate-details-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions app-custom-btn {
+    width: 100%;
+  }
+
+  .details-content {
+    padding: 16px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .detail-item.full-width {
+    grid-column: span 1;
+  }
+}
+

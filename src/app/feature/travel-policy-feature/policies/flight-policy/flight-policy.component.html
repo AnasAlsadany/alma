@@ -1,0 +1,57 @@
+<section>
+  <form [formGroup]="policyForm" class="policy-form">
+  <div class="flight-policy-main-container">
+    <div class="header">
+      <app-page-head [title]="'TRAVEL_POLICY_NAME' | translate"
+        [description]="'DEFAULT_TRAVEL_POLICY_NAME' | translate"></app-page-head>
+    </div>
+    <div class="form-section-main">
+      <app-input-text
+        formControlName="policyName"
+        [placeholder]="'DEFAULT_TRAVEL_POLICY' | translate">
+      </app-input-text>
+      <app-select-input
+        formControlName="classification"
+        [options]="[
+          { label: 'Grade 1', value: 'Grade_1' },
+        ]"
+        [customStyle]="true"
+        [placeholder]="'CLASSIFICATION' | translate">
+      </app-select-input>
+    </div>
+  </div>
+
+  <div class="flight-policy-container">
+    <div class="policy-header">
+      <h2 class="policy-title">{{ 'FLIGHT_POLICY' | translate }}</h2>
+      <div class="policy-actions">
+        <app-custom-btn [text]="'CANCEL' | translate" [variant]="'secondary'"
+          (buttonClick)="onCancel()"></app-custom-btn>
+        <app-custom-btn [text]="'SAVE' | translate" [variant]="'primary'" [disabled]="loading() || !policyForm.valid"
+          (buttonClick)="onSave()"></app-custom-btn>
+      </div>
+    </div>
+
+
+      <div class="policy-tabs">
+        <button type="button" class="tab-btn active">{{ 'SHORTHAUL' | translate }}</button>
+        <button type="button" class="tab-btn">{{ 'LONGHAUL' | translate }}</button>
+        <button type="button" class="tab-btn">{{ 'EXCEPTION' | translate }}</button>
+        <button type="button" class="tab-btn">{{ 'DOMESTIC' | translate }}</button>
+        <button type="button" class="tab-btn">{{ 'INTERNATIONAL' | translate }}</button>
+      </div>
+
+      <app-booking-fare-section [formGroup]="policyForm" [fields]="bookingFareFields"
+        [showToggle]="true"></app-booking-fare-section>
+
+      <div class="policy-divider"></div>
+      <app-booking-rules-section [formGroup]="policyForm" [fields]="bookingRulesFields"></app-booking-rules-section>
+
+      <div class="policy-divider"></div>
+      <app-budget-payment-section [formGroup]="policyForm" [fields]="budgetPaymentFields"></app-budget-payment-section>
+
+      <div class="policy-divider"></div>
+      <app-approval-wallet-section [formGroup]="policyForm"></app-approval-wallet-section>
+  </div>
+  </form>
+</section>

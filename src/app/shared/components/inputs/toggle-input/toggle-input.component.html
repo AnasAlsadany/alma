@@ -1,0 +1,19 @@
+<div class="toggle-container" [class.rtl]="isRtl()">
+  <label *ngIf="label" class="toggle-label">
+    {{ label }}
+  </label>
+
+  <div class="toggle-wrapper" (click)="onToggle()">
+    <input
+      type="checkbox"
+      [checked]="value"
+      [disabled]="disabled"
+      class="toggle-input"
+      (change)="onToggle()"
+      style="display: none;"
+    />
+    <div [class]="toggleClasses">
+      <div class="toggle-slider"></div>
+    </div>
+  </div>
+</div>

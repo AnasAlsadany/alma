@@ -1,0 +1,72 @@
+/* ── Pill variant (default) ─────────────────────────────────────── */
+
+.tabs-container {
+  display: inline-flex;
+  background-color: var(--forth-bg);
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.tab-item {
+  padding: 8px 24px;
+  cursor: pointer;
+  font-size: 14px !important;
+  font-weight: 500;
+  color: var(--forth-text);
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+  border: none;
+  background: transparent;
+}
+
+.tab-item:hover {
+  color: var(--secoundary-text);
+  background-color: var(--secondary-border-color);
+}
+
+.tab-item.active {
+  background-color: var(--user-theme-color);
+  color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+}
+
+/* ── Underline variant ──────────────────────────────────────────── */
+
+.tabs-underline {
+  display: flex;
+  flex-wrap: wrap;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--main-border, #e5e7eb);
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.tabs-underline .tab-item {
+  padding: 0.55rem 1rem;
+  font-size: 14px !important;
+  font-weight: 400;
+  color: var(--main-text, #6b7280);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tabs-underline .tab-item:hover {
+  color: var(--secoundary-text, #1f2937);
+  background: none;
+}
+
+.tabs-underline .tab-item.active {
+  color: var(--user-theme-color, #dc2626);
+  border-bottom-color: var(--user-theme-color, #dc2626);
+  background: none;
+  box-shadow: none;
+  font-weight: 500;
+}

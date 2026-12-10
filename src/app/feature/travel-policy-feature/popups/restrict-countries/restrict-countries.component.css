@@ -1,0 +1,230 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.popup-container {
+  background: var(--secondary-bg, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-bottom: 1px solid var(--secondary-border-color, #e5e7eb);
+}
+
+.popup-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #111827);
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--svg-color, #6b7280);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  background-color: var(--forth-bg, #f3f4f6);
+  color: var(--secoundary-text, #111827);
+}
+
+.popup-content {
+  padding: 24px;
+}
+
+.popup-description {
+  color: var(--main-text, #6b7280);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+}
+
+.restriction-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.restriction-option {
+  border: 1px solid var(--secondary-border-color, #e5e7eb);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--secondary-bg, #ffffff);
+}
+
+.restriction-option:hover {
+  border-color: var(--user-theme-color, #e96608);
+  background: var(--forth-bg, #f9fafb);
+}
+
+.radio-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.radio-button {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--secondary-border-color, #d1d5db);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s ease;
+}
+
+.radio-button.selected {
+  border-color: var(--user-theme-color, #e96608);
+}
+
+.radio-inner {
+  width: 10px;
+  height: 10px;
+  background-color: var(--user-theme-color, #e96608);
+  border-radius: 50%;
+}
+
+.radio-content {
+  flex: 1;
+}
+
+.radio-label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #111827);
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.radio-description {
+  font-size: 0.8125rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.form-field {
+  margin-bottom: 20px;
+}
+
+.info-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  background: var(--forth-bg, #f9fafb);
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.info-message i {
+  color: var(--svg-color, #6b7280);
+  font-size: 1rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.info-message span {
+  font-size: 0.8125rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.5;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 24px;
+  border-top: 1px solid var(--secondary-border-color, #e5e7eb);
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  min-width: 100px;
+  text-transform: uppercase;
+}
+
+.btn-cancel {
+  background-color: var(--secondary-bg, #ffffff);
+  color: var(--secoundary-text, #111827);
+  border: 1px solid var(--secondary-border-color, #d1d5db);
+}
+
+.btn-cancel:hover {
+  background-color: var(--forth-bg, #f9fafb);
+}
+
+.btn-save {
+  background-color: var(--secondary-bg, #f3f4f6);
+  color: var(--secoundary-text, #111827);
+}
+
+.btn-save:hover:not(:disabled) {
+  background-color: var(--user-theme-color, #e96608);
+  color: white;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .popup-container {
+    margin: 20px;
+    max-width: none;
+  }
+
+  .popup-header,
+  .popup-content {
+    padding: 20px;
+  }
+
+  .popup-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

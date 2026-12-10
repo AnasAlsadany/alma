@@ -1,0 +1,101 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">
+        <h2>{{ 'ADD_CLASSIFICATION' | translate }}</h2>
+        <p class="modal-description">{{ 'ADD_CLASSIFICATION_DESCRIPTION' | translate }}</p>
+      </div>
+      <button class="close-btn" (click)="onClose()">
+        <span>&times;</span>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="classificationForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <app-input-text
+            [label]="'NAME' | translate"
+            [placeholder]="'ENTER_CLASSIFICATION_NAME' | translate"
+            [required]="true"
+            formControlName="name"
+            [showError]="isFieldInvalid('name')"
+            [errorMessage]="'NAME_IS_REQUIRED' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-textarea-input
+            [label]="'DESCRIPTION' | translate"
+            [placeholder]="'ENTER_CLASSIFICATION_DESCRIPTION' | translate"
+            [required]="true"
+            [rows]="3"
+            formControlName="description"
+            [showError]="isFieldInvalid('description')"
+            [errorMessage]="'DESCRIPTION_IS_REQUIRED' | translate"
+          ></app-textarea-input>
+        </div>
+
+        <div class="form-group">
+          <app-input-text
+            [label]="'LEVEL' | translate"
+            [placeholder]="'ENTER_LEVEL' | translate"
+            type="number"
+            formControlName="level"
+            [showError]="isFieldInvalid('level')"
+            [errorMessage]="'LEVEL_MUST_BE_NUMBER' | translate"
+          ></app-input-text>
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            [label]="'DESTINATION' | translate"
+            [placeholder]="'SELECT_DESTINATION' | translate"
+            [options]="destinationOptions"
+            [multiple]="false"
+            [customStyle]="true"
+            [required]="true"
+            [showError]="isFieldInvalid('classification_id')"
+            formControlName="classification_id"
+            [searchable]="true"
+          ></app-select-input>
+          @if (isFieldInvalid('classification_id')) {
+            <div class="error-message">
+              {{ 'DESTINATION_IS_REQUIRED' | translate }}
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <app-select-input
+            [label]="'SELECT_USERS' | translate"
+            [placeholder]="'SELECT_USERS' | translate"
+            [options]="employeeOptions"
+            [multiple]="true"
+            [customStyle]="true"
+            [required]="false"
+            [showError]="false"
+            formControlName="user_ids"
+            [searchable]="true"
+          ></app-select-input>
+        </div>
+
+        <div class="modal-actions">
+          <app-custom-btn
+            [text]="'CANCEL' | translate"
+            [variant]="'secondary'"
+            [type]="'button'"
+            [customClass]="'text-uppercase'"
+            (buttonClick)="onClose()"
+          ></app-custom-btn>
+          <app-custom-btn
+            [text]="'SAVE' | translate"
+            [variant]="'primary'"
+            [type]="'submit'"
+            [disabled]="classificationForm.invalid"
+            [customClass]="'text-uppercase'"
+          ></app-custom-btn>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

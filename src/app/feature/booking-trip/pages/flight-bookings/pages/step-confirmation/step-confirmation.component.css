@@ -1,0 +1,55 @@
+/* Card background & border using theme variables */
+.multi-service-card {
+  background-color: #fef2f2;
+
+  border-color: var(--secondary-border-color);
+}
+
+/* Theme text colors */
+.text-theme-main {
+  color: var(--main-text);
+}
+.bg-theme-card{
+  background-color: var(--third-bg);
+}
+
+.text-theme-sub {
+  color: var(--main-text);
+}
+
+
+/* Button already uses your theme variable */
+.btn-primary-theme {
+  background-color: var(--user-theme-color);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary-theme:hover {
+  background-color: darken(var(--user-theme-color), 10%);
+}
+
+/* RTL & LTR spacing */
+.left-right-15 {
+  left: 15px;
+}
+.flex-row-dir {
+  flex-direction: row;
+}
+[dir="rtl"] .flex-row-dir {
+  flex-direction: row-reverse !important;
+}
+
+
+
+::ng-deep .line-details-card-header h3{
+font-size: 18px !important;
+font-weight: 600 !important;
+margin: 0 !important;
+}
+
+::ng-deep app-payment-options-card.payment-via-card .section-header h3 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+

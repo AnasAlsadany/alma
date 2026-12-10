@@ -1,0 +1,66 @@
+<div class="esim-complete-booking-container">
+  <div class="row">
+    <div class="col-md-9">
+      <section class="mt-3">
+        <app-booking-page-head
+          [title]="'ESIM_BOOKING.COMPLETE_YOUR_BOOKINGS' | translate"
+          [bookingDetails]="bookingDetails()"
+          [tripName]="tripName()"
+          [action]="'HOTEL_BOOKING.DELETE_TRIP' | translate"
+          [status]="''"
+          (actionClick)="backToHome()">
+        </app-booking-page-head>
+      </section>
+
+      <app-esim-summary-card
+        [apiPlan]="stateService.selectedApiPlan()"
+        [apiProduct]="stateService.selectedApiProduct()"
+        [inPolicyOverride]="stateService.farePreview()?.is_in_policy ?? null"
+        [destination]="summaryDestination()"
+        [providerName]="stateService.selectedApiProduct()?.provider?.name ?? ''"
+        [supportedCountriesCount]="stateService.selectedApiProduct()?.supported_countries_count ?? null"
+        [supportedCountries]="stateService.supportedCountries()"
+        [coverageClickable]="true"
+        (editClick)="onSummaryEdit()" />
+
+      <section class="mb-3">
+        <app-line-details-card
+          [titleKey]="'HOTEL_BOOKING.TRAVELER_DETAILS' | translate"
+          [lineDetails]="travelerDisplayName()"
+          [editable]="true"
+          (editClick)="onTravelerEdit()">
+        </app-line-details-card>
+      </section>
+    </div>
+
+    <div class="col-md-3">
+      <div class="sticky-top esim-sticky-sidebar">
+        <app-fare-summary
+          [titleKey]="'ESIM_BOOKING.ESIM_SUMMARY'"
+          [bookingType]="'esim'"
+          [baseFare]="baseFare()"
+          [baseFareTranslateParams]="{ count: stateService.farePreview()?.adults ?? 1 }"
+          [otherServices]="otherServices()"
+          [discounts]="discounts()"
+          [totalCost]="totalCost()"
+          [currency]="fareSummary().currency"
+          [currentStep]="2"
+          [isBookDisabled]="actionsDisabled()"
+          [isLoading]="isCreating() || isHydrating()"
+          [errorMessage]="fareGateError()"
+          (action)="onFareAction($event)">
+        </app-fare-summary>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-booking-success-modal
+  [open]="stateService.isSuccessModalOpen()"
+  [title]="stateService.successModalTitle()"
+  [icon]="stateService.successModalIcon()"
+  [subtitle]="stateService.successModalSubtitle()"
+  [description]="stateService.successModalDescription()"
+  [redirectOnOk]="ordersRedirectPath"
+  (close)="stateService.closeSuccessModal()">
+</app-booking-success-modal>

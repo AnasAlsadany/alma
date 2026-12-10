@@ -1,0 +1,13 @@
+<div class="summary-card">
+  <div class="summary-card-header">
+    <span class="day-number">{{ day().day_label }}</span>
+    @if (day().date_label) {
+      <span class="day-date">{{ day().date_label }}</span>
+    }
+  </div>
+  <ul class="summary-activities">
+    @for (highlight of day().highlights; track $index) {
+      <li class="activity-item">{{ highlight }}</li>
+    }
+  </ul>
+</div>

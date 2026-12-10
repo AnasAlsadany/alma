@@ -1,0 +1,142 @@
+<div class="create-credit-control-container">
+  <div class="form-header">
+    <app-page-head
+      [title]="'CREATE_CREDIT_CONTROL' | translate"
+      [description]="'CREATE_CREDIT_CONTROL_DESCRIPTION' | translate"
+    ></app-page-head>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (click)="onCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'APPLY' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onSave()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="form-container">
+
+      <form [formGroup]="creditControlForm" (ngSubmit)="onSave()">
+        <div class="form-section">
+          <h3 class="form-title">{{ 'BASIC_CREDIT_DETAILS' | translate }}</h3>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <app-select-input
+                [options]="corporateOptions"
+                [placeholder]="'SELECT_CORPORATE' | translate"
+                [required]="true"
+                formControlName="corporate"
+                [label]="'CORPORATE' | translate"
+                [searchable]="true"
+                [showError]="isFieldInvalid('corporate')"
+              ></app-select-input>
+              @if (isFieldInvalid('corporate')) {
+                <div class="error-message">
+                  {{ getFieldError('corporate') }}
+                </div>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                {{ 'AMOUNT' | translate }} <span class="required">*</span>
+              </label>
+              <div class="amount-input-wrapper">
+                <input
+                  type="number"
+                  class="form-input amount-input"
+                  [class.error]="isFieldInvalid('amount')"
+                  formControlName="amount"
+                  placeholder="0"
+                  min="0"
+                  step="0.01"
+                />
+                <div class="currency-display">SAR</div>
+              </div>
+              @if (isFieldInvalid('amount')) {
+                <div class="error-message">
+                  {{ getFieldError('amount') }}
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-group">
+            <label class="form-label">{{ 'NOTE_TYPE' | translate }}</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input
+                  type="radio"
+                  formControlName="noteType"
+                  value="credit"
+                  class="radio-input"
+                />
+                <span class="radio-label">{{ 'CREDIT_NOTE' | translate }}</span>
+              </label>
+              <label class="radio-option">
+                <input
+                  type="radio"
+                  formControlName="noteType"
+                  value="debit"
+                  class="radio-input"
+                />
+                <span class="radio-label">{{ 'DEBIT_NOTE' | translate }}</span>
+              </label>
+            </div>
+            @if (isFieldInvalid('noteType')) {
+              <div class="error-message">
+                {{ getFieldError('noteType') }}
+              </div>
+            }
+          </div>
+
+          <div class="form-group">
+            <app-select-input
+              [options]="transactionPurposeOptions"
+              [placeholder]="'SELECT_TRANSACTION_PURPOSE' | translate"
+              [required]="true"
+              formControlName="transactionPurpose"
+              [label]="'TRANSACTION_PURPOSE' | translate"
+              [showError]="isFieldInvalid('transactionPurpose')"
+              [customStyle]="true"
+            ></app-select-input>
+            @if (isFieldInvalid('transactionPurpose')) {
+              <div class="error-message">
+                {{ getFieldError('transactionPurpose') }}
+              </div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              {{ 'DESCRIPTION' | translate }} <span class="required">*</span>
+            </label>
+            <app-textarea-input
+              [placeholder]="'ENTER_REASON_OF_TRAVEL' | translate"
+              [rows]="4"
+              [required]="true"
+              [showError]="isFieldInvalid('description')"
+              formControlName="description"
+            ></app-textarea-input>
+            @if (isFieldInvalid('description')) {
+              <div class="error-message">
+                {{ getFieldError('description') }}
+              </div>
+            }
+          </div>
+        </div>
+
+
+      </form>
+    </div>
+</div>

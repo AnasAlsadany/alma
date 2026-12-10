@@ -1,0 +1,15 @@
+<section>
+  <div class="header">
+    <app-page-head [title]="'OFFLINE_BOOKING' | translate"
+      [description]="'OFFLINE_BOOKING_DESCRIPTION' | translate"></app-page-head>
+  </div>
+
+  <div class="tabs">
+    <a routerLinkActive="active" routerLink="/corporate/offline-booking/hotel"> {{ 'HOTEL' | translate}} </a>
+    <a  routerLink="/corporate/offline-booking/cab" routerLinkActive="active" > {{ 'CAB' | translate}} </a>
+  </div>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<section class="am-section" [formGroup]="group()">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.EXCURSION_DETAILS' | translate }}</h3>
+  <div class="row g-3">
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="excursionType"
+        [label]="'ADD_MANUALLY.EXCURSION_TYPE' | translate"
+        [options]="excursionTypeOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="excursionDuration"
+        [label]="'ADD_MANUALLY.DURATION' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_DAYS' | translate"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="activityType"
+        [label]="'ADD_MANUALLY.ACTIVITY_TYPE' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_ACTIVITY_TYPE' | translate"
+      />
+    </div>
+  </div>
+</section>

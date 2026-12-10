@@ -1,0 +1,53 @@
+<div class="approval-queue-container">
+  <div class="approval-header">
+    <div class="header-content">
+      <h1 class="page-title">{{'APPROVAL_QUEUE' | translate}}</h1>
+      <p class="page-description">{{'APPROVAL_QUEUE_DESCRIPTION' | translate}}</p>
+    </div>
+
+    <div class="filter-section">
+      <app-select-input
+        [options]="costCenterOptions"
+        [placeholder]="'Cost center' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        class="filter-input">
+      </app-select-input>
+
+      <app-select-input
+        [options]="bookingTypeOptions"
+        [placeholder]="'All booking type' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        class="filter-input">
+      </app-select-input>
+
+      <app-select-input
+        [options]="servicesOptions"
+        [placeholder]="'All services' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        class="filter-input">
+      </app-select-input>
+
+      <app-input-text
+        [placeholder]="'SEARCH' | translate"
+        [icon]="'fas fa-search'"
+        [iconPosition]="'left'"
+        [padding]="''"
+        class="search-input">
+      </app-input-text>
+    </div>
+  </div>
+
+  <div class="selection-container">
+    <ul class="selection-item">
+      <li routerLink="new-trip" routerLinkActive="active" >New Trip</li>
+      <li routerLink="existing-trip" routerLinkActive="active" >Existing Trip</li>
+      <li routerLink="cancelled" routerLinkActive="active" >Cancelled</li>
+    </ul>
+    <ul class="selection-result">
+      <router-outlet></router-outlet>
+    </ul>
+  </div>
+</div>

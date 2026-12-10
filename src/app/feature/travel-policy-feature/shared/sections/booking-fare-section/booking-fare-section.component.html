@@ -1,0 +1,18 @@
+<div class="booking-fare-section" [formGroup]="formGroup">
+  <div class="section-header">
+    <h3 class="section-title"> {{ sectionTitle ? sectionTitle :  'BOOKING_FARE' | translate  }} </h3>
+    <app-toggle-input *ngIf="showToggle" formControlName="bookingFareEnabled" [label]="''"></app-toggle-input>
+  </div>
+
+  <div class="section-content">
+    <div class="field-group" *ngFor="let field of fields">
+      <div class="field-header">
+        <label class="field-label">{{ field.label | translate }}</label>
+        <span class="field-description">{{ field.description | translate }}</span>
+      </div>
+      <app-select-input [formControlName]="field.key" [options]="field.options"
+        [placeholder]="field.placeholder | translate" [customStyle]="true" [multiple]="field.multiple || false" [searchable]="false"
+        [clearable]="false"></app-select-input>
+    </div>
+  </div>
+</div>

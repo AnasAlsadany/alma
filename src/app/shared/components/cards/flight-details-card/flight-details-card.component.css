@@ -1,0 +1,200 @@
+.flight-details-card {
+  width: 100%;
+}
+
+/* --- Flight Segment --- */
+.flight-segment {
+  background: var(--card-bg, #f9fafb);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+.flight-segment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pnr-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.download-ticket-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--user-theme-color);
+  transition: opacity 0.2s;
+  text-decoration: underline;
+}
+
+.download-ticket-link:hover {
+  opacity: 0.8;
+}
+
+.flight-route {
+  align-items: center;
+}
+
+.flight-airline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.airline-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--secondary-border-color, #e5e7eb);
+  background: var(--main-bg, #fff);
+  padding: 4px;
+}
+
+.airline-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.airline-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #111827);
+}
+
+.flight-number {
+  font-size: 0.75rem;
+  color: var(--main-text, #6b7280);
+}
+
+.flight-location {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flight-datetime {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #111827);
+  line-height: 1.3;
+}
+
+.flight-airport {
+  font-size: 0.75rem;
+  color: var(--main-text, #6b7280);
+  line-height: 1.3;
+}
+
+.flight-terminal {
+  font-size: 0.75rem;
+  color: var(--svg-color, #9ca3af);
+  line-height: 1.3;
+}
+
+.flight-duration-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  gap: 4px;
+}
+
+.duration-arrow-svg {
+  width: 80px;
+  height: 15px;
+}
+
+.duration-text {
+  font-size: 0.6875rem;
+  color: var(--main-text, #6b7280);
+  white-space: nowrap;
+}
+
+.segment-divider {
+  border: none;
+  border-top: 1px solid var(--secondary-border-color, #e5e7eb);
+  margin: 24px 0;
+}
+
+/* --- Flight Meta --- */
+.flight-meta {
+  align-items: flex-start;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.meta-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.meta-value {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 400;
+}
+
+
+/* --- Policies Card (Cancellation / Change fee) --- */
+.policies-card {
+  margin-top: 12px;
+}
+
+.bg-theme-card {
+  background: var(--card-bg, #f9fafb);
+}
+
+.policy-item {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.policy-item:hover {
+  background: var(--main-bg, #f3f4f6);
+}
+
+.policy-item h6 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.theme-color {
+  color: var(--secoundary-text, #111827);
+}
+
+.text-muted-theme {
+  color: var(--main-text, #6b7280);
+}
+
+.flip-rtl {
+  font-size: 0.875rem;
+}
+
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}

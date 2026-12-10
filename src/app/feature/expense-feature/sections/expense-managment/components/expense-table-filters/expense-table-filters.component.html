@@ -1,0 +1,55 @@
+<div class="filter-container">
+  <div class="show-items">
+    <span>{{ "SHOW" | translate }}</span>
+    <app-select-input
+      [ngModel]="pageSize()"
+      [options]="pageSizeOptions"
+      [customStyle]="true"
+      (valueChange)="onPageSizeChange($event)"
+    ></app-select-input>
+    <span>{{ "ENTRIES" | translate }}</span>
+  </div>
+
+  <div class="filter-group">
+    <app-select-input
+      [ngModel]="selectedServiceType()"
+      [options]="serviceTypeOptions"
+      [placeholder]="'SERVICE_TYPE' | translate"
+      [customStyle]="true"
+      (valueChange)="onServiceTypeChange($event)"
+    ></app-select-input>
+
+    <div class="date-filter">
+      <app-select-input
+        [ngModel]="selectedDateRange()"
+        [options]="dateRangeOptions"
+        [placeholder]="dateRangePlaceholder"
+        [customStyle]="true"
+        (valueChange)="onDateRangeChange($event)"
+      ></app-select-input>
+
+      <ng-container *ngIf="showCustomRange()">
+        <app-custom-date-picker
+          [ngModel]="dateFrom()"
+          [placeholder]="'FROM_DATE' | translate"
+          (dateChange)="onDateFromChange($event?.toISOString?.() || '')"
+        ></app-custom-date-picker>
+        <app-custom-date-picker
+          [ngModel]="dateTo()"
+          [placeholder]="'TO_DATE' | translate"
+          (dateChange)="onDateToChange($event?.toISOString?.() || '')"
+        ></app-custom-date-picker>
+      </ng-container>
+    </div>
+
+    <div class="search-filter" style="min-width: 220px">
+      <app-input-text
+        [ngModel]="searchTerm()"
+        [placeholder]="'SEARCH' | translate"
+        (ngModelChange)="onSearchChange($event)"
+        [icon]="'search'"
+        [iconPosition]="'right'"
+      ></app-input-text>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+@if (isFlightDraft()) {
+  <app-line-details-card
+    titleKey="TRAVELER_DETAILS"
+    [lineDetails]="draftTravelerName()"
+    [editable]="true"
+  />
+
+  @if (seatsAndMealLine()) {
+    <app-line-details-card
+      titleKey="SEATS_AND_MEAL"
+      [lineDetails]="seatsAndMealLine()"
+      [editable]="true"
+    />
+  }
+} @else {
+  <app-ground-service-details-card
+    [title]="'GROUND_SERVICE.TRAVELLER_DETAILS'"
+    [primaryTraveller]="primaryTraveller()"
+    [items]="additionalTravellerItems()"
+  />
+
+  @if (bookingDetailItems().length) {
+    <app-ground-service-details-card
+      [title]="'GROUND_SERVICE.BOOKING_DETAILS'"
+      [items]="bookingDetailItems()"
+    />
+  }
+
+  @if (companyBillingItems().length) {
+    <app-ground-service-details-card
+      [title]="'GROUND_SERVICE.COMPANY_BILLING_DETAILS'"
+      [items]="companyBillingItems()"
+    />
+  }
+
+  @if (additionalInfoItems().length) {
+    <app-ground-service-details-card
+      [title]="'GROUND_SERVICE.ADDITIONAL_INFORMATION'"
+      [items]="additionalInfoItems()"
+    />
+  }
+}

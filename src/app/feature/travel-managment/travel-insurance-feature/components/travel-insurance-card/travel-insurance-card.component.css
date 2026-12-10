@@ -1,0 +1,140 @@
+.travel-insurance-card {
+  background: var(--forth-bg);
+  border-radius: 12px;
+  padding: 2px;
+}
+
+.card-inner {
+  background: var(--forth-bg);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  min-height: 100%;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.provider-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.provider-logo {
+  width: 98px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.provider-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.provider-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.plan-name {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.card-details {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.coverage-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0 1rem;
+  text-align: left;
+}
+
+.coverage-block:first-child {
+  padding-left: 0;
+}
+
+.coverage-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.coverage-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.coverage-sep {
+  width: 1px;
+  min-width: 1px;
+  background: var(--border-color, #e0e0e0);
+  align-self: stretch;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline-start: 1rem;
+  flex-shrink: 0;
+}
+
+
+
+@media (max-width: 640px) {
+  .card-header {
+    flex-wrap: wrap;
+  }
+
+  .price {
+    width: 100%;
+    order: -1;
+  }
+
+  .card-details {
+    flex-wrap: wrap;
+  }
+
+  .coverage-sep {
+    display: none;
+  }
+
+  .coverage-block {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color, #eee);
+  }
+
+  .card-actions {
+    width: 100%;
+    padding: 1rem 0 0;
+  }
+}

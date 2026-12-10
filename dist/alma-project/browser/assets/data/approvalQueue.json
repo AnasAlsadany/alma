@@ -1,0 +1,136 @@
+{
+  "employee": {
+    "name": "Razia Khan",
+    "employee_id": "EMP001",
+    "companions": 1,
+    "department": "Facility"
+  },
+  "trips": [
+    {
+      "trip_id": "100890",
+      "type": "Flight",
+      "provider": "Saudia",
+      "from": "Jeddah (JED)",
+      "to": "Dubai (DXB)",
+      "departure_date": "2025-06-22",
+      "requested_on": "2025-06-20",
+      "fare_class": "Business",
+      "price": {
+        "amount": 2309,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Hotel",
+      "provider": "Hyatt Place Riyadh Al Sulaimania",
+      "location": "Riyadh, Saudi Arabia",
+      "check_in": "2025-06-22",
+      "check_out": "2025-06-24",
+      "meal_plan": "Breakfast",
+      "requested_on": "2025-06-20",
+      "price": {
+        "amount": 999,
+        "currency": "SAR"
+      },
+      "rating": 3,
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Car Rental",
+      "provider": "Toyota Innova",
+      "pickup_location": "King Khalid Intl Airport (RUH)",
+      "fare_class": "Business",
+      "requested_on": "2025-06-20",
+      "departure_date": "2025-06-22",
+      "price": {
+        "amount": 2309,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Visa",
+      "provider": "Saudi Arabia E-Visa",
+      "visa_type": "E-Visa",
+      "duration_days": 30,
+      "applied_on": "2025-06-20",
+      "price": {
+        "amount": 999,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Insurance",
+      "provider": "Arabia Insurance",
+      "insurance_type": "Individual",
+      "booked_on": "2025-06-20",
+      "price": {
+        "amount": 999,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Vacation Package",
+      "provider": "Singapore Honeymoon in Luxury",
+      "destination": "Singapore",
+      "start_date": "2026-07-31",
+      "end_date": "2026-08-04",
+      "requested_on": "2025-06-20",
+      "price": {
+        "amount": 25785,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Cruise",
+      "provider": "7 Nights Eastern Caribbean – Icon of the Seas",
+      "departure_date": "2026-10-10",
+      "arrival_date": "2026-10-17",
+      "requested_on": "2025-06-20",
+      "price": {
+        "amount": 396,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Mobile Plan",
+      "provider": "Liberation Mobile (France)",
+      "plan_type": "Local",
+      "data_type": "Data Only",
+      "requested_on": "2025-06-20",
+      "price": {
+        "amount": 307,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    },
+    {
+      "trip_id": "100890",
+      "type": "Experience",
+      "provider": "Riyadh: Edge of the World with 4x4 Vehicles, Sunset Dinner and Stargazing",
+      "location": "Riyadh, Saudi Arabia",
+      "departure_date": "2025-07-31",
+      "requested_on": "2025-06-20",
+      "price": {
+        "amount": 182,
+        "currency": "SAR"
+      },
+      "status": "Pending"
+    }
+  ],
+  "policy": {
+    "note": "When Razia Khan is sending a trip request to you for flight/hotel booking, you are able to accept or reject the request with valid reason."
+  }
+}

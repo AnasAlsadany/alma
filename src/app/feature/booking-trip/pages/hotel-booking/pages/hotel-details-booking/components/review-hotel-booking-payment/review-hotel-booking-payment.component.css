@@ -1,0 +1,114 @@
+::ng-deep .line-details-card-header h3{
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text) !important;
+  margin: 0 !important;
+
+}
+::ng-deep .line-details-card-body {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--secoundary-text) !important;
+}
+
+
+::ng-deep .section-header h3 {
+
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--secoundary-text) !important;
+  margin-block: 16px !important;
+}
+
+
+
+/* Booking Note Styling */
+.booking-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--main-bg);
+  border-radius: 8px;
+}
+
+.note-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.note-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.note-bold {
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.note-link {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.note-link:hover {
+  opacity: 0.8;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+}
+
+.loading-message {
+  margin-top: 1rem;
+  color: var(--secoundary-text);
+  font-size: 16px;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.25em;
+  border-color: var(--user-theme-color);
+  border-right-color: transparent;
+}
+
+/* Error State */
+.error-container {
+  padding: 2rem;
+}
+
+.error-container .alert {
+  border-radius: 8px;
+}
+
+.error-container .alert-heading {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

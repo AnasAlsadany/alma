@@ -1,0 +1,23 @@
+.container-body {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+}
+.review-booking-container {
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-booking-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .container-body {
+    grid-template-columns: 1fr;
+  }
+}

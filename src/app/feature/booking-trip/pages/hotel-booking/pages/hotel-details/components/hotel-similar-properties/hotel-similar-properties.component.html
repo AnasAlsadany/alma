@@ -1,0 +1,36 @@
+<section 
+  class="py-5"
+  role="region"
+  [attr.aria-label]="ariaLabels.SIMILAR_SECTION">
+  
+  @if (hasProperties()) {
+    <div class="position-relative">
+      <div class="row gx-4">
+        <h3 class="section-title">{{ translationKeys.SIMILAR_PROPERTIES | translate }}</h3>
+        
+        <swiper-container
+          navigation="true"
+          [attr.slides-per-view]="swiperConfig.SLIDES_PER_VIEW"
+          [attr.space-between]="swiperConfig.SPACE_BETWEEN"
+          [attr.loop]="loopEnabled()"
+          [attr.breakpoints]="swiperBreakpoints"
+          role="list"
+          aria-label="Similar properties carousel">
+          
+          @for (prop of validatedProperties(); track trackByProperty($index, prop)) {
+            <swiper-slide role="listitem">
+              <app-similar-hotel-card 
+                [hotel]="prop"
+                [attr.aria-label]="prop.name">
+              </app-similar-hotel-card>
+            </swiper-slide>
+          }
+        </swiper-container>
+      </div>
+    </div>
+  } @else {
+    <div class="similar-empty text-center py-4" role="status">
+      <p class="text-muted">{{ 'HOTEL_DETAILS.NO_SIMILAR_PROPERTIES' | translate }}</p>
+    </div>
+  }
+</section>

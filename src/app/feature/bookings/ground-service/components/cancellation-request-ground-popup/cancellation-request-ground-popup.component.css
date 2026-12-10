@@ -1,0 +1,32 @@
+.popup-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.warning-icon {
+  margin-bottom: 1rem;
+}
+
+.warning-icon svg {
+  display: block;
+}
+
+.popup-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+
+
+}
+
+.popup-message {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main-text);
+}
+
+.popup-actions {
+  width: 100%;
+}

@@ -1,0 +1,252 @@
+<form [formGroup]="invoiceForm" class="invoice-form">
+  <div class="form-section">
+    <h3 class="section-title">{{ 'UPLOAD_LOGO' | translate }}</h3>
+    <div class="logo-upload-wrapper">
+      <div
+        class="logo-upload-area"
+        [class.drag-over]="isDragOver()"
+        (click)="triggerLogoUpload()"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <input
+          #logoFileInput
+          type="file"
+          class="hidden-file-input"
+          (change)="onLogoFileSelected($event)"
+          accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp"
+        />
+        @if (!logoPreviewUrl()) {
+          <div class="upload-icon">
+            <i class="fas fa-plus"></i>
+          </div>
+        } @else {
+          <img [src]="logoPreviewUrl()" alt="Logo preview" class="logo-preview" />
+          <button
+            type="button"
+            class="remove-logo-btn"
+            (click)="removeLogo(); $event.stopPropagation()"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        }
+      </div>
+      <div class="logo-info">
+        <p class="file-info-text">{{ 'UPLOAD_LOGO_FILE_UP_TO_12MB' | translate }}</p>
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            [ngModel]="showDefaultLogo()"
+            (ngModelChange)="showDefaultLogo.set($event)"
+            [ngModelOptions]="{ standalone: true }"
+          />
+          <span>{{ 'SHOW_DEFAULT_BILLING_ENTITY_LOGO' | translate }}</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">{{ 'BILLING_INFORMATION' | translate }}</h3>
+    <div class="form-grid four-columns">
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'DISPLAY_NAME' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="display_name"
+          [placeholder]="'ENTER_DISPLAY_NAME' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('display_name')"
+          [showError]="isFieldInvalid('display_name')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'BILLING_ENTITY_NAME' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="billing_entity_name"
+          [placeholder]="'ENTER_BILLING_ENTITY_NAME' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('billing_entity_name')"
+          [showError]="isFieldInvalid('billing_entity_name')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'BILLING_ADDRESS' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="billing_address"
+          [placeholder]="'ENTER_BILLING_ADDRESS' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('billing_address')"
+          [showError]="isFieldInvalid('billing_address')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'ADDRESS_DISPLAY_NAME' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="address_display_name"
+          [placeholder]="'ENTER_ADDRESS_DISPLAY_NAME' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('address_display_name')"
+          [showError]="isFieldInvalid('address_display_name')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'COUNTRY' | translate }} <span class="required">*</span>
+        </label>
+        <app-select-input
+          formControlName="country_id"
+          [options]="countryOptions()"
+          [placeholder]="'SELECT' | translate"
+          [required]="true"
+          [searchable]="true"
+        />
+        @if (isFieldInvalid('country_id')) {
+          <div class="error-message">{{ getFieldError('country_id') }}</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'CITY' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="city"
+          [placeholder]="'ENTER_CITY' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('city')"
+          [showError]="isFieldInvalid('city')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'BILLING_ENTITY_CODE' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="billing_entity_code"
+          [placeholder]="'ENTER_BILLING_ENTITY_CODE' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('billing_entity_code')"
+          [showError]="isFieldInvalid('billing_entity_code')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'BILLING_ENTITY_CURRENCY' | translate }} <span class="required">*</span>
+        </label>
+        <app-select-input
+          formControlName="currency"
+          [customStyle]="true"
+          [options]="currencyOptions"
+          [placeholder]="'SELECT' | translate"
+          [required]="true"
+        />
+        @if (isFieldInvalid('currency')) {
+          <div class="error-message">{{ getFieldError('currency') }}</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'COMMERCIAL_REGISTRY_NUMBER' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="commercial_registry_number"
+          [placeholder]="'ENTER_COMMERCIAL_REGISTRY_NUMBER' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('commercial_registry_number')"
+          [showError]="isFieldInvalid('commercial_registry_number')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'VAT_NUMBER' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="vat_number"
+          [placeholder]="'ENTER_VAT_NUMBER' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('vat_number')"
+          [showError]="isFieldInvalid('vat_number')"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">{{ 'ADDRESS_DETAILS' | translate }}</h3>
+    <div class="form-group">
+      <label class="form-label">
+        {{ 'TAX_DESCRIPTION' | translate }} <span class="required">*</span>
+      </label>
+      <app-textarea-input
+        formControlName="tax_description"
+        [placeholder]="'WRITE_HERE' | translate"
+        [required]="true"
+        [rows]="4"
+        [errorMessage]="getFieldError('tax_description')"
+        [showError]="isFieldInvalid('tax_description')"
+      />
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">{{ 'CONTACT_DETAILS' | translate }}</h3>
+    <div class="form-grid three-columns">
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'FIRST_NAME' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="contact_first_name"
+          [placeholder]="'ENTER_FIRST_NAME' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('contact_first_name')"
+          [showError]="isFieldInvalid('contact_first_name')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'LAST_NAME' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="contact_last_name"
+          [placeholder]="'ENTER_LAST_NAME' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('contact_last_name')"
+          [showError]="isFieldInvalid('contact_last_name')"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          {{ 'WORK_EMAIL' | translate }} <span class="required">*</span>
+        </label>
+        <app-input-text
+          formControlName="contact_work_email"
+          type="email"
+          [placeholder]="'ENTER_WORK_EMAIL' | translate"
+          [required]="true"
+          [errorMessage]="getFieldError('contact_work_email')"
+          [showError]="isFieldInvalid('contact_work_email')"
+        />
+      </div>
+    </div>
+  </div>
+</form>

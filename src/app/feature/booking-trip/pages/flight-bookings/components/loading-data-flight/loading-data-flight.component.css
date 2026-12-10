@@ -1,0 +1,76 @@
+Css
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--main-bg);
+  padding: 2rem;
+}
+
+.loading-graphic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.loading-text {
+  font-size: 16px;
+  color: var(--secoundary-text);
+  margin: 0;
+  margin-bottom: 3rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.corporate-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem;
+  border: 1px solid var(--secoundary-text);
+  border-radius: 12px;
+  background-color: var(--main-bg);
+  max-width: 600px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.banner-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.banner-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.banner-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.banner-text {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.banner-text strong {
+  font-weight: 600;
+  color: var(--main-text);
+}

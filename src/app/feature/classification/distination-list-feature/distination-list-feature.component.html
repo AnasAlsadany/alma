@@ -1,0 +1,32 @@
+<app-custom-table
+  [data]="classifications()"
+  [columns]="columns"
+  [actions]="actions"
+  [config]="config"
+  [loading]="loading()"
+></app-custom-table>
+
+@if (showAddModal()) {
+  <app-add-destination
+    [isVisible]="showAddModal()"
+    (close)="closeAddModal()"
+    (save)="onAddClassification($event)"
+  ></app-add-destination>
+}
+
+@if (showEditModal()) {
+  <app-edit-classification
+    [isVisible]="showEditModal()"
+    [initialData]="selectedRow()"
+    (close)="closeEditModal()"
+    (save)="onEditClassification($event)"
+  ></app-edit-classification>
+}
+
+@if (showViewModal()) {
+  <app-view-classification
+    [isVisible]="showViewModal()"
+    [classificationData]="selectedRow()"
+    (close)="closeViewModal()"
+  ></app-view-classification>
+}

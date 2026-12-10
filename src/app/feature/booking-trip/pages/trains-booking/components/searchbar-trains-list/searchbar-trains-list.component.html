@@ -1,0 +1,136 @@
+<div class=" d-flex flex-column align-items-center mb-2">
+
+  <div class="py-3  rounded w-100 search-box">
+
+    <div class="row align-items-center g-3">
+
+      <div class="col-12 col-lg-auto">
+        <div class="search-field trip-type-field d-flex flex-column">
+          <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TYPE' | translate }}</label>
+          <app-select-input
+            [(ngModel)]="search_type"
+            [options]="tripTypeOptions()"
+            [customStyle]="true"
+            [searchable]="false"
+            [clearable]="false"
+            (valueChange)="onFieldChange('search_type',$event)">
+          </app-select-input>
+          @if (search_type) {
+            <div class="value-overlay">
+              {{ getTripTypeLabel() }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4 d-flex position-relative gap-2">
+
+        <div class="flex-grow-1">
+          <div class="search-field d-flex flex-column">
+            <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.FROM' | translate }}</label>
+            <app-select-input
+              [(ngModel)]="from_city_id"
+              [options]="cityOptions()"
+              [searchable]="true"
+              [clearable]="false"
+              [customStyle]="true"
+              (valueChange)="onFieldChange('from_city_id',$event)">
+            </app-select-input>
+            @if (from_city_id) {
+              <div class="value-overlay">
+                {{ getCityDetail(from_city_id) }}
+              </div>
+            }
+          </div>
+        </div>
+        <div class="swap-wrapper position-relative flex-shrink-0">
+          <button class="swap-btn" (click)="swap()">
+            <i class="fa-solid fa-right-left fa-6"></i>
+          </button>
+        </div>
+        <div class="flex-grow-1">
+          <div class="search-field d-flex flex-column">
+            <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TO' | translate }}</label>
+            <app-select-input
+              [(ngModel)]="to_city_id"
+              [options]="cityOptions()"
+              [searchable]="true"
+              [clearable]="false"
+              [customStyle]="true"
+              (valueChange)="onFieldChange('to_city_id',$event)">
+            </app-select-input>
+            @if (to_city_id) {
+              <div class="value-overlay">
+                {{ getCityDetail(to_city_id) }}
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <div class="d-flex gap-2">
+          <div class= 'flex-grow-1'>
+            <div class="search-field date-field d-flex flex-column position-relative">
+              <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.DEPARTURE' | translate }}</label>
+              <app-custom-date-picker
+                [(ngModel)]="departure_date"
+                (ngModelChange)="onFieldChange('departure_date',$event)"
+                [minDate]="todayDate()"
+                [placeholder]="'Select date'">
+              </app-custom-date-picker>
+              <div class="value-overlay">
+                {{ departure_date ? getFormattedDateFull(departure_date) : 'Select date' }}
+              </div>
+            </div>
+          </div>
+
+          @if (search_type === 'round_trip') {
+          <div class="flex-grow-1">
+            <div class="search-field date-field d-flex flex-column position-relative">
+              <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.RETURN' | translate }}</label>
+              <app-custom-date-picker
+                [(ngModel)]="return_date"
+                (ngModelChange)="onFieldChange('return_date',$event)"
+                [minDate]="returnMinDate()"
+                [placeholder]="'Select date'">
+              </app-custom-date-picker>
+              <div class="value-overlay">
+                {{ return_date ? getFormattedDateFull(return_date) : 'Select date' }}
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-2">
+        <div class="search-field d-flex flex-column">
+          <label class="field-label">{{ 'FLIGHT_BOOKING.SEARCHBAR.TRAVELERS_CLASS' | translate }}</label>
+          <app-select-input
+            [(ngModel)]="travelClass"
+            [options]="classOptions()"
+            [customStyle]="true"
+            [searchable]="false"
+            [clearable]="false"
+            (valueChange)="onFieldChange('travelClass',$event)">
+          </app-select-input>
+          @if (travelClass) {
+            <div class="value-overlay">
+              {{ getClassLabel() }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-1 btn-search-margin">
+        <button class="btn search-btn " (click)="onSearchClick()">
+          <i class="fa-solid fa-magnifying-glass fs-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

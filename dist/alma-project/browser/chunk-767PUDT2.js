@@ -1,0 +1,1 @@
+import{ub as e}from"./chunk-LQPEZAPJ.js";var n=class i{transform(r){return r?r.trim().split(/\s+/).slice(0,2).join(" "):""}static \u0275fac=function(t){return new(t||i)};static \u0275pipe=e({name:"firstTwoWords",type:i,pure:!0})};export{n as a};

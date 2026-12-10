@@ -1,0 +1,22 @@
+.tickets-page {
+  padding: 0 0 24px;
+  margin-top: 20px;
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.ticket-card {
+ margin-top: 16px;
+}
+
+.tickets-empty {
+  text-align: center;
+  padding: 48px 16px;
+  font-size: 1rem;
+  color: var(--therdy-text);
+}

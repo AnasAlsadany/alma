@@ -1,0 +1,335 @@
+:host {
+  display: block;
+  padding: 0 0 2rem;
+}
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.corp-details__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.corp-details__breadcrumb-link {
+  color: var(--main-text);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.corp-details__breadcrumb-link:hover {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+}
+
+.corp-details__breadcrumb-sep {
+  color: var(--forth-text);
+  font-size: 0.625rem;
+  line-height: 1;
+}
+
+.corp-details__breadcrumb-current {
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+/* ── Header card ────────────────────────────────────────────── */
+.corp-details__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 1.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.corp-details__header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.corp-details__logo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: var(--secondary-bg);
+  border: 1px solid var(--main-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.corp-details__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.corp-details__initials {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+.corp-details__header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.corp-details__name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  line-height: 1.3;
+}
+
+.corp-details__location {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--main-text);
+  line-height: 1.4;
+}
+
+.corp-details__assign-btn {
+  flex-shrink: 0;
+  background: var(--user-theme-color);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.corp-details__assign-btn:hover {
+  opacity: 0.88;
+}
+
+/* ── Vendors board ──────────────────────────────────────────── */
+.corp-details__card {
+  /* background: var(--card-bg); */
+  border: 2px solid var(--main-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.corp-details__filter {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 1.125rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.corp-details__filter-service,
+.corp-details__filter-status {
+  flex: 0 0 160px;
+  width: 160px;
+  min-width: 160px;
+}
+
+/* ~2 grid cards wide — does not stretch to full row */
+.corp-details__filter-search {
+  flex: 0 0 calc((100% - 3 * 1rem) / 2 + 1rem);
+  width: calc((100% - 3 * 1rem) / 2 + 1rem);
+  max-width: calc((100% - 3 * 1rem) / 2 + 1rem);
+  min-width: 0;
+}
+
+.corp-details__filter-search app-input-text {
+  display: block;
+  width: 100%;
+}
+
+.corp-details__filter ::ng-deep .select-label,
+.corp-details__filter ::ng-deep .input-label {
+  display: none;
+}
+
+.corp-details__filter ::ng-deep .select-container,
+.corp-details__filter ::ng-deep .input-container {
+  width: 100%;
+  margin: 0;
+}
+
+.corp-details__filter ::ng-deep .custom-select-display,
+.corp-details__filter-search ::ng-deep .form-input {
+  width: 100%;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 2.25rem 0 12px;
+  border: 2px solid var(--main-border);
+  border-radius: 6px;
+  background-color: var(--secondary-bg);
+  font-size: 14px;
+  color: var(--secoundary-text);
+  box-sizing: border-box;
+}
+
+.corp-details__filter ::ng-deep .custom-select-value {
+  font-size: 0.875rem;
+  color: var(--main-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.corp-details__filter ::ng-deep .custom-select-arrow {
+  color: var(--main-text);
+}
+
+.corp-details__filter-search ::ng-deep .form-input {
+  padding-inline-end: 2.75rem;
+}
+
+.corp-details__filter-search ::ng-deep .form-input::placeholder {
+  color: var(--main-text);
+  opacity: 1;
+}
+
+.corp-details__filter-search ::ng-deep .form-input:focus {
+  outline: none;
+  border-color: var(--user-theme-color);
+}
+
+.corp-details__filter-search ::ng-deep .input-icon-right {
+  inset-inline-end: 1rem;
+  color: var(--main-text);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.corp-details__loading {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--main-text);
+}
+
+/* 4-column vendor grid */
+.corp-details__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Cards inside grid — match screenshot density */
+.corp-details__grid ::ng-deep .content-card {
+  /* background: var(--card-bg); */
+  border: 2px solid var(--main-border);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  gap: 0.75rem;
+}
+
+.corp-details__grid ::ng-deep .content-card:hover {
+  border-color: var(--main-border);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--secoundary-text) 8%, transparent);
+}
+
+.corp-details__grid ::ng-deep .content-card__logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+}
+
+.corp-details__grid ::ng-deep .content-card__name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.corp-details__grid ::ng-deep .content-card__location {
+  font-size: 0.8125rem;
+  color: var(--main-text);
+}
+
+.corp-details__grid ::ng-deep .content-card__actions {
+  gap: 0.5rem;
+}
+
+.corp-details-not-found {
+  padding: 4rem 1rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--main-text);
+}
+
+@media (max-width: 1400px) {
+  .corp-details__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .corp-details__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .corp-details__filter {
+    flex-wrap: wrap;
+  }
+
+  .corp-details__filter-service,
+  .corp-details__filter-status {
+    flex: 1 1 calc(50% - 6px);
+    width: auto;
+    min-width: 0;
+  }
+
+  .corp-details__filter-search {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .corp-details__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .corp-details__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .corp-details__assign-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .corp-details__filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .corp-details__filter-service,
+  .corp-details__filter-status,
+  .corp-details__filter-search {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+}

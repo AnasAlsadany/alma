@@ -1,0 +1,33 @@
+<div class="upgrade-container p-4">
+  <div class="upgrade-card p-4 border">
+    <div class="upgrade-price">{{ currency() }} {{ (primaryUpgrade()?.price ?? 810) | number:'1.0-0' }}</div>
+    <div class="upgrade-name mb-3">{{ primaryUpgrade()?.upgrade_name || 'Business Premium' }}</div>
+    <hr class="divider" />
+
+    <div class="feature-block">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.BAGGAGE_ALLOWANCE' | translate }}</h6>
+      <div class="feature-row"><i class="fa-solid fa-check text-success"></i><span>Onboard Baggage 1 * Cabin (10 kg)</span></div>
+      <div class="feature-row"><i class="fa-solid fa-xmark text-danger"></i><span>Onboard Baggage 1 * Medium (32 kg)</span></div>
+      <div class="feature-row"><i class="fa-solid fa-xmark text-danger"></i><span>Checked Bag 1Large (32kg)</span></div>
+    </div>
+
+    <div class="feature-block">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.MEAL' | translate }}</h6>
+      <div class="feature-row"><i class="fa-solid fa-check text-success"></i><span>Onboard Free Meal</span></div>
+    </div>
+
+    <div class="feature-block">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.ACCESS' | translate }}</h6>
+      <div class="feature-row"><i class="fa-solid fa-check text-success"></i><span>Lounge Access</span></div>
+    </div>
+
+    <div class="feature-block mb-4">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.SEATING' | translate }}</h6>
+      <div class="feature-row"><i class="fa-solid fa-check text-success"></i><span>Chose Seat</span></div>
+    </div>
+
+    <button class="select-btn" (click)="onSelectUpgrade()">
+      {{ 'TRAIN_BOOKING.SELECT' | translate }}
+    </button>
+  </div>
+</div>

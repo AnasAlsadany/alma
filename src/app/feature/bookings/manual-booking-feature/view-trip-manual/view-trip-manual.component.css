@@ -1,0 +1,36 @@
+.success-card {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--main-border, #e5e5e5);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.result-item .label {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.result-item .value {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.my-trips-link {
+  color: var(--primary-color, #ef4137);
+  text-decoration: none;
+}

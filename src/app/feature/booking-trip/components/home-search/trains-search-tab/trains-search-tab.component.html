@@ -1,0 +1,212 @@
+<form class="search-section home-search mb-5" [formGroup]="trainSearchForm"
+  (ngSubmit)="onSubmit()">
+  <div class="search-main-bar">
+    <div class="trip-type">
+      <app-radio-input
+        formControlName="search_type"
+        [options]="tripTypeOptions()"
+        name="search_type"
+        direction="horizontal">
+      </app-radio-input>
+    </div>
+
+    <div class="search-bar ">
+      <div class="search-fields ">
+        <div class="search-field  position-relative" (click)="openFromDropdown($event)">
+          <app-select-input
+            #fromSelect
+            formControlName="from_city_id"
+            [label]="'HOME_SEARCH.FROM' | translate"
+            [placeholder]="'HOME_SEARCH.FROM' | translate"
+            [options]="cityOptions()"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          <div class="sub-text">{{ getCityDetail('from_city_id') ||
+            ('HOME_SEARCH.SELECT_CITY' | translate) }}</div>
+
+          <div class="swap-wrap">
+            <button type="button" class="swap-btn" (click)="swapFromTo(); $event.stopPropagation()"
+              [attr.aria-label]="'HOME_SEARCH.SWAP' | translate">
+              <img src="/assets/icons/ic_switch.svg" alt="swap"
+                class="swap-icon" />
+            </button>
+          </div>
+        </div>
+        <div class="search-field  " (click)="openToDropdown($event)">
+          <app-select-input
+            #toSelect
+            formControlName="to_city_id"
+            [label]="'HOME_SEARCH.TO' | translate"
+            [placeholder]="'HOME_SEARCH.TO' | translate"
+            [options]="cityOptions()"
+            [searchable]="true"
+            [clearable]="false"></app-select-input>
+          <div class="sub-text">{{ getCityDetail('to_city_id') ||
+            ('HOME_SEARCH.SELECT_CITY' | translate) }}</div>
+        </div>
+      </div>
+
+      <!-- Departure -->
+      <div class="search-field position-relative" (click)="openDepartureDatePicker($event)">
+        <app-custom-date-picker
+          #departureDatePicker
+          formControlName="departure_date"
+          [label]="'HOME_SEARCH.DEPARTURE' | translate"
+          [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+          [minDate]="todayDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('departure_date') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('departure_date')  }}</div>
+
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+
+      <!-- Return - only for Round Trip -->
+      @if (trainSearchForm.get('search_type')?.value === 'round_trip') {
+      <div class="search-field position-relative" (click)="openReturnDatePicker($event)">
+        <app-custom-date-picker
+          #returnDatePicker
+          formControlName="return_date"
+          [label]="'HOME_SEARCH.RETURN' | translate"
+          [placeholder]="'HOME_SEARCH.RETURN' | translate"
+          [minDate]="returnMinDate()"
+          class="w-100"></app-custom-date-picker>
+        <div class="date-day-name">{{ getDateSubtext('return_date') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+        <div class="date-formatted">{{ getFormattedDate('return_date') }}</div>
+
+        <i class="calender-icon fa-regular fa-calendar"></i>
+      </div>
+      }
+
+      <!-- Class -->
+      <div class="search-field position-relative" (click)="openClassDropdown($event)">
+        <app-select-input
+          #classSelect
+          formControlName="class"
+          [label]="'HOME_SEARCH.CLASS' | translate"
+          [placeholder]="'HOME_SEARCH.CLASS' | translate"
+          [options]="classOptions()"
+          [searchable]="true"
+          [clearable]="false"></app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+      </div>
+
+      <!-- Booking For -->
+      <div class="search-field position-relative" (click)="openBookingForDropdown($event)">
+        <app-select-input
+          #bookingForSelect
+          formControlName="booking_for"
+          [label]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [placeholder]="'HOME_SEARCH.BOOKING_FOR' | translate"
+          [options]="bookingForOptions()"
+          [searchable]="true"
+          [clearable]="true"
+          [multiple]="true"
+          [compactSelectedDisplay]="true"
+          [checkboxOptions]="true"></app-select-input>
+        <i class="calender-icon fa-solid fa-angle-down"></i>
+        <div class="sub-text">{{ getBookingForSecondaryDetail() ||
+            '' }}</div>
+      </div>
+    </div>
+
+    <!-- Multi-city additional rows - appear below main bar -->
+    @if (trainSearchForm.get('search_type')?.value === 'multi_city') {
+    <div class="multi-city-list">
+      @for (seg of segments.controls; let i = $index; track i) {
+      <div class="multi-row" [formGroup]="getSegmentGroup(i)">
+        <div class="search-fields">
+          <div class="search-field position-relative" (click)="openSegmentFromDropdown($event, i)">
+            <app-select-input
+              #segmentFromSelect
+              formControlName="from_city_id"
+              [label]="'HOME_SEARCH.FROM' | translate"
+              [placeholder]="'HOME_SEARCH.FROM' | translate"
+              [options]="cityOptions()"
+              [searchable]="true"
+              [clearable]="false"></app-select-input>
+            <div class="sub-text">{{ getSegmentCityDetail(i, 'from_city_id') ||
+              ('HOME_SEARCH.SELECT_CITY' | translate) }}</div>
+          </div>
+          <div class="search-field" (click)="openSegmentToDropdown($event, i)">
+            <app-select-input
+              #segmentToSelect
+              formControlName="to_city_id"
+              [label]="'HOME_SEARCH.TO' | translate"
+              [placeholder]="'HOME_SEARCH.TO' | translate"
+              [options]="cityOptions()"
+              [searchable]="true"
+              [clearable]="false"></app-select-input>
+            <div class="sub-text">{{ getSegmentCityDetail(i, 'to_city_id') ||
+              ('HOME_SEARCH.SELECT_CITY' | translate) }}</div>
+          </div>
+        </div>
+        <!-- Departure -->
+        <div class="search-field position-relative" (click)="openSegmentDatePicker($event, i)">
+          <app-custom-date-picker
+            #segmentDatePicker
+            formControlName="departure_date"
+            [label]="'HOME_SEARCH.DEPARTURE' | translate"
+            [placeholder]="'HOME_SEARCH.DEPARTURE' | translate"
+            [minDate]="todayDate()"
+            class="w-100"></app-custom-date-picker>
+          <div class="date-day-name">{{ getSegmentDateSubtext(i, 'departure_date') || ('HOME_SEARCH.SELECTED_DATE' | translate) }}</div>
+          <div class="date-formatted">{{ getSegmentFormattedDate(i, 'departure_date') }}</div>
+          <i class="calender-icon fa-regular fa-calendar"></i>
+        </div>
+
+        <!-- Add City Button -->
+        @if (segments.length < MAX_SEGMENTS && i === segments.length - 1) {
+        <div class="add-city-action">
+          <button type="button" class="add-city-link" (click)="addCity()">
+            {{ 'HOME_SEARCH.ADD_ANOTHER_CITY' | translate }}
+          </button>
+        </div>
+        }
+
+        <div class="row-spacer"></div>
+
+        <!-- Remove button - at end of every row (not for first city) -->
+        @if (i > 0) {
+        <div class="multi-actions">
+          <button type="button" class="remove-city-btn" (click)="removeCity(i)"
+            [attr.aria-label]="'HOME_SEARCH.REMOVE_CITY' | translate">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" fill="#f0f0f0" />
+              <path d="M8 8L16 16M16 8L8 16" stroke="#888" stroke-width="2"
+                stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        }
+
+      </div>
+      }
+    </div>
+    }
+
+    <!-- corparet and staff only  -->
+    <!-- <div *appShowIf="{roles: ['corporate', 'staff']}" class="search-addons row">
+      <div class="col-12">
+        <div class="addons-flex">
+          <div class="addon-item">
+            <app-checkbox-input formControlName="add_hotel"
+              [label]="'HOME_SEARCH.ADD_HOTEL' | translate"></app-checkbox-input>
+          </div>
+          <div class="addon-item">
+            <app-checkbox-input formControlName="add_car"
+              [label]="'HOME_SEARCH.ADD_CAR' | translate"></app-checkbox-input>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="search-actions">
+      <app-custom-btn type="submit" [text]="'HOME_SEARCH.SEARCH' | translate"
+        [variant]="'primary'"
+        [customClass]="'search-btn'"></app-custom-btn>
+    </div>
+
+  </div>
+</form>

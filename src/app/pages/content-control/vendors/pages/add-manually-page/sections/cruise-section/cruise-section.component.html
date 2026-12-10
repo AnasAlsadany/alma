@@ -1,0 +1,28 @@
+<section class="am-section" [formGroup]="group()">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.CRUISES_DETAILS' | translate }}</h3>
+  <div class="row g-3">
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="cruiseName"
+        [label]="'ADD_MANUALLY.CRUISE_NAME' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_CRUISE_NAME' | translate"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="cruiseDestination"
+        [label]="'ADD_MANUALLY.DESTINATION' | translate"
+        [options]="destinationOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="cruiseDuration"
+        [label]="'ADD_MANUALLY.DURATION' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_DAYS' | translate"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+.flight-summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.flight-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.cruise-summary-section,
+.train-summary-section,
+.cab-summary-section,
+.hotel-summary-section,
+.package-summary-section {
+  margin-bottom: 1rem;
+}
+
+.flight-summary-wrap ::ng-deep .card-header {
+  display: none;
+}
+
+.service-summary-section ::ng-deep .section-card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  overflow: hidden;
+}

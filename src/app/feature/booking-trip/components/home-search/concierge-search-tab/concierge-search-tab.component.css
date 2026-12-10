@@ -1,0 +1,302 @@
+.support-assistance-desk {
+  padding: 24px;
+  background-color: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+}
+
+
+
+.header-section { margin-bottom: 16px; }
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.trip-type-section { margin-bottom: 32px; }
+.section-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.note-section { margin-top: 16px; }
+.note-text {
+  font-size: 14px;
+  color: var(--main-text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.file-upload-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  margin-bottom: 8px;
+}
+
+.file-upload-label .required-asterisk {
+  color: #E33939;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.file-upload-area {
+  border: 2px dashed var(--main-border);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: var(--main-bg);
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-upload-area:hover {
+  border-color: var(--user-theme-color);
+  background-color: var(--forth-bg);
+}
+
+.file-upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-icon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  color: var(--main-text);
+}
+
+.upload-text, .upload-hint { margin: 0; }
+.upload-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.upload-hint {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.file-selected-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-icon {
+  font-size: 24px;
+  color: var(--user-theme-color);
+  flex-shrink: 0;
+}
+
+.file-details { flex: 1; min-width: 0; }
+.file-name, .file-size { margin: 0; }
+.file-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.btn-remove-file {
+  background: none;
+  border: none;
+  color: var(--main-text);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-remove-file:hover {
+  background-color: var(--forth-bg);
+  color: var(--user-theme-color);
+}
+
+.accordion { border-radius: 8px; overflow: hidden; }
+.accordion-item {
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  padding: 10px 0;
+  background-color: var(--muted-bg);
+}
+
+.accordion-item:last-child { margin-bottom: 0; }
+.accordion-button {
+  background-color: var(--muted-bg);
+  border: none;
+  padding: 10px 24px;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--muted-bg);
+  box-shadow: none;
+
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.accordion-button::after { display: none;
+
+}
+
+.accordion-button::before {
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  inset-inline-end: 24px;
+  top: -20%;
+  transform: translateY(-50%) rotate(0deg);
+  font-size: 14px;
+  color: var(--svg-color);
+  transition: transform 0.3s ease;
+}
+
+.accordion-button:not(.collapsed)::before {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+
+.trip-card-header { padding: 0; }
+.airline-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.trip-info { display: flex; flex-direction: column; gap: 4px; }
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  font-weight: 400;
+  margin-inline-start: 24px;
+
+
+}
+
+
+.badge-success { background-color: #E5F9ED; color: #00B652; }
+.badge-warning { background-color: #f59e0b; color: #ffffff; }
+.badge-danger { background-color: #ef4444; color: #ffffff; }
+.badge-secondary { background-color: #6b7280; color: #ffffff; }
+
+.trip-id-text {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  font-weight: 500;
+}
+
+.trip-details { display: flex; flex-direction: column; gap: 2px; }
+.trip-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.trip-dates {
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.traveler-info { text-align: right; }
+.traveler-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-bottom: 4px;
+}
+
+.traveler-role {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.accordion-body {
+  padding: 24px;
+  background-color: var(muted-bg);
+}
+
+.support-question {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+::ng-deep .btn-primary-theme {
+  background-color: var(--user-theme-color) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+
+
+::ng-deep .btn-primary-theme:active { transform: translateY(0); }
+::ng-deep .custom-select-display, ::ng-deep .form-input, ::ng-deep .date-picker-input {
+  padding: 11px 16px !important;
+}
+::ng-deep  .form-textarea{
+  border: 1px solid #b8b8b8 !important;
+}
+
+
+@media (max-width: 768px) {
+  .support-assistance-desk { padding: 16px; }
+  .trip-card-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+  .traveler-info { text-align: left; width: 100%; }
+  .file-upload-area { min-height: 100px; padding: 16px; }
+}
+
+.line-separator{
+  color: var(--secoundary-text );
+  font-size: 12px;
+  font-weight: 400;
+}

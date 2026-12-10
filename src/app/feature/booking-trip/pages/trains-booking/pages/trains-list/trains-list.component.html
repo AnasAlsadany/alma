@@ -1,0 +1,208 @@
+@if (displayedSearchType() !== 'multi_city') {
+<app-searchbar-trains-list
+  class="mb-4"
+  [layoutSearchType]="displayedSearchType()"
+  (browseSearchTypeChange)="onBrowseSearchTypeChange($event)"
+  (search)="handleQuickSearch($event)"></app-searchbar-trains-list>
+}
+@if (displayedSearchType() === 'multi_city') {
+<app-searchbar-multi-city-train (search)="handleQuickSearch($event)"></app-searchbar-multi-city-train>
+}
+
+
+<section class="row">
+  <div class="col-md-3">
+    <app-filters-sidebar-trains-list class="sidebar"
+      (filtersChanged)="handleFilterChange($event)"></app-filters-sidebar-trains-list>
+  </div>
+  <div class="col-md-9">
+
+    @if (searchFacade.criteria()?.search_type === 'round_trip') {
+    <div class="mb-4">
+      <div class="trip-segments-wrapper">
+        <button type="button"
+          [class.trip-segment-active]="selectedSegment() === 0"
+          [class.trip-segment-inactive]="selectedSegment() !== 0"
+          class="trip-segment"
+          (click)="selectSegment(0)">
+          {{ optionsFacade.getCityNameById(searchFacade.criteria()?.from_city_id ?? null) }}
+          →
+          {{ optionsFacade.getCityNameById(searchFacade.criteria()?.to_city_id ?? null) }},
+          {{ searchFacade.formatDateShort(searchFacade.criteria()?.departure_date) }}
+        </button>
+
+        <button type="button"
+          [class.trip-segment-active]="selectedSegment() === 1"
+          [class.trip-segment-inactive]="selectedSegment() !== 1"
+          class="trip-segment"
+          (click)="selectSegment(1)">
+          {{ optionsFacade.getCityNameById(searchFacade.criteria()?.to_city_id ?? null) }}
+          →
+          {{ optionsFacade.getCityNameById(searchFacade.criteria()?.from_city_id ?? null) }},
+          {{ searchFacade.formatDateShort(searchFacade.criteria()?.return_date) }}
+        </button>
+      </div>
+    </div>
+    }
+
+    @if (displayedSearchType() === 'multi_city') {
+    <div class="mb-4">
+      <div class="trip-segments-wrapper">
+        @for (segment of multiCitySegments(); track $index) {
+        <button type="button"
+          [class.trip-segment-active]="selectedSegment() === $index"
+          [class.trip-segment-inactive]="selectedSegment() !== $index"
+          class="trip-segment"
+          (click)="selectSegment($index)">
+          {{ optionsFacade.getCityNameById(segment.from_city_id) }}
+          →
+          {{ optionsFacade.getCityNameById(segment.to_city_id) }},
+          {{ searchFacade.formatDateShort(segment.departure_date) }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+
+    @if (searchFacade.isLoading()) {
+    <div class="mt-5 pt-5">
+      <app-no-data
+        [svgComponent]="noAllBookingDataSvg"
+        [title]="'Loading...'"
+        [desc]="'Searching for available trains'"
+        [isBtn]="false"></app-no-data>
+    </div>
+    }
+
+    @if (!searchFacade.isLoading() && searchFacade.error()) {
+    <div class="mt-5 pt-5">
+      <app-no-data
+        [svgComponent]="noAllBookingDataSvg"
+        [title]="'FLIGHT_BOOKING.ERROR_LOADING_FLIGHTS' | translate"
+        [desc]="searchFacade.error() || ''"
+        [isBtn]="false"></app-no-data>
+    </div>
+    }
+
+    @if (!searchFacade.isLoading() && !searchFacade.error() && !searchFacade.hasResults()) {
+    <div class="mt-5 pt-5">
+      <app-no-data
+        [svgComponent]="noAllBookingDataSvg"
+        [title]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_TITLE' | translate"
+        [desc]="'FLIGHT_BOOKING.NO_AVAILABLE_FLIGHTS_DESC' | translate"
+        [isBtn]="false"></app-no-data>
+
+      <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="back-to-search-btn small" (click)="backToPreviousPage()">
+          {{ 'FLIGHT_BOOKING.BACK_TO_SEARCH' | translate }}
+        </button>
+      </div>
+    </div>
+    }
+
+    @if (!searchFacade.isLoading() && !searchFacade.error() && searchFacade.hasResults()) {
+
+      @if (searchFacade.recommendedCards().length > 0) {
+      <div class="results-header">
+        <p class="eyebrow">{{ 'FLIGHT_BOOKING.RECOMMENDED' | translate }}</p>
+      </div>
+      <div class="recommended-grid">
+        @for (train of searchFacade.recommendedCards(); track train.id) {
+        <app-train-main-card-list
+          [train]="train"
+          (bookNow)="openModal()"
+          (detailsClick)="openDetails(train)">
+        </app-train-main-card-list>
+        }
+      </div>
+      }
+
+      @if (searchFacade.otherCards().length > 0) {
+      <div class="divider my-2 mt-5 d-flex justify-content-between align-items-center">
+        <span class="h6 eyebrow">{{ 'FLIGHT_BOOKING.OTHER_FLIGHTS' | translate }}</span>
+        <div class="show-options">
+          <app-checkbox-input
+            [label]="'CAB_BOOKING.SHOW_OPTIONS' | translate"
+            [(ngModel)]="showOtherOptionsValue"
+            [ngModelOptions]="{standalone: true}">
+          </app-checkbox-input>
+        </div>
+      </div>
+      }
+
+      @if (showOtherOptions() && searchFacade.paginatedOther().length > 0) {
+        <div class="other-list">
+          @for (train of searchFacade.paginatedOther(); track train.id) {
+          <app-train-main-card-list
+            [train]="train"
+            (bookNow)="openModal()"
+            (detailsClick)="openDetails(train)">
+          </app-train-main-card-list>
+          }
+        </div>
+      }
+
+      @if (searchFacade.recommendedCards().length === 0 && searchFacade.otherCards().length === 0 && searchFacade.allCards().length > 0) {
+        <div class="results-grid">
+          @for (train of searchFacade.paginatedOther(); track train.id) {
+          <app-train-main-card-list
+            [train]="train"
+            (bookNow)="openModal()"
+            (detailsClick)="openDetails(train)">
+          </app-train-main-card-list>
+          }
+        </div>
+      }
+    }
+
+    @if (!searchFacade.isLoading() && !searchFacade.error() && searchFacade.hasResults() && searchFacade.totalPages() > 1) {
+      <div class="pagination-container">
+        @if (searchFacade.showingText()) {
+        <span class="showing-text">{{ searchFacade.showingText() }}</span>
+        }
+        <div class="pagination-controls">
+          <button class="pagination-btn"
+            [disabled]="searchFacade.currentPage() === 1"
+            (click)="onPageChange(searchFacade.currentPage() - 1)"
+            title="Previous page">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+
+          @for (page of searchFacade.pageNumbers(); track $index) {
+            @if (page === -1) {
+              <span class="pagination-ellipsis">...</span>
+            } @else {
+              <button class="pagination-btn page-number"
+                [class.active]="page === searchFacade.currentPage()"
+                (click)="onPageChange(page)">
+                {{ page }}
+              </button>
+            }
+          }
+
+          <button class="pagination-btn"
+            [disabled]="searchFacade.currentPage() === searchFacade.totalPages()"
+            (click)="onPageChange(searchFacade.currentPage() + 1)"
+            title="Next page">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+</section>
+
+<div class="p-4">
+  <app-drawer
+    [visible]="showDetails()"
+    (visibleChange)="showDetails.set($event)"
+    [header]="'TRAIN_BOOKING.TRAIN_DETAILS' | translate"
+    width="1100px"
+    styleClass="flight-details-drawer">
+    <app-train-details-drawer
+      [trainInput]="selectedTrain()"
+      [drawerVisible]="showDetails()"
+      (close)="onUpgradeSelectNavigate()" />
+  </app-drawer>
+</div>

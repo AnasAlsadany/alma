@@ -1,0 +1,176 @@
+/* Complete Booking Offline Alert */
+.complete {
+  background-color: #F9F2E5;
+  color: black;
+  border: 1px solid #FFC398;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.complete a {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* No Cruises Container */
+.no-cruises-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+  padding: 40px 20px;
+}
+
+/* Custom button styles for no-data component */
+::ng-deep .no-cruises-container app-custom-btn:first-of-type .custom-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid var(--user-theme-color) !important;
+}
+
+::ng-deep .no-cruises-container app-custom-btn:last-of-type .custom-btn {
+  background: var(--user-theme-color) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--user-theme-color) !important;
+}
+
+/* Other Cruises Header */
+.other-cruises-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+.other-cruises-header .section-title {
+  margin-bottom: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.toggle-options-btn {
+  background: transparent;
+  border: none;
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.toggle-options-btn:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.toggle-options-btn i {
+  color: #F44336; /* Red checkmark color */
+  font-size: 16px;
+}
+
+/* Pagination — matches hotels-list / trains-list */
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.showing-text {
+  margin-right: auto;
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.pagination-ellipsis {
+  font-size: 16px;
+  color: #4a5568;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn:not(.page-number) {
+  width: 27px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+.pagination-btn:not(.page-number) i {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.pagination-btn.page-number {
+  background: transparent;
+  border: none;
+  min-width: auto;
+  padding: 0;
+  font-size: 16px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.pagination-btn.page-number.active {
+  color: var(--user-theme-color);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .pagination-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .showing-text {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,220 @@
+<div class="holiday-details-container">
+  <div class="mb-3">
+    <button class="back-btn " type="button" (click)="goBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="py-5 text-center">{{ 'HOLIDAY_DETAILS.LOADING' | translate }}</div>
+  } @else {
+    @if (header(); as header) {
+  <div class="row">
+    <div class="col-lg-9">
+      <app-booking-page-head
+        [title]="'HOLIDAY_DETAILS.TRIP_DETAILS' | translate"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="tripForm.get('tripName')?.value || header.name"
+        [action]="'HOLIDAY_DETAILS.CHANGE_FARE' | translate"
+        [status]="''"
+        (actionClick)="goBack()">
+        >
+        <button
+          icon
+          class="btn p-0 border-0 bg-transparent"
+          type="button"
+          (click)="openUpdateName()">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+              fill="#EF4137"/>
+            <path
+              d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+              fill="#EF4137"/>
+          </svg>
+        </button>
+      </app-booking-page-head>
+
+      <app-dialog
+        [open]="openUpdateNameDialog()"
+        (close)="openUpdateNameDialog.set(false)">
+        <div>
+          <h5 class="mb-3 text-mid head-theme">
+            {{ 'FLIGHT_BOOKING.TRIP_NAME' | translate }}
+          </h5>
+          <p class="theme-text-main mb-4 dialog-description small-text">
+            {{ 'FLIGHT_BOOKING.ASSIGN_TRIP_NAME_DESC' | translate }}
+          </p>
+          <form [formGroup]="tripForm" (ngSubmit)="onSaveName()">
+            <div class="mb-4">
+              <app-input-text
+                [label]="'FLIGHT_BOOKING.TRIP_NAME' | translate"
+                [placeholder]="'FLIGHT_BOOKING.ENTER_TRIP_NAME' | translate"
+                [required]="true"
+                [errorMessage]="'FLIGHT_BOOKING.TRIP_NAME_REQUIRED' | translate"
+                [showError]="(tripForm.get('tripName')?.invalid && tripForm.get('tripName')?.touched) || false"
+                [formControlName]="'tripName'"/>
+            </div>
+            <div class="d-flex gap-2 justify-content-center">
+              <div class="flex-fill">
+                <app-custom-btn
+                  [text]="'FLIGHT_BOOKING.CANCEL' | translate"
+                  [variant]="'secondary'"
+                  [customClass]="'w-100'"
+                  (buttonClick)="openUpdateNameDialog.set(false)"/>
+              </div>
+              <div class="flex-fill">
+                <app-custom-btn
+                  [text]="'FLIGHT_BOOKING.SAVE' | translate"
+                  [variant]="'primary'"
+                  [customClass]="'w-100'"
+                  (buttonClick)="onSaveName()"
+                  [disabled]="tripForm.invalid"/>
+              </div>
+            </div>
+          </form>
+        </div>
+      </app-dialog>
+
+      <div class="holiday-header ">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="grow">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <h2 class="holiday-title mb-0">{{ header.name }}</h2>
+              <span class="duration-badge">{{ header.duration_badge }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt theme-color" viewBox="0 0 16 16">
+                <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+                <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+              </svg>
+              <span class="location-text">{{ header.location }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="date-text">{{ header.date_range.label }}</span>
+            </div>
+          </div>
+          <div class="policy-indicators">
+            <div class="d-flex align-items-center gap-1 mb-2">
+              <span
+                class="policy-bullet"
+                [class.policy-bullet-refundable]="header.is_refundable"
+                [class.policy-bullet-non-refundable]="!header.is_refundable">
+              </span>
+              <span
+                class="policy-text"
+                [class.policy-text-refundable]="header.is_refundable"
+                [class.policy-text-non-refundable]="!header.is_refundable">
+                {{ header.refund_label }}
+              </span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <i
+                class="fa-solid"
+                [class.fa-circle-check]="header.is_in_policy"
+                [class.fa-circle-xmark]="!header.is_in_policy"
+                [class.green-color]="header.is_in_policy"
+                [class.out-of-policy-color]="!header.is_in_policy"
+                aria-hidden="true"></i>
+              <span
+                class="policy-status"
+                [class.green-color]="header.is_in_policy"
+                [class.out-of-policy-color]="!header.is_in_policy">
+                {{ header.policy_label }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holiday-images mb-4">
+        <div class="images-container">
+          <div class="main-image">
+            <img [src]="primaryImage()" [alt]="header.name" />
+          </div>
+          <div class="sub-images-wrapper">
+            @for (image of secondaryImages(); track image.id) {
+              <div class="sub-image">
+                <img [src]="image.url" [alt]="image.caption" />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <app-tabs
+        [tabs]="tabs()"
+        [activeTab]="currentTab()"
+        (activeTabChange)="onTabChange($event)">
+      </app-tabs>
+
+      <div class="tab-content">
+        @if (tabLoading()) {
+          <div class="py-4">{{ 'HOLIDAY_DETAILS.LOADING_TAB' | translate }}</div>
+        } @else if (activeTabKey() === 'policy') {
+          <h3 class="itinerary-title">{{ 'HOLIDAY_DETAILS.TABS.POLICY' | translate }}</h3>
+          <div class="policy-content">
+            <h3 class="policy-title">{{ policyTab()?.terms_and_conditions?.title }}</h3>
+            <ol class="policy-terms-list">
+              @for (term of visiblePolicyTerms(); track term.number) {
+                <li class="policy-term">{{ term.text }}</li>
+              }
+            </ol>
+            @if ((policyTab()?.terms_and_conditions?.items?.length ?? 0) > 10) {
+              <button class="policy-toggle-btn" type="button" (click)="togglePolicyExpanded()">
+                {{ policyExpanded() ? ('HOLIDAY_DETAILS.VIEW_LESS' | translate) : ('HOLIDAY_DETAILS.VIEW_MORE' | translate) }}
+              </button>
+            }
+          </div>
+        } @else if (activeTabKey() === 'summary') {
+          <div class="summary-content">
+            <h3 class="itinerary-title">{{ 'HOLIDAY_DETAILS.TABS.SUMMARY' | translate }}</h3>
+            <div class="summary-cards-grid">
+              @for (day of summaryDays(); track day.day_number) {
+                <app-summary-card [day]="day"></app-summary-card>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="itinerary-content">
+            <h3 class="itinerary-title">{{ currentTab() | translate }}</h3>
+            @for (day of itineraryDays(); track day.dayNumber) {
+              <app-day-card
+                [day]="day"
+                [isExpanded]="isDayExpanded(day.dayNumber)"
+                (expandedChange)="onDayExpandedChange(day.dayNumber, $event)">
+              </app-day-card>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="sticky-top" >
+        <app-fare-summary
+          [titleKey]="'HOLIDAY_DETAILS.FARE_SUMMARY'"
+          [baseFare]="fareSummary().baseFare"
+          [baseFareTranslateParams]="fareSummary().baseFareTranslateParams"
+          [otherServices]="fareSummary().otherServices"
+          [discounts]="fareSummary().discounts"
+          [totalCost]="fareSummary().totalCost"
+          [currency]="fareSummary().currency"
+          [isLoading]="fareLoading()"
+          [currentStep]="1"
+          (action)="onFareAction()">
+        </app-fare-summary>
+      </div>
+    </div>
+  </div>
+    }
+  }
+</div>

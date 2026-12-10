@@ -1,0 +1,65 @@
+<div class="hotel-images-page">
+  <div class="page-header">
+    <a (click)="goBack()" class="back-link" [attr.aria-label]="ariaLabels.BACK_BUTTON">
+      <i class="fa-solid fa-chevron-left me-1" aria-hidden="true"></i>
+      Back to {{ hotel().name }}
+    </a>
+    <div class="header-actions">
+      <button type="button" class="btn-select-room" (click)="onSelectRoom()" [attr.aria-label]="ariaLabels.SELECT_ROOM">
+        {{ translationKeys.SELECT_ROOM | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="photos-section">
+    <h2 class="section-title">{{ translationKeys.PHOTOS_VIDEOS | translate }}</h2>
+
+    <div class="tabs-container">
+      @for (tab of tabs(); track trackByTab($index, tab)) {
+        <button
+          type="button"
+          class="tab-button"
+          [class.active]="activeTab() === tab"
+          (click)="setActiveTab(tab)"
+          [attr.aria-pressed]="activeTab() === tab">
+          {{ imageCategories()[tab].name | translate }}
+        </button>
+      }
+    </div>
+
+    <section class="images-section" [attr.aria-label]="ariaLabels.IMAGE_GALLERY">
+      <h5>{{ currentCategory()?.name | translate }}</h5>
+
+      <div class="images-grid" [ngClass]="gridClass()">
+        @for (image of visibleImages(); track trackByImage($index)) {
+          <div
+            class="image-item"
+            (click)="openSlider($index)"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="ariaLabels.IMAGE_ITEM"
+            (keydown.enter)="openSlider($index)"
+            (keydown.space)="openSlider($index); $event.preventDefault()">
+            <img
+              [src]="image"
+              [alt]="(currentCategory()?.name | translate) + ' image ' + ($index + 1)"
+              class="img-cover"
+              (error)="onImageError($event)">
+            @if (shouldShowOverlay($index)) {
+              <div class="more-overlay">
+                <span>{{ translationKeys.MORE_IMAGES | translate: { count: remainingImagesCount() } }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <app-hotels-slider-images
+        [images]="allImages()"
+        [initialIndex]="selectedImageIndex()"
+        [isOpen]="isSliderOpen()"
+        (closeSlider)="closeSlider()">
+      </app-hotels-slider-images>
+    </section>
+  </div>
+</div>

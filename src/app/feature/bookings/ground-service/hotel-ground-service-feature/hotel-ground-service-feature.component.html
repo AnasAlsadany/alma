@@ -1,0 +1,100 @@
+<div class="hotel-ground-service-component">
+  <app-page-head
+    [title]="'GROUND_SERVICE.HOTEL_TITLE' | translate"
+    [description]="'GROUND_SERVICE.HOTEL_DESCRIPTION' | translate"
+  ></app-page-head>
+
+  @if(userRole() === 'super_admin'){
+  <app-tabs
+    [tabs]="tabLabels"
+    [(activeTab)]="activeTab"
+  ></app-tabs>
+}
+  @if (displayData().length === 0) {
+    <div class="hotel-ground-service-body-no-data">
+      <app-no-data
+        [svgComponent]="noDataSvg"
+        [title]="'NO_BOOKINGS_YET' | translate"
+        [desc]="'NO_BOOKINGS_YET_DESCRIPTION' | translate"
+        [isBtn]="true"
+        [btnText]="'BOOK_A_TRIP' | translate"
+      ></app-no-data>
+    </div>
+  }
+
+  @if (displayData().length > 0) {
+    <div class="hotel-ground-service-body-data">
+      <div class="filter-container">
+        <div class="filter-group">
+          <span>{{ 'SHOW' | translate }}</span>
+          <app-select-input
+            [options]="showOptions()"
+            [(ngModel)]="selectedShowEntries"
+            (valueChange)="onShowEntriesChange($event)"
+            [customStyle]="true"
+          ></app-select-input>
+          <span>{{ 'ENTRIES' | translate }}</span>
+        </div>
+        <div class="filter-group hotel-filters-row">
+          <app-select-input
+            [options]="bookingTypeOptions()"
+            [placeholder]="'ALL_BOOKING_TYPE' | translate"
+            (valueChange)="onBookingTypeChange($event)"
+            [customStyle]="true"
+          ></app-select-input>
+          <app-select-input
+            [options]="tripStatusOptions()"
+            [placeholder]="'ALL_TRIP_STATUS' | translate"
+            (valueChange)="onTripStatusChange($event)"
+            [customStyle]="true"
+          ></app-select-input>
+          <div class="date-filter">
+            <app-select-input
+              [ngModel]="selectedDateRange()"
+              [options]="dateRangeOptions()"
+              [placeholder]="'DATE_RANGE' | translate"
+              [customStyle]="true"
+              (valueChange)="onDateRangeChange($event)"
+            ></app-select-input>
+            @if (showCustomRange()) {
+              <app-custom-date-picker
+                [ngModel]="dateFrom()"
+                [placeholder]="'FROM_DATE' | translate"
+                (dateChange)="onDateFromChange($event)"
+              ></app-custom-date-picker>
+              <app-custom-date-picker
+                [ngModel]="dateTo()"
+                [placeholder]="'TO_DATE' | translate"
+                (dateChange)="onDateToChange($event)"
+              ></app-custom-date-picker>
+            }
+          </div>
+
+          <app-input-text
+            [placeholder]="'SEARCH' | translate"
+            [(ngModel)]="searchTerm"
+            [icon]="'fa-solid fa-magnifying-glass'"
+            [iconPosition]="'right'"
+            (ngModelChange)="onSearchChange()"
+          ></app-input-text>
+        </div>
+      </div>
+      <app-custom-table
+        [data]="displayData()"
+        [config]="tableConfig()"
+        [columns]="tableColumns()"
+        [actions]="actions()"
+        (pageChange)="onPageChange($event)"
+      ></app-custom-table>
+    </div>
+  }
+</div>
+
+<!-- Status Badge Template (Bookings: Booked, In Progress, Cancelled, Draft) -->
+<ng-template #statusBadgeTemplate let-row="$implicit">
+  @if (row) {
+    <span [class]="'status-badge ' + getStatusClass(row.status)">
+      {{ row.status }}
+    </span>
+  }
+</ng-template>

@@ -1,0 +1,68 @@
+@if (loading()) {
+  <div class="vendor-details-page vendor-details-page--loading">
+    <p>{{ 'VENDORS.LOADING' | translate }}</p>
+  </div>
+} @else {
+  @if (vendorService(); as v) {
+    <div class="vendor-details-page">
+
+      <!-- Breadcrumb -->
+      <nav class="vendor-details-page__breadcrumb" aria-label="Breadcrumb">
+        <a class="vendor-details-page__breadcrumb-link" routerLink="/alma/content-control/vendors">
+          {{ 'CONTENT_CONTROL.TITLE' | translate }}
+        </a>
+        <span class="vendor-details-page__breadcrumb-sep" aria-hidden="true">
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+        <span class="vendor-details-page__breadcrumb-current">{{ v.displayName }}</span>
+      </nav>
+
+      <!-- Page header -->
+      <header class="vendor-details-page__header">
+        <div class="vendor-details-page__header-left">
+          <h1 class="vendor-details-page__title">{{ v.displayName }}</h1>
+          <span
+            class="vendor-details-page__status"
+            [class.vendor-details-page__status--active]="v.isActive"
+            [class.vendor-details-page__status--inactive]="!v.isActive"
+          >
+            {{ v.statusLabel || (v.isActive ? ('VENDORS.STATUS_ACTIVE' | translate) : ('VENDORS.STATUS_INACTIVE' | translate)) }}
+          </span>
+        </div>
+        <app-custom-btn
+          type="button"
+          variant="primary"
+          [text]="'VENDORS.EDIT_DETAILS' | translate"
+          [icon]="'fa-solid fa-pen'"
+          (buttonClick)="onEdit()"
+        />
+      </header>
+
+      <!-- Details card -->
+      <div class="vendor-details-page__card">
+        <section class="vendor-details-section vendor-details-section--last">
+          <h3 class="vendor-details-section__title">{{ 'VENDORS.FORM.BASIC_DETAILS' | translate }}</h3>
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="vd-field">
+                <span class="vd-field__label">{{ 'VENDORS.FORM.VENDOR_NAME' | translate }}</span>
+                <span class="vd-field__value">{{ v.vendorName }}</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="vd-field">
+                <span class="vd-field__label">{{ 'VENDORS.FORM.SERVICE_TYPE' | translate }}</span>
+                <span class="vd-field__value">{{ v.serviceTypeLabel }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  } @else {
+    <div class="vendor-details-page vendor-details-page--not-found">
+      <p>{{ 'VENDORS.NOT_FOUND' | translate }}</p>
+      <app-custom-btn type="button" variant="secondary" [text]="'VENDORS.BACK' | translate" (buttonClick)="onBack()" />
+    </div>
+  }
+}

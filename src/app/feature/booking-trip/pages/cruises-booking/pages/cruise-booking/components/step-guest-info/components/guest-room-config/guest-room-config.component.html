@@ -1,0 +1,113 @@
+<!-- Room Configuration Card -->
+<div class="card room-config-card border-0 shadow-sm p-4 mt-4" [formGroup]="form">
+  <div class="d-flex align-items-center gap-3 mb-2">
+    <div class="icon-box">
+      <i class="fas fa-bed text-warning fs-4"></i>
+    </div>
+    <div>
+      <h5 class="fw-bold mb-0 title-text">Room Configuration</h5>
+      <small class="text-muted">Add number of rooms and guests</small>
+    </div>
+  </div>
+  
+  <hr class="my-4 text-muted opacity-25">
+
+  <div formArrayName="rooms">
+    @for (room of roomsArray.controls; track $index; let i = $index) {
+      <div [formGroupName]="i" class="room-section p-3 rounded-3 mb-3">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-check-circle text-theme"></i>
+            <span class="fw-bold title-text">Room {{ i + 1 }}</span>
+          </div>
+          @if (roomsArray.length > 1) {
+            <button class="btn btn-sm btn-outline-danger border-0" (click)="removeRoom(i)" aria-label="Remove room">
+              <i class="fas fa-trash"></i>
+            </button>
+          }
+        </div>
+
+        <div class="row g-3 align-items-center">
+          <!-- Adults -->
+          <div class="col-12 col-md-3">
+            <label class="fw-bold small d-block title-text">Adults (12y +)</label>
+            <small class="text-muted d-block mb-2 x-small">on the day of travel</small>
+            <div class="counter-control">
+              <button class="btn btn-outline-secondary rounded-circle p-0 counter-btn" 
+                      (click)="updateCount(i, 'adults', -1)" 
+                      [disabled]="(room.get('adults')?.value ?? 0) <= 1"
+                      aria-label="Decrease adults">
+                <i class="fas fa-minus small"></i>
+              </button>
+              <span class="mx-3 fw-bold title-text">{{ room.get('adults')?.value }}</span>
+              <button class="btn btn-outline-danger rounded-circle p-0 counter-btn" 
+                      (click)="updateCount(i, 'adults', 1)"
+                      aria-label="Increase adults">
+                <i class="fas fa-plus small"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Children -->
+          <div class="col-12 col-md-3">
+            <label class="fw-bold small d-block title-text">Children (2y - 12y)</label>
+            <small class="text-muted d-block mb-2 x-small">on the day of travel</small>
+            <div class="counter-control">
+              <button class="btn btn-outline-secondary rounded-circle p-0 counter-btn" 
+                      (click)="updateCount(i, 'children', -1)" 
+                      [disabled]="(room.get('children')?.value ?? 0) <= 0"
+                      aria-label="Decrease children">
+                <i class="fas fa-minus small"></i>
+              </button>
+              <span class="mx-3 fw-bold title-text">{{ room.get('children')?.value }}</span>
+              <button class="btn btn-outline-danger rounded-circle p-0 counter-btn" 
+                      (click)="updateCount(i, 'children', 1)"
+                      aria-label="Increase children">
+                <i class="fas fa-plus small"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Infants -->
+          <div class="col-12 col-md-3">
+            <label class="fw-bold small d-block title-text">Infants (below 2y)</label>
+            <small class="text-muted d-block mb-2 x-small">on the day of travel</small>
+            <div class="counter-control">
+              <button class="btn btn-outline-danger rounded-circle p-0 counter-btn" 
+                      (click)="updateCount(i, 'infants', -1)" 
+                      [disabled]="(room.get('infants')?.value ?? 0) <= 0"
+                      aria-label="Decrease infants">
+                <i class="fas fa-minus small"></i>
+              </button>
+              <span class="mx-3 fw-bold title-text">{{ room.get('infants')?.value }}</span>
+              <button class="btn btn-outline-danger rounded-circle p-0 counter-btn" 
+                      (click)="updateCount(i, 'infants', 1)"
+                      aria-label="Increase infants">
+                <i class="fas fa-plus small"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="col-12 col-md-3 text-end">
+            <small class="text-muted d-block">Starting from</small>
+            <span class="fw-bold fs-5 title-text">SAR {{ room.get('price')?.value }}</span>
+          </div>
+        </div>
+        
+        <!-- Error Message -->
+        @if (getRoomError(i)) {
+          <div class="alert alert-danger bg-danger-subtle text-danger border-0 d-flex align-items-center gap-2 mt-3 py-2 mb-0">
+            <i class="fas fa-info-circle"></i>
+            <span class="small">{{ getRoomError(i) }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <a href="javascript:void(0)" class="text-danger text-decoration-underline fw-medium" (click)="addRoom()">Add Room</a>
+    <button class="btn btn-secondary px-4 fw-bold" [disabled]="!form.valid" (click)="onApply()">APPLY</button>
+  </div>
+</div>

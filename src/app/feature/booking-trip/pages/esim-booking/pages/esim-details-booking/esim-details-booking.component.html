@@ -1,0 +1,58 @@
+<div class="esim-booking-details-container">
+
+
+  <div class="row">
+    <div class="col-md-9">
+      <app-booking-page-head
+        [title]="'ESIM_BOOKING.ESIM_DETAILS' | translate"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="'ESIM_BOOKING.ESIM_TRIP' | translate"
+        [action]="''"
+        [status]="''">
+      </app-booking-page-head>
+
+      <app-esim-summary-card
+        [apiPlan]="plan()"
+        [apiProduct]="selectedApiProduct()"
+        [inPolicyOverride]="farePreview()?.is_in_policy ?? null"
+        [destination]="destination()"
+        [providerName]="providerName()"
+        [supportedCountriesCount]="supportedCountriesCount()"
+        [supportedCountries]="supportedCountriesList()"
+        [coverageClickable]="true"
+        (editClick)="goBack()" />
+
+      <section class="mb-5">
+        <h3 class="section-header mb-3">{{ 'HOTEL_BOOKING.TRAVELER_DETAILS' | translate }}</h3>
+        <app-travelar-details
+          [travelersDetails]="travelersDetails()"
+          [availableTravelers]="availableTravelers()"
+          [loading]="travelersLoading()"
+          [error]="travelersError()"
+          [readOnly]="false"
+          [apiMode]="false"
+          (travelersDetailsChange)="onTravelersDetailsChange($event)">
+        </app-travelar-details>
+      </section>
+    </div>
+
+    <div class="col-md-3">
+      <div class="sticky-top esim-sticky-sidebar">
+        <app-fare-summary
+          [titleKey]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.TITLE'"
+          [bookingType]="'esim'"
+          [baseFare]="baseFare()"
+          [baseFareTranslateParams]="{ count: farePreview()?.adults ?? 1 }"
+          [otherServices]="otherServices()"
+          [discounts]="discounts()"
+          [totalCost]="totalCost()"
+          [currentStep]="1"
+          [isBookDisabled]="continueDisabled()"
+          [isLoading]="fareLoading()"
+          [errorMessage]="fareGateError()"
+          (action)="onFareAction($event)">
+        </app-fare-summary>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.vendor-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.vendor-filter__status-wrap {
+  width: auto;
+  min-width: 160px;
+}
+
+.vendor-filter__search-wrap {
+  flex: 1;
+  min-width: 200px;
+  max-width: 280px;
+}
+
+.vendor-filter__status-wrap ::ng-deep .select-wrapper select,
+.vendor-filter__status-wrap ::ng-deep .form-select {
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+
+.vendor-filter__search-wrap ::ng-deep .input-wrapper input,
+.vendor-filter__search-wrap ::ng-deep .form-input {
+  font-size: 0.875rem;
+}

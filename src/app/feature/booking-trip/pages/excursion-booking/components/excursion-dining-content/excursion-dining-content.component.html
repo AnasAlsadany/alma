@@ -1,0 +1,221 @@
+<div class="detail-content detail-dining">
+  <!-- Header: full width -->
+  <div class="header-top d-flex justify-content-between align-items-start mb-3">
+    <div class="title-block">
+      <a href="javascript:void(0)" (click)="goBack()" class="back-link mb-2 d-inline-block text-decoration-none">
+        <i class="fa-solid fa-chevron-left me-1"></i> {{ 'EXCURSION_LIST.BACK_TO_SEARCH' | translate }}
+      </a>
+      <h1 class="dining-title mb-1">{{ data.title }}</h1>
+      <div class="location-row d-flex align-items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt location-icon" viewBox="0 0 16 16">
+          <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
+          <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        </svg>
+        <span class="location-text">{{ data.address }}</span>
+      </div>
+      <div class="meta-row d-flex align-items-center gap-2 flex-wrap mt-2">
+        <div class="rating-badge">
+          <i class="fa-solid fa-star star-badge me-1"></i>
+          <span>{{ data.rating }}</span>
+          <span class="review-count-text">({{ data.reviewCount }})</span>
+        </div>
+      </div>
+    </div>
+    <div class="action-block d-flex align-items-center gap-2">
+      <button type="button" class="btn-icon" aria-label="Share">
+        <img src="assets/icons/ic_share.svg" alt="share" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Image Gallery: full width -->
+  <div class="images-grid">
+    <div class="main-image">
+      <img [src]="data.images[0]" alt="" class="img-cover" />
+    </div>
+    <div class="sub-images">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="sub-image">
+          <img [src]="data.images[i] || data.images[0]" alt="" class="img-cover" />
+        </div>
+      }
+      <div class="sub-image position-relative">
+        <img [src]="data.images[4] || data.images[0]" alt="" class="img-cover" />
+        @if (moreImagesCount > 0) {
+          <div class="more-overlay">
+            <span>+{{ moreImagesCount }} {{ 'EXCURSION_LIST.VIEW_MORE' | translate }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Two columns: left = packages + tabs, right = sticky booking sidebar -->
+  <div class="dining-layout">
+    <div class="dining-main">
+      <!-- Dining packages (Dinner-cruise Excellence, etc.) -->
+      <div class="dining-packages-section mt-4">
+        @for (pkg of data.diningPackages; track pkg.id) {
+          <div class="dining-option-card">
+            <h3 class="dining-option-title">{{ pkg.title }}</h3>
+            <div class="dining-cancellation-pill">
+              @if (pkg.freeCancellationHighlight) {
+                <a href="#" class="dining-cancellation-link">{{ pkg.freeCancellationHighlight }}</a><span class="dining-cancellation-rest">{{ pkg.freeCancellationRest }}</span>
+              } @else if (pkg.freeCancellationText) {
+                <span>{{ pkg.freeCancellationText }}</span>
+              }
+            </div>
+            <ul class="dining-option-bullets">
+              @for (bullet of pkg.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+            <div class="dining-option-footer">
+              <div class="dining-option-price-block">
+                <div class="dining-option-price-line">
+                  <i class="fa-solid fa-flag dining-option-flag"></i>
+                  <span class="dining-option-from">{{ 'EXCURSION_DETAIL.FROM' | translate }}</span>
+                  <span class="dining-option-price-amount">{{ pkg.currency }} {{ pkg.price }}</span>
+                  <span class="dining-option-tax">({{ pkg.taxLabel }})</span>
+                </div>
+                <span class="dining-option-participants">{{ pkg.participants }}</span>
+              </div>
+              <button type="button" class="btn-book-now" (click)="openBooking(pkg.id)">{{ pkg.bookNowLabel }}</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Nav Tabs -->
+      <div class="nav-tabs-wrapper d-flex align-items-center mt-4">
+        <div class="tabs d-flex gap-4 flex-wrap">
+          <a href="#" class="tab-link" [class.active]="activeSection() === 'overview'" (click)="scrollToSection('overview', $event)">{{ 'EXCURSION_DETAIL.OVERVIEW' | translate }}</a>
+          <a href="#" class="tab-link" [class.active]="activeSection() === 'menu'" (click)="scrollToSection('menu', $event)">{{ 'EXCURSION_DINING.MENU' | translate }}</a>
+          <a href="#" class="tab-link" [class.active]="activeSection() === 'additional'" (click)="scrollToSection('additional', $event)">{{ 'EXCURSION_DETAIL.ADDITIONAL_INFO' | translate }}</a>
+        </div>
+      </div>
+
+      <!-- Overview Section -->
+      <div id="overview" class="section">
+        <h3 class="section-title">{{ 'EXCURSION_DETAIL.OVERVIEW' | translate }}</h3>
+        <div class="overview-card">
+          <h4 class="about-restaurant-title">{{ 'EXCURSION_DINING.ABOUT_RESTAURANT' | translate }}</h4>
+          <div class="tags-row d-flex flex-wrap gap-2 mb-3">
+            @for (tag of data.overview.tags; track tag) {
+              <span class="tag-pill">{{ tag }}</span>
+            }
+          </div>
+          <h5 class="overview-headline">{{ data.overview.headline }}</h5>
+          <p class="description-text">{{ data.overview.description }}</p>
+        </div>
+      </div>
+
+      <!-- Menu Section -->
+      <div id="menu" class="section">
+        <h3 class="section-title">{{ 'EXCURSION_DINING.MENU' | translate }}</h3>
+        <div class="menu-card">
+          @for (cat of data.menuCategories; track cat.title; let last = $last) {
+            <div class="menu-category-block">
+              <h4 class="menu-category-title">{{ cat.title }}</h4>
+              <div class="menu-items-grid">
+                @for (item of cat.items; track item.name) {
+                  <div class="menu-item-row">
+                    <span class="menu-item-name">{{ item.name }}</span>
+                    <span class="menu-item-price">{{ item.price }}</span>
+                  </div>
+                }
+              </div>
+              @if (!last) {
+                <hr class="menu-category-separator" />
+              }
+            </div>
+          }
+          <a href="#" class="view-more mt-3 d-inline-block">{{ 'EXCURSION_DINING.VIEW_MORE' | translate }}</a>
+        </div>
+      </div>
+
+      <!-- Additional Information Section -->
+      <div id="additional" class="section">
+        <h3 class="section-title">{{ 'EXCURSION_DETAIL.ADDITIONAL_INFO' | translate }}</h3>
+        <div class="additional-info-card">
+          <div class="additional-info-grid additional-info-three-col">
+            @for (row of data.additionalInfo; track $index) {
+              <div class="additional-info-item">
+                <strong class="additional-info-label">{{ row.label }}</strong>
+                @if (row.isLink) {
+                  <a [href]="row.value" target="_blank" rel="noopener noreferrer" class="additional-info-link">{{ row.value }}</a>
+                } @else {
+                  <span class="additional-info-value">{{ row.value }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right column: sticky booking widget + location + dining area -->
+    <aside class="dining-sidebar">
+      @if (booking; as b) {
+        <div class="booking-widget-card mt-4">
+          <p class="booking-price">
+            {{ 'EXCURSION_DETAIL.FROM' | translate }} <strong>{{ b.currency }} {{ b.fromPrice }}</strong> {{ 'EXCURSION_DETAIL.PER_PERSON_INCL_TAX' | translate }}
+          </p>
+          @if (b.nonRefundable) {
+            <p class="booking-non-refundable">
+              <span class="non-refundable-dot"></span>{{ 'EXCURSION_DETAIL.NON_REFUNDABLE' | translate }}
+            </p>
+          }
+          <h4 class="make-reservation-title">{{ 'EXCURSION_DINING.MAKE_RESERVATION' | translate }}</h4>
+          <div class="booking-fields" [formGroup]="bookingForm">
+            <div class="booking-field booking-field-date">
+              <app-custom-date-picker
+                formControlName="date"
+                [placeholder]="'EXCURSION_SEARCH.SELECT_DATE' | translate"
+                [minDate]="minDate">
+              </app-custom-date-picker>
+            </div>
+            <div class="booking-field">
+              <app-select-input
+                formControlName="time"
+                [options]="timeOptions"
+                [placeholder]="'EXCURSION_SEARCH.SELECT_TIME' | translate"
+                [customStyle]="true">
+              </app-select-input>
+            </div>
+            <div class="booking-field">
+              <input type="text" formControlName="participants" class="booking-input" />
+              <i class="fa-solid fa-chevron-down booking-field-icon"></i>
+            </div>
+          </div>
+          <button type="button" class="btn-check-availability" (click)="checkAvailability()">{{ 'EXCURSION_DETAIL.CHECK_AVAILABILITY' | translate }}</button>
+          @if (b.bookedCountToday != null) {
+            <p class="booked-times-today">{{ 'EXCURSION_LIST.BOOKED_TIMES_TODAY' | translate: { count: b.bookedCountToday } }}</p>
+          }
+          <div class="cancellation-policy-box">
+            <p class="cancellation-policy-text">{{ 'EXCURSION_DINING.CANCELLATION_POLICY_BOOKING' | translate }}</p>
+            <a href="#" class="cancellation-policy-link">{{ 'EXCURSION_DETAIL.VIEW_POLICY' | translate }}</a>
+          </div>
+        </div>
+      }
+      <!-- Location -->
+      <div class="sidebar-location-card mt-4">
+        <h4 class="sidebar-card-title">{{ 'EXCURSION_DINING.LOCATION' | translate }}</h4>
+        <div id="excursion-dining-location-map" class="sidebar-map dining-location-map"></div>
+        <p class="sidebar-address">
+          <i class="fa-solid fa-location-dot me-2"></i>{{ data.locationAddress }}
+        </p>
+      </div>
+      <!-- Dining Area -->
+      <div class="sidebar-dining-area mt-4">
+        <h4 class="sidebar-card-title">{{ 'EXCURSION_DINING.DINING_AREA' | translate }}</h4>
+        <div class="dining-area-pills d-flex flex-wrap gap-2">
+          @for (area of data.diningAreas; track area) {
+            <span class="dining-area-pill">{{ area }}</span>
+          }
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

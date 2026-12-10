@@ -1,0 +1,28 @@
+<div class="radio-container" [class.vertical]="direction === 'vertical'">
+  <div
+    *ngFor="let option of options; let i = index"
+    class="radio-option"
+    [class.disabled]="option.disabled || disabled"
+    (click)="onRadioChange(option.value)"
+  >
+    <div class="radio-input-wrapper">
+      <input
+        type="radio"
+        [id]="name + '-' + i"
+        [name]="name"
+        [value]="option.value"
+        [checked]="isSelected(option.value)"
+        [disabled]="option.disabled || disabled"
+        (change)="onRadioChange(option.value)"
+        class="radio-input"
+        style="display: none;"
+      />
+      <div class="radio-custom" [class.checked]="isSelected(option.value)">
+        <div class="radio-dot"></div>
+      </div>
+    </div>
+    <label [for]="name + '-' + i" class="radio-label">
+      {{ option.label | translate }}
+    </label>
+  </div>
+</div>

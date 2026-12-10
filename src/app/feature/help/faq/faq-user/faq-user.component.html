@@ -1,0 +1,50 @@
+<div class="faq-user-container">
+  <!-- Header Section -->
+  <div class="faq-header">
+      <h1 class="faq-title">{{ 'Frequently Asked Questions' | translate }}</h1>
+    <p class="faq-subtitle">{{ 'Find answers to common questions about our services' | translate }}</p>
+  </div>
+
+
+
+  <!-- FAQ Accordion -->
+  <div class="faq-accordion" *ngIf="!isLoading">
+    <div
+      *ngFor="let faq of faqs; trackBy: trackByFaqId"
+      class="faq-item"
+      [class.expanded]="expandedFaqId === faq.id"
+    >
+      <div class="faq-question" (click)="toggleFaq(faq.id!)">
+        <h3 class="question-text">{{ faq.name }}</h3>
+        <div class="chevron-icon" [class.rotated]="expandedFaqId === faq.id">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="faq-answer" [class.show]="expandedFaqId === faq.id">
+        <div class="answer-content">
+          <p>{{ faq.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div *ngIf="faqs.length === 0" class="no-results">
+      <div class="no-results-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>{{ 'NO_FAQS_FOUND' | translate }}</h3>
+      <p>{{ 'TRY_ADJUSTING_YOUR_SEARCH_TERMS_OR_FILTERS' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>{{ 'LOADING_FAQS' | translate }}</p>
+  </div>
+</div>

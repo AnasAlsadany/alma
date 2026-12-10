@@ -1,0 +1,275 @@
+/* Global Host Styling */
+:host {
+  display: block;
+}
+
+/* Header Removed (handled by Drawer) but we style internal structure */
+
+.drawer-content {
+  padding-inline:  24px;
+  scrollbar-width: none !important;
+}
+
+
+
+/* Section Title */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Flight Date Row */
+.flight-date-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  padding: 16px;
+  background-color: var(--main-bg); /* White usually, or very light gray? Image shows clean look. */
+  border-radius: 8px;
+  /* Image actually shows this info might be just text or a subtle bar.
+     Let's stick to the subtle gray bar from before but cleaner. */
+  background-color: var(--forth-bg);
+  border: 1px solid var(--secondary-border-color);
+  margin-bottom: 24px;
+}
+.tab-content .card
+{
+  background-color: var(--main-bg) !important;
+border: 1px solid var(--main-border) !important;}
+
+.flight-date-row .date {
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.flight-date-row .separator {
+  margin: 0 8px;
+  color: var(--border-color);
+  font-size: 0.8rem;
+}
+
+.flight-date-row .time-range {
+  color: var(--main-text);
+}
+
+.flight-date-row .route-summary {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Flight Info Card */
+.flight-card {
+  background: var(--main-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 32px; /* Wider gap between airline and route */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Airline Info Column */
+.airline-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 180px;
+  border-inline-end: 1px dashed var(--secondary-border-color);
+  padding-inline-end: 32px;
+}
+
+.airline-logo-placeholder {
+  width: 48px;
+  height: 48px;
+  background-color: var(--card-secondary-bg); /* Saudia Green-ish tint */
+  color: #15803D;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.airline-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.airline-details .name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.airline-details .code-craft {
+  font-size: 0.8rem;
+  color: var(--forth-text);
+  line-height: 1.4;
+}
+
+/* Route Details Column */
+.route-details {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 4px;
+}
+
+.point {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.point i {
+  margin-top: 8px;
+  color: var(--forth-text);
+  font-size: 1rem;
+}
+
+.time-city {
+  display: flex;
+  flex-direction: column; /* Stack time and code? Or side by side? Image: 11:40 JED (Stacked or close) */
+  margin-bottom: 4px;
+}
+
+.time-city .time {
+  font-size: 1.25rem; /* Large time */
+  font-weight: 700;
+  color: var(--secoundary-text);
+  line-height: 1.2;
+}
+
+.time-city .code {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.location .city {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--main-text);
+}
+
+.location small {
+    display: block;
+    color: var(--forth-text);
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+/* Footer Info */
+.flight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Align right or spread? Image shows right aligned often or spaced. Let's keep visually clustered. */
+  gap: 24px;
+  padding: 16px 24px;
+  background-color: var(--forth-bg); /* Very light gray footer area within card? Or outside? */
+  border: 1px solid var(--secondary-border-color); /* Separate box as per image likely */
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 0.875rem;
+}
+
+/* Actually, looking at typical designs, footer might be simple text line.
+   Let's ensure the 'Refundable' text is red/green correctly. */
+.refundable-status {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.refundable-status.non-refundable {
+  color: #DC2626;
+}
+
+.class-type {
+  color: var(--main-text);
+  font-weight: 500;
+}
+
+/* Disclaimers */
+.disclaimers {
+  font-size: 0.75rem;
+  color: var(--forth-text);
+  line-height: 1.6;
+  background-color: var(--forth-bg); /* Optional bg for disclaimer */
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.disclaimers p {
+  margin-bottom: 16px;
+}
+
+.disclaimers strong {
+    color: var(--main-text);
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Smooth ease-out */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .flight-card {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .airline-row {
+        border-inline-end: none;
+        border-bottom: 1px dashed var(--secondary-border-color);
+        padding-bottom: 24px;
+        padding-inline-end: 0;
+        width: 100%;
+    }
+    .drawer-content {
+        padding: 16px;
+    }
+}
+
+
+
+
+
+/* Theme-based color classes */
+.theme-text-main {
+  color: var(--main-text);
+}
+
+.theme-text-secondary {
+  color: var(--secoundary-text);
+}
+
+.theme-text-primary {
+  color: var(--user-theme-color);
+}
+
+.theme-bg-main {
+  background-color: var(--main-bg);
+}
+
+
+.card h5{
+  font-size: 18px !important;
+}

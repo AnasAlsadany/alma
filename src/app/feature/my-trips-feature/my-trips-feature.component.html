@@ -1,0 +1,62 @@
+<div class="my-trips-feature">
+  <div class="my-trips-header">
+    <app-page-head
+      [title]="'MY_TRIPS.TITLE' | translate"
+      [description]="'MY_TRIPS.DESCRIPTION' | translate"
+    />
+    <div class="my-trips-header-actions">
+      <app-select-input
+        [ngModel]="store.selectedService()"
+        (ngModelChange)="onAllServicesChange($event)"
+        [options]="store.serviceOptions()"
+        [customStyle]="true"
+        [placeholder]="'MY_TRIPS.ALL_SERVICES' | translate"
+      />
+      <app-input-text
+        [ngModel]="store.searchQuery()"
+        (ngModelChange)="onSearch($event)"
+        [placeholder]="'ACTIVE_BOOKINGS.SEARCH_BY_NAME' | translate"
+        [icon]="'fa-solid fa-magnifying-glass'"
+        [iconPosition]="'right'"
+      />
+    </div>
+  </div>
+
+  <nav class="my-trips-tabs" role="tablist">
+    @for (tab of tabs; track tab.id) {
+      <button
+        type="button"
+        class="my-trips-tab"
+        [class.my-trips-tab-active]="store.selectedStatus() === tab.id"
+        [attr.aria-selected]="store.selectedStatus() === tab.id"
+        role="tab"
+        (click)="setActiveTab(tab.id)"
+      >
+        {{ tab.labelKey | translate }}
+      </button>
+    }
+  </nav>
+
+  @if (store.loading()) {
+    <p class="my-trips-empty">{{ 'MY_TRIPS.DETAILS.LOADING' | translate }}</p>
+  } @else if (store.error()) {
+    <p class="my-trips-empty">{{ store.error() }}</p>
+  } @else {
+    <div class="my-trips-list">
+      @for (t of store.displayTrips(); track t.trackId) {
+        <app-trips-card
+          [trip]="t"
+          [actions]="getCardActions(t)"
+          [downloadLabel]="getDownloadLabel(t)"
+          (cardClick)="onCardClick($event)"
+          (cancelClick)="onCancel($event)"
+          (changeClick)="onChange($event)"
+          (downloadClick)="onDownload($event)"
+        />
+      }
+      @empty {
+        <p class="my-trips-empty">{{ 'MY_TRIPS.NO_TRIPS_FOUND' | translate }}</p>
+      }
+    </div>
+  }
+</div>

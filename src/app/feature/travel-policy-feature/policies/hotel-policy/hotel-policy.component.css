@@ -1,0 +1,112 @@
+.hotel-policy-container {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.policy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.separator {
+  height: 1px;
+  background: var(--border-color);
+  margin: 24px 0;
+}
+
+.policy-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.policy-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.policy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.star-rating-section {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: center;
+
+
+
+}
+
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.field-description {
+  font-size: 13px;
+  color: var(--main-text);
+  margin-bottom: 16px;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 49% ;
+
+}
+
+
+.star-btn {
+  border: 2px solid var(--border-color);
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  color: var(--main-text);
+}
+
+/* Unselected: star icon white */
+.star-btn .fa-star {
+  color: var(--main-text);
+  transition: color 0.2s;
+}
+
+
+
+
+
+.star-btn.active {
+  background: transparent;
+  border-color: var(--user-theme-color);
+}
+
+.star-btn.active .fa-star {
+  color: var(--user-theme-color);
+}

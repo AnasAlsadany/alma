@@ -1,0 +1,41 @@
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter app-select-input {
+  min-width: 160px;
+}
+
+.filter-container .search-filter {
+  min-width: 220px;
+}
+
+.filter-container .select-filter {
+  min-width: 170px;
+}

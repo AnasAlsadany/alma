@@ -1,0 +1,94 @@
+<div class="cashback-corporate-details-container">
+  <div class="cashback-corporate-details-header">
+    <div class="header-content">
+      <nav
+        class="cashback-corporate-details-breadcrumb"
+        aria-label="Breadcrumb"
+      >
+        <a
+          class="cashback-corporate-details-breadcrumb-link"
+          [routerLink]="corporateListPath"
+        >
+          {{ 'CASHBACK_SCHEME' | translate }}
+        </a>
+        <span
+          class="cashback-corporate-details-breadcrumb-sep"
+          aria-hidden="true"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+        <span class="cashback-corporate-details-breadcrumb-current">{{
+          corporateDetails.corporateName
+        }}</span>
+      </nav>
+      <header class="cashback-corporate-details-title-wrap">
+        <h1 class="cashback-corporate-details-title">
+          {{ corporateDetails.corporateName }}
+        </h1>
+      </header>
+    </div>
+    <div class="header-actions">
+      <app-custom-btn
+        [text]="'LOAD_BALANCE' | translate"
+        [variant]="'primary'"
+        [customClass]="'load-balance-btn'"
+        (buttonClick)="onLoadBalance()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="details-content">
+    <div class="details-section">
+      <h3 class="section-title">{{ 'BASIC_INFORMATION' | translate }}</h3>
+      <div class="details-grid">
+        <div class="detail-item">
+          <label class="detail-label">{{ 'CORPORATE_NAME' | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.corporateName }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ 'ARCHIVED_DATE' | translate }}</label>
+          <span class="detail-value">{{ formatDate(corporateDetails.archivedDate) }}</span>
+        </div>
+
+        <div class="detail-item">
+          <label class="detail-label">{{ 'TOTAL_ACHIEVED_AMOUNT' | translate }}</label>
+          <span class="detail-value amount-value">{{ formatCurrency(corporateDetails.totalAchievedAmount) }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ 'TIER_LEVEL' | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.tierLevel }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ 'CASHBACK_EARNED' | translate }}</label>
+          <span class="detail-value amount-value">{{ formatCurrency(corporateDetails.cashbackEarned) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="details-section">
+      <h3 class="section-title">{{ 'BREAKDOWN_OF_EARNINGS' | translate }}</h3>
+      <div class="details-grid">
+        <div class="detail-item">
+          <label class="detail-label">{{ 'SERVICE' | translate }}</label>
+          <span class="detail-value">{{ corporateDetails.service }}</span>
+        </div>
+        <div class="detail-item full-width">
+          <label class="detail-label">{{ 'APPLICABLE_RULES' | translate }}</label>
+          <span class="detail-value">{{ formatRules(corporateDetails.applicableRules) }}</span>
+        </div>
+        <div class="detail-item full-width">
+          <label class="detail-label">{{ 'EXCLUSION_RULES' | translate }}</label>
+          <span class="detail-value">{{ formatRules(corporateDetails.exclusionRules) }}</span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">{{ 'STATUS' | translate }}</label>
+          <span class="detail-value status-value">
+            {{ corporateDetails.status }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

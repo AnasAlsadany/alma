@@ -1,0 +1,95 @@
+section{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.add-travel-policy-container {
+  display: flex;
+  min-height: calc(100vh - 120px);
+  gap: 24px;
+}
+
+.policy-sidebar {
+  width: 280px;
+  background-color: var(--card-bg);
+  flex-shrink: 0;
+  height: 100%;
+  border-radius: 12px;
+
+}
+
+
+.policy-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.policy-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.policy-nav-item:hover {
+  background-color: var(--secondary-bg);
+  color: var(--secoundary-text);
+}
+
+.policy-nav-item.active {
+  background-color: var(--secondary-bg);
+  color: var(--secoundary-text);
+}
+
+.policy-nav-item i {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.policy-content {
+  flex: 1;
+  padding: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .add-travel-policy-container {
+    flex-direction: column;
+  }
+
+  .policy-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--secondary-border-color);
+  }
+
+  .policy-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px;
+  }
+
+  .policy-nav-item {
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .policy-nav-item.active {
+    border-left: none;
+    border-bottom: 2px solid var(--user-theme-color);
+  }
+}

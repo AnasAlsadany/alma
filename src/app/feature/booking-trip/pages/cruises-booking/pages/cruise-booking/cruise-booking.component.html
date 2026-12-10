@@ -1,0 +1,83 @@
+<div class="row g-4">
+  <div class="col-12 col-lg-9">
+
+    @if (showBookingHeader()) {
+      <div class="mb-4">
+        <app-booking-page-head
+          [title]="headerTitle"
+          [bookingDetails]="bookingDetails()"
+          [showEditIcon]="true"
+        ></app-booking-page-head>
+
+        @if (showBookingStepper()) {
+          <app-booking-stepper
+            [steps]="steps"
+            [currentStep]="bookingService.currentStep()">
+          </app-booking-stepper>
+        }
+      </div>
+    }
+
+    <router-outlet></router-outlet>
+  </div>
+
+  <div class="col-12 col-lg-3">
+    <div class="sticky-wrapper d-flex flex-column gap-3">
+
+      @if (showSummaryCard()) {
+        @let summaryVm = summaryCardViewModel();
+        <app-cruise-summary-card
+          [cruiseName]="summaryVm.cruiseName"
+          [cruiseLine]="summaryVm.cruiseLine"
+          [shipName]="summaryVm.shipName"
+          [location]="summaryVm.location"
+          [dateRange]="summaryVm.dateRange"
+          [guestsLabel]="summaryVm.guestsLabel"
+          [guests]="summaryGuestsCount()"
+          [roomType]="summaryVm.roomType"
+          [roomNumber]="summaryVm.roomNumber"
+          [deck]="summaryVm.deck"
+          [stateroomLocation]="summaryVm.stateroomLocation"
+        ></app-cruise-summary-card>
+      }
+
+      @if (showStepOneContinueButton()) {
+        <button type="button" class="btn-continue-step" (click)="onFareAction('continue')">
+          {{ continueLabelKey | translate }}
+        </button>
+      } @else if (showFareSummary()) {
+        <app-fare-summary
+          [currentStep]="bookingService.currentStep()"
+          [requiresApproval]="bookingService.isApprovalRequired()"
+          [bookingType]="bookingType"
+          [currency]="bookingService.fareCurrency()"
+          [baseFare]="bookingService.baseFare()"
+          [otherServices]="bookingService.otherServices()"
+          [discounts]="bookingService.discounts()"
+          [totalCost]="bookingService.totalCost()"
+          [isLoading]="isFareSummaryLoading()"
+          [isBookDisabled]="isStateroomSelectionRequired()"
+          (action)="onFareAction($event)"
+        ></app-fare-summary>
+      }
+    </div>
+  </div>
+</div>
+
+<app-booking-success-modal
+  [open]="bookingService.isOpen()"
+  [title]="bookingService.modalTitle()"
+  [icon]="bookingService.modalIcon()"
+  [subtitle]="bookingService.modalSubtitle()"
+  [description]="bookingService.modalDescription()"
+  (close)="bookingService.closeModal()">
+</app-booking-success-modal>
+
+<app-booking-success-modal
+  [open]="bookingService.isApprovalDialogOpen()"
+  [title]="bookingService.approvalModalTitle()"
+  [icon]="bookingService.approvalModalIcon()"
+  [subtitle]="bookingService.approvalModalSubtitle()"
+  [description]="bookingService.approvalModalDescription()"
+  (close)="bookingService.closeApprovalModal()">
+</app-booking-success-modal>

@@ -1,0 +1,78 @@
+<section class="pages-section">
+  <app-page-head
+    [title]="'Client' | translate"
+    [description]="'CLIENT_DESCRIPTION' | translate"
+  ></app-page-head>
+
+  <div class="choise">
+    <div class="right">
+      <div
+        [routerLinkActive]="activeVariant"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <app-custom-btn
+          [text]="'Corporate' | translate"
+          [routerLink]="['/alma/client/list/corporate']"
+          [customClass]="'segmented-btn'"
+          [padding]="'8px 20px'"
+          [borderRadius]="'4px'"
+          [variant]="rla.isActive ? 'primary' : 'custom'"
+          routerLinkActive
+          #rla="routerLinkActive"
+        ></app-custom-btn>
+      </div>
+      <div
+        [routerLinkActive]="activeVariant"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <!-- <app-custom-btn
+          [text]="'Groups' | translate"
+          [routerLink]="['/alma/client/list/groups']"
+          [customClass]="'segmented-btn'"
+          [padding]="'8px 20px'"
+          [borderRadius]="'4px'"
+          [variant]="rla2.isActive ? 'primary' : 'custom'"
+          routerLinkActive
+          #rla2="routerLinkActive"
+        ></app-custom-btn> -->
+      </div>
+    </div>
+    <div class="left">
+      <div routerLink="/alma/client/add-client">
+        <app-custom-btn
+          [text]="'Add New Client' | translate"
+          [variant]="'primary'"
+          [customClass]="'text-uppercase'"
+          [icon]="'fas fa-plus'"
+          (buttonClick)="navigateToAddClient()"
+        >
+        </app-custom-btn>
+      </div>
+      <div routerLink="['/alma/client/create-group']">
+        <!-- <app-custom-btn
+          [text]="'Create Group' | translate"
+          [variant]="'secondary'"
+          [customClass]="'text-uppercase'"
+        >
+        </app-custom-btn> -->
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div *ngIf="noData" class="noData">
+      <!-- Show no-data component when no data -->
+      <app-no-data
+        [title]="'NO_CLIENTS_YET' | translate"
+        [desc]="'ADD_FIRST_CLIENT_MSG' | translate"
+        [isBtn]="true"
+        [btnText]="'ADD_CLIENT' | translate"
+        btnPadding="13px 16px"
+        icon=""
+        [svgComponent]="ClientNotfoundComponent"
+      >
+      </app-no-data>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+
+<div class="card main-card border-0 shadow-sm mb-3">
+  <div class="p-3">
+    <div class="mb-3">
+      <img [src]="image" alt="Cruise Ship" class="img-fluid rounded-4 w-100" style="height: 180px; object-fit: cover;">
+    </div>
+    
+    <h5 class="fw-bold mb-3 card-title">{{ cruiseName }}</h5>
+    
+    <div class="d-flex align-items-center mb-2">
+      <img src="/assets/FakeImage/seas.svg" alt="Cruise Ship">
+      <span class="text-body fw-normal">{{ shipName }}</span>
+    </div>
+
+    @if (cruiseLine) {
+      <div class="small text-muted mb-2">{{ cruiseLine }}</div>
+    }
+    
+    <div class="fw-bold mb-3 location-text">
+      {{ location }}
+    </div>
+    
+    <div class="d-flex align-items-center mb-3">
+      <i class="far fa-calendar-alt me-2 text-muted"></i>
+      <span class="text-body">{{ dateRange || (departure + ' - ' + arrival) }}</span>
+    </div>
+    
+    <hr class="text-muted opacity-25 my-3">
+    
+    <div class="d-flex justify-content-between mb-2">
+      <span class="fw-medium">Guest</span>
+      <span class="fw-medium">{{ guestsLabel || guests }}</span>
+    </div>
+    
+    @if (roomType) {
+      <div class="d-flex justify-content-between mb-2">
+        <span class="fw-medium">Room type</span>
+        <span class="fw-medium">{{ roomType }}</span>
+      </div>
+    }
+
+    @if (roomNumber) {
+      <div class="d-flex justify-content-between mb-2">
+        <span class="fw-medium">Stateroom</span>
+        <span class="fw-medium">{{ roomNumber }}</span>
+      </div>
+    }
+
+    @if (deck || stateroomLocation) {
+      <div class="d-flex justify-content-between">
+        <span class="fw-medium">Deck</span>
+        <span class="fw-medium">
+          @if (deck && stateroomLocation) {
+            {{ deck }} | {{ stateroomLocation }}
+          } @else {
+            {{ deck || stateroomLocation }}
+          }
+        </span>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Itinerary Details Card -->
+<!-- <div class="card itinerary-card border-0 shadow-sm cursor-pointer">
+  <div class="card-body py-3 d-flex justify-content-between align-items-center">
+    <span class="fw-bold">Itinerary Details</span>
+    <i class="fas fa-chevron-down text-muted"></i>
+  </div>
+</div> -->

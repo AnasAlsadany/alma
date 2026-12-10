@@ -1,0 +1,35 @@
+<div class="confirm-card-container" *ngIf="showBackdrop">
+  <div class="backdrop"
+       [style.opacity]="backdropOpacity"
+       (click)="onBackdropClick()">
+  </div>
+  <div class="confirm-card">
+    <div class="icon">
+      <i class='{{ icon }}'  ></i>
+    </div>
+    <div class="header">
+      <h3>{{ title }}</h3>
+      <div class="body">
+        <p>{{ description }}</p>
+      </div>
+    </div>
+
+    <div class="actions" *ngIf="showActions">
+      <button class="btn {{ cancelClass }}" (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+      <button class="btn {{ confirmClass }}" (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+    <div class="close-icon">
+      <button class="btn-close" (click)="onBackdropClick()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.2438 0.343147L6.00121 4.58579L1.75857 0.343147C1.57103 0.15561 1.31668 0.0502536 1.05146 0.0502536C0.786244 0.0502536 0.53189 0.15561 0.344353 0.343147C0.156817 0.530683 0.0514606 0.785037 0.0514606 1.05025C0.0514606 1.31547 0.156817 1.56982 0.344353 1.75736L4.58699 6L0.344353 10.2426C0.156817 10.4302 0.0514606 10.6845 0.0514606 10.9497C0.0514606 11.215 0.156817 11.4693 0.344353 11.6569C0.53189 11.8444 0.786244 11.9497 1.05146 11.9497C1.31668 11.9497 1.57103 11.8444 1.75857 11.6569L6.00121 7.41421L10.2438 11.6569C10.4314 11.8444 10.6857 11.9497 10.951 11.9497C11.2162 11.9497 11.4705 11.8444 11.6581 11.6569C11.8456 11.4693 11.951 11.215 11.951 10.9497C11.951 10.6845 11.8456 10.4302 11.6581 10.2426L7.41542 6L11.6581 1.75736C11.8456 1.56982 11.951 1.31547 11.951 1.05025C11.951 0.785036 11.8456 0.530683 11.6581 0.343147C11.4705 0.15561 11.2162 0.0502529 10.951 0.0502529C10.6857 0.0502529 10.4314 0.15561 10.2438 0.343147Z" fill="#818181"/>
+          </svg>
+
+      </button>
+    </div>
+  </div>
+</div>
+

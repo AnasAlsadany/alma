@@ -1,0 +1,50 @@
+<div class="plans-view">
+  <div class="back-button-wrapper">
+    <app-custom-btn
+      class="back-btn"
+      type="button"
+      [icon]="'fas fa-arrow-left'"
+      [variant]="'primary'"
+      [customClass]="'search-btn'"
+      (buttonClick)="onBackClick()">
+    </app-custom-btn>
+  </div>
+
+  @if (plans().length > 0) {
+    <div class="row g-3">
+      @for (plan of plans(); track plan.id) {
+        <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+          <div class="card border-0 shadow-sm h-100 plan-card" (click)="onPlanClick(plan)">
+            <div class="card-body d-flex align-items-center p-3">
+              <div class="flex-shrink-0">
+                <img
+                  [src]="plan.country.image"
+                  [alt]="plan.country.name"
+                  class="plan-flag rounded"
+                  width="56"
+                  height="40">
+              </div>
+
+              <div class="ms-3 flex-grow-1">
+                <h5 class="plan-country-name mb-1 fw-bold">{{ plan.country.name }}</h5>
+                <div class="d-flex align-items-center">
+                  <span class="plan-from-label me-2">{{ 'ESIM_BOOKING.FROM' | translate }}</span>
+                  <img src="https://flagcdn.com/w20/sa.png" alt="SAR" width="16" height="12" class="me-2 rounded-1">
+                  <span class="plan-price fw-bold">SAR {{ plan.price }}</span>
+                </div>
+              </div>
+
+              <div class="ms-auto">
+                <i class="fas fa-arrow-right plan-arrow"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>{{ 'ESIM_BOOKING.NO_PLANS_SELECTION' | translate }}</p>
+    </div>
+  }
+</div>

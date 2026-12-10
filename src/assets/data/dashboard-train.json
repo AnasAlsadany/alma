@@ -1,0 +1,25 @@
+{
+  "service": "train",
+  "metrics": {
+    "totalBookings": 234,
+    "totalRevenue": 12000,
+    "totalUsers": 156,
+    "growthRate": 5.8
+  },
+  "recentBookings": [
+    {
+      "id": "TR1001",
+      "customer": "Sarah Wilson",
+      "amount": 340,
+      "date": "2024-01-12",
+      "status": "Confirmed"
+    },
+    {
+      "id": "TR1002",
+      "customer": "David Brown",
+      "amount": 280,
+      "date": "2024-01-11",
+      "status": "Pending"
+    }
+  ]
+}

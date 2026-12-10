@@ -1,0 +1,25 @@
+<app-searchbar-insurance-list class="mb-4" />
+
+<section class="row">
+  <div class="col-md-3">
+    <app-filters-sidebar-insurance-list class="sidebar" />
+  </div>
+
+  <div class="col-md-9">
+    @if (loading()) {
+      <div class="py-5 text-center text-muted">{{ 'LOADING' | translate }}</div>
+    } @else if (error()) {
+      <div class="py-5 text-center text-danger">{{ error() }}</div>
+    } @else if (searchStatus() === 'empty') {
+      <div class="py-5 text-center text-muted">{{ 'NO_RESULTS_FOUND' | translate }}</div>
+    } @else {
+      <app-insurance-explore-section
+        [plans]="plans()"
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        (selectPlan)="onSelect($event)"
+        (viewDetails)="onSelect($event)"
+        (pageChange)="onPageChange($event)" />
+    }
+  </div>
+</section>

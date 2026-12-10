@@ -1,0 +1,124 @@
+.pg-details-breadcrumb {
+  margin-bottom: 10px;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-details-breadcrumb-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--secoundary-text, #6b7280);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.pg-details-breadcrumb-link:hover {
+  color: var(--main-text);
+}
+
+.pg-details-breadcrumb-current {
+  color: var(--secoundary-text, #6b7280);
+}
+
+.pg-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pg-details-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pg-details-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.pg-details-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pg-details-card {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pg-details-section {
+  border-bottom: 1px solid var(--secondary-border-color);
+  padding: 16px 0;
+}
+
+.pg-details-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-label {
+  display: block;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+  margin: 8px 0px;
+}
+
+.detail-value {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.5;
+}
+
+.detail-value a {
+  color: #2a94c4;
+  text-decoration: underline;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.status-enabled {
+  color: #13b94f;
+  background-color: #e9f7ef;
+  border: 1px solid #ccebd8;
+}
+
+.status-disabled {
+  color: #ef4444;
+  background-color: #fdecec;
+  border: 1px solid #f3d6d6;
+}
+

@@ -1,0 +1,28 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onBackdropClick()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title">{{ title | translate }}</h3>
+      <button class="modal-close" (click)="onClose()" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-description" *ngIf="description">{{ description | translate }}</p>
+      <ng-content></ng-content>
+      <div class="modal-actions">
+        <app-custom-btn
+          *ngIf="showCancel"
+          [text]="cancelText | translate"
+          [variant]="'secondary'"
+          (buttonClick)="onClose()"
+        ></app-custom-btn>
+        <app-custom-btn
+          *ngIf="showSubmit"
+          [text]="submitText | translate"
+          [variant]="'primary'"
+          [disabled]="!isFormValid"
+          (buttonClick)="onSubmit()"
+        ></app-custom-btn>
+      </div>
+    </div>
+  </div>
+</div>
+

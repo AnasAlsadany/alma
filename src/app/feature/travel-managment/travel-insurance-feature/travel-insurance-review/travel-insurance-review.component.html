@@ -1,0 +1,53 @@
+@if (data(); as d) {
+<div class="travel-insurance-review">
+  <div class="row g-4">
+    <div class="col-12 col-lg-9">
+      <section class="mt-3">
+        <h1 class="page-title">{{ 'TRAVEL_INSURANCE.REVIEW_DETAILS' | translate }}</h1>
+      </section>
+
+      <section class="mb-3">
+        <app-booking-summary-card [title]="'TRAVEL_INSURANCE.INSURANCE_SUMMARY' | translate" [editIcon]="false"
+          [type]="'visa'" [viewDetails]="true" [hotelData]="insuranceCardData()">
+        </app-booking-summary-card>
+      </section>
+
+      <section class="mb-3">
+        <app-payment-options-card [titleKey]="'PAYMENT_OPTIONS'" [corporateWalletBalance]="corporateWalletBalance"
+          [currency]="currency">
+        </app-payment-options-card>
+      </section>
+
+      <div class="booking-note">
+        <p class="note-label mb-2">{{ 'NOTE' | translate }}:</p>
+        <p class="note-text">
+          {{ 'COMPLETE_BOOKINGS_NOTE' | translate }}
+          <span class="note-bold">"{{ 'CONFIRM_PAY' | translate }}"</span>
+          {{ 'AND' | translate }}
+          <a href="#" class="note-link">{{ 'FARE_RULES' | translate }}</a>,
+          <a href="#" class="note-link">{{ 'PRIVACY_POLICY' | translate }}</a>,
+          <a href="#" class="note-link">{{ 'USER_AGREEMENT' | translate }}</a>,
+          {{ 'AND' | translate }}
+          <a href="#" class="note-link">{{ 'TERMS_OF_SERVICE' | translate }}</a>
+          {{ 'OF_ALMA_TRAVELS' | translate }}
+        </p>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-3">
+      <div class="fare-summary-sticky">
+        <app-fars-card-details [titleKey]="'INSURANCE'" [baseFare]="{ insurance: d.fareSummary.baseFare, adult: 0 }"
+          [otherServices]="[]" [totalTaxes]="d.fareSummary.taxesAndFees" [platformFees]="d.fareSummary.platformFees"
+          [totalCost]="d.fareSummary.totalFare" [currency]="d.fareSummary.currency" [showActionButtons]="true"
+          [primaryButtonKey]="'TRAVEL_INSURANCE.PAY_NOW'" [secondaryButtonKey]="'TRAVEL_INSURANCE.PAY_NOW'"
+          (acceptClick)="onPayNow()">
+        </app-fars-card-details>
+      </div>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="no-data">
+  <p>{{ 'TRAVEL_INSURANCE.NO_PLAN' | translate }}</p>
+</div>
+}

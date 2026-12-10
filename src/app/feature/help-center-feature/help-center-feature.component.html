@@ -1,0 +1,25 @@
+<section>
+  <app-page-head [title]="'HELP_CENTER' | translate"
+    [description]="'HELP_CENTER_DESCRIPTION' | translate"></app-page-head>
+  <div class="help-center-container">
+    @for (item of component; track item.name) {
+
+
+    <div class="card-item"  (click)="onCardClick(item.route)">
+      <div class="card-item-header">
+        <div class="card-item-title">
+          <div class="svg">
+            <app-help-center-svg [svgname]="item.name"></app-help-center-svg>
+          </div>
+          <h3>{{ item.name | translate }}</h3>
+        </div>
+        <div class="card-item-description">
+          <p>{{ item.description | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    }
+
+  </div>
+</section>

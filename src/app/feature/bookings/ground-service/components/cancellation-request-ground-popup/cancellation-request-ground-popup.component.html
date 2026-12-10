@@ -1,0 +1,30 @@
+<app-dialog
+  [open]="open()"
+  [width]="'528px'"
+  (close)="onClose()">
+  <div class="popup-body">
+    <div class="warning-icon">
+      <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M35 7C50.4534 7 63 19.5466 63 35C63 50.4534 50.4534 63 35 63C19.5466 63 7 50.4534 7 35C7 19.5466 19.5466 7 35 7ZM35 10.907C21.7033 10.907 10.907 21.7033 10.907 35C10.907 48.2967 21.7033 59.093 35 59.093C48.2967 59.093 59.093 48.2967 59.093 35C59.093 21.7033 48.2967 10.907 35 10.907Z" fill="#EF4137"/>
+        <path d="M34.9992 49.6507C36.4377 49.6507 37.6038 48.4846 37.6038 47.0461C37.6038 45.6075 36.4377 44.4414 34.9992 44.4414C33.5607 44.4414 32.3945 45.6075 32.3945 47.0461C32.3945 48.4846 33.5607 49.6507 34.9992 49.6507Z" fill="black"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M31.7422 23.6035L33.0445 39.2314C33.0445 40.3097 33.9197 41.1849 34.998 41.1849C36.0763 41.1849 36.9515 40.3097 36.9515 39.2314L38.2538 23.6035C38.2538 22.5251 37.6027 20.3477 34.998 20.3477C32.3934 20.3477 31.7422 22.5251 31.7422 23.6035Z" fill="black"/>
+      </svg>
+    </div>
+    <h4 class="popup-title">{{ title() | translate }}</h4>
+    <p class="popup-message theme-text-main">{{ message() | translate }}</p>
+    <div class="popup-actions d-flex gap-2 justify-content-center">
+      <app-custom-btn
+        [text]="'GROUND_SERVICE.NO_BACK_TO_REQUEST' | translate"
+        [variant]="'secondary'"
+        [customClass]="'flex-fill'"
+        (buttonClick)="onBackToRequest()"
+      />
+      <app-custom-btn
+        [text]="'GROUND_SERVICE.YES_CANCEL_REQUEST' | translate"
+        [variant]="'primary'"
+        [customClass]="'flex-fill'"
+        (buttonClick)="onCancelRequest()"
+      />
+    </div>
+  </div>
+</app-dialog>

@@ -1,0 +1,50 @@
+<h3 class="section-title">{{ translationKeys.AMENITIES | translate }}</h3>
+
+@if (hasAmenities()) {
+  <div 
+    class="amenities-container"
+    role="region"
+    [attr.aria-label]="ariaLabels.AMENITIES_SECTION">
+    
+    @for (category of categories; track trackByCategory($index, category)) {
+      @if (categoryHasItems(category.key)) {
+        <div class="amenity-column">
+          <h4 class="col-title">{{ category.titleKey | translate }}</h4>
+          
+          <ul class="amenity-list" role="list">
+            @for (item of getAmenitiesForCategory(category.key); track trackByAmenity($index, item)) {
+              <li role="listitem">
+                <span class="bullet" aria-hidden="true">•</span> 
+                {{ item }}
+              </li>
+            }
+            
+            @if (category.showAllLink) {
+              <li class="show-all">
+                <a 
+                  href="javascript:void(0)"
+                  (click)="openDrawer(); $event.preventDefault()"
+                  (keydown.enter)="openDrawer(); $event.preventDefault()"
+                  role="button"
+                  [attr.aria-label]="translationKeys.SHOW_ALL | translate"
+                  aria-haspopup="dialog">
+                  {{ translationKeys.SHOW_ALL | translate }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <div class="amenities-empty" role="status">
+    <p class="text-muted">{{ 'HOTEL_DETAILS.NO_AMENITIES' | translate }}</p>
+  </div>
+}
+
+<app-amenities-hotel-drawer
+  [visible]="isDrawerOpen()"
+  [amenities]="validatedAmenities()"
+  (visibleChange)="onDrawerVisibleChange($event)">
+</app-amenities-hotel-drawer>

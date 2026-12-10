@@ -1,0 +1,76 @@
+.service-section {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--main-border);
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.service-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  text-align: start;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.service-indicator {
+  width: 2px;
+  height: 100%;
+  background-color: var(--user-theme-color);
+  border-radius: 20px;
+  flex-shrink: 0;
+  position: absolute;
+  inset-inline-start: -16px;
+}
+
+.service-label {
+  color: var(--user-theme-color);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.service-separator {
+  color: var(--main-text);
+  font-weight: 900;
+  font-size: 35px;
+}
+
+.service-text {
+  color: var(--secoundary-text);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.meal-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block:8px
+}
+
+.meal-check {
+  color: #16A34A;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.meal-description {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  text-align: start;
+  font-weight: 400;
+}

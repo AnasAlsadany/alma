@@ -1,0 +1,42 @@
+<section aria-labelledby="payment-gateway-title">
+  <div class="section-head">
+    <app-page-head
+      id="payment-gateway-title"
+      [title]="'PAYMENT_GATEWAY_TITLE' | translate"
+      [description]="'PAYMENT_GATEWAY_DESCRIPTION' | translate"
+    ></app-page-head>
+    <div class="section-actions">
+      <app-custom-btn
+        [text]="'ADD_PAYMENT_GATEWAY' | translate"
+        [variant]="'primary'"
+        [icon]="'fas fa-plus'"
+        aria-label="Add payment gateway"
+        (buttonClick)="onAddPaymentGateway()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="section-content">
+    @if (loadError()) {
+      <p class="table-error" role="alert">{{ loadError() | translate }}</p>
+    }
+
+    <app-custom-table
+      [data]="paymentGatewayRows()"
+      [columns]="paymentGatewayColumns()"
+      [actions]="paymentGatewayActions()"
+      [config]="paymentGatewayConfig()"
+      [loading]="isLoading()"
+    ></app-custom-table>
+
+    <ng-template #statusTemplate let-row>
+      <span
+        class="status-badge"
+        [class.status-enabled]="row.status === paymentGatewayStatus.Enabled"
+        [class.status-disabled]="row.status === paymentGatewayStatus.Disabled"
+      >
+        {{ row.status }}
+      </span>
+    </ng-template>
+  </div>
+</section>

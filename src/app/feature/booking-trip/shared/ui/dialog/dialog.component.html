@@ -1,0 +1,27 @@
+<div
+  class="dialog-overlay"
+  [class.dialog-overlay--visible]="open()"
+  [attr.aria-hidden]="!open()"
+  (click)="closeDialog()">
+
+  <div
+    class="dialog-card"
+    [class.dialog-card--cinema-terms]="variant() === 'cinema-terms'"
+    [style.width]="width()"
+    [style.height]="height()"
+    role="dialog"
+    [attr.aria-modal]="open()"
+    (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+        ×
+      </button>
+    </div>
+
+    <!--
+      ng-content must stay in the DOM (not inside @if).
+      Projection is resolved at init; @if would leave an empty dialog when opened.
+    -->
+    <ng-content></ng-content>
+  </div>
+</div>

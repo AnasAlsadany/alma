@@ -1,0 +1,132 @@
+<section>
+  <div class="invoice-header">
+    <app-page-head
+      [title]="'INVOICE' | translate"
+      [description]="'INVOICE_DESCRIPTION' | translate"
+    ></app-page-head>
+    @if (facade.isCorporate()) {
+      <app-custom-btn
+        class="download-btn-uppercase"
+        [text]="'DOWNLOAD_INVOICE' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [icon]="'fas fa-download'"
+        [disabled]="!facade.hasSelectedInvoices()"
+        (buttonClick)="facade.downloadSelectedInvoices()"
+      ></app-custom-btn>
+    }
+  </div>
+
+  <div class="invoice-content">
+    <div class="filter-container">
+      <div class="show-items">
+        <span>{{ 'SHOW' | translate }}</span>
+        <app-select-input
+          [ngModel]="facade.perPage()"
+          [options]="pageSizeOptions"
+          [customStyle]="true"
+          (valueChange)="facade.setPageSize($event)"
+        ></app-select-input>
+        <span>{{ 'ENTRIES' | translate }}</span>
+      </div>
+
+      <div class="filter-group">
+        <app-select-input
+          [ngModel]="facade.paymentStatus()"
+          [options]="facade.filters()?.statuses ?? []"
+          [placeholder]="'INVOICE_STATUS' | translate"
+          [customStyle]="true"
+          (valueChange)="facade.setPaymentStatus($event)"
+        ></app-select-input>
+
+        @if (facade.isCorporate()) {
+          <app-select-input
+            [ngModel]="facade.serviceType()"
+            [options]="facade.filters()?.service_types ?? []"
+            [placeholder]="'SERVICE_TYPE' | translate"
+            [customStyle]="true"
+            (valueChange)="facade.setServiceType($event)"
+          ></app-select-input>
+
+          <app-select-input
+            [ngModel]="facade.invoiceType()"
+            [options]="facade.filters()?.invoice_types ?? []"
+            [placeholder]="'INVOICE_TYPE' | translate"
+            [customStyle]="true"
+            (valueChange)="facade.setInvoiceType($event)"
+          ></app-select-input>
+        }
+
+        <div class="date-filter">
+          <app-select-input
+            [ngModel]="facade.dateRange()"
+            [options]="facade.dateRangeOptions()"
+            [placeholder]="'SELECT_DATE_RANGE' | translate"
+            [customStyle]="true"
+            (valueChange)="facade.setDateRange($event)"
+          ></app-select-input>
+
+          @if (facade.showCustomDateRange()) {
+            <app-custom-date-picker
+              [ngModel]="facade.dateFromValue()"
+              [placeholder]="'FROM_DATE' | translate"
+              (dateChange)="facade.setDateFrom($event)"
+            ></app-custom-date-picker>
+            <app-custom-date-picker
+              [ngModel]="facade.dateToValue()"
+              [placeholder]="'TO_DATE' | translate"
+              (dateChange)="facade.setDateTo($event)"
+            ></app-custom-date-picker>
+          }
+        </div>
+
+        <div class="search-filter">
+          <app-input-text
+            [ngModel]="facade.search()"
+            [placeholder]="'SEARCH' | translate"
+            (ngModelChange)="facade.setSearchInput($event)"
+            [icon]="'fa-solid fa-magnifying-glass'"
+            [iconPosition]="'right'"
+          ></app-input-text>
+        </div>
+      </div>
+    </div>
+
+    @if (!facade.loading() && facade.items().length === 0) {
+      <div class="no-data">
+        <app-no-data
+          [title]="'NO_INVOICE' | translate"
+          [desc]="'NO_INVOICE_DATA_DESCRIPTION' | translate"
+          [svgComponent]="invoiceNoData"
+          [isBtn]="false"
+        ></app-no-data>
+      </div>
+    } @else {
+      <app-custom-table
+        [data]="facade.items()"
+        [columns]="invoiceColumns"
+        [actions]="facade.tableActions()"
+        [config]="facade.tableConfig()"
+        [loading]="facade.loading()"
+        (rowSelect)="facade.setSelectedInvoices($event)"
+      ></app-custom-table>
+
+      @if (!facade.loading() && facade.paginationData().total > 0) {
+        <div class="pagination-container">
+          <app-pagination
+            [paginationData]="facade.paginationData()"
+            [showInfo]="true"
+            [showControls]="true"
+            (pageChange)="facade.setPage($event)"
+          ></app-pagination>
+        </div>
+      }
+    }
+  </div>
+
+  <ng-template #paymentStatusBadgeCell let-row>
+    <span [class]="facade.paymentStatusBadgeClass(row)">
+      {{ facade.paymentStatusLabel(row) }}
+    </span>
+  </ng-template>
+</section>

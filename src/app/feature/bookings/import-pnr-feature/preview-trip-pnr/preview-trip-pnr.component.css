@@ -1,0 +1,139 @@
+
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 20px 0px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.info-icon {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--user-theme-color, #ef4137);
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trip-details-card {
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--main-border, #e5e7eb);
+  background: var(--main-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--main-border, #e5e7eb);
+}
+
+.details-section-last {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--therdy-text);
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.details-grid {
+  display: grid;
+  gap: 20px 24px;
+}
+
+.details-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.details-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--therdy-text, #6b7280);
+  text-transform: capitalize;
+}
+
+.detail-value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secoundary-text);
+  line-height: 1.5;
+}
+
+.detail-value.not-set {
+  font-style: italic;
+  color: var(--therdy-text, #6b7280);
+}
+
+
+
+@media (max-width: 1024px) {
+  .details-grid-3,
+  .details-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .details-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .preview-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .details-grid-3,
+  .details-grid-4,
+  .details-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

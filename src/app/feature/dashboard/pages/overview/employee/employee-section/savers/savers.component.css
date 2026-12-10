@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+::ng-deep .custom-table {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+::ng-deep .table-row {
+  height: auto !important;
+  overflow: visible !important;
+}
+

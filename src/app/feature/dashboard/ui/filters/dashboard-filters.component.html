@@ -1,0 +1,87 @@
+<div class="filters">
+  @if (facade.showCorporateAdminFilter()) {
+    <app-select-input
+      [ngModel]="facade.filterState().corporate_admin_id"
+      [options]="facade.corporateAdminOptions()"
+      [placeholder]="'DASHBOARD.CORPORATE_ADMIN' | translate"
+      [customStyle]="true"
+      [clearable]="true"
+      [disabled]="facade.filtersLoading()"
+      (valueChange)="onCorporateAdminChange($event)"
+    ></app-select-input>
+  }
+
+  @if (facade.showOrgFilters()) {
+    @if (facade.corporateStaffOptions().length) {
+      <app-select-input
+        [ngModel]="facade.filterState().corporate_staff_id"
+        [options]="facade.corporateStaffOptions()"
+        [placeholder]="'DASHBOARD.CORPORATE_STAFF' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [disabled]="facade.filtersLoading()"
+        (valueChange)="onCorporateStaffChange($event)"
+      ></app-select-input>
+    }
+
+    <app-select-input
+      [ngModel]="facade.filterState().cost_center_id"
+      [options]="facade.costCenterOptions()"
+      [placeholder]="'DASHBOARD.COST_CENTER' | translate"
+      [customStyle]="true"
+      [clearable]="true"
+      [disabled]="facade.filtersLoading()"
+      (valueChange)="onCostCenterChange($event)"
+    ></app-select-input>
+
+    <app-select-input
+      [ngModel]="facade.filterState().billing_entity_id"
+      [options]="facade.billingEntityOptions()"
+      [placeholder]="'DASHBOARD.BILLING_ENTITY' | translate"
+      [customStyle]="true"
+      [clearable]="true"
+      [disabled]="facade.filtersLoading()"
+      (valueChange)="onBillingEntityChange($event)"
+    ></app-select-input>
+
+    <app-select-input
+      [ngModel]="facade.filterState().employee_id"
+      [options]="facade.employeeOptions()"
+      [placeholder]="'DASHBOARD.EMPLOYEE' | translate"
+      [customStyle]="true"
+      [clearable]="true"
+      [disabled]="facade.filtersLoading()"
+      (valueChange)="onEmployeeChange($event)"
+    ></app-select-input>
+
+    <app-select-input
+      [ngModel]="facade.filterState().classification_id"
+      [options]="facade.classificationOptions()"
+      [placeholder]="'DASHBOARD.CLASSIFICATION' | translate"
+      [customStyle]="true"
+      [clearable]="true"
+      [disabled]="facade.filtersLoading()"
+      (valueChange)="onClassificationChange($event)"
+    ></app-select-input>
+  }
+
+  <app-select-input
+    [ngModel]="facade.filterState().period"
+    [options]="facade.periodOptions()"
+    [placeholder]="'DASHBOARD.LAST_30_DAYS' | translate"
+    [customStyle]="true"
+    [disabled]="facade.filtersLoading()"
+    (valueChange)="onPeriodChange($event)"
+  ></app-select-input>
+
+  @if (facade.canExport()) {
+    <app-custom-btn
+      [text]="'DASHBOARD.EXPORT' | translate"
+      [variant]="'primary'"
+      [customClass]="'text-uppercase'"
+      [icon]="'fas fa-download'"
+      [disabled]="facade.exporting()"
+      (buttonClick)="onExport()"
+    ></app-custom-btn>
+  }
+</div>

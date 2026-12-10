@@ -1,0 +1,142 @@
+.budget-payment-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.field-description {
+  font-size: 13px;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.field-input {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+}
+
+.simple-budget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+
+.flexibility-budget {
+  position: relative;
+}
+
+.flexibility-options {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.option-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.option-btn:hover {
+  border-color: var(--user-theme-color);
+}
+
+.option-btn.active {
+  background: var(--user-theme-color);
+  color: var(--white-color);
+  border-color: #d32f2f;
+}
+
+.complex-budget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.complex-budget span {
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+
+.currency-label-flexibility {
+  position: absolute;
+  right: 0px;
+  top: 0;
+}
+.currency-label {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: red;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  width: 35px;
+  justify-content: center;
+  color: white !important;
+}
+
+
+
+.info-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secoundary-text);
+  font-size: 12px;
+  width: 100%;
+}
+
+.info-message i {
+  color: var(--user-theme-color);
+}

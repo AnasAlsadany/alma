@@ -1,0 +1,198 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+}
+
+.assignment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--main-text);
+}
+
+.breadcrumb-link {
+  color: var(--main-text);
+  text-decoration: none;
+}
+
+.breadcrumb-link:hover {
+  color: var(--user-theme-color) !important;
+}
+
+.breadcrumb-sep,
+.breadcrumb-current {
+  color: var(--main-text);
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.form-header h1,
+.form-card h2 {
+  margin: 0;
+  color: var(--secoundary-text);
+}
+
+.form-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.form-header p,
+.card-hint {
+  margin: 6px 0 0;
+  max-width: 560px;
+  color: var(--main-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.form-card {
+  background: var(--secondary-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 16px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--secoundary-text) 6%, transparent);
+}
+
+.form-card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  margin-top: 18px;
+}
+
+.field-span {
+  grid-column: 1 / -1;
+}
+
+:host ::ng-deep .fields-row .select-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+:host ::ng-deep .fields-row .custom-select-display,
+:host ::ng-deep .fields-row .form-input {
+  min-height: 44px;
+  background: var(--secondary-bg);
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  color: var(--secoundary-text);
+}
+
+:host ::ng-deep .fields-row .custom-select-display:focus-within,
+:host ::ng-deep .fields-row .form-input:focus {
+  border-color: var(--user-theme-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--user-theme-color) 12%, transparent);
+}
+
+:host ::ng-deep .fields-row .help-text {
+  color: var(--main-text);
+}
+
+.active-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--secondary-border-color);
+  color: var(--secoundary-text);
+}
+
+.active-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.active-row strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.active-row small {
+  color: var(--main-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.switch {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--muted-bg);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--main-bg);
+  top: 3px;
+  left: 3px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--secoundary-text) 16%, transparent);
+  transition: transform 0.15s ease;
+}
+
+.switch:checked {
+  background: var(--user-theme-color);
+}
+
+.switch:checked::after {
+  transform: translateX(18px);
+}
+
+@media (max-width: 800px) {
+  :host {
+    margin: 0;
+    padding: 20px 16px 48px;
+  }
+
+  .form-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fields-row {
+    grid-template-columns: 1fr;
+  }
+}

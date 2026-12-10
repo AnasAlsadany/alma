@@ -1,0 +1,103 @@
+<div class="cost-center-details-container">
+  @if (facade.loading()) {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>{{ 'LOADING_COST_CENTER_DATA' | translate }}</p>
+    </div>
+  } @else {
+    @let costCenter = facade.costCenter();
+    @if (costCenter) {
+    <div class="cost-center-details-header">
+      <div class="breadcrumb-section">
+        <nav class="cost-center-details-breadcrumb" aria-label="Breadcrumb">
+          <a
+            class="cost-center-details-breadcrumb-link"
+            routerLink="/corporate/cost-center"
+          >
+            Cost Center
+          </a>
+          <span class="cost-center-details-breadcrumb-sep" aria-hidden="true">
+            <i class="fa-solid fa-chevron-right"></i>
+          </span>
+          <span class="cost-center-details-breadcrumb-current">
+            {{ getBreadcrumbTitle(costCenter) }}
+          </span>
+        </nav>
+        <h1 class="cost-center-details-title">
+          {{ getBreadcrumbTitle(costCenter) }}
+        </h1>
+      </div>
+      <app-custom-btn
+        [text]="'EDIT_DETAILS' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onEdit(costCenter)"
+        [icon]="'fas fa-edit'"
+      />
+    </div>
+
+    <div class="cost-center-details-body">
+      <div class="details-card">
+        <div class="details-section">
+          <h3 class="section-title">{{ 'COST_CENTER_DETAILS' | translate }}</h3>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">{{ 'COST_CENTER_ID' | translate }}:</span>
+              <span class="detail-value">{{ costCenter.code }}</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">{{ 'INVOICE_PROFILE' | translate }}:</span>
+              <span class="detail-value">{{ costCenter.invoice_profile }}</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">{{ 'COST_CENTER_NAME' | translate }}:</span>
+              <span class="detail-value">{{ costCenter.name }}</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">{{ 'COST_CENTER_BUDGET' | translate }}:</span>
+              <span class="detail-value amount-value">{{ formatCurrency(costCenter.budget) }}</span>
+            </div>
+
+            @for (head of costCenter.heads; track head.id; let i = $index) {
+              <div class="detail-item cost-center-heads">
+                <span class="detail-label">
+                  {{
+                    i === 0
+                      ? ('COST_CENTER_HEAD_1' | translate)
+                      : ('COST_CENTER_HEAD' | translate)
+                  }}:
+                </span>
+                <span class="detail-value">{{ head.email }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="details-section">
+          <h3 class="section-title">{{ 'BOOKING_DETAILS' | translate }}</h3>
+
+          <div class="details-grid">
+            @for (employee of costCenter.employees; track employee.id) {
+              <div class="detail-item">
+                <span class="detail-label">{{ 'EMPLOYEE' | translate }}:</span>
+                <span class="detail-value">{{ employee.name }}</span>
+              </div>
+            }
+
+            <div class="detail-item">
+              <span class="detail-label">{{ 'AMOUNT' | translate }}:</span>
+              <span class="detail-value amount-value">{{ formatCurrency(costCenter.amount) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  }
+</div>

@@ -1,0 +1,22 @@
+.sticky-wrapper {
+  position: sticky;
+  top: 30px;
+  width: 100%;
+}
+
+.btn-continue-step {
+  width: 100%;
+  padding: 12px 24px;
+  background-color: var(--user-theme-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-continue-step:hover {
+  opacity: 0.9;
+}

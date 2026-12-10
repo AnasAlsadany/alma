@@ -1,0 +1,47 @@
+<section class="am-section" [formGroup]="group()">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.HOLIDAY_DETAILS' | translate }}</h3>
+  <div class="row g-3">
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="packageName"
+        [label]="'ADD_MANUALLY.PACKAGE_NAME' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_PACKAGE_NAME' | translate"
+        [required]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="includingServices"
+        [label]="'ADD_MANUALLY.INCLUDING_SERVICES' | translate"
+        [options]="includingServicesOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="holidayDuration"
+        [label]="'ADD_MANUALLY.DURATION' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_DAYS' | translate"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="departure"
+        [label]="'ADD_MANUALLY.DEPARTURE' | translate"
+        [options]="airportOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [customStyle]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="arrival"
+        [label]="'ADD_MANUALLY.ARRIVAL' | translate"
+        [options]="airportOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [customStyle]="true"
+      />
+    </div>
+  </div>
+</section>

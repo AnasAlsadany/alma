@@ -1,0 +1,212 @@
+.eyebrow{
+    color: var(--secoundary-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.complete{
+  background-color: #F9F2E5;
+  color: black;
+  border: 1px solid #FFC398;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.complete a{
+
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Trip Segments */
+.trip-segments-wrapper {
+  display: inline-flex;
+  gap: 10px;
+  background-color: var(--muted-bg);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.trip-segment {
+  /* width: 237px; */
+  height: 30px;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  white-space: nowrap;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trip-segment-active {
+  background-color: var(--user-theme-color);
+  color: #FFFFFF;
+}
+
+.trip-segment-inactive {
+  background-color: var(--muted-bg);
+  color: var(--secoundary-text);
+}
+
+.trip-segment:hover {
+  opacity: 0.9;
+}
+
+/* Pagination styles - Matches cab-list-card design */
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn.active {
+  background-color: transparent;
+}
+
+.page-number {
+  font-weight: 500;
+}
+
+.pagination-btn:not(.page-number) {
+  width: 27px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+.pagination-btn:not(.page-number) i {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.pagination-btn.page-number {
+  background: transparent;
+  border: none;
+  min-width: auto;
+  padding: 0;
+  font-size: 16px;
+  color: #4a5568;
+}
+
+.pagination-btn.page-number.active {
+  color: var(--user-theme-color);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .pagination-container {
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-controls {
+      flex-wrap: wrap;
+      justify-content: center;
+  }
+}
+
+
+.show-options {
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-wrapper {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--main-border);
+  border-radius: 50%;
+  background-color: var(--main-bg);
+  margin-top: 3px;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-wrapper.checked {
+  background-color: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+  background-image: url('/assets/icons/ic_check.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-checkmark {
+  display: none;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-container {
+  gap: 10px;
+}
+
+::ng-deep .show-options app-checkbox-input .checkbox-label {
+  font-size: 14px;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+/* Back to Search Button */
+.back-to-search-btn {
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  background: transparent;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.back-to-search-btn:hover {
+  border-color: var(--user-theme-color, #3B82F6);
+  color: var(--user-theme-color, #3B82F6);
+}
+
+.back-to-search-btn:active {
+  transform: scale(0.98);
+}

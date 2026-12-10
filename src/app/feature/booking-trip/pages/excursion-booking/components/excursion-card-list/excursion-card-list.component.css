@@ -1,0 +1,561 @@
+.excursions-list-container {
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.excursions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.excursion-card {
+  display: flex;
+  background: var(--main-bg);
+  border: 2px solid var(--main-border);
+  border-radius: 18px;
+  padding: 18px 20px;
+  gap: 24px;
+  transition: all 0.2s ease;
+}
+
+.excursion-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+:host-context(.dark) .excursion-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Dining card: exact design match */
+.excursion-card.card-dining {
+  background: var(--main-bg);
+  border-radius: 12px;
+  padding: 20px 24px;
+  gap: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.excursion-card.card-dining .excursion-info {
+  gap: 14px;
+}
+
+/* Dining: title (bold dark) */
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Dining: red location pin */
+.location-pin {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.location-pin-red {
+  color: var(--user-theme-color);
+}
+
+.card-dining .location-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card-dining .location-row .location-text {
+  font-size: 13px;
+  color: var(--main-text);
+  line-height: 1.4;
+}
+
+/* Dining: tags + rating on same row */
+.tags-and-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tags-and-rating-row .tags-row {
+  flex: 1;
+  margin: 0;
+}
+
+/* Dining: tags oval, thin light grey border */
+.tag-pill-outline {
+  background: transparent !important;
+  border: 1px solid var(--border-color);
+  color: var(--main-text);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Dining: rating light green box */
+.rating-pill-green {
+  background-color: var(--card-secondary-bg);
+  color: var(--secoundary-text);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+:host-context(.light) .rating-pill-green {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.rating-pill-green .rating-star,
+.rating-pill-green .rating-value,
+.rating-pill-green .reviews-count {
+  color: inherit;
+}
+
+:host-context(.light) .rating-pill-green .rating-star,
+:host-context(.light) .rating-pill-green .rating-value,
+:host-context(.light) .rating-pill-green .reviews-count {
+  color: #16a34a;
+}
+
+:host-context(.dark) .rating-pill-green {
+  background-color: var(--card-secondary-bg);
+  color: var(--secoundary-text);
+}
+
+:host-context(.dark) .rating-pill-green .rating-star,
+:host-context(.dark) .rating-pill-green .rating-value,
+:host-context(.dark) .rating-pill-green .reviews-count {
+  color: var(--secoundary-text);
+}
+
+/* Dining: SELECT button - light grey bg, grey border, dark text */
+.btn-select-dining {
+  /* background-color: var(--muted-bg) !important; */
+  border: 1px solid var(--border-color) !important;
+  color: var(--secoundary-text) !important;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btn-select-dining:hover {
+  background-color: var(--forth-bg) !important;
+}
+
+/* Dining share icon grey */
+.card-dining .share-btn {
+  background: var(--forth-bg);
+  border: 1px solid var(--border-color);
+}
+
+.card-dining .share-icon {
+  color: var(--main-text);
+  font-size: 16px;
+}
+
+/* Dining: Non-Refundable red */
+.excursion-card.card-dining .refund-dot.non-refundable,
+.excursion-card.card-dining .refund-status-text.non-refundable {
+  color: var(--user-theme-color);
+}
+
+/* Dining: price line - From/Per person light grey, SAR bold dark */
+.excursion-card.card-dining .price-label,
+.excursion-card.card-dining .price-tax {
+  color: var(--main-text);
+  font-size: 13px;
+}
+
+.excursion-card.card-dining .price-val {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Image */
+.excursion-image {
+  flex: 0 0 260px;
+  height: 190px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.excursion-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info Column */
+.excursion-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-right {
+  display: flex;
+  align-items: flex-start;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.excursion-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* All-activity location row */
+.excursion-card:not(.card-dining) .location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.theme-main-icon {
+  color: var(--user-theme-color);
+  display: flex;
+  align-items: center;
+}
+
+.theme-main-icon svg {
+  fill: currentColor;
+}
+
+.location-text {
+  color: var(--main-text);
+}
+
+.duration-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.duration-icon {
+  color: var(--main-text);
+  font-size: 14px;
+}
+
+.duration-text {
+  color: var(--main-text);
+  font-size: 14px;
+}
+
+/* Dining: "Booked X times today" - icon + text, no box border */
+.booking-activity-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-dining .booking-activity-box {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.booking-activity-icon {
+  color: var(--main-text);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.booking-activity-text {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.booking-activity-text strong {
+  font-weight: 700;
+}
+
+/* Tags */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-pill {
+  background-color: var(--forth-bg);
+  color: var(--main-text);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Price and Refundable */
+.price-refund-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-top: auto;
+}
+
+.price-refund-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.price-label {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.price-val {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+.price-tax {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+.refund-dot {
+  font-size: 16px;
+}
+
+.refund-status-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.refund-dot.refundable,
+.refund-status-text.refundable {
+  color: #16A34A;
+}
+
+:host-context(.dark) .refund-dot.refundable,
+:host-context(.dark) .refund-status-text.refundable {
+  color: #81c784;
+}
+
+.refund-dot.non-refundable,
+.refund-status-text.non-refundable {
+  color: var(--user-theme-color);
+}
+
+.rating-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--card-secondary-bg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:host-context(.light) .rating-pill {
+  background-color: #ecfdf3;
+}
+
+.rating-star {
+  color: #16A34A;
+  font-size: 14px;
+}
+
+:host-context(.dark) .rating-star {
+  color: #81c784;
+}
+
+.rating-value {
+  color: #16A34A;
+  font-weight: 600;
+}
+
+:host-context(.dark) .rating-value {
+  color: #81c784;
+}
+
+.reviews-count {
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.share-btn {
+  background: var(--forth-bg);
+  border: 1px solid var(--main-border);
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-btn img {
+  filter: brightness(0);
+  transition: filter 0.2s ease;
+}
+
+:host-context(.dark) .share-btn img {
+  filter: brightness(1);
+}
+
+.share-btn:hover img {
+  opacity: 0.7;
+}
+
+.price-refund-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-select {
+  background-color: var(--main-bg);
+  border: 1px solid var(--secoundary-text);
+  color: var(--secoundary-text);
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  min-width: 110px;
+}
+
+.btn-select:hover {
+  background-color: var(--forth-bg);
+}
+
+/* Pagination */
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn.page-number {
+  background: transparent;
+  border: none;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--main-text);
+  border-radius: 999px;
+}
+
+.pagination-btn.page-number.active {
+  background: var(--user-theme-color);
+  color: var(--main-bg);
+  font-weight: 600;
+}
+
+:host-context(.dark) .pagination-btn.page-number.active {
+  color: #fff;
+}
+
+.pagination-btn:not(.page-number) {
+  width: 27px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+}
+
+.pagination-btn:not(.page-number) i {
+  color: var(--main-text);
+  font-size: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .excursion-card {
+    flex-direction: column;
+  }
+
+  .excursion-image {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 200px;
+  }
+
+  .price-refund-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .price-refund-right {
+    justify-content: flex-start;
+  }
+}

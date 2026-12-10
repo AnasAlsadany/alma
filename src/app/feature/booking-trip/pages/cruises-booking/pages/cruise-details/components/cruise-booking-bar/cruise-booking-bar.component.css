@@ -1,0 +1,29 @@
+.booking-input {
+  min-width: 300px;
+  border-color: var(--border-color) !important; /* Was #e9ecef */
+  color: var(--main-text);
+}
+
+.text-theme {
+  color: var(--user-theme-color, #005eb8); /* Use theme color or fallback */
+}
+
+/* .booking-bar {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color); 
+  color: var(--main-text);
+  border-radius: 8px;
+} */
+
+.booking-bar h4,
+.booking-bar strong {
+  color: var(--main-text);
+}
+
+.booking-bar .text-dark {
+  color: var(--secoundary-text) !important;
+}
+
+.booking-bar .text-muted {
+  color: var(--forth-text) !important;
+}

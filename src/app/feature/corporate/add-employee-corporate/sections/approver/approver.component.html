@@ -1,0 +1,238 @@
+<div class="approver-section">
+  <form [formGroup]="approverForm">
+    <div class="row g-3 align-items-center">
+      @if (!isEditMode || canEditCanBeApprover) {
+        <div class="col-2 form-field toggle-field">
+          <app-toggle-input
+            [label]="'MENU.CORPORATE.CAN_BE_APPROVER' | translate"
+            formControlName="canBeApprover"
+            (valueChange)="onCanBeApproverChange($event)"
+          ></app-toggle-input>
+        </div>
+      }
+
+      <div class="col-6 form-field toggle-field">
+        <app-toggle-input
+          [label]="'MENU.CORPORATE.APPROVER' | translate"
+          formControlName="isApproverRequired"
+          (valueChange)="onToggleChange($event)"
+        ></app-toggle-input>
+      </div>
+    </div>
+
+    
+    @if (approverForm.get('isApproverRequired')?.value) {
+      <div class="add-approver-section">
+        <button type="button" class="add-more-btn add-approver-link" (click)="onAddApprover()">
+          {{ 'MENU.CORPORATE.ADD_APPROVER' | translate }}
+        </button>
+      </div>
+    }
+
+    
+    @if (approversArray.length > 0) {
+      <div class="approvers-list">
+        @for (_ of approversArray.controls; track $index; let i = $index) {
+          <div class="approver-card">
+            <div class="approver-card-content">
+              <div class="approver-info">
+                <div class="approver-level">{{ getApproverLevel(getApproverFormGroup(i).get('level')?.value) }}</div>
+                <div class="approver-name">{{ getApproverName(getApproverFormGroup(i).get('approver')?.value) }}</div>
+                <div class="approver-email">{{ getApproverFormGroup(i).get('workEmail')?.value }}</div>
+              </div>
+              <div class="approver-actions">
+                <button
+                  type="button"
+                  class="action-btn edit-btn"
+                  (click)="editApprover(i, $event)"
+                  [title]="'MENU.CORPORATE.EDIT_APPROVER' | translate"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="action-btn delete-btn"
+                  (click)="removeApprover(i, $event)"
+                  [disabled]="deletingApproverIndex === i"
+                  [title]="'MENU.CORPORATE.DELETE_APPROVER' | translate"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="3,6 5,6 21,6"></polyline>
+                    <path d="M19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </form>
+
+  
+  @if (showAddApproverModal) {
+    <div
+      class="modal-overlay"
+      (click)="onCloseModal()"
+    >
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3 class="modal-title">{{ getModalTitle() | translate }}</h3>
+          <button type="button" class="close-btn" (click)="onCloseModal()">
+            ×
+          </button>
+          <p class="modal-description">
+             {{ 'ADD_APPROVER_DESCRIPTION' | translate }}
+          </p>
+        </div>
+
+        <div class="modal-body">
+          <form [formGroup]="modalForm">
+            <div class="form-grid-approver">
+              
+              <div class="form-field">
+                <app-select-input
+                  [options]="tripTypeOptions"
+                  [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                  [searchable]="true"
+                  [clearable]="true"
+                  formControlName="tripType"
+                  [label]="'MENU.CORPORATE.TRIP_TYPE' | translate"
+                ></app-select-input>
+                @if (modalForm.get('tripType')?.invalid && modalForm.get('tripType')?.touched) {
+                  <div class="field-error">
+                    {{ 'MENU.CORPORATE.TRIP_TYPE' | translate }} {{ 'IS_REQUIRED' | translate }}
+                  </div>
+                }
+              </div>
+
+              
+              <div class="form-field">
+                <app-select-input
+                  [options]="approvalForOptions"
+                  [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                  [searchable]="true"
+                  [clearable]="true"
+                  formControlName="approvalFor"
+                  [label]="'MENU.CORPORATE.APPROVAL_FOR' | translate"
+                ></app-select-input>
+                @if (modalForm.get('approvalFor')?.invalid && modalForm.get('approvalFor')?.touched) {
+                  <div class="field-error">
+                    {{ 'MENU.CORPORATE.APPROVAL_FOR' | translate }} {{ 'IS_REQUIRED' | translate }}
+                  </div>
+                }
+              </div>
+
+              
+              <div class="form-field">
+                <app-select-input
+                  [options]="approverOptions"
+                  [placeholder]="loadingEmployees ? 'Loading...' : ('MENU.CORPORATE.SELECT' | translate)"
+                  [searchable]="true"
+                  [clearable]="true"
+                  [customStyle]="true"
+                  formControlName="approver"
+                  [label]="'MENU.CORPORATE.APPROVER' | translate"
+                ></app-select-input>
+                @if (modalForm.get('approver')?.invalid && modalForm.get('approver')?.touched) {
+                  <div class="field-error">
+                    {{ 'MENU.CORPORATE.APPROVER' | translate }} {{ 'IS_REQUIRED' | translate }}
+                  </div>
+                }
+              </div>
+
+              
+              <div class="form-field">
+                <app-select-input
+                  [options]="delegateApproverOptions"
+                  [placeholder]="loadingEmployees ? 'Loading...' : ('MENU.CORPORATE.SELECT_DELEGATE_APPROVER' | translate)"
+                  [searchable]="true"
+                  [clearable]="true"
+                  [customStyle]="true"
+                  formControlName="delegateApprover"
+                  [label]="'MENU.CORPORATE.DELEGATE_APPROVER' | translate"
+                ></app-select-input>
+              </div>
+
+              
+              <div class="form-field">
+                <app-input-text
+                  [placeholder]="'MENU.CORPORATE.ENTER_EMAIL_ADDRESS' | translate"
+                  formControlName="workEmail"
+                  [type]="'email'"
+                  [required]="true"
+                  [label]="'MENU.CORPORATE.WORK_EMAIL' | translate"
+                ></app-input-text>
+                @if (modalForm.get('workEmail')?.invalid && modalForm.get('workEmail')?.touched) {
+                  <div class="field-error">
+                    @if (modalForm.get('workEmail')?.errors?.['required']) {
+                      <span>{{ 'MENU.CORPORATE.WORK_EMAIL' | translate }} {{ 'IS_REQUIRED' | translate }}</span>
+                    }
+                    @if (modalForm.get('workEmail')?.errors?.['email']) {
+                      <span>Please enter a valid email address</span>
+                    }
+                  </div>
+                }
+              </div>
+
+              
+              <div class="form-field">
+                <app-select-input
+                  [options]="levelOptions"
+                  [placeholder]="'MENU.CORPORATE.SELECT' | translate"
+                  [searchable]="true"
+                  [clearable]="true"
+                  [label]="'MENU.CORPORATE.LEVEL' | translate"
+                  formControlName="level"
+                ></app-select-input>
+                @if (modalForm.get('level')?.invalid && modalForm.get('level')?.touched) {
+                  <div class="field-error">
+                    {{ 'MENU.CORPORATE.LEVEL' | translate }} {{ 'IS_REQUIRED' | translate }}
+                  </div>
+                }
+              </div>
+
+              
+              <div class="form-field flight-types-field">
+                <label class="flight-types-label">
+                  {{ 'MENU.CORPORATE.APPLICABLE_FLIGHT_TYPES' | translate }}
+                  <span class="required-mark">*</span>
+                </label>
+                <div class="flight-types-group" formGroupName="applicableFlightTypes">
+                  <app-checkbox-input
+                    [label]="'MENU.CORPORATE.SHORT_HAUL' | translate"
+                    formControlName="shortHaul"
+                  ></app-checkbox-input>
+
+                  <app-checkbox-input
+                    [label]="'MENU.CORPORATE.LONG_HAUL' | translate"
+                    formControlName="longHaul"
+                  ></app-checkbox-input>
+                </div>
+                @if (modalForm.get('applicableFlightTypes')?.invalid && modalForm.get('applicableFlightTypes')?.touched) {
+                  <div class="field-error">
+                    <span>{{ 'MENU.CORPORATE.FLIGHT_TYPE_REQUIRED' | translate }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cancel" (click)="onCloseModal()">
+            {{ 'CANCEL' | translate }}
+          </button>
+          <button type="button" class="btn btn-save" (click)="onSaveApprover()">
+            {{ 'SAVE' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

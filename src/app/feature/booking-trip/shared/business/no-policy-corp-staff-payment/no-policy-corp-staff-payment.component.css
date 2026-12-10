@@ -1,0 +1,36 @@
+.card{
+  border-radius: 18px;
+  background-color: #FFFBEB;
+  border: 1px solid var(--main-border) !important;
+  padding: 16px;
+  margin-top: 16px;
+
+}
+
+
+
+.sub-title{
+  font-size: 14px;
+  color: var(--main-text);
+  margin-bottom: 0px;
+
+}
+
+.price {
+  font-size: 14px;
+  color: var(--secoundary-text);
+}
+.amount{
+  border-top: 1px solid var(--main-border);
+  padding-top: 10px;
+}
+
+.amount h6 {
+  color: var(--user-theme-color);
+}
+
+.amount span{
+  color: var(--user-theme-color);
+  font-weight: 500;
+
+}

@@ -1,0 +1,115 @@
+.cruise-ground-service-component {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cruise-ground-service-body-no-data {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cruise-ground-service-body-data {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+:host ::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.filter-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-group span {
+  font-size: 14px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+:host ::ng-deep .status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  min-width: fit-content;
+  border: 1px solid var(--main-border);
+}
+
+:host ::ng-deep .pagination-container {
+  margin-top: 17px !important;
+}
+
+:host ::ng-deep .status-badge.status-draft {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+:host ::ng-deep .status-badge.status-in-progress {
+  background-color: #fff9c4;
+  color: #f57f17;
+}
+
+:host ::ng-deep .status-badge.status-cancelled {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+:host ::ng-deep .status-badge.status-booked {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+:host ::ng-deep .status-badge.status-declined {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+:host ::ng-deep .status-badge.status-refundable {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+:host ::ng-deep .status-badge.status-non-refundable {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+:host ::ng-deep .status-badge.status-default {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+::ng-deep .date-picker-input {
+  width: 160px !important;
+}

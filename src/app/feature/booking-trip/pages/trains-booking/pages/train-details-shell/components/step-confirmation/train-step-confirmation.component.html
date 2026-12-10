@@ -1,0 +1,57 @@
+<div class="container mt-4 mb-5">
+  <header>
+    <app-booking-page-head
+      [title]="'TRAIN_BOOKING.COMPLETE_YOUR_BOOKINGS' | translate"
+      [bookingDetails]="bookingDetails()"
+      [tripName]="tripNameDisplay()"
+      [action]="'TRAIN_BOOKING.DELETE_TRIP' | translate"
+      (actionClick)="onActionClick()"
+    ></app-booking-page-head>
+  </header>
+
+  <main class="mt-4">
+    @for (card of tripCardVms(); track $index; let i = $index) {
+      @let th = tripCardHeading(i);
+      <div class="mb-4">
+        <app-trip-details-card
+          [flight]="card"
+          [title]="th.key | translate: (th.params ?? {})"
+          (backClick)="onBackClick()"
+        ></app-trip-details-card>
+      </div>
+    }
+
+    <section class="mb-4">
+      <app-line-details-card
+        [titleKey]="'TRAIN_BOOKING.TRAVELER_DETAILS'"
+        [lineDetails]="travelerLineDetails()"
+        [editable]="false"
+      ></app-line-details-card>
+    </section>
+
+    <section class="mb-5">
+      <app-line-details-card
+        [titleKey]="'SEATS_AND_MEAL'"
+        [lineDetails]="seatAndMealDescription()"
+        [editable]="false"
+      ></app-line-details-card>
+    </section>
+<!--
+    <app-step-conformation-multi-service-card
+      (backToHome)="backtohome()"
+    ></app-step-conformation-multi-service-card> -->
+  </main>
+
+  @if (shouldShowPersonalSection() && bookingFor() === 'Business' && flightType() === 'One Way' && outOfPolicy()) {
+    <div class="mt-5">
+      <app-no-policy-corp-staff-payment></app-no-policy-corp-staff-payment>
+
+      <div class="mt-4">
+        <app-payment-options-card
+          titleKey="Payment Via(80)"
+          [personal]="true"
+        ></app-payment-options-card>
+      </div>
+    </div>
+  }
+</div>

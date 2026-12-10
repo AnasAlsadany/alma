@@ -1,0 +1,9 @@
+@if (isMovie()) {
+  <app-excursion-movie-content [id]="id()" [movieData]="movieData()" />
+} @else if (loading() && !activityData() && !diningData()) {
+  <p class="p-4">{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+} @else if (isDining()) {
+  <app-excursion-dining-content [id]="id()" [diningData]="diningData()" />
+} @else {
+  <app-excursion-activity-content [id]="id()" [activityData]="activityData()" />
+}

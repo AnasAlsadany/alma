@@ -1,0 +1,17 @@
+.visa-policy-form {
+  border: 1px solid var(--main-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 1rem;
+}
+
+.form-header {
+  margin-bottom: 1rem;
+}
+
+.policy-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secoundary-text, #1f2937);
+  margin: 0;
+}

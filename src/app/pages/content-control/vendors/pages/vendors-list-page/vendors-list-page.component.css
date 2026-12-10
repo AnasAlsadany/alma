@@ -1,0 +1,35 @@
+.vendors-list-page {
+  padding: 0;
+}
+
+.vendors-list-page__loading {
+  margin: 1rem 0;
+  color: var(--main-text);
+  font-size: 0.875rem;
+}
+
+/* White card wrapping filter + grid */
+.vendors-list-page__card {
+  border: 1px solid var(--main-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+/* 3-column grid */
+.vendors-list-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 1200px) {
+  .vendors-list-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .vendors-list-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

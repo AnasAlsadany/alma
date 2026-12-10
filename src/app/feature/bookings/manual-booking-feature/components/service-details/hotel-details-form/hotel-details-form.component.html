@@ -1,0 +1,49 @@
+<div [formGroup]="formGroup">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <app-custom-date-picker formControlName="check_in_date" [label]="'CHECK_IN_DATE' | translate" [required]="true"
+        [showError]="showError('check_in_date')" [errorMessage]="'REQUIRED' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-custom-date-picker formControlName="check_out_date" [label]="'CHECK_OUT_DATE' | translate" [required]="true"
+        [showError]="showError('check_out_date')" [errorMessage]="'REQUIRED' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="rooms_count" [label]="'ROOMS_COUNT' | translate" type="number" [required]="true"
+        [showError]="showError('rooms_count')" [errorMessage]="'REQUIRED' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-select-input formControlName="hotel_id" [label]="'HOTEL' | translate" [options]="hotelOptions" [searchable]="true" [customStyle]="true" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="hotel_name" [label]="'HOTEL_NAME' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="confirmation_number" [label]="'CONFIRMATION_NUMBER' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="city" [label]="'CITY' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="country" [label]="'COUNTRY' | translate" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="star_rating" [label]="'STAR_RATING' | translate" type="number" />
+    </div>
+    <div class="col-md-3">
+      <app-select-input formControlName="room_type" [label]="'ROOM_TYPE' | translate" [options]="roomTypeOptions" [customStyle]="true" />
+    </div>
+    <div class="col-md-3">
+      <app-select-input formControlName="package_type" [label]="'PACKAGE_TYPE' | translate" [options]="packageTypeOptions" [customStyle]="true" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="adults" [label]="'ADULTS' | translate" type="number" />
+    </div>
+    <div class="col-md-3">
+      <app-input-text formControlName="children" [label]="'CHILDREN' | translate" type="number" />
+    </div>
+    <div class="col-md-6">
+      <app-input-text formControlName="special_requests" [label]="'SPECIAL_REQUESTS' | translate" />
+    </div>
+  </div>
+</div>

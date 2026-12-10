@@ -1,0 +1,59 @@
+<div class="chat-list-items">
+  @for (entry of entries(); track entry.user_id) {
+    <div
+      class="chat-item"
+      [class.active]="isSelected(entry)"
+      (click)="selectEntry(entry)"
+    >
+      <div class="chat-item-avatar">
+        @if (entry.avatar) {
+          <img
+            [src]="entry.avatar"
+            [alt]="entry.name"
+            (error)="onImageError($event)"
+          />
+        } @else {
+          <div class="avatar-initials">
+            {{ getInitials(entry.name) }}
+          </div>
+        }
+      </div>
+      <div class="chat-item-content">
+        <div class="chat-item-header">
+          <h3 class="chat-item-name">
+            <span class="chat-item-name-text">
+              <span class="chat-item-name-scroll">{{ entry.name }}</span>
+            </span>
+
+            @if (entry.flag_label) {
+              <span class="chat-item-flag">{{ entry.flag_label }}</span>
+            }
+            @if (entry.pinned) {
+              <span class="chat-item-pin" [attr.title]="'PINNED' | translate">📌</span>
+            }
+          </h3>
+          <span class="chat-item-time d-flex align-items-center justify-content-between">
+            {{ formatListTime(entry.last_message_at, entry.last_message_at_label) }}
+          </span>
+          @if (entry.unread_count) {
+            <span class="chat-item-badge" aria-label="unread">{{ entry.unread_count }}</span>
+          }
+        </div>
+
+        <div class="chat-item-footer">
+          <p class="chat-item-message">
+            @if (entry.conversation_id === null) {
+              {{ "START_CHAT" | translate }}  👋
+            } @else {
+              {{ entry.last_message_preview || '' }}
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-list">
+      <p>{{ "NO_CONVERSATIONS" | translate }}</p>
+    </div>
+  }
+</div>

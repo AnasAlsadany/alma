@@ -1,0 +1,156 @@
+@if (open) {
+<div class="modal-overlay" (click)="onBackdropClick()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <h3 class="modal-title">{{ 'ADD_A_CREDIT_CARD' | translate }}</h3>
+      <button class="close-btn" (click)="onClose()" type="button" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+      <p class="info-text">
+        {{ 'ADD_CREDIT_CARD_DESCRIPTION' | translate }}
+      </p>
+
+      <form [formGroup]="cardForm" class="card-form">
+        <!-- Card Category (Radio Buttons) -->
+        <div class="form-group">
+          <label class="form-label">{{ 'CARD_TYPE' | translate }}</label>
+          <app-radio-input
+            formControlName="cardCategory"
+            [options]="cardCategoryOptions"
+            [name]="'cardCategory'"
+            [direction]="'horizontal'">
+          </app-radio-input>
+          <div *ngIf="isFieldInvalid('cardCategory')" class="error-message">
+            {{ getFieldError('cardCategory') }}
+          </div>
+        </div>
+
+        <!-- Proxy Name -->
+        <div class="form-group">
+          <label class="form-label">
+            {{ 'PROXY_NAME' | translate }} <span class="required">*</span>
+          </label>
+          <app-input-text
+            formControlName="proxyName"
+            [placeholder]="'ENTER_NAME' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('proxyName')"
+            [showError]="isFieldInvalid('proxyName')">
+          </app-input-text>
+        </div>
+
+        <!-- Card Number -->
+        <div class="form-group">
+          <label class="form-label">
+            {{ 'CARD_NUMBER' | translate }} <span class="required">*</span>
+          </label>
+          <app-input-text
+            formControlName="cardNumber"
+            [placeholder]="'ENTER_CARD_NUMBER' | translate"
+            [required]="true"
+            [errorMessage]="getFieldError('cardNumber')"
+            [showError]="isFieldInvalid('cardNumber')">
+          </app-input-text>
+        </div>
+
+        <!-- Expiry Date -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              {{ 'EXPIRY_MONTH' | translate }} <span class="required">*</span>
+            </label>
+            <app-select-input
+              formControlName="expiryMonth"
+              [options]="monthOptions"
+              [placeholder]="'MM' | translate"
+              [customStyle]="true"
+              [required]="true">
+            </app-select-input>
+            <div *ngIf="isFieldInvalid('expiryMonth')" class="error-message">
+              {{ getFieldError('expiryMonth') }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              {{ 'EXPIRY_YEAR' | translate }} <span class="required">*</span>
+            </label>
+            <app-select-input
+              formControlName="expiryYear"
+              [options]="yearOptions"
+              [placeholder]="'YYYY' | translate"
+              [customStyle]="true"
+                [required]="true">
+            </app-select-input>
+            <div *ngIf="isFieldInvalid('expiryYear')" class="error-message">
+              {{ getFieldError('expiryYear') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Type -->
+        <div class="form-group">
+          <label class="form-label">
+            {{ 'CARD_TYPE' | translate }} <span class="required">*</span>
+          </label>
+          <app-select-input
+            formControlName="cardType"
+            [options]="cardTypeOptions"
+            [placeholder]="'CHOOSE_CARD_TYPE' | translate"
+            [customStyle]="true"
+            [required]="true">
+          </app-select-input>
+          <div *ngIf="isFieldInvalid('cardType')" class="error-message">
+            {{ getFieldError('cardType') }}
+          </div>
+        </div>
+
+        <!-- Consent Checkbox -->
+        <div class="form-group">
+          <app-checkbox-input
+            formControlName="consent"
+            [label]="'ADD_CARD_CONSENT' | translate">
+          </app-checkbox-input>
+          <div *ngIf="isFieldInvalid('consent')" class="error-message">
+            {{ getFieldError('consent') }}
+          </div>
+        </div>
+
+        <!-- Set as Default Link -->
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              [ngModel]="setAsDefault()"
+              (ngModelChange)="setAsDefault.set($event)"
+              [ngModelOptions]="{standalone: true}" />
+            <span class="link-text">{{ 'SET_AS_DEFAULT' | translate }}</span>
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (buttonClick)="onClose()">
+      </app-custom-btn>
+      <app-custom-btn
+        [text]="'SAVE' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [disabled]="!isFormValid || isSubmitting()"
+        (buttonClick)="onSubmit()">
+      </app-custom-btn>
+    </div>
+  </div>
+</div>
+}

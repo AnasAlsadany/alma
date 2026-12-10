@@ -1,0 +1,54 @@
+<section class="expense-reimbursement-container">
+  <div class="section-header">
+    <app-page-head
+      [title]="pageTitle | translate"
+      [description]="'EXPENSE_REIMBURSEMENT_DESCRIPTION' | translate"
+    ></app-page-head>
+  </div>
+
+  @if (loading() && !hasLoaded()) {
+    <div class="loading-container">
+      <p>{{ 'LOADING' | translate }}...</p>
+    </div>
+  } @else if (reimbursements().length > 0) {
+    <div class="expense-reimbursement-body">
+      <app-expense-table-filters
+        (filterChange)="onFilterChange($event)"
+      ></app-expense-table-filters>
+
+      <app-custom-table
+        [data]="reimbursements()"
+        [columns]="columns"
+        [actions]="actions"
+        [config]="config"
+        [loading]="loading()"
+        (rowClick)="onRowAction('view', $event)"
+        (bulkAction)="onRowAction($event.action, $event.selectedRows[0])"
+      >
+        <ng-template #statusTemplate let-row>
+          <span [class]="row.statusClass || getStatusClass(row.status)">{{
+            row.status
+          }}</span>
+        </ng-template>
+      </app-custom-table>
+
+      <div class="pagination-container">
+        <app-pagination
+          [paginationData]="paginationData()"
+          [showInfo]="true"
+          [showControls]="true"
+          (pageChange)="onPageChange($event)"
+        ></app-pagination>
+      </div>
+    </div>
+  } @else if (hasLoaded()) {
+    <div class="empty-state">
+      <app-no-data
+        [svgComponent]="emptySvgComponent"
+        [title]="'NO_REIMBURSEMENTS_RECORDED' | translate"
+        [desc]="'NO_REIMBURSEMENTS_RECORDED_DESCRIPTION' | translate"
+        [isBtn]="false"
+        ></app-no-data>
+    </div>
+  }
+</section>

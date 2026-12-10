@@ -1,0 +1,150 @@
+/* Header Styling */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-right: 16px;
+  color: var(--secoundary-text);
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.back-btn:hover {
+  background-color: var(--forth-bg);
+}
+
+::ng-deep .mat-mdc-tab .mdc-tab__text-label {
+  color: var(--secoundary-text) !important;
+}
+
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--secoundary-text);
+}
+
+/* Tabs Styling */
+::ng-deep .custom-tabs .mat-mdc-tab-group {
+  background-color: transparent;
+}
+
+::ng-deep .custom-tabs .mat-mdc-tab-header {
+  border-bottom: none;
+  margin-bottom: 24px;
+  background: transparent;
+}
+
+::ng-deep .custom-tabs .mat-mdc-tab-labels {
+  background-color: transparent;
+  display: flex;
+  gap: 20px;
+}
+
+::ng-deep .custom-tabs .mat-mdc-tab {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  opacity: 1;
+  padding: 0 16px;
+
+}
+
+::ng-deep .custom-tabs .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: var(--user-theme-color) !important;
+  font-weight: 600;
+}
+
+::ng-deep .custom-tabs .mat-mdc-tab-indicator .mdc-tab-indicator__content--underline {
+  border-color: var(--secoundary-text) !important;
+}
+
+/* User Selector */
+.user-selector {
+  margin-bottom: 24px;
+}
+
+/* Expansion Panel Styling */
+
+mat-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+mat-expansion-panel {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  background: white;
+}
+
+mat-expansion-panel-header {
+  padding: 0 24px;
+}
+
+mat-panel-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+}
+
+mat-panel-description {
+  font-size: 0.9rem;
+  color: var(--therdy-text);
+}
+
+/* Notification Items */
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--secondary-border-color);
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 4px 0;
+}
+
+.info p {
+  font-size: 0.875rem;
+  color: var(--therdy-text);
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+
+.info span {
+  font-size: 0.75rem;
+  color: var(--therdy-text);
+}
+
+
+
+.loader {
+  font-size: 1.2rem;
+  color: var(--therdy-text);
+}
+
+/* Tab Content Wrapper */
+.tab-content-wrapper {
+  padding: 0;
+  min-height: 400px;
+}
+
+/* Force refresh */

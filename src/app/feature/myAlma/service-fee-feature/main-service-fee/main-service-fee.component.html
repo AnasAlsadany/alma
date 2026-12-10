@@ -1,0 +1,373 @@
+<div class="service-fee-container">
+  <div class="header-section">
+    <app-page-head
+      [title]="'SERVICE_FEE' | translate"
+      [description]="'SERVICE_FEE_DESCRIPTION' | translate"
+    ></app-page-head>
+  </div>
+
+  <div class="main-content">
+    <div class="corporate-sidebar">
+      <div class="sidebar-header">
+        <h3 class="sidebar-title">{{ 'CORPORATE' | translate }}</h3>
+      </div>
+
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="{{ 'SELECT_CORPORATE' | translate }}"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+
+      <div class="corporate-list">
+        @for (corporate of filteredCorporates; track corporate.id) {
+          <div
+            class="corporate-item"
+            [class.selected]="selectedCorporate?.id === corporate.id"
+            (click)="selectCorporate(corporate)"
+          >
+            {{ corporate.name }}
+          </div>
+        }
+        @if (filteredCorporates.length === 0 && corporates.length > 0) {
+          <div class="corporate-item">
+            {{ 'NO_CORPORATES_FOUND' | translate }}
+          </div>
+        }
+        @if (corporates.length === 0) {
+          <div class="corporate-item">
+            {{ 'NO_CORPORATE' | translate }}
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (selectedCorporate) {
+      <div class="service-fee-content">
+        <div class="content-header">
+          <h2 class="corporate-name">{{ selectedCorporate.name }}</h2>
+        </div>
+
+        <ul class="service-tabs">
+          @for (tab of serviceTabs; track tab) {
+            <li
+              class="service-tab"
+              [class.active]="activeServiceTab === tab"
+              (click)="selectServiceTab(tab)"
+            >
+              {{ tab | translate }}
+            </li>
+          }
+        </ul>
+
+        <div class="service-content">
+          @if (activeServiceTab === 'FLIGHT') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="flightDefaultFees"
+                    [columns]="flightTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (flightExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="flightExceptionFees"
+                      [columns]="flightTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'HOTEL') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="hotelDefaultFees"
+                    [columns]="hotelTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (hotelExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="hotelExceptionFees"
+                      [columns]="hotelTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'CAB') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="cabDefaultFees"
+                    [columns]="cabTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (cabExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="cabExceptionFees"
+                      [columns]="cabTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'TRAIN') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="trainDefaultFees"
+                    [columns]="trainTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (trainExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="trainExceptionFees"
+                      [columns]="trainTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'CRUISE') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="cruiseDefaultFees"
+                    [columns]="cruiseTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (cruiseExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="cruiseExceptionFees"
+                      [columns]="cruiseTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'HOLIDAYS') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="holidaysDefaultFees"
+                    [columns]="holidaysTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (holidaysExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="holidaysExceptionFees"
+                      [columns]="holidaysTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'VISA') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="visaDefaultFees"
+                    [columns]="visaTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (visaExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="visaExceptionFees"
+                      [columns]="visaTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'INSURANCE') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="insuranceDefaultFees"
+                    [columns]="insuranceTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (insuranceExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="insuranceExceptionFees"
+                      [columns]="insuranceTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'ESIM') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="esimDefaultFees"
+                    [columns]="esimTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (esimExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="esimExceptionFees"
+                      [columns]="esimTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeServiceTab === 'EXCURSION') {
+            <div class="tab-content">
+              <div class="default-section">
+                <h3 class="section-title">{{ 'DEFAULT' | translate }}</h3>
+                <div class="table-container">
+                  <app-custom-table
+                    [data]="excursionDefaultFees"
+                    [columns]="excursionTableColumns"
+                    [actions]="tableActions"
+                    [config]="tableConfig"
+                  ></app-custom-table>
+                </div>
+              </div>
+
+              @if (excursionExceptionFees.length > 0) {
+                <div class="exception-section">
+                  <h3 class="section-title">{{ 'EXCEPTION' | translate }}</h3>
+                  <div class="table-container">
+                    <app-custom-table
+                      [data]="excursionExceptionFees"
+                      [columns]="excursionTableColumns"
+                      [actions]="tableActions"
+                      [config]="tableConfig"
+                    ></app-custom-table>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

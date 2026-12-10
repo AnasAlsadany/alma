@@ -1,0 +1,45 @@
+<div class="esim-details-page">
+  <div class="row">
+    <div class="col-md-3">
+      <app-esim-filters
+        [value]="filters()"
+        [sourceOptions]="providerOptions()"
+        [planTypeOptions]="planTypeFilterOptions()"
+        [policyOptions]="policyFilterOptions()"
+        [sortOptions]="sortFilterOptions()"
+        [priceMin]="effectivePriceBounds().min"
+        [priceMax]="effectivePriceBounds().max"
+        [currency]="planFilters()?.price?.currency || 'SAR'"
+        (valueChange)="onFiltersChange($event)">
+      </app-esim-filters>
+    </div>
+    <div class="col-md-9">
+    @if (loadDone() && !isLoading() && filteredItems().length === 0) {
+      <div class="esim-empty-plans" role="status">
+        <p class="esim-empty-plans__title">
+          {{ 'ESIM_BOOKING.NO_PLANS_SELECTION' | translate }}
+        </p>
+        <p class="esim-empty-plans__hint">
+          {{ 'ESIM_BOOKING.NO_PLANS' | translate }}
+        </p>
+      </div>
+    } @else {
+      <app-esim-plan-list
+        [plans]="filteredItems()"
+        [destination]="destination()"
+        (planSelected)="onPlanSelected($event)">
+      </app-esim-plan-list>
+      @if (canLoadMorePlans()) {
+        <div class="load-more-wrapper">
+          <app-custom-btn
+            [text]="'LOAD_MORE' | translate"
+            [variant]="'primary'"
+            [disabled]="isLoadingMorePlans()"
+            (buttonClick)="loadMorePlans()">
+          </app-custom-btn>
+        </div>
+      }
+    }
+    </div>
+  </div>
+</div>

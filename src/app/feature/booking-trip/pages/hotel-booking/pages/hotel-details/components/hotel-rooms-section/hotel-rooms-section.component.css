@@ -1,0 +1,20 @@
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--secoundary-text);
+}
+
+.rooms-empty {
+  background: var(--light-bg, #f9fafb);
+  border-radius: 12px;
+  padding: 40px;
+}
+
+:host-context(.dark) .rooms-empty {
+  background: var(--forth-bg);
+}
+
+.rooms-list {
+  width: 100%;
+}

@@ -1,0 +1,190 @@
+<div class="edit-department-budget-container">
+  <div class="edit-department-budget-header">
+    <app-page-head
+      [title]="'Edit Department Budget' | translate"
+      [description]="'Edit_department_budget_description' | translate"
+    ></app-page-head>
+    <div class="actions">
+      <app-custom-btn
+        [text]="'Cancel' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        (click)="onFormCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="'Update' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        (click)="onFormSubmit()"
+      ></app-custom-btn>
+    </div>
+  </div>
+  <div class="edit-department-budget-body">
+    <form [formGroup]="editDepartmentBudgetForm" class="budget-form">
+      <div class="form-left">
+        <!-- Budget Allocation To Section -->
+        <div class="form-section">
+          <h3 class="section-title">
+            {{ "BUDGET_ALLOCATION_TO" | translate }}
+          </h3>
+          <div class="form-group">
+            <app-radio-input
+              [options]="allocationTypeOptions"
+              [name]="'allocationType'"
+              [direction]="'horizontal'"
+              formControlName="allocationType"
+            >
+            </app-radio-input>
+          </div>
+          <div class="form-group" *ngIf="editDepartmentBudgetForm.get('allocationType')?.value === 'department'">
+            <app-select-input
+              [label]="'DEPARTMENT' | translate"
+              [placeholder]="'SELECT' | translate"
+              [required]="true"
+              [options]="departmentOptions"
+              [customStyle]="true"
+              formControlName="department"
+            >
+            </app-select-input>
+          </div>
+        </div>
+
+        <hr />
+        <!-- Budget Details Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ "BUDGET_DETAILS" | translate }}</h3>
+          <div class="form-group">
+            <app-input-text
+              [label]="'BUDGET_NAME' | translate"
+              [placeholder]="'ENTER_BUDGET_NAME' | translate"
+              [required]="true"
+              formControlName="budgetName"
+            >
+            </app-input-text>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <app-select-input
+                [label]="'POLICY' | translate"
+                [placeholder]="'SELECT' | translate"
+                [options]="policyOptions"
+                [customStyle]="true"
+                formControlName="policy"
+              >
+              </app-select-input>
+            </div>
+            <div class="form-group">
+              <app-select-input
+                [label]="'BUDGET_PERIOD' | translate"
+                [placeholder]="'SELECT' | translate"
+                [required]="true"
+                [options]="budgetPeriodOptions"
+                [customStyle]="true"
+                formControlName="budgetPeriod"
+              >
+              </app-select-input>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <app-custom-date-picker
+                [label]="'START_DATE' | translate"
+                [placeholder]="'SELECT_DATE' | translate"
+                [required]="true"
+                formControlName="startDate"
+              >
+              </app-custom-date-picker>
+            </div>
+            <div class="form-group">
+              <app-custom-date-picker
+                [label]="'END_DATE' | translate"
+                [placeholder]="'SELECT_DATE' | translate"
+                [required]="true"
+                formControlName="endDate"
+              >
+              </app-custom-date-picker>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Budget Amount Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ "BUDGET_AMOUNT" | translate }}</h3>
+          <div class="form-group amount-container">
+            <app-input-text
+              [label]="'TOTAL_AMOUNT' | translate"
+              [placeholder]="'ENTER_AMOUNT' | translate"
+              [required]="true"
+              type="number"
+              formControlName="totalAmount"
+            >
+            </app-input-text>
+            <div class="currency-suffix">SAR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-right">
+        <!-- Employees Section -->
+        <div class="form-section">
+          <h3 class="section-title">{{ "EMPLOYEES" | translate }}</h3>
+
+          <!-- Employee Forms -->
+          <div class="employee-forms-container">
+            <div class="employee-form-section" *ngFor="let employee of employeeForms(); let i = index">
+              <div class="employee-form-fields" [formGroup]="employee">
+                <div class="form-group">
+                  <app-select-input
+                    [label]="'EMPLOYEE_NAME' | translate"
+                    [placeholder]="'SELECT_NAME' | translate"
+                    [options]="employeeOptions"
+                    [customStyle]="true"
+                    formControlName="name"
+                    (valueChange)="onEmployeeSelected($event, i)">
+                  </app-select-input>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">{{ "GRADE" | translate }}</label>
+                  <div class="grade-display">{{ employee.get('grade')?.value || 'Grade' }}</div>
+                </div>
+
+                <div class="form-group">
+                  <app-input-text
+                    [label]="'AMOUNT' | translate"
+                    formControlName="amount"
+                    [placeholder]="'ENTER_AMOUNT' | translate"
+                    type="number"
+                  ></app-input-text>
+                  <div class="currency-suffix">SAR</div>
+                </div>
+                <div class="form-group-btn-remove">
+                  <button
+                    type="button"
+                    class="delete-employee-btn"
+                    (click)="removeEmployeeForm(i)"
+                    [disabled]="employeeForms().length === 1"
+                    title="Delete employee"
+                  >
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Employee Button -->
+          <button
+            type="button"
+            class="add-employee-btn"
+            (click)="addEmployee()"
+          >
+            {{ "ADD_EMPLOYEE" | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="filter-container">
+  <div class="show-items">
+    <span>{{ 'SHOW' | translate }}</span>
+    <app-select-input
+      [ngModel]="pageSize()"
+      [options]="pageSizeOptions()"
+      [customStyle]="true"
+      [disabled]="filtersLoading() || loading()"
+      (valueChange)="pageSizeChange.emit($event)"
+    ></app-select-input>
+    <span>{{ 'ENTRIES' | translate }}</span>
+  </div>
+  <div class="filter-group">
+    <div class="date-filter">
+      <app-date-range-filter
+        [selected]="selectedPeriod()"
+        [from]="dateFrom()"
+        [to]="dateTo()"
+        [presetOptions]="periodOptions()"
+        (rangeChange)="rangeChange.emit($event)"
+      ></app-date-range-filter>
+    </div>
+    <div class="select-filter">
+      <app-select-input
+        [ngModel]="selectedActionType()"
+        [options]="actionTypeOptions()"
+        [placeholder]="'ACTION_TYPE' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [disabled]="filtersLoading()"
+        (valueChange)="actionTypeChange.emit($event)"
+      ></app-select-input>
+    </div>
+    <div class="select-filter">
+      <app-select-input
+        [ngModel]="selectedModule()"
+        [options]="moduleOptions()"
+        [placeholder]="'MODULE_ACCESSED' | translate"
+        [customStyle]="true"
+        [clearable]="true"
+        [disabled]="filtersLoading()"
+        (valueChange)="moduleChange.emit($event)"
+      ></app-select-input>
+    </div>
+    <div class="search-filter">
+      <app-input-text
+        [ngModel]="searchTerm()"
+        [placeholder]="'TABLE.SEARCH' | translate"
+        (ngModelChange)="searchChange.emit($event)"
+        [icon]="'search'"
+        [iconPosition]="'right'"
+      ></app-input-text>
+    </div>
+  </div>
+</div>

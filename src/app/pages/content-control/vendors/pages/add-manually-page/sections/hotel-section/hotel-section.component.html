@@ -1,0 +1,154 @@
+<!-- Hotel Details & rooms -->
+<section class="am-section">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.HOTEL_DETAILS' | translate }}</h3>
+
+  <div class="am-rating-row">
+    <span class="am-rating__label">{{ 'ADD_MANUALLY.RATING' | translate }}</span>
+    <div class="am-stars">
+      @for (star of stars; track star) {
+        <button
+          type="button"
+          class="am-star-btn"
+          [class.filled]="group().controls.rating.value >= star"
+          (click)="setRating(star)"
+          [attr.aria-label]="('ADD_MANUALLY.RATING' | translate) + ' ' + star"
+        >
+          <i
+            class="fa-star"
+            [class.fa-solid]="group().controls.rating.value >= star"
+            [class.fa-regular]="group().controls.rating.value < star"
+            aria-hidden="true"
+          ></i>
+          <span class="am-star-number">{{ star }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  @for (row of group().controls.rooms.controls; track $index) {
+    <div class="row g-3 mb-2" [formGroup]="row">
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="roomType"
+          [label]="'ADD_MANUALLY.ROOM_TYPE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_NAME' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="price"
+          [label]="'ADD_MANUALLY.PRICE' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PRICE' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="amenities"
+          [label]="'ADD_MANUALLY.AMENITIES' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_AMENITIES' | translate"
+        />
+      </div>
+    </div>
+  }
+
+  <button type="button" class="am-add-more mb-3" (click)="addRoom()">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    {{ 'ADD_MANUALLY.ADD_MORE' | translate }}
+  </button>
+</section>
+
+<!-- Address -->
+<section class="am-section">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.ADDRESS' | translate }}</h3>
+  <div class="row g-3" [formGroup]="group().controls.address">
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="streetName"
+        [label]="'ADD_MANUALLY.STREET_NAME' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_STREET' | translate"
+        [required]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="district"
+        [label]="'ADD_MANUALLY.DISTRICT' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_DISTRICT' | translate"
+        [required]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="cityName"
+        [label]="'ADD_MANUALLY.CITY_NAME' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_CITY' | translate"
+        [required]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-input-text
+        formControlName="postalCode"
+        [label]="'ADD_MANUALLY.POSTAL_CODE' | translate"
+        [placeholder]="'ADD_MANUALLY.ENTER_POSTAL' | translate"
+        [required]="true"
+      />
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <app-select-input
+        formControlName="country"
+        [label]="'ADD_MANUALLY.COUNTRY' | translate"
+        [options]="countryOptions"
+        [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+        [required]="true"
+        [customStyle]="true"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Offers -->
+<section class="am-section am-section--last">
+  <h3 class="am-section__title">{{ 'ADD_MANUALLY.OFFERS' | translate }}</h3>
+
+  @for (row of group().controls.offers.controls; track $index) {
+    <div class="row g-3 mb-2" [formGroup]="row">
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="discount"
+          [label]="'ADD_MANUALLY.DISCOUNT' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_PERCENT' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-input-text
+          formControlName="duration"
+          [label]="'ADD_MANUALLY.OFFER_DURATION' | translate"
+          [placeholder]="'ADD_MANUALLY.ENTER_DAYS' | translate"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-select-input
+          formControlName="corporate"
+          [label]="'ADD_MANUALLY.CORPORATE' | translate"
+          [options]="corporateOptions"
+          [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+          [customStyle]="true"
+        />
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <app-select-input
+          formControlName="tripFor"
+          [label]="'ADD_MANUALLY.TRIP_FOR' | translate"
+          [options]="tripForOptions"
+          [placeholder]="'VENDORS.FORM.SELECT_PLACEHOLDER' | translate"
+          [customStyle]="true"
+        />
+      </div>
+    </div>
+  }
+
+  <button type="button" class="am-add-more" (click)="addOffer()">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    {{ 'ADD_MANUALLY.ADD_MORE' | translate }}
+  </button>
+</section>

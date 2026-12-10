@@ -1,0 +1,144 @@
+.stay-card {
+  border: 1px solid var(--main-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 15px;
+}
+
+.stay-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.stay-image {
+  overflow: hidden;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.stay-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+
+  transition: transform 0.5s ease;
+}
+
+.stay-card:hover img {
+  transform: scale(1.05);
+}
+/* Swiper Navigation Button Customization (Component-scoped) */
+
+/* Hide ALL default Swiper content */
+:host ::ng-deep swiper-container::part(button)::after,
+:host ::ng-deep swiper-container::part(button-next)::after,
+:host ::ng-deep swiper-container::part(button-prev)::after {
+  content: "" !important;
+  display: none !important;
+}
+
+/* Reset and custom button design - matching .nav-btn style */
+
+
+/* Remove any inherited styles */
+:host ::ng-deep swiper-container::part(button-next),
+:host ::ng-deep swiper-container::part(button-prev) {
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+/* Hover effect - matching .nav-btn:hover */
+:host ::ng-deep swiper-container::part(button):hover {
+  transform: scale(1.1) !important;
+}
+
+/* Custom arrow symbols using ::before */
+:host ::ng-deep swiper-container::part(button-next)::before {
+   content: "\f054" !important; /* fa-chevron-left */
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important; /* مهم علشان يظهر */
+  font-size: 15px !important;
+  color: var(--main-text) !important;
+  line-height: 1 !important;
+  display: block !important;
+  background-color: white;
+ padding: 15px;
+ border-radius: 50%;
+ margin-left:10px ;
+ border: 1px solid white;
+}
+
+:host ::ng-deep swiper-container::part(button-prev)::before {
+  content: "\f053" !important; /* fa-chevron-left */
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important; /* مهم علشان يظهر */
+  font-size: 15px !important;
+  color: var(--main-text) !important;
+  line-height: 1 !important;
+  display: block !important;
+  background-color: white;
+ padding: 15px;
+ border-radius: 50%;
+ margin-left:10px ;
+ border: 1px solid white;
+}
+
+/* Disabled state */
+:host ::ng-deep swiper-container::part(button-disabled) {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+:host ::ng-deep swiper-container::part(button-disabled):hover {
+  transform: none !important;
+}
+
+
+
+
+
+
+
+
+.star-rate{
+  color: #00B652;
+background-color: #DFFFE6;
+border-radius: 4px;
+padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 500;
+
+
+}
+
+.badge{
+  border-radius: 4px;
+  padding: 6px 10px !important;
+  background-color: var(--main-bg);
+  color: var(--secoundary-text);
+  border: 1px solid var(--main-border);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.theme-main{
+  color: var(--secoundary-text);
+}
+.theme-sub-text{
+  color: var(--main-text);
+
+
+}
+
+.theme-main-icon{
+  color: var(--user-theme-color) !important;
+}
+
+
+
+

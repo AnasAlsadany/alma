@@ -1,0 +1,280 @@
+/* Container - theme-aware */
+.plan-card {
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+:host-context(.dark) .plan-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Section */
+.plan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Align top to handle different heights */
+  padding: 20px 24px;
+}
+
+.header-left {
+  display: flex;
+  align-items: flex-start; /* Align logo and text at the top */
+  gap: 16px;
+}
+
+.insurer-logo-wrapper {
+  /* Adjusted to match the wide aspect ratio of the logo in the image */
+  width: 100px; 
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Align logo content to left */
+}
+
+.logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Placeholder styling to mimic the Arabia Insurance logo */
+.logo-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: var(--user-theme-color);
+}
+
+:host-context(.dark) .logo-icon {
+  opacity: 0.9;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-text-main {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  text-transform: capitalize;
+  font-family: serif;
+  letter-spacing: -0.5px;
+}
+
+.logo-text-sub {
+  font-size: 7px;
+  color: var(--main-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.insurer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px; /* Slight offset to align with logo visual center */
+}
+
+.insurer-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.plan-name {
+  font-size: 15px;
+  color: var(--main-text);
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.price-flag {
+  color: #22c55e;
+  font-size: 16px;
+}
+
+:host-context(.dark) .price-flag {
+  color: #4ade80;
+}
+
+.price-text {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--secoundary-text);
+}
+
+/* Divider */
+.plan-card-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 0 24px;
+}
+
+/* Body Section */
+.plan-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+}
+
+.benefits-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.benefit-label {
+  font-size: 13px;
+  color: var(--main-text);
+  font-weight: 400;
+}
+
+.benefit-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-color);
+}
+
+.view-details-wrapper {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.view-details-btn {
+  background: none;
+  border: none;
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.view-details-btn:hover {
+  color: var(--user-theme-color);
+}
+
+.actions-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.share-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--main-text);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.share-btn:hover {
+  color: var(--secoundary-text);
+}
+
+.select-btn {
+  background: var(--main-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.select-btn:hover {
+  background: var(--forth-bg);
+  border-color: var(--secoundary-text);
+  color: var(--secoundary-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .plan-card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  
+  .actions-row {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .plan-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .header-right {
+    align-self: flex-start;
+  }
+
+  .benefits-row {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .vertical-divider {
+    display: none;
+  }
+  
+  .benefit-item {
+    width: 45%;
+  }
+  
+  .view-details-wrapper {
+    width: 100%;
+    padding-left: 0;
+    margin-top: 8px;
+  }
+}

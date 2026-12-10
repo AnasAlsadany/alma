@@ -1,0 +1,153 @@
+<div class="dropdown-travelers-wrapper" [class.disabled]="disabled()" (click)="$event.stopPropagation()">
+  <div class="dropdown-trigger" [class.disabled]="disabled()" (click)="toggleDropdown()">
+    <label class="field-label">{{ label }}</label>
+    <div class="display-value">{{ displayText() }}</div>
+    @if (displaySubtext()) {
+      <div class="display-subtext">{{ displaySubtext() }}</div>
+    }
+    <i class="dropdown-icon fa-solid fa-angle-down"></i>
+  </div>
+
+  @if (isOpen()) {
+    <div class="dropdown-panel">
+      @if (enableRooms) {
+        <div class="section d-flex align-items-center ">
+          <div class="section-label my-0 room-section" >{{ 'HOME_SEARCH.TRAVELERS_SELECT.ROOM' | translate }}</div>
+          <div class="counter-control">
+            <button
+              type="button"
+              class="counter-btn"
+              [class.disabled]="rooms() <= 1"
+              (click)="decrementRooms()"
+              [disabled]="rooms() <= 1">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="counter-value">{{ rooms() }}</span>
+            <button
+              type="button"
+              class="counter-btn increment"
+              (click)="incrementRooms()">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (enableClass) {
+        <!-- <div class="section">
+          <div class="section-label">{{ 'HOME_SEARCH.TRAVELERS_SELECT.SELECT_CLASS' | translate }}</div>
+          <div class="class-options">
+            @for (option of classOptions; track option.value) {
+              <label class="class-option">
+                <input
+                  type="radio"
+                  name="travelClass"
+                  [value]="option.value"
+                  [checked]="travelClass() === option.value"
+                  (change)="setTravelClass(option.value)">
+                <span class="radio-custom" [class.checked]="travelClass() === option.value"></span>
+                <span class="class-label">{{ option.label }}</span>
+              </label>
+            }
+          </div>
+        </div> -->
+      }
+
+      <div class="section ">
+        <div class="section-label">{{ 'HOME_SEARCH.TRAVELERS_SELECT.SELECT_TRAVELER' | translate }}</div>
+
+        <div class="traveler-categories-row">
+          <div class="traveler-category">
+            <div class="category-header">
+              <div class="category-title">{{ 'HOME_SEARCH.TRAVELERS_SELECT.ADULTS_12Y_PLUS' | translate }}</div>
+              <div class="category-subtitle">{{ 'HOME_SEARCH.TRAVELERS_SELECT.ON_THE_DAY_OF_TRAVEL' | translate }}</div>
+            </div>
+            <div class="counter-control">
+              <button
+                type="button"
+                class="counter-btn"
+                [class.disabled]="adults() <= 1"
+                (click)="decrementAdults()"
+                [disabled]="adults() <= 1">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="counter-value">{{ adults() }}</span>
+              <button
+                type="button"
+                class="counter-btn increment"
+                (click)="incrementAdults()">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="traveler-category">
+            <div class="category-header">
+              <div class="category-title">{{ 'HOME_SEARCH.TRAVELERS_SELECT.CHILDREN_2Y_12Y' | translate }}</div>
+              <div class="category-subtitle">{{ 'HOME_SEARCH.TRAVELERS_SELECT.ON_THE_DAY_OF_TRAVEL' | translate }}</div>
+            </div>
+            <div class="counter-control">
+              <button
+                type="button"
+                class="counter-btn"
+                [class.disabled]="children() <= 0"
+                (click)="decrementChildren()"
+                [disabled]="children() <= 0">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="counter-value">{{ children() }}</span>
+              <button
+                type="button"
+                class="counter-btn increment"
+                (click)="incrementChildren()">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="traveler-category">
+            <div class="category-header">
+              <div class="category-title">{{ 'HOME_SEARCH.TRAVELERS_SELECT.INFANTS_BELOW_2Y' | translate }}</div>
+              <div class="category-subtitle">{{ 'HOME_SEARCH.TRAVELERS_SELECT.ON_THE_DAY_OF_TRAVEL' | translate }}</div>
+            </div>
+            <div class="counter-control">
+              <button
+                type="button"
+                class="counter-btn"
+                [class.disabled]="infants() <= 0"
+                [class.red-minus]="infants() > 0"
+                (click)="decrementInfants()"
+                [disabled]="infants() <= 0">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="counter-value">{{ infants() }}</span>
+              <button
+                type="button"
+                class="counter-btn increment"
+                [class.disabled]="infants() >= adults()"
+                (click)="incrementInfants()"
+                [disabled]="infants() >= adults()">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      @if (validationError()) {
+        <div class="error-message">{{ validationError() }}</div>
+      }
+
+      <div class="panel-actions">
+        <button
+          type="button"
+          class="apply-btn"
+          [class.disabled]="isApplyDisabled()"
+          (click)="apply()"
+          [disabled]="isApplyDisabled()">
+          {{ 'HOME_SEARCH.TRAVELERS_SELECT.APPLY' | translate }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

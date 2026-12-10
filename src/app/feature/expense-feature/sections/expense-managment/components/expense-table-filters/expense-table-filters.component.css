@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .filter-container {
+    gap: 12px;
+  }
+
+  .filter-container .filter-group {
+    width: 100%;
+  }
+
+  .filter-container .date-filter {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-container .search-filter {
+    width: 100%;
+  }
+}

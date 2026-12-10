@@ -1,0 +1,87 @@
+.restrict-dialog-body {
+  padding-top: 0;
+}
+
+.restrict-dialog-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secoundary-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.restrict-dialog-subtitle {
+  font-size: 0.875rem;
+  color: var(--main-text);
+  line-height: 1.5;
+  margin: 0 0 1.25rem 0;
+}
+
+.restrict-select {
+  margin-bottom: 16px;
+}
+
+.restrict-textarea-field {
+  margin-bottom: 1rem;
+}
+
+.restrict-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem 0;
+  font-size: 0.8125rem;
+  color: var(--main-text);
+  line-height: 1.4;
+}
+
+.restrict-info-icon {
+  flex-shrink: 0;
+  color: var(--svg-color);
+}
+
+.restrict-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+}
+
+.restrict-actions app-custom-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.restrict-actions ::ng-deep .custom-btn {
+  width: 100%;
+}
+
+.btn-cancel {
+  background: var(--main-bg) !important;
+  color: var(--secoundary-text);
+  border: 1px solid var(--border-color) !important;
+  text-transform: uppercase;
+}
+
+.btn-cancel:hover {
+  background: var(--forth-bg) !important;
+}
+
+.btn-save {
+  background: var(--third-bg) !important;
+  color: #fff !important;
+  border: none !important;
+  text-transform: uppercase;
+}
+
+.btn-save:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.btn-save:disabled {
+  background: var(--muted-bg) !important;
+  color: var(--forth-text) !important;
+  cursor: not-allowed;
+}
+
+::ng-deep .dialog-card {
+  background: var(--forth-bg) !important;
+}

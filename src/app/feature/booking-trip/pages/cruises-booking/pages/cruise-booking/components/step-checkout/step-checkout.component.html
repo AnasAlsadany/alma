@@ -1,0 +1,173 @@
+<!-- Passenger Details -->
+<section class="mb-5" role="region" aria-label="Passenger Details">
+  <h3 class="section-header mb-3">
+    {{ 'PASSENGER_DETAILS.TITLE' | translate }}
+  </h3>
+  <app-travelar-details
+    [travelersDetails]="travelersDetails()"
+    [availableTravelers]="travelers()"
+    [loading]="travelersDetailsLoading()"
+    [error]="travelersDetailsError()"
+    [readOnly]="false"
+    [apiMode]="true"
+    [passenger]="true"
+    [headerTitle]="'PASSENGER_DETAILS.HEADER'"
+    [headerSubtitle]="'PASSENGER_DETAILS.SUB'"
+    [addButtonKey]="'PASSENGER_DETAILS.ADD_BUTTON'"
+    [travelerLabelKey]="'PASSENGER_DETAILS.PASSENGER_N'"
+    (travelerDelete)="onTravelerDelete($event)"
+    (travelersDetailsChange)="travelersDetails.set($event)"
+  />
+</section>
+
+<!-- Trip Protection -->
+<section class="mb-5">
+  <div class="card rounded-4 bg-theme-card">
+    <div class="card-body rounded-4">
+      <!-- Header -->
+      <div class="d-flex align-items-start gap-3 mb-4">
+        <div class="text-success fs-4">
+          <img src="/assets/icons/surface1.svg" alt="Insurance" class="insurance-icon" />
+        </div>
+        <div>
+          <h3 class="section-header fs-6">
+            @if (hasApiInsurance()) {
+              {{ selectedInsurancePlan()?.name }}
+            } @else {
+              {{ 'FLIGHT_BOOKING.LIFE_INSURANCE' | translate }}
+            }
+          </h3>
+          <p class="small theme-text-main mt-1">
+            @if (hasApiInsurance()) {
+              {{ selectedInsurancePlan()?.description }}
+            } @else {
+              {{ 'FLIGHT_BOOKING.LIFE_INSURANCE_DESC' | translate }}
+            }
+          </p>
+        </div>
+      </div>
+
+      @if (insurancePlans().length > 1) {
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          @for (plan of insurancePlans(); track plan.id) {
+            <button
+              type="button"
+              class="btn btn-link p-0 small theme-text-main text-decoration-none"
+              [class.fw-bold]="selectedInsurancePlanId() === plan.id"
+              [class.text-danger]="selectedInsurancePlanId() === plan.id"
+              (click)="selectInsurancePlan(plan.id)">
+              {{ plan.name }}
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Insurance Box -->
+      <div class="insurance-gradient-bg rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h4 class="h6 fw-bold mb-0 head-theme">
+            @if (hasApiInsurance()) {
+              {{ selectedInsurancePlan()?.provider }}
+            } @else {
+              {{ 'FLIGHT_BOOKING.COMPREHENSIVE_COVERAGE' | translate }}
+            }
+          </h4>
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-bold text-dark">{{ insurancePriceDisplay() }}</span>
+            <input
+              type="checkbox"
+              class="form-check-input mt-0 rounded-4 border-muted"
+              [checked]="insuranceSelected()"
+              (change)="toggleInsurance()"
+              [disabled]="selectedInsurancePlan()?.is_mandatory"
+              aria-label="Insurance selection" />
+          </div>
+        </div>
+
+        <ul class="list-unstyled mb-0">
+          @if (hasApiInsurance()) {
+            @for (line of insuranceCoverageLines(); track $index) {
+              <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+                <i class="fa-solid fa-check green-color mt-1"></i>
+                <span>{{ line }}</span>
+              </li>
+            }
+          } @else {
+            <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+              <i class="fa-solid fa-check green-color mt-1"></i>
+              <span>{{ 'FLIGHT_BOOKING.COMPREHENSIVE_COVERAGE' | translate }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Acknowledgement -->
+      <p class="small theme-text-main mt-3 mb-0 ps-1 padd">
+        {{ 'FLIGHT_BOOKING.INSURANCE_DISCLAIMER' | translate }}
+        <a class="link text-decoration-underline" href="#">{{ 'FLIGHT_BOOKING.POLICY_HERE' | translate }}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Policy -->
+<section class="mb-5">
+  <h5 class="fw-bold mb-3 section-header">Policy</h5>
+  <div class="card border-0 shadow-sm p-4 bg-theme-card">
+    <ul class="small text-muted mb-3">
+      @for (policy of policies(); track $index) {
+        <li class="mb-2 theme-text-main">{{ policy }}</li>
+      }
+    </ul>
+    <a href="javascript:void(0)" class="text-danger text-decoration-underline fw-medium small">View More</a>
+  </div>
+</section>
+
+<!-- Cancellation & Change Policies -->
+<section class="mb-4">
+  <h3 class="section-header mb-3">
+    {{ 'FLIGHT_BOOKING.POLICIES_TITLE' | translate }}
+  </h3>
+  <div class="rounded-4 bg-theme-card">
+    @for (policy of cancellationPolicies(); track $index) {
+    <div
+      class="policy-item d-flex justify-content-between align-items-center p-3 {{ policy.isDrawerTrigger ? 'cursor-pointer' : 'border-color' }}"
+      (click)="policy.isDrawerTrigger ? openCancellationDrawer.set(true) : null"
+    >
+      <div>
+        <h6 class="mb-1 head-theme">
+          @if (policy.title.includes('.')) {
+            {{ policy.title | translate }}
+          } @else {
+            {{ policy.title }}
+          }
+        </h6>
+        <p class="mb-0 theme-text-main small">
+          @if (policy.isDrawerTrigger) {
+            {{ 'FLIGHT_BOOKING.FROM' | translate }} {{ policy.value }}
+          } @else {
+            {{ policy.value }}
+          }
+        </p>
+      </div>
+      <i class="fa-solid fa-chevron-right head-theme flip-rtl"></i>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Cancellation Policy Drawer -->
+<app-drawer
+  [(visible)]="openCancellationDrawer"
+  [header]="'HOTEL_BOOKING.CANCELLATION_POLICY' | translate"
+  width="928px"
+>
+  @if (openCancellationDrawer()) {
+    <app-cancellation-cruise-drawer
+      [tripName]="drawerTripName()"
+      [cancellationPolicyText]="bookingService.checkoutCancellationPolicy()"
+      [modificationPolicyText]="bookingService.checkoutModificationPolicy()"
+      [checkoutPolicies]="checkoutContext()?.policies ?? null"
+    />
+  }
+</app-drawer>

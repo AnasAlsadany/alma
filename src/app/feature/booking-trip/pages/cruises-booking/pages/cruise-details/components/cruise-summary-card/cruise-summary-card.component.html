@@ -1,0 +1,56 @@
+@if (display; as item) {
+  <div
+    class="card mb-4 border-0 shadow-sm cruise-summary-card"
+    [class.cruise-summary-card--compact]="compact"
+    [attr.role]="selectable ? 'button' : null"
+    [attr.tabindex]="selectable ? 0 : null">
+    <div class="card-body">
+      @if (!compact) {
+        <div class="d-flex justify-content-between mb-3">
+          <h5 class="card-title fw-bold">Cruise Summary</h5>
+          <a
+            href="javascript:void(0)"
+            class="text-danger text-decoration-none fw-medium summary-edit-link"
+            (click)="$event.stopPropagation()">
+            Edit Details
+          </a>
+        </div>
+      }
+
+      <div class="d-flex gap-4 flex-wrap">
+        <div class="cruise-img rounded overflow-hidden">
+          <img
+            [src]="defaultImage"
+            class="w-100 h-100 object-fit-cover"
+             />
+        </div>
+
+        <div class="flex-grow-1">
+          <h5 class="mb-2 fw-bold summary-name">{{ item.name }}</h5>
+          <div class="d-flex align-items-center gap-2 text-muted mb-1 summary-meta">
+            <img src="/assets/FakeImage/seas.svg" alt="" />
+            <span>{{ item.shipName }}</span>
+          </div>
+          @if (item.departureLocation) {
+            <div class="d-flex align-items-center gap-2 text-muted summary-meta">
+              <span>{{ item.departureLocation }}</span>
+            </div>
+          }
+        </div>
+
+        @if (!compact && (item.departureDate || item.departureTime)) {
+          <div class="text-end text-muted align-self-end summary-datetime">
+            <div class="d-flex gap-3">
+              @if (item.departureDate) {
+                <span><i class="far fa-calendar me-1"></i> {{ item.departureDate | date: 'mediumDate' }}</span>
+              }
+              @if (item.departureTime) {
+                <span><i class="far fa-clock me-1"></i> {{ item.departureTime }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

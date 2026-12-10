@@ -1,0 +1,365 @@
+<div class="concierge-chat-details-container">
+  <div class="concierge-chat-details-header">
+    <app-page-head
+      [title]="`#${request()?.id}`"
+      [subTitle]="'CONCIERGE' | translate"
+      [subTitleLink]="conciergeListRoute()"
+    ></app-page-head>
+    <app-custom-btn
+      [text]="'CLOSE_TICKET' | translate"
+      [variant]="'primary'"
+      [type]="'button'"
+      (click)="CloseTicket()"
+    ></app-custom-btn>
+  </div>
+</div>
+<div class="concierge-chat-details-body">
+  <div class="concierge-items">
+    <div class="row concierge-row">
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "CORPORATE_NAME" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.corporate?.name }}
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "TRAVELER_NAME" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.traveler?.name }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row concierge-row">
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "REQUEST_ID" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.id }}
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "REQUEST_DATE" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.created_at | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row concierge-row">
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "TRIP_START_DATE" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.trip_start_date | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "REQUEST_TYPE" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.trip_mode }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row concierge-row">
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "CATEGORY" | translate }}
+          </div>
+          <div class="item-value">
+            {{ request()?.service_type }}
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="item">
+          <div class="item-label">
+            {{ "STATUS" | translate }}
+          </div>
+          <div class="item-value">
+            <app-concierge-queue-status-pill [item]="request()"></app-concierge-queue-status-pill>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="concierge-chat">
+    <!-- Chat Container -->
+    <div class="chat-container">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div class="chat-header-avatar">
+            <div class="avatar-initials">
+              {{ getInitials(request()?.traveler?.name) }}
+            </div>
+          </div>
+          <h3 class="chat-header-name">
+            {{ request()?.traveler?.name }}
+          </h3>
+        </div>
+        <!-- <div class="chat-header-actions">
+          <button class="icon-btn" title="Video Call">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M18.2505 5.17385C18.0385 5.07067 17.8015 5.03006 17.5673 5.05678C17.3331 5.08349 17.1113 5.17643 16.928 5.32469L14.7922 7.03302V6.66719C14.8411 6.24497 14.794 5.81715 14.6542 5.41574C14.5145 5.01432 14.2858 4.6497 13.9852 4.34915C13.6847 4.0486 13.32 3.8199 12.9186 3.68016C12.5172 3.54042 12.0894 3.49325 11.6672 3.54219H4.16719C3.74497 3.49325 3.31715 3.54042 2.91574 3.68016C2.51432 3.8199 2.1497 4.0486 1.84915 4.34915C1.5486 4.6497 1.3199 5.01432 1.18016 5.41574C1.04042 5.81715 0.993249 6.24497 1.04219 6.66719V13.3339C0.993249 13.7561 1.04042 14.1839 1.18016 14.5853C1.3199 14.9867 1.5486 15.3513 1.84915 15.6519C2.1497 15.9524 2.51432 16.1811 2.91574 16.3209C3.31715 16.4606 3.74497 16.5078 4.16719 16.4589H11.6672C12.0894 16.5078 12.5172 16.4606 12.9186 16.3209C13.32 16.1811 13.6847 15.9524 13.9852 15.6519C14.2858 15.3513 14.5145 14.9867 14.6542 14.5853C14.794 14.1839 14.8411 13.7561 14.7922 13.3339V12.968L16.928 14.6764C17.1484 14.8543 17.4231 14.9514 17.7064 14.9514C17.8947 14.9511 18.0807 14.9087 18.2505 14.8272C18.4634 14.7258 18.643 14.566 18.7685 14.3663C18.8939 14.1667 18.9599 13.9355 18.9589 13.6997V6.30135C18.9599 6.06557 18.8939 5.83436 18.7685 5.63471C18.643 5.43506 18.4634 5.27521 18.2505 5.17385ZM13.5422 13.3339C13.5422 14.648 12.9814 15.2089 11.6672 15.2089H4.16719C2.85302 15.2089 2.29219 14.648 2.29219 13.3339V6.66719C2.29219 5.35302 2.85302 4.79219 4.16719 4.79219H11.6672C12.9814 4.79219 13.5422 5.35302 13.5422 6.66719V13.3339ZM17.7089 13.7005L14.7922 11.3672V8.63385L17.7089 6.30052V13.7005Z"
+                fill="#818181"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" title="Voice Call">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_17768_239552)">
+                <path
+                  d="M4.63384 12.9652C6.40923 15.0874 8.5464 16.7584 10.9857 17.9407C11.9144 18.3809 13.1564 18.903 14.5402 18.9925C14.626 18.9963 14.708 19 14.7938 19C15.7225 19 16.4685 18.6792 17.0764 18.0191C17.0802 18.0153 17.0876 18.0079 17.0914 18.0004C17.3077 17.7393 17.5539 17.5044 17.8112 17.2545C17.9865 17.0866 18.1655 16.9113 18.3371 16.7323C19.1316 15.9043 19.1316 14.8525 18.3297 14.0506L16.088 11.809C15.7076 11.4136 15.2526 11.2047 14.7752 11.2047C14.2977 11.2047 13.839 11.4136 13.4474 11.8052L12.1121 13.1405C11.989 13.0696 11.8622 13.0062 11.7428 12.9465C11.5936 12.8719 11.4556 12.8011 11.3326 12.7228C10.1166 11.9507 9.01262 10.9436 7.95709 9.6494C7.42373 8.97431 7.06567 8.40738 6.81577 7.82926C7.16638 7.51223 7.4946 7.18027 7.81163 6.85578C7.92352 6.74016 8.03915 6.62453 8.15477 6.50891C8.55759 6.10609 8.77392 5.63987 8.77392 5.16618C8.77392 4.6925 8.56132 4.22627 8.15477 3.82346L7.04329 2.71198C6.91275 2.58143 6.78967 2.45462 6.66285 2.32408C6.41669 2.07045 6.15933 1.80937 5.9057 1.57439C5.52154 1.19768 5.07023 1 4.59282 1C4.11913 1 3.6641 1.19768 3.26501 1.57812L1.87006 2.97306C1.36281 3.48031 1.07562 4.09573 1.01594 4.80812C0.945075 5.69954 1.10919 6.64691 1.53438 7.79196C2.1871 9.56361 3.17176 11.2085 4.63384 12.9652ZM1.92601 4.88645C1.97077 4.39039 2.16099 3.97638 2.51905 3.61832L3.90653 2.23083C4.12286 2.02196 4.36157 1.9138 4.59282 1.9138C4.82033 1.9138 5.05158 2.02196 5.26418 2.23829C5.51408 2.46954 5.74905 2.71198 6.00268 2.96933C6.12949 3.09988 6.26004 3.23042 6.39058 3.36469L7.50206 4.47617C7.7333 4.70742 7.85266 4.9424 7.85266 5.17364C7.85266 5.40489 7.7333 5.63987 7.50206 5.87111C7.38643 5.98674 7.27081 6.10609 7.15519 6.22172C6.80832 6.57232 6.48382 6.90427 6.12576 7.2213C6.1183 7.22876 6.11457 7.23249 6.10711 7.23995C5.79754 7.54952 5.84603 7.84418 5.92062 8.06797C5.92435 8.07915 5.92808 8.08661 5.93181 8.0978C6.21901 8.78782 6.6181 9.44426 7.24097 10.2275C8.35991 11.6075 9.53853 12.678 10.8365 13.5023C10.9969 13.6067 11.1684 13.6888 11.3288 13.7708C11.478 13.8454 11.616 13.9163 11.7391 13.9946C11.754 14.0021 11.7652 14.0095 11.7801 14.017C11.9032 14.0804 12.0226 14.1102 12.1419 14.1102C12.4403 14.1102 12.6343 13.92 12.6977 13.8566L14.0926 12.4617C14.3089 12.2453 14.5439 12.1297 14.7752 12.1297C15.0586 12.1297 15.2899 12.305 15.4353 12.4617L17.6844 14.707C18.132 15.1546 18.1282 15.6395 17.6732 16.1131C17.5166 16.281 17.3525 16.4414 17.1772 16.6092C16.9161 16.8628 16.6438 17.1239 16.3976 17.4186C15.9687 17.8811 15.4577 18.0974 14.7975 18.0974C14.7341 18.0974 14.667 18.0937 14.6036 18.0899C13.3802 18.0116 12.2426 17.5342 11.3885 17.1276C9.06857 16.005 7.0321 14.4123 5.3425 12.3908C3.95129 10.7161 3.01511 9.15707 2.39597 7.48612C2.0118 6.46042 1.86633 5.63614 1.92601 4.88645Z"
+                  fill="#818181"
+                  stroke="#818181"
+                  stroke-width="0.35"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_17768_239552">
+                  <rect width="20" height="20" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </button>
+        </div> -->
+      </div>
+
+      <!-- Chat Messages -->
+      <div class="chat-messages" #chatMessagesContainer>
+        <div
+          *ngFor="let message of messages(); trackBy: trackByMessageId"
+          class="message"
+          [class.message-from-me]="isFromMe(message.sender_id)"
+          [class.message-from-other]="!isFromMe(message.sender_id)"
+        >
+          <div class="message-avatar" *ngIf="!isFromMe(message.sender_id)">
+            <img
+              *ngIf="false"
+              [src]="''"
+              [alt]="message.sender?.name"
+              (error)="onImageError($event)"
+            />
+            <div *ngIf="true" class="avatar-initials small">
+              {{ getInitials(message.sender?.name || "") }}
+            </div>
+          </div>
+          <div class="message-content">
+            <p
+              *ngIf="!isFromMe(message.sender_id) && message.sender?.name"
+              class="message-sender-name"
+            >
+              {{ message.sender?.name }}
+            </p>
+            <div class="message-bubble">
+              @for (attachment of message.attachments; track attachment.id) {
+                @if (isImageMime(attachment.mime)) {
+                  <div class="message-image">
+                    <img
+                      [src]="resolveAttachmentUrl(attachment.url)"
+                      [alt]="attachment.original_name"
+                    />
+                  </div>
+                } @else {
+                  <div class="message-file">
+                    <div class="file-icon">
+                      {{ getFileIcon(attachment.mime || attachment.original_name) }}
+                    </div>
+                    <div class="file-details">
+                      <a
+                        class="file-name"
+                        [href]="resolveAttachmentUrl(attachment.url)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {{ attachment.original_name }}
+                      </a>
+                    </div>
+                  </div>
+                }
+              }
+              <!-- Message Text -->
+              <p *ngIf="message.body" class="message-text">
+                {{ message.body }}
+              </p>
+            </div>
+            <span class="message-time">{{
+              message.sent_at | date: 'shortTime'
+            }}</span>
+          </div>
+          <div class="message-avatar" *ngIf="isFromMe(message.sender_id)">
+            <div class="avatar-initials small">AR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Preview Area -->
+      <div class="file-preview-container" *ngIf="selectedFiles().length > 0">
+        <div class="file-preview-list">
+          <div
+            *ngFor="let file of selectedFiles(); trackBy: trackByPendingId"
+            class="file-preview-item"
+            [class.image-preview]="file.type === 'image'"
+            [class.file-preview]="file.type === 'file'"
+          >
+            <!-- Image Preview -->
+            <div *ngIf="file.type === 'image'" class="image-preview-wrapper">
+              <img [src]="file.preview_url" [alt]="file.name" />
+              <button
+                class="remove-file-btn"
+                (click)="removeFile(file.id)"
+                title="Remove"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 4L4 12M4 4L12 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- File Preview -->
+            <div *ngIf="file.type === 'file'" class="file-preview-wrapper">
+              <div class="file-icon">{{ getFileIcon(file.file.type) }}</div>
+              <div class="file-info">
+                <span class="file-name">{{ file.name }}</span>
+                <span class="file-size">{{
+                  file.file.size | fileSize
+                }}</span>
+              </div>
+              <button
+                class="remove-file-btn"
+                (click)="removeFile(file.id)"
+                title="Remove"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 4L4 12M4 4L12 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="chat-input-container">
+        <button
+          class="attach-btn"
+          title="Attach File"
+          (click)="fileInput.click()"
+        >
+          <svg
+            width="14"
+            height="24"
+            viewBox="0 0 14 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M6.75 23.5C3.02734 23.5 0 20.4727 0 16.75V4.75C0 2.13086 2.13086 0 4.75 0C7.36914 0 9.5 2.13086 9.5 4.75V15.75C9.5 17.2656 8.26562 18.5 6.75 18.5C5.23438 18.5 4 17.2656 4 15.75V6.75C4 6.33594 4.33594 6 4.75 6C5.16406 6 5.5 6.33594 5.5 6.75V15.75C5.5 16.4395 6.06055 17 6.75 17C7.43945 17 8 16.4395 8 15.75V4.75C8 2.95801 6.54297 1.5 4.75 1.5C2.95703 1.5 1.5 2.95801 1.5 4.75V16.75C1.5 19.6445 3.85547 22 6.75 22C9.64453 22 12 19.6445 12 16.75V6.75C12 6.33594 12.3359 6 12.75 6C13.1641 6 13.5 6.33594 13.5 6.75V16.75C13.5 20.4727 10.4727 23.5 6.75 23.5Z"
+              fill="#818181"
+            />
+          </svg>
+          <input
+            #fileInput
+            type="file"
+            hidden
+            accept="image/*,.pdf,.doc,.docx"
+            (change)="onFileSelected($event)"
+          />
+        </button>
+        <input
+          type="text"
+          class="chat-input"
+          [value]="messageText()"
+          [disabled]="isClosed()"
+          (input)="messageText.set($any($event.target).value)"
+          (keydown.enter)="sendMessage()"
+          placeholder="{{ 'TYPE_YOUR_MESSAGE_HERE' | translate }}"
+        />
+        <button
+          class="send-btn"
+          (click)="sendMessage()"
+          [disabled]="
+            isClosed() ||
+            sending() ||
+            (messageText().trim().length === 0 && selectedFiles().length === 0)
+          "
+          title="Send Message"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M18.3333 1.66667L9.16667 10.8333M18.3333 1.66667L12.5 18.3333L9.16667 10.8333M18.3333 1.66667L1.66667 8.33333L9.16667 10.8333"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="action-menu" [class.action-menu--open]="isOpen()">
+  <button
+    type="button"
+    class="action-menu__trigger"
+    [attr.aria-label]="triggerAriaLabel()"
+    [attr.aria-expanded]="isOpen()"
+    aria-haspopup="true"
+    (click)="toggle($event)"
+  >
+    <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+  </button>
+
+  @if (isOpen() && items().length > 0) {
+    <ul
+      class="action-menu__dropdown"
+      role="menu"
+      [attr.aria-label]="triggerAriaLabel()"
+    >
+      @for (item of items(); track trackByAction($index, item)) {
+        <li role="none">
+          <button
+            type="button"
+            class="action-menu__item"
+            [class.action-menu__item--danger]="item.danger"
+            [class.action-menu__item--disabled]="item.disabled"
+            [disabled]="item.disabled ?? false"
+            role="menuitem"
+            (click)="select($event, item)"
+          >
+            @if (item.icon) {
+              <i [class]="item.icon" aria-hidden="true"></i>
+            }
+            <span>{{ item.label | translate }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

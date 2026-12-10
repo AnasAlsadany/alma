@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+
+.plan-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  background: var(--main-bg);
+  color: var(--secoundary-text);
+}
+
+.plan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+:host-context(.dark) .plan-card:hover {
+  box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+.back-button-wrapper {
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+:host-context([dir='rtl']) .back-btn ::ng-deep i,
+:host-context(html[dir='rtl']) .back-btn ::ng-deep i,
+:host-context([dir='rtl']) .plan-arrow,
+:host-context(html[dir='rtl']) .plan-arrow {
+  transform: scaleX(-1);
+}
+
+.plan-flag {
+  object-fit: cover;
+  border: 1px solid var(--main-border);
+}
+
+.plan-country-name {
+  font-size: 18px;
+  color: var(--secoundary-text);
+}
+
+.plan-from-label {
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+.plan-price {
+  font-size: 16px;
+  color: var(--secoundary-text);
+}
+
+.plan-arrow {
+  color: var(--user-theme-color);
+}
+
+:host ::ng-deep .search-btn {
+  background: var(--user-theme-color) !important;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  color: var(--main-text);
+  font-size: 16px;
+}

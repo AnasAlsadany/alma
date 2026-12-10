@@ -1,0 +1,35 @@
+<h3 class="explore-title">{{ 'INSURANCE_LIST.EXPLORE' | translate }}</h3>
+
+@for (plan of plans; track plan.id) {
+  <app-insurance-plan-card [plan]="plan" (selectPlan)="onSelect($event)" (viewDetails)="onViewDetails($event)" />
+}
+
+@if (totalPages > 1) {
+  <div class="pagination-wrap">
+    <button
+      type="button"
+      class="page-arrow"
+      [disabled]="currentPage <= 1"
+      (click)="onPageChange(currentPage - 1)"
+      aria-label="Previous page">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    @for (p of [].constructor(totalPages); track $index) {
+      <button
+        type="button"
+        class="page-num"
+        [class.active]="currentPage === $index + 1"
+        (click)="onPageChange($index + 1)">
+        {{ $index + 1 }}
+      </button>
+    }
+    <button
+      type="button"
+      class="page-arrow"
+      [disabled]="currentPage >= totalPages"
+      (click)="onPageChange(currentPage + 1)"
+      aria-label="Next page">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+}

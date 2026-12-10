@@ -1,0 +1,167 @@
+.active-bookings-feature {
+  margin-top: 12px;
+}
+
+.card-map {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--main-border);
+  margin-top: 12px;
+}
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.filter-item {
+  flex: 0 0 250px;
+}
+
+
+
+
+
+.active-bookings-map {
+  height: 619px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Leaflet map container */
+:host ::ng-deep .active-bookings-map .leaflet-container {
+  font-family: inherit;
+  border-radius: 12px;
+}
+
+/* Custom avatar marker — circular, 40x40, white border, shadow */
+.avatar-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+}
+
+/* Constrain Leaflet's icon container so avatars stay small */
+
+
+
+
+
+
+
+
+/* Cluster icon: pierce encapsulation so styles apply to Leaflet-injected DOM */
+:host ::ng-deep .cluster-icon-wrapper {
+  background: transparent !important;
+  border: none !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+:host ::ng-deep .cluster-icon-wrapper .cluster-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: 1px solid #ef4137 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  color: #030514 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.2s ease !important;
+}
+
+:host ::ng-deep .cluster-icon-wrapper .cluster-icon:hover {
+  transform: scale(1.05);
+}
+
+/* Override default MarkerCluster styles so our custom icon shows */
+:host ::ng-deep .active-bookings-map .marker-cluster,
+:host ::ng-deep .active-bookings-map .marker-cluster-small,
+:host ::ng-deep .active-bookings-map .marker-cluster-medium,
+:host ::ng-deep .active-bookings-map .marker-cluster-large {
+  background: transparent !important;
+}
+
+:host ::ng-deep .active-bookings-map .marker-cluster div,
+:host ::ng-deep .active-bookings-map .marker-cluster-small div,
+:host ::ng-deep .active-bookings-map .marker-cluster-medium div,
+:host ::ng-deep .active-bookings-map .marker-cluster-large div {
+  background: transparent !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Leaflet cluster default overrides — use our custom class */
+:host ::ng-deep .leaflet-cluster-anim .leaflet-marker-icon,
+:host ::ng-deep .leaflet-cluster-anim .leaflet-marker-shadow {
+  transition: transform 0.2s ease;
+}
+
+/* Popup content */
+.active-booking-popup-content {
+  min-width: 180px;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.popup-traveler {
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: #030514;
+}
+
+.popup-corporate {
+  margin: 0 0 4px 0;
+  color: #555;
+}
+
+.popup-location {
+  margin: 0 0 4px 0;
+  color: #555;
+}
+
+.popup-dates {
+  margin: 0 0 6px 0;
+  color: #555;
+  font-size: 12px;
+}
+
+.popup-status {
+  margin: 0;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+.status-ongoing {
+  color: #00b652;
+}
+
+.status-upcoming {
+  color: #2563eb;
+}
+
+/* Popup wrapper styling */
+:host ::ng-deep .active-booking-popup.leaflet-popup .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+:host ::ng-deep .active-booking-popup.leaflet-popup .leaflet-popup-content {
+  margin: 10px 14px;
+}

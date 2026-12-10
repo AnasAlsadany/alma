@@ -1,0 +1,100 @@
+<div class="modify-booking-container">
+  <!-- Back Link -->
+  <div class="back-link">
+    <a (click)="onBack()" class="back-button">
+      <i class="fas fa-arrow-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </a>
+  </div>
+
+  <!-- Main Heading -->
+  <div class="modify-heading">
+    <h1 class="main-title">{{ 'MODIFICATION' | translate }}</h1>
+    <p class="subtitle">{{ 'MODIFICATION_DESCRIPTION' | translate }}</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="modify-content">
+    <!-- Left Column -->
+    <div class="left-column">
+      <!-- Traveler Details -->
+      <div class="section-card">
+        <app-traveler-details-card
+          [primaryTraveler]="travelerData"
+          [titleKey]="'TRAVELER_DETAILS' | translate"
+        ></app-traveler-details-card>
+      </div>
+
+      <!-- Flight Details -->
+      <div class="section-card">
+        <app-service-booking-card
+          [booking]="bookingData().service === 'flight' ? bookingData() : flightData"
+          serviceType="flight"
+          [showCorporateTag]="false"
+          [titleKey]="'DEPARTURE_INFORMATION' | translate"
+        ></app-service-booking-card>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+      <!-- Fare Summary -->
+      <div class="section-card">
+        <app-fars-card-details
+          [baseFare]="fareSummary.baseFare"
+          [otherServices]="fareSummary.otherServices"
+          [totalTaxes]="fareSummary.taxesAndFees"
+          [platformFees]="fareSummary.platformFees"
+          [discounts]="fareSummary.discounts"
+          [totalCost]="fareSummary.total"
+          [currency]="fareSummary.currency"
+          [formatCurrency]="formatCurrency.bind(this)"
+          [showActionButtons]="false"
+        ></app-fars-card-details>
+      </div>
+
+      <!-- Remark Section -->
+      <div class="section-card">
+        <div class="form-section">
+          <label class="form-label">
+            {{ 'REMARK' | translate }} <span class="required">*</span>
+          </label>
+          <app-textarea-input
+            [(ngModel)]="remarkValue"
+            [placeholder]="'ENTER_YOUR_REMARKS' | translate"
+            [rows]="4"
+            [required]="true"
+          ></app-textarea-input>
+        </div>
+      </div>
+
+      <!-- Important Section -->
+      <div class="section-card">
+        <div class="form-section">
+          <h3 class="section-title">{{ 'IMPORTANT' | translate }}</h3>
+          <p class="section-description">
+            {{ 'IMPORTANT_QUESTION' | translate }}
+          </p>
+          <app-select-input
+            [(ngModel)]="importantOptionValue"
+            [options]="importantOptions"
+            [placeholder]="'SELECT_AN_OPTION' | translate"
+            [required]="true"
+            [customStyle]="true"
+          ></app-select-input>
+        </div>
+      </div>
+
+      <!-- Modify Button -->
+      <div class="action-section">
+        <app-custom-btn
+          [text]="'MODIFY' | translate"
+          [variant]="'primary'"
+          [customClass]="'modify-btn'"
+          (buttonClick)="onModify()"
+        ></app-custom-btn>
+      </div>
+    </div>
+  </div>
+</div>
+

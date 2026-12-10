@@ -1,0 +1,53 @@
+<div class="upgrade-container p-4">
+  @if (!primaryUpgrade()) {
+  <div class="upgrade-card p-4 border">
+    <p class="mb-0 upgrade-price fw-medium">No upgrades on this trip.</p>
+  </div>
+  } @else {
+  <div class="upgrade-card p-4 border">
+    <div class="upgrade-price">{{ currency() }} {{ (primaryUpgrade()?.price ?? 0) | number:'1.0-0' }}</div>
+    <div class="upgrade-name mb-3">{{ primaryUpgrade()?.upgrade_name || ('FLIGHT_BOOKING.UPGRADE' | translate) }}</div>
+    <hr class="divider" />
+
+    <div class="feature-block">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.BAGGAGE_ALLOWANCE' | translate }}</h6>
+      @if (cabinBaggageText()) {
+      <div class="feature-row">
+        <i class="fa-solid fa-check text-success"></i>
+        <span>{{ cabinBaggageText() }}</span>
+      </div>
+      }
+      @if (checkedBaggageText()) {
+      <div class="feature-row">
+        <i [class]="hasExtraBaggage() ? 'fa-solid fa-check text-success' : 'fa-solid fa-xmark text-danger'"></i>
+        <span>{{ checkedBaggageText() }}</span>
+      </div>
+      }
+    </div>
+
+    <div class="feature-block">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.ACCESS' | translate }}</h6>
+      @if (loungeAccessText()) {
+      <div class="feature-row">
+        <i [class]="hasLoungeAccess() ? 'fa-solid fa-check text-success' : 'fa-solid fa-xmark text-danger'"></i>
+        <span>{{ loungeAccessText() }}</span>
+      </div>
+      }
+    </div>
+
+    <div class="feature-block mb-4">
+      <h6 class="feature-title">{{ 'TRAIN_BOOKING.SEATING' | translate }}</h6>
+      @if (seatText()) {
+      <div class="feature-row">
+        <i class="fa-solid fa-check text-success"></i>
+        <span>{{ seatText() }}</span>
+      </div>
+      }
+    </div>
+
+    <button class="select-btn" (click)="onSelectUpgrade()">
+      {{ 'TRAIN_BOOKING.SELECT' | translate }}
+    </button>
+  </div>
+  }
+</div>

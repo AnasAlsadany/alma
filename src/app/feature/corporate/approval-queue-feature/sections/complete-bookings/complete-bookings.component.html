@@ -1,0 +1,209 @@
+@if (!loading && bookingDetails) {
+  <div class="complete-bookings-container">
+    <app-page-head [title]="'COMPLETE_YOUR_BOOKINGS' | translate"></app-page-head>
+
+    <div class="page-description-container">
+      <div class="page-description">
+        <span>
+          {{ "TRIP_DATE" | translate }}:
+          {{ bookingDetails.trip_dates?.departure_date || bookingDetails.tripDate }}</span
+        >
+        <span>|</span>
+        <span> {{ "TRIP_ID" | translate }}: #{{ bookingDetails.trip_id || bookingDetails.tripId }}</span>
+        <span>|</span>
+        <span>
+          {{ "TRIP_TYPE" | translate }}: {{ bookingDetails.trip_type || bookingDetails.tripType }}</span
+        >
+      </div>
+      <div class="page-trip-name">
+        <span>
+          {{ "TRIP_NAME" | translate }}: {{ bookingDetails.trip_name || bookingDetails.tripName }}</span
+        >
+        @if (bookingDetails.status) {
+          <span
+            [class]="'status-badge ' + getStatusClass(bookingDetails.status)"
+            class="mx-2"
+          >
+            {{ bookingDetails.status | translate }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="complete-bookings-content">
+      <div class="main-content">
+        @for (booking of getBookingsByType('flight'); track booking) {
+          <app-service-booking-card
+            [booking]="bookingDetails"
+            serviceType="flight"
+            [showCorporateTag]="false"
+            titleKey="FLIGHTS_SUMMARY"
+          ></app-service-booking-card>
+        }
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>{{ 'TRAVELER_DETAILS' | translate }}</h3>
+          </div>
+
+          <div class="travelers-list">
+            @for (traveler of bookingDetails.travelers; track traveler) {
+              <div class="traveler-item">
+                <div class="traveler-avatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div class="traveler-info">
+                  <div class="traveler-name">{{ traveler.name }}</div>
+                  @if (traveler.role) {
+                    <div class="traveler-role">{{ traveler.role }}</div>
+                  }
+                </div>
+                @if (traveler.isPrimary) {
+                  <span class="primary-badge">{{ 'PRIMARY_TRAVELER' | translate }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>{{ 'COMPANY_BILLING_DETAILS' | translate }}</h3>
+          </div>
+
+          <form [formGroup]="billingForm" class="billing-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <app-input-text
+                  formControlName="billingEntity"
+                  [label]="'BILLING_ENTITY' | translate"
+                  [placeholder]="'ENTER_BILLING_ENTITY' | translate">
+                </app-input-text>
+              </div>
+
+              <div class="form-field">
+                <app-input-text
+                  formControlName="costCenter"
+                  [label]="'COST_CENTER' | translate"
+                  [placeholder]="'ENTER_COST_CENTER' | translate">
+                </app-input-text>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <app-textarea-input
+                [label]="'REASON_FOR_TRAVEL' | translate"
+                [placeholder]="'ADD_REASON' | translate"
+                [required]="true"
+                [rows]="3"
+                formControlName="reasonForTravel"
+              ></app-textarea-input>
+            </div>
+
+            <div class="form-field">
+              <app-textarea-input
+                [label]="'TRAVELER_REMARKS' | translate"
+                [placeholder]="'ENTER_REMARKS_IF_ANY' | translate"
+                [rows]="3"
+                formControlName="travelerRemarks"
+              ></app-textarea-input>
+            </div>
+
+            <div class="form-field checkbox-field">
+              <label class="checkbox-label">
+                <input type="checkbox" formControlName="billToClient">
+                <span>{{ 'BILL_TO_CLIENT' | translate }}</span>
+              </label>
+            </div>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>{{ 'ADDITIONAL_INFORMATION' | translate }}</h3>
+          </div>
+
+          <form [formGroup]="billingForm" class="additional-form">
+            <div class="form-field">
+              <app-input-text
+                [label]="'ADDITIONAL_TR_NUMBER' | translate"
+                [required]="true"
+                formControlName="additionalTRNumber"
+                [placeholder]="'ENTER_APPROVED_TR_NUMBER' | translate">
+              </app-input-text>
+            </div>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>{{ 'APPROVAL_REQUIRED_FOR_THIS_BOOKING' | translate }}</h3>
+          </div>
+
+          <div class="approvers-list">
+            @for (approver of approvers; track approver) {
+              <label class="approver-item">
+                <input type="checkbox" [(ngModel)]="approver.selected" [ngModelOptions]="{standalone: true}">
+                <span>{{ approver.name }}</span>
+              </label>
+            }
+          </div>
+        </div>
+
+        <app-payment-options-card
+          [corporateWalletBalance]="corporateWalletBalance"
+          [currency]="bookingDetails?.fareSummary?.currency || bookingDetails?.currency || 'SAR'"
+          [useCorporateWallet]="useCorporateWallet"
+          [selectedPaymentMethod]="selectedPaymentMethod"
+          [formatCurrency]="formatCurrency.bind(this)"
+          [forceShow]="true"
+          (corporateWalletChange)="useCorporateWallet = $event"
+          (paymentMethodChange)="onPaymentMethodChange($event)"
+          (cardPaymentSubmit)="onCardPaymentSubmit($event)"
+          titleKey="PAYMENT_OPTIONS"
+
+        ></app-payment-options-card>
+
+        <div class="note-section">
+          <p>
+            {{ 'COMPLETE_BOOKINGS_NOTE' | translate }}
+            <a href="#">{{ 'FARE_RULES' | translate }}</a>,
+            <a href="#">{{ 'PRIVACY_POLICY' | translate }}</a>,
+            <a href="#">{{ 'USER_AGREEMENT' | translate }}</a>,
+            {{ 'AND' | translate }}
+            <a href="#">{{ 'TERMS_OF_SERVICE' | translate }}</a>
+            {{ 'OF_ALMA_TRAVELS' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <app-fars-card-details
+          [bookings]="bookingDetails?.bookings || []"
+          [baseFare]="bookingDetails?.fareSummary?.baseFare"
+          [otherServices]="bookingDetails?.fareSummary?.otherServices || []"
+          [totalTaxes]="bookingDetails?.fareSummary?.taxesAndFees || getTotalTaxes()"
+          [platformFees]="bookingDetails?.fareSummary?.platformFees || 0"
+          [discounts]="bookingDetails?.fareSummary?.discounts"
+          [totalCost]="bookingDetails?.fareSummary?.total || bookingDetails?.total_cost || 0"
+          [currency]="bookingDetails?.fareSummary?.currency || bookingDetails?.currency || 'SAR'"
+          [status]="bookingDetails?.status"
+          [formatCurrency]="formatCurrency.bind(this)"
+          [getBookingTypeLabel]="getBookingTypeLabel.bind(this)"
+          [showActionButtons]="true"
+          (acceptClick)="onAccept()"
+          (rejectClick)="onReject()"
+        ></app-fars-card-details>
+      </div>
+    </div>
+  </div>
+}
+
+@if (loading) {
+  <div class="loading-container">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>{{ 'LOADING_BOOKING_DETAILS' | translate }}</p>
+    </div>
+  </div>
+}

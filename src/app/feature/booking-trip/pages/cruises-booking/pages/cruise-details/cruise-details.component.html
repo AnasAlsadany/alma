@@ -1,0 +1,82 @@
+@if (loading() && !itinerary()) {
+  <div class="text-center py-5 text-muted">Loading cruise details...</div>
+}
+
+@if (error()) {
+  <div class="alert alert-danger mb-4">{{ error() }}</div>
+}
+
+@if (cruiseView(); as cruise) {
+  <app-cruise-booking-bar [cruise]="cruise" (bookNow)="onBookNow()" />
+
+  <!-- @if (showPicker()) {
+    <div class="itinerary-picker d-flex gap-3 mb-4 overflow-auto pb-2">
+      @for (summary of pickerSummaries(); track summary.id) {
+        <app-cruise-summary-card
+          [itinerary]="summary"
+          [selected]="summary.id === itineraryId()"
+          [selectable]="true"
+          [compact]="true"
+          (itinerarySelect)="onItinerarySelect($event)" />
+      }
+    </div>
+  } -->
+
+  <app-cruise-summary-card [itinerary]="itinerary()" />
+
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <app-cruise-itinerary
+        [days]="schedule()"
+        [selectedKey]="selectedDayKey()"
+        [overviewLabel]="overviewTitle()"
+        [overviewTabKey]="overviewTabKey"
+        (daySelect)="onDaySelect($event)" />
+    </div>
+
+    <div class="col-lg-9">
+      @if (isOverviewActive()) {
+        <app-cruise-overview-map [center]="overviewCenter()" />
+
+        <p class="text-muted mb-4 description-text">
+          @if (itinerary()?.description) {
+            {{ itinerary()!.description }}
+          } @else {
+            Enjoy {{ cruise.nights }} nights aboard {{ cruise.ship }}.
+            @if (cruise.roundTripLocation) {
+              Your journey begins in {{ cruise.roundTripLocation }}.
+            }
+          }
+        </p>
+      } @else {
+        <app-cruise-overview-day-detail [day]="selectedDay()" />
+      }
+
+      <div class="mb-5">
+        <app-tabs [tabs]="tabs" [(activeTab)]="activeTab" />
+
+        @if (activeTab() === 'Ship Info') {
+          <app-cruise-ship-info
+            [shipHighlights]="shipHighlights()"
+            [shipFacts]="shipFacts()"
+            [cruise]="cruise" />
+        }
+
+        @if (activeTab() === 'Gallery') {
+          <app-cruise-gallery [images]="staticGalleryImages" />
+        }
+
+        @if (activeTab() === 'Staterooms') {
+          <app-cruise-staterooms [staterooms]="staterooms()" />
+        }
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <app-cruise-ship-highlights
+      [highlightCards]="itinerary()?.highlightCards ?? []"
+      [subtitle]="itinerary()?.highlightCardsSubtitle ?? ''"
+      [fallbackImage]="cruise.image" />
+  </div>
+}

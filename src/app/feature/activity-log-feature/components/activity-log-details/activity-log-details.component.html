@@ -1,0 +1,98 @@
+<section>
+  <app-page-head
+    [title]="pageTitle()"
+    [subTitle]="breadcrumbParent()"
+    [subTitleLink]="activityLogListLink"
+  ></app-page-head>
+
+  @if (loading()) {
+    <div class="state-message">{{ 'LOADING...' | translate }}</div>
+  } @else if (!details()) {
+    <div class="state-message">{{ 'NO_DATA_FOUND' | translate }}</div>
+  } @else {
+    <div class="section-content">
+      <div class="details section-card">
+        <div class="title">
+          <p>{{ 'ACTIVITY_LOG_DETAILS' | translate }}</p>
+        </div>
+        <div class="details-content">
+          <div class="detail-item">
+            <p class="detail-label">{{ 'LOG_ID' | translate }}</p>
+            <p class="detail-value">{{ details()!.logId }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'TIMESTAMP' | translate }}</p>
+            <p class="detail-value">{{ details()!.timestamp }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'CORPORATE_NAME' | translate }}</p>
+            <p class="detail-value">{{ details()!.corporateName }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'USER_NAME' | translate }}</p>
+            <p class="detail-value">{{ details()!.userName }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'ACTION_TYPE' | translate }}</p>
+            <p class="detail-value">{{ details()!.actionType }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'SEARCH_KEYWORD' | translate }}</p>
+            <p class="detail-value">{{ details()!.searchKeyword }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'RESULT_FOUND' | translate }}</p>
+            <p class="detail-value">{{ details()!.resultFound }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'MODULE_ACCESSED' | translate }}</p>
+            <p class="detail-value">{{ details()!.moduleAccessed }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'IP_ADDRESS' | translate }}</p>
+            <p class="detail-value">{{ details()!.ipAddress }}</p>
+          </div>
+          <div class="detail-item">
+            <p class="detail-label">{{ 'REMARKS' | translate }}</p>
+            <p class="detail-value">{{ details()!.remarks }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="playback section-card">
+        <div class="title">
+          <p>{{ 'BOOKING_SESSION_PLAYBACK' | translate }}</p>
+        </div>
+        @if (playbackSteps().length === 0) {
+          <div class="state-message state-message--inline">
+            {{ 'NO_DATA_FOUND' | translate }}
+          </div>
+        } @else {
+          <ul class="playback-content">
+            @for (step of playbackSteps(); track $index) {
+              <li class="playback-item">
+                <div class="playback-step">
+                  <p class="playback-step-label">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="25"
+                      height="25"
+                      fill="currentColor"
+                      class="bi bi-dot"
+                      viewBox="0 0 15 15"
+                    >
+                      <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" />
+                    </svg>
+                    {{ step.step }}
+                  </p>
+                  <p class="playback-step-description">{{ step.description }}</p>
+                </div>
+                <p class="playback-time">{{ step.time }}</p>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+</section>

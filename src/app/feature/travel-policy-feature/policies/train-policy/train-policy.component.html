@@ -1,0 +1,15 @@
+<div class="policy-container">
+  <div class="policy-header">
+    <h2 class="policy-title">{{ 'TRAIN_POLICY' | translate }}</h2>
+    <div class="policy-actions">
+      <app-custom-btn [text]="'CANCEL' | translate" [variant]="'secondary'" (buttonClick)="onCancel()"></app-custom-btn>
+      <app-custom-btn [text]="'SAVE' | translate" [variant]="'primary'" [disabled]="loading() || !policyForm.valid" (buttonClick)="onSave()"></app-custom-btn>
+    </div>
+  </div>
+  <form [formGroup]="policyForm" class="policy-form">
+    <app-booking-fare-section [formGroup]="policyForm" [fields]="[]" [showToggle]="true"></app-booking-fare-section>
+    <app-booking-rules-section [formGroup]="policyForm" [fields]="[]"></app-booking-rules-section>
+    <app-budget-payment-section [formGroup]="policyForm" [fields]="[]"></app-budget-payment-section>
+    <app-approval-wallet-section [formGroup]="policyForm"></app-approval-wallet-section>
+  </form>
+</div>

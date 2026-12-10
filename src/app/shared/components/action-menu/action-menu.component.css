@@ -1,0 +1,124 @@
+.action-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ── Trigger button ──────────────────────────────────────────── */
+.action-menu__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--main-text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.action-menu__trigger:hover,
+.action-menu--open .action-menu__trigger {
+  background: var(--muted-bg);
+  color: var(--secoundary-text);
+}
+
+.action-menu__trigger:focus-visible {
+  outline: 2px solid var(--user-theme-color, #dc2626);
+  outline-offset: 2px;
+}
+
+/* ── Dropdown panel ──────────────────────────────────────────── */
+.action-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 1000;
+  min-width: 160px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--secondary-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  animation: action-menu-in 0.12s ease;
+}
+
+/* Slightly stronger shadow in dark mode */
+:host-context(.dark) .action-menu__dropdown {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes action-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Menu items ──────────────────────────────────────────────── */
+.action-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease, color 0.13s ease;
+  white-space: nowrap;
+}
+
+.action-menu__item i {
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+
+.action-menu__item:hover:not(:disabled) {
+  background: var(--muted-bg);
+  color: var(--secoundary-text);
+}
+
+/* Danger variant */
+.action-menu__item--danger {
+  color: #ef4444;
+}
+
+.action-menu__item--danger:hover:not(:disabled) {
+  background: var(--muted-bg);
+  color: #ef4444;
+}
+
+/* Disabled state */
+.action-menu__item--disabled,
+.action-menu__item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── RTL support ─────────────────────────────────────────────── */
+[dir='rtl'] .action-menu__dropdown {
+  right: auto;
+  left: 0;
+}
+
+[dir='rtl'] .action-menu__item {
+  text-align: right;
+}

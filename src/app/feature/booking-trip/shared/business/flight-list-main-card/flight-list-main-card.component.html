@@ -1,0 +1,116 @@
+<section>
+  <div class="main-card mb-3  rounded-4 p-4 position-relative">
+
+    <div class="d-flex flex-wrap justify-content-between mb-4">
+
+      <!-- Airline -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Airline Logo -->
+        <div
+          class=" d-flex justify-content-center align-items-center rounded-2"
+          >
+          <!-- @if (flight().airline.logo_url) {
+            <img [src]="flight().airline.logo_url" [alt]="flight().airline.name" width="32" height="32">
+          } @else { -->
+            <img src="./assets/FakeImage/Logo_of_Saudia 1.png" [alt]="flight().airline.name" width="46" height="46">
+
+          <!-- } -->
+        </div>
+
+        <div>
+          <div class="fw-bold airline-title">{{ flight().airline.name }}</div>
+          <div class="airline-code">{{ flight().airline.code }} {{ flight().flight_number }}</div>
+        </div>
+      </div>
+
+      <!-- Times -->
+      <div class="d-flex flex-column align-items-center">
+
+        <div class="d-flex align-items-center justify-content-between mb-1">
+
+          <span class="time me-3">{{ '1970-01-01T' + flight().departure_time | date:'HH:mm' }} </span>
+          <div class="progress-main d-flex align-items-center ">
+
+            <span class="bar flex-fill"></span>
+
+          </div>
+
+          <span class="time ms-3 ">
+            {{ '1970-01-01T' + flight().arrival_time | date:'HH:mm' }}
+          </span>
+        </div>
+
+        <div class="route small text-muted">
+          {{ flight().from_airport.code }} - {{ flight().to_airport.code }}
+        </div>
+
+      </div>
+
+      <!-- Duration -->
+      <div class="text-center">
+        <div class="duration fw-semibold">{{ formattedDuration() }}</div>
+        <div class="stops">{{ flight().stops_text || 'Non Stop' }}</div>
+      </div>
+
+      <!-- Price & Badge -->
+      <div class="text-end">
+        <div class="fw-medium price d-flex align-items-center gap-2 justify-content-end mb-2">
+          @if (showInPolicy()) {
+          <i class="fa-solid fa-flag green-color"></i>
+          } @else {
+          <i class="fa-solid fa-flag flag-red"></i>
+          }
+          {{ flight().currency }} {{ flight().price | number:'1.0-0' }}
+        </div>
+        @if (flight().upgradeAvailable) {
+        <div class="upgrade-badge">
+          {{ 'TRAINS.UPGRADE_AVAILABLE' | translate }}
+        </div>
+        }
+      </div>
+
+    </div>
+
+    <!-- meta -->
+    <div
+      class="d-flex justify-content-between align-items-center mb-3 small border-top border-color pt-3">
+      <div class="d-flex gap-3">
+        <span class=" theme-color-main border-end pe-2">{{ flight().seats_left
+          }}
+          Seat Left</span>
+        <span class="fw-semibold border-end pe-2 d-flex align-items-center gap-2" [class.theme-color-main]="flight().refundable" [class.theme-color]="!flight().refundable">
+          <span class="refundable-dot"></span>
+          {{ flight().refundable ? 'Refundable' : 'Non-Refundable' }}
+        </span>
+        <span class="view-details theme-color-secondary"
+          (click)="onDetailsClick()">{{ 'VIEW_DETAILS' | translate }}</span>
+      </div>
+
+      <div>
+        <button class="btn-share theme-color-secondary"
+          (click)="onShareClick()">
+          <svg width="30" height="30" stroke="#666" fill="none" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+        <button class="btn select-btn"
+          (click)="onNavigateClick()">{{ 'SELECT' | translate
+          }}</button>
+
+      </div>
+
+    </div>
+
+    @if (flight().has_corporate_fare) {
+    <div class="promo text-center  ">
+      A corporate fare is available for this route. Switching to the recommended flight could save {{ flight().currency }} {{ flight().recommended_savings | number:'1.0-0' }} on this booking.
+    </div>
+    }
+
+  </div>
+</section>

@@ -1,0 +1,85 @@
+<form class="assignment-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-header">
+    <div>
+      <nav class="breadcrumb">
+        <a class="breadcrumb-link" routerLink="/alma/ma-assignments">
+          {{ 'DELEGATED.ASSIGNMENTS_TITLE' | translate }}
+        </a>
+        <i class="fa-solid fa-chevron-right breadcrumb-sep"></i>
+        <span class="breadcrumb-current">
+          {{ (assignmentId ? 'DELEGATED.EDIT_ASSIGNMENT' : 'DELEGATED.ADD_ASSIGNMENT') | translate }}
+        </span>
+      </nav>
+      <h1>{{ (assignmentId ? 'DELEGATED.EDIT_ASSIGNMENT' : 'DELEGATED.ADD_ASSIGNMENT') | translate }}</h1>
+      <p>{{ 'DELEGATED.ASSIGNMENTS_HINT' | translate }}</p>
+    </div>
+    <div class="form-actions">
+      <app-custom-btn
+        type="button"
+        variant="secondary"
+        fontSize="14px"
+        fontWeight="600"
+        padding="10px 18px"
+        borderRadius="10px"
+        [text]="'CANCEL' | translate"
+        (buttonClick)="cancel()"
+      />
+      <app-custom-btn
+        type="submit"
+        variant="primary"
+        fontSize="14px"
+        fontWeight="600"
+        padding="10px 18px"
+        borderRadius="10px"
+        [text]="'SAVE' | translate"
+        [disabled]="saving()"
+      />
+    </div>
+  </div>
+
+  <section class="form-card">
+    <h2>{{ 'DELEGATED.DETAILS' | translate }}</h2>
+    <div class="fields-row">
+      <app-select-input
+        formControlName="user_id"
+        [label]="'DELEGATED.EMPLOYEE' | translate"
+        [options]="staffOptions()"
+        [searchable]="true"
+        [required]="true"
+      ></app-select-input>
+
+      <app-select-input
+        formControlName="corporate_admin_ids"
+        [label]="'DELEGATED.COMPANY' | translate"
+        [options]="corporateOptions()"
+        [searchable]="true"
+        [multiple]="true"
+        [checkboxOptions]="true"
+        [required]="true"
+        [helpText]="'DELEGATED.COMPANY_MULTI_HINT' | translate"
+        [showError]="form.controls.corporate_admin_ids.touched && form.controls.corporate_admin_ids.invalid"
+        [errorMessage]="'REQUIRED' | translate"
+      ></app-select-input>
+
+      <app-select-input
+        class="field-span"
+        formControlName="permission_keys"
+        [label]="'DELEGATED.MATRIX' | translate"
+        [options]="permissionOptions()"
+        [searchable]="true"
+        [multiple]="true"
+        [checkboxOptions]="true"
+        [helpText]="'DELEGATED.MATRIX_HINT' | translate"
+      ></app-select-input>
+    </div>
+
+    <label class="active-row">
+      <span>
+        <strong>{{ 'DELEGATED.ACTIVE' | translate }}</strong>
+        <small>{{ 'DELEGATED.ACTIVE_HINT' | translate }}</small>
+      </span>
+      <input class="switch" type="checkbox" formControlName="is_active" />
+    </label>
+  </section>
+
+</form>

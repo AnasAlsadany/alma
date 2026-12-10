@@ -1,0 +1,18 @@
+<div
+  class="chat-messages"
+  #chatMessagesContainer
+  (scroll)="onMessagesScroll($event)"
+>
+  @if (loadingOlderMessages()) {
+    <div class="messages-loading-older">
+      {{ "LOADING" | translate }}
+    </div>
+  }
+
+  @for (message of messages(); track message.id) {
+    <app-message-item
+      [message]="message"
+      [currentUserInitials]="currentUserInitials"
+    />
+  }
+</div>

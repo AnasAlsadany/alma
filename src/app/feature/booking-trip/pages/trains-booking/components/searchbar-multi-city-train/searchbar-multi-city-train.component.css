@@ -1,0 +1,276 @@
+/* Search Field - Same Design as searchbar-list-flights */
+.search-field {
+  border: 1px solid var(--main-border);
+  border-radius: 4px;
+  padding: 6px 15px;
+  min-height: 52px;
+  height: 52px;
+  background: var(--main-bg);
+  cursor: pointer;
+  transition: border-color .2s ease;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.trip-type-field {
+  width: 127px !important;
+  min-width: 127px !important;
+}
+
+.route-field {
+  min-width: 300px;
+}
+
+.travelers-field {
+  width: 180px !important;
+  min-width: 180px !important;
+}
+
+.field-label {
+  font-size: 11px;
+  color: var(--main-text);
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 500;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.value-overlay {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.search-btn {
+  background: var(--user-theme-color);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  transition: 0.2s;
+  border: none;
+}
+
+.search-btn:hover {
+  background: #e03d30;
+}
+
+/* Make components cover the entire search field for full-box clickability */
+::ng-deep app-searchbar-multi-city-train .search-field app-select-input {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 5;
+  display: block !important;
+}
+
+::ng-deep app-searchbar-multi-city-train .search-field app-select-input .select-container,
+::ng-deep app-searchbar-multi-city-train .search-field app-select-input .custom-select-wrapper,
+::ng-deep app-searchbar-multi-city-train .search-field app-select-input .custom-select-display {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+::ng-deep app-searchbar-multi-city-train app-select-input .custom-select-value {
+  opacity: 0 !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2;
+}
+
+::ng-deep app-searchbar-multi-city-train app-select-input .custom-select-arrow {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .trip-type-field,
+  .travelers-field {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .route-field {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-field {
+    min-height: 48px;
+    height: 48px;
+  }
+
+  .search-btn {
+    width: 100%;
+    height: 48px;
+  }
+}
+
+.btn-search-margin {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+:host-context([dir="rtl"]) .btn-search-margin {
+  margin-right: auto !important;
+  margin-left: 0 !important;
+}
+
+/* Segments Dropdown Panel */
+.segments-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 4px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  height: auto;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toggle-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--main-text);
+  font-size: 12px;
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+
+.segment-row {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.segment-row:last-of-type {
+  border-bottom: none;
+}
+
+.trip-label {
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.trip-number {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--main-text);
+  text-transform: uppercase;
+}
+
+.swap-wrapper-segment {
+  flex-shrink: 0;
+  margin: 0 0.5rem;
+}
+
+.swap-btn-segment {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.swap-btn-segment:hover {
+  background: #e9ecef;
+  border-color: #bbb;
+}
+
+.add-city-link-wrapper {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.add-city-link {
+  background: none;
+  border: none;
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.add-city-link:hover {
+  color: #e03d30;
+}
+
+/* Date picker styling for segments */
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 5;
+  display: block !important;
+}
+
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker .custom-date-picker-container,
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker .date-picker-wrapper,
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker .date-picker-input {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker .date-picker-input {
+  opacity: 0 !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2;
+}
+
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker .date-picker-label,
+::ng-deep app-searchbar-multi-city-train .search-field.date-field app-custom-date-picker .date-picker-icon {
+  display: none !important;
+}

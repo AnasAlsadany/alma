@@ -1,0 +1,24 @@
+<section>
+<app-page-head [title]="'ADD_TRAVEL_POLICY' | translate"></app-page-head>
+<div class="add-travel-policy-container">
+  <div class="policy-sidebar">
+    <nav class="policy-nav">
+      <a
+        *ngFor="let policyType of policyTypes"
+        [routerLink]="policyType.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="policy-nav-item"
+      >
+        <i [class]="policyType.icon"></i>
+        <span>{{ policyType.label | translate }}</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="policy-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+</section>

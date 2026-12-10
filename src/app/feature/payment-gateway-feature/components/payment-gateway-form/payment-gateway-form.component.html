@@ -1,0 +1,300 @@
+@if (form(); as f) {
+  <form [formGroup]="f" class="pg-form" (ngSubmit)="onSave()">
+    <div class="pg-form__header">
+      <app-page-head [title]="formTitle() | translate" [description]="formDescription() | translate"></app-page-head>
+      <div class="pg-form__actions">
+        <app-custom-btn [text]="'CANCEL' | translate" [variant]="'secondary'" (buttonClick)="onCancel()"></app-custom-btn>
+        <app-custom-btn [text]="'SAVE' | translate" [variant]="'primary'" (buttonClick)="onSave()"></app-custom-btn>
+      </div>
+    </div>
+
+    <div class="pg-form__card">
+      <section class="pg-form__section">
+        <h3>{{ 'PAYMENT_GATEWAY_FORM.BASIC_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="paymentGateway"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_GATEWAY_NAME' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_GATEWAY_NAME' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="gatewayCode"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_GATEWAY_CODE' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_GATEWAY_CODE' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <app-select-input
+              [customStyle]="true"
+              formControlName="paymentMethod"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_PAYMENT_METHOD' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SELECT'"
+              [options]="paymentMethodOptions"
+            />
+          </div>
+          <div class="col-md-6">
+            <app-input-text
+              formControlName="description"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_DESCRIPTION' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_DESCRIPTION' | translate"
+              [required]="true"
+            ></app-input-text>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-form__section">
+        <h3>{{ 'PAYMENT_GATEWAY_FORM.CONFIGURATION_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="apiKey"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_API_KEY' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_API_KEY' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="secretKey"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_SECRET_KEY' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SECRET_KEY' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="merchantId"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_MERCHANT_ID' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_MERCHANT_ID' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <app-select-input
+              [customStyle]="true"
+              formControlName="environment"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_ENVIRONMENT' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SELECT'"
+              [options]="environmentOptions"
+            />
+          </div>
+          <div class="col-md-6">
+            <app-input-text
+              formControlName="callbackUrl"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_CALLBACK_URL' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_CALLBACK_URL' | translate"
+              [required]="true"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-form__section">
+        <h3>{{ 'PAYMENT_GATEWAY_FORM.TRANSACTION_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="pg-fee-field">
+              <label class="pg-fee-label" for="pg-fee-transaction">
+                {{ 'PAYMENT_GATEWAY_FORM.LABEL_TRANSACTION_FEE' | translate }}
+                <span class="pg-fee-required" aria-hidden="true">*</span>
+              </label>
+              <div
+                class="pg-fee-input-group"
+                [class.pg-fee-input-group--error]="f.get('transactionFee')?.invalid && f.get('transactionFee')?.touched"
+              >
+                <input
+                  id="pg-fee-transaction"
+                  type="number"
+                  class="pg-fee-input"
+                  formControlName="transactionFee"
+                  [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_AMOUNT_ZERO' | translate"
+                />
+                <span class="pg-fee-suffix">{{ 'PAYMENT_GATEWAY_FORM.CURRENCY_SAR' | translate }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="pg-fee-field">
+              <label class="pg-fee-label" for="pg-fee-minimum">
+                {{ 'PAYMENT_GATEWAY_FORM.LABEL_MIN_TRANSACTION_FEE' | translate }}
+                <span class="pg-fee-required" aria-hidden="true">*</span>
+              </label>
+              <div
+                class="pg-fee-input-group"
+                [class.pg-fee-input-group--error]="f.get('minimumTransactionFee')?.invalid && f.get('minimumTransactionFee')?.touched"
+              >
+                <input
+                  id="pg-fee-minimum"
+                  type="number"
+                  class="pg-fee-input"
+                  formControlName="minimumTransactionFee"
+                  [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_AMOUNT_ZERO' | translate"
+                />
+                <span class="pg-fee-suffix">{{ 'PAYMENT_GATEWAY_FORM.CURRENCY_SAR' | translate }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="pg-fee-field">
+              <label class="pg-fee-label" for="pg-fee-maximum">
+                {{ 'PAYMENT_GATEWAY_FORM.LABEL_MAX_TRANSACTION_FEE' | translate }}
+                <span class="pg-fee-required" aria-hidden="true">*</span>
+              </label>
+              <div
+                class="pg-fee-input-group"
+                [class.pg-fee-input-group--error]="f.get('maximumTransactionFee')?.invalid && f.get('maximumTransactionFee')?.touched"
+              >
+                <input
+                  id="pg-fee-maximum"
+                  type="number"
+                  class="pg-fee-input"
+                  formControlName="maximumTransactionFee"
+                  [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_AMOUNT_ZERO' | translate"
+                />
+                <span class="pg-fee-suffix">{{ 'PAYMENT_GATEWAY_FORM.CURRENCY_SAR' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-form__section">
+        <h3>{{ 'PAYMENT_GATEWAY_FORM.DISPLAY_SETTINGS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="gatewayDisplayName"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_GATEWAY_DISPLAY_NAME' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_GATEWAY_DISPLAY_NAME' | translate"
+              [required]="true"
+            />
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="file-upload-area mt-3" (click)="$any($event.target).closest('.file-upload-area')?.querySelector('input[type=file]')?.click()">
+            <input
+              #fileUpload
+              type="file"
+              id="logo-upload"
+              class="file-input file-input--hidden"
+              accept=".png,.jpeg,.jpg,.gif,.webp,.svg"
+              (change)="onFileChange($event)"
+            >
+
+            @if (!selectedFile()) {
+              <div class="file-upload-content">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="30" height="30" rx="5" fill="#FFE9E9"/>
+                  <path d="M22.6705 15.7669C22.467 15.7669 22.2719 15.8477 22.1281 15.9915C21.9842 16.1354 21.9034 16.3305 21.9034 16.5339V19.7655C21.9028 20.3322 21.6774 20.8756 21.2766 21.2764C20.8758 21.6772 20.3324 21.9026 19.7657 21.9032H10.2343C9.66757 21.9026 9.12417 21.6772 8.7234 21.2764C8.32262 20.8756 8.0972 20.3322 8.09659 19.7655V16.5339C8.09659 16.3305 8.01578 16.1354 7.87193 15.9915C7.72808 15.8477 7.53298 15.7669 7.32955 15.7669C7.12611 15.7669 6.93101 15.8477 6.78716 15.9915C6.64331 16.1354 6.5625 16.3305 6.5625 16.5339V19.7655C6.56352 20.739 6.9507 21.6723 7.63908 22.3607C8.32747 23.0491 9.26082 23.4363 10.2343 23.4373H19.7657C20.7392 23.4363 21.6725 23.0491 22.3609 22.3607C23.0493 21.6723 23.4365 20.739 23.4375 19.7655V16.5339C23.4375 16.3305 23.3567 16.1354 23.2128 15.9915C23.069 15.8477 22.8739 15.7669 22.6705 15.7669Z" fill="#818181"/>
+                  <path d="M10.9401 12.474L14.233 9.18103V18.8351C14.233 19.0385 14.3138 19.2336 14.4576 19.3774C14.6015 19.5213 14.7966 19.6021 15 19.6021C15.2035 19.6021 15.3986 19.5213 15.5424 19.3774C15.6863 19.2336 15.7671 19.0385 15.7671 18.8351V9.18103L19.06 12.474C19.2047 12.6137 19.3984 12.691 19.5995 12.6892C19.8007 12.6875 19.993 12.6068 20.1353 12.4646C20.2775 12.3224 20.3581 12.13 20.3599 11.9289C20.3616 11.7278 20.2843 11.534 20.1446 11.3894L15.5423 6.78708C15.3985 6.64328 15.2034 6.5625 15 6.5625C14.7966 6.5625 14.6016 6.64328 14.4577 6.78708L9.85546 11.3894C9.71573 11.534 9.63842 11.7278 9.64017 11.9289C9.64192 12.13 9.72259 12.3224 9.8648 12.4646C10.007 12.6068 10.1994 12.6875 10.4005 12.6892C10.6016 12.691 10.7954 12.6137 10.9401 12.474Z" fill="#818181"/>
+                </svg>
+                <p class="upload-hint">{{ 'PAYMENT_GATEWAY_FORM.PLACEHOLDER_LOGO_DRAG_DROP' | translate }}</p>
+              </div>
+            } @else {
+              <div class="file-selected-content">
+                <div class="file-info">
+                  <i class="fas fa-file-alt file-icon"></i>
+                  <div class="file-details">
+                    <p class="file-name">{{ getFileName() }}</p>
+                    <p class="file-size">{{ getFileSize() }}</p>
+                  </div>
+                </div>
+                <button type="button" class="btn-remove-file" (click)="removeFile(); $event.stopPropagation()">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-form__section">
+        <h3>{{ 'PAYMENT_GATEWAY_FORM.CONTACT_DETAILS_TITLE' | translate }}</h3>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="supportContactName"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_SUPPORT_CONTACT_NAME' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SUPPORT_CONTACT_NAME' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <app-input-text
+              formControlName="supportContactEmail"
+              type="email"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_SUPPORT_CONTACT_EMAIL' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SUPPORT_CONTACT_EMAIL' | translate"
+              [required]="true"
+            />
+          </div>
+          <div class="col-md-3">
+            <div class="row g-2">
+              <div class="col-4">
+                <app-select-input
+                  [customStyle]="true"
+                  formControlName="supportCountryCode"
+                  [label]="'PAYMENT_GATEWAY_FORM.LABEL_CODE' | translate"
+                  [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SELECT'"
+                  [options]="[{ value: '+966', label: '+966' }]"
+                />
+              </div>
+              <div class="col-8">
+                <app-input-text
+                  formControlName="supportContactNumber"
+                  type="tel"
+                  [label]="'PAYMENT_GATEWAY_FORM.LABEL_SUPPORT_CONTACT_NUMBER' | translate"
+                  [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SUPPORT_CONTACT_PHONE' | translate"
+                  [required]="true"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pg-form__section">
+        <h3>{{ 'PAYMENT_GATEWAY_FORM.CORPORATE_ASSIGNMENTS_TITLE' | translate }}</h3>
+        <div class="pg-form__radio-row">
+          <app-radio-input
+            formControlName="assignTo"
+            [options]="assignToOptions"
+            [name]="'assignTo'"
+            [direction]="'horizontal'"
+          ></app-radio-input>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <app-select-input
+              [customStyle]="true"
+              formControlName="corporate"
+              [label]="'PAYMENT_GATEWAY_FORM.LABEL_CORPORATE' | translate"
+              [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SELECT'"
+              [required]="true"
+              [options]="corporateOptions"
+            />
+          </div>
+        </div>
+
+      </section>
+    <div class="col-md-3 mt-3">
+      <app-select-input
+        [customStyle]="true"
+        formControlName="status"
+        [label]="'PAYMENT_GATEWAY_FORM.LABEL_STATUS' | translate"
+        [placeholder]="'PAYMENT_GATEWAY_FORM.PLACEHOLDER_SELECT'"
+        [required]="true"
+        [options]="statusOptions"
+      />
+    </div>
+
+    </div>
+
+  </form>
+}

@@ -1,0 +1,46 @@
+@if (plan(); as p) {
+  <article class="travel-insurance-card">
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="provider-info">
+          <img [src]="p.providerLogo" [alt]="p.providerName" class="provider-logo" />
+          <div class="provider-text">
+            <span class="provider-name">{{ p.providerName }}</span>
+            <span class="plan-name">{{ p.planName }}</span>
+          </div>
+        </div>
+        <div class="price">{{ p.currency }} {{ p.totalPrice }}</div>
+      </div>
+
+      <div class="card-details">
+        <div class="coverage-block">
+          <span class="coverage-label">Medical Expenses</span>
+          <span class="coverage-value">{{ p.currency }} {{ p.medicalExpenses }}</span>
+        </div>
+        <div class="coverage-sep" aria-hidden="true"></div>
+        <div class="coverage-block">
+          <span class="coverage-label">Loss of Passport</span>
+          <span class="coverage-value">{{ p.currency }} {{ p.lossOfPassport }}</span>
+        </div>
+        <div class="coverage-sep" aria-hidden="true"></div>
+        <div class="coverage-block">
+          <span class="coverage-label">Baggage Loss</span>
+          <span class="coverage-value">{{ p.currency }} {{ p.baggageLoss }}</span>
+        </div>
+        <div class="card-actions">
+          <app-custom-btn
+          padding="0.6rem 1.5rem"
+          fontSize="14px"
+          fontWeight="500"
+          borderRadius="4px"
+          customClass="border border-dark"
+            type="button"
+            [text]="'CAB_BOOKING.SELECT' | translate"
+            variant="secondary"
+            (buttonClick)="onSelect()"
+          />
+        </div>
+      </div>
+    </div>
+  </article>
+}

@@ -1,0 +1,53 @@
+<div class="active-bookings-feature">
+  <app-page-head
+    [title]="'ACTIVE_BOOKINGS.TITLE' | translate"
+    [description]="'ACTIVE_BOOKINGS.DESCRIPTION' | translate"
+  />
+
+  <div class="card-map">
+     <div class="filters-row">
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      <div class="filter-item">
+        <app-select-input
+          [(ngModel)]="travelDatesValue"
+          [options]="travelDatesOptions"
+          [customStyle]="true"
+          [placeholder]="'ACTIVE_BOOKINGS.TRAVEL_DATES' | translate"
+          />
+      </div>
+      <div class="filter-item">
+        <app-select-input
+          [(ngModel)]="corporateValue"
+          [options]="corporateOptions"
+          [customStyle]="true"
+          [placeholder]="'ACTIVE_BOOKINGS.SELECT_CORPORATE' | translate"
+        />
+      </div>
+    </div>
+   <div class="d-flex gap-2 flex-wrap align-items-center">
+    <div class="filter-item filter-search">
+      <app-input-text
+        [(ngModel)]="searchByNameValue"
+        [placeholder]="'ACTIVE_BOOKINGS.SEARCH_BY_NAME' | translate"
+        [icon]="'fa-solid fa-magnifying-glass'"
+        [iconPosition]="'right'"
+      />
+    </div>
+    <div class=" filter-btn">
+      <app-custom-btn
+        [text]="'ACTIVE_BOOKINGS.SEARCH' | translate"
+        [variant]="'primary'"
+        [type]="'button'"
+        [fontWeight]="'600'"
+        [fontSize]="'14px'"
+        padding="9px 14px"
+        (buttonClick)="onSearch()"
+      />
+    </div>
+   </div>
+  </div>
+
+  <div id="active-bookings-map" class="active-bookings-map"></div>
+  </div>
+
+</div>

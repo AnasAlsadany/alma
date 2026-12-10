@@ -1,0 +1,232 @@
+.picker-container {
+  position: relative;
+  width: 100%;
+}
+
+.picker-trigger {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.trigger-label {
+  font-size: 12px;
+  color: var(--main-text);
+  margin-bottom: 4px;
+}
+
+.trigger-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 20px;
+}
+
+.trigger-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--svg-color);
+  transition: transform 0.2s ease;
+}
+
+.trigger-icon.rotate {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Dropdown Panel */
+.picker-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 277px; /* Increased width for better layout */
+  background: var(--main-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  z-index: 1000;
+  margin-top: 8px;
+  border: 1px solid var(--border-color);
+}
+
+/* Header */
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dropdown-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secoundary-text);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--main-text);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--main-text);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.mt-4 {
+  margin-top: 24px;
+}
+
+.counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.counter-row:last-child {
+  margin-bottom: 0;
+}
+
+.counter-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.label-main {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin-bottom: 4px;
+}
+
+.label-sub {
+  font-size: 12px;
+  color: var(--main-text);
+  opacity: 0.8;
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--main-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* Minus Button Style */
+.btn-circle.minus {
+  border: 1px solid var(--border-color);
+  color: var(--forth-text);
+}
+
+.btn-circle.minus:not(:disabled):hover {
+  border-color: var(--main-text);
+  color: var(--main-text);
+}
+
+.btn-circle.minus:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--muted-bg);
+}
+
+/* Plus Button Style - Red */
+.btn-circle.plus {
+  border: 1px solid #D32F2F; /* Red color */
+  color: #D32F2F;
+}
+
+.btn-circle.plus:hover:not(:disabled) {
+  background-color: #FFF0F0;
+}
+
+.btn-circle.plus:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #ffcccc;
+}
+
+.counter-value {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+  color: var(--secoundary-text);
+}
+
+/* Footer & Apply Button */
+.dropdown-footer {
+  margin-top: 32px;
+}
+
+.apply-btn {
+  width: 100%;
+  background-color: #D32F2F; /* Red color */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s;
+}
+
+.apply-btn:hover {
+  background-color: #B71C1C;
+}
+
+/* Dark Mode Overrides */
+:host-context(.dark) .picker-dropdown {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  border-color: var(--border-color);
+}
+
+:host-context(.dark) .trigger-label,
+:host-context(.dark) .section-title,
+:host-context(.dark) .label-sub {
+  color: #e0e0e0;
+}
+
+:host-context(.dark) .btn-circle.plus:hover:not(:disabled) {
+  background-color: rgba(211, 47, 47, 0.15);
+}
+
+:host-context(.dark) .btn-circle.plus:disabled {
+  border-color: rgba(211, 47, 47, 0.3);
+  color: rgba(211, 47, 47, 0.5);
+  background-color: transparent;
+}

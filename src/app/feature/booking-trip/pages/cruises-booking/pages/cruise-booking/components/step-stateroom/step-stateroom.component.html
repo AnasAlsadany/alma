@@ -1,0 +1,27 @@
+<h3 class="title">Your Stateroom</h3>
+
+<!-- Selected Room Details -->
+@if (selectedRoomData(); as roomData) {
+  <app-selected-room-card
+    [roomNumber]="roomData.number"
+    [deck]="selectedDeckLabel()"
+    [location]="roomData.status | titlecase"
+    [price]="data()?.category?.basePricePerPerson ?? data()?.roomProduct?.price?.amount ?? 0"
+    [images]="roomImages"
+    [category]="roomCategoryName()"
+    [isInPolicy]="roomIsInPolicy()">
+  </app-selected-room-card>
+}
+
+<!-- Deck Selection & Grid -->
+<div class="mt-4">
+  <app-stateroom-selector
+    [leftRooms]="leftRooms()"
+    [rightRooms]="rightRooms()"
+    [selectedRoomId]="selectedRoom()"
+    [selectedDeck]="selectedDeckId()"
+    [decks]="decks()"
+    (deckChange)="onDeckChange($event)"
+    (roomSelect)="selectRoom($event)">
+  </app-stateroom-selector>
+</div>

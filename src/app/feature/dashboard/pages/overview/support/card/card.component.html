@@ -1,0 +1,29 @@
+<div class="support-container">
+  <h3 class="support-title">{{ 'DASHBOARD.SUPPORT' | translate }}</h3>
+  <div class="support-content">
+    <app-custom-card
+      [title]="'DASHBOARD.CONCIERGE_TOTAL_REQUEST' | translate"
+      [value]="data().support.conciergeTotalRequest"
+      [showTrend]="false"
+      [icon]="'fas fa-headset'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.CONCIERGE_RESPONSE_TIME' | translate"
+      [value]="data().support.conciergeResponseTime"
+      [showTrend]="false"
+      [icon]="'fas fa-clock'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.CONCIERGE_CLOSED_REQUEST' | translate"
+      [value]="data().support.conciergeClosedRequest"
+      [showTrend]="false"
+      [icon]="'fas fa-headset'"
+    ></app-custom-card>
+    <app-custom-card
+      [title]="'DASHBOARD.MODIFICATION' | translate"
+      [value]="data().support.modification"
+      [showTrend]="false"
+      [icon]="'fas fa-arrow-trend-up'"
+    ></app-custom-card>
+  </div>
+</div>

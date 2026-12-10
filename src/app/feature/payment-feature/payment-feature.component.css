@@ -1,0 +1,181 @@
+.payment-feature-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.payment-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.left{
+  display: flex;
+  /* align-items: start; */
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 12px;
+}
+.card-content{
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+}
+
+.card-logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.card-logo i {
+  font-size: 28px;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: var(--secoundary-text);
+  gap: 8px;
+  flex: 1;
+}
+
+.card-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card-number {
+  font-size: 14px;
+}
+.seperator{
+  color: var(--main-text);
+  margin: 0 4px;
+}
+
+.default-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.card-expiry {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  align-items: start;
+  justify-content: start;
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+
+
+.delete-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--svg-color);
+  cursor: pointer;
+
+}
+
+
+.section-no-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+@media (max-width: 1200px) {
+  .payment-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .payment-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions app-custom-btn {
+    flex: 1;
+  }
+
+  .card-content {
+    flex-wrap: wrap;
+  }
+
+  .card-expiry {
+    width: 100%;
+    align-items: flex-start;
+    margin-top: 8px;
+  }
+}

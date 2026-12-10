@@ -1,0 +1,268 @@
+<div class="holiday-booking-details-container">
+  <div class="mb-6">
+    <button class="back-btn mb-3" (click)="goBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+  </div>
+
+  <div class="">
+    <div class="row">
+      <!-- Left Column: Main Content -->
+      <div class="col-lg-9">
+        <app-booking-page-head
+          [title]="'HOLIDAY_DETAILS.TRIP_DETAILS' | translate"
+          [bookingDetails]="bookingDetails()"
+          [tripName]="tripForm.get('tripName')?.value || header()?.name || ''"
+          [action]="'HOLIDAY_DETAILS.CHANGE_FARE' | translate"
+          [status]="''"
+          (actionClick)="goBack()"
+        >
+          <button
+            icon
+            class="btn p-0 border-0 bg-transparent"
+            (click)="openUpdateName()"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+                fill="#EF4137"
+              />
+              <path
+                d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z"
+                fill="#EF4137"
+              />
+            </svg>
+          </button>
+        </app-booking-page-head>
+
+        <app-dialog
+          [open]="openUpdateNameDialog()"
+          (close)="openUpdateNameDialog.set(false)"
+        >
+          <div>
+            <h5 class="mb-3 text-mid head-theme">
+              {{ 'HOLIDAY_DETAILS.TRIP_NAME' | translate }}
+            </h5>
+            <p class="theme-text-main mb-4 dialog-description small-text">
+              {{ 'FLIGHT_BOOKING.ASSIGN_TRIP_NAME_DESC' | translate }}
+            </p>
+            <form [formGroup]="tripForm" (ngSubmit)="onSaveName()">
+              <div class="mb-4">
+                <app-input-text
+                  [label]="'HOLIDAY_DETAILS.TRIP_NAME' | translate"
+                  [placeholder]="'FLIGHT_BOOKING.ENTER_TRIP_NAME' | translate"
+                  [required]="true"
+                  [errorMessage]="'FLIGHT_BOOKING.TRIP_NAME_REQUIRED' | translate"
+                  [showError]="
+                    (tripForm.get('tripName')?.invalid &&
+                      tripForm.get('tripName')?.touched) ||
+                    false
+                  "
+                  [formControlName]="'tripName'"
+                />
+              </div>
+              <div class="d-flex gap-2 justify-content-center">
+                <div class="flex-fill">
+                  <app-custom-btn
+                    [text]="'FLIGHT_BOOKING.CANCEL' | translate"
+                    [variant]="'secondary'"
+                    [customClass]="'w-100'"
+                    (buttonClick)="openUpdateNameDialog.set(false)"
+                  />
+                </div>
+                <div class="flex-fill">
+                  <app-custom-btn
+                    [text]="'FLIGHT_BOOKING.SAVE' | translate"
+                    [variant]="'primary'"
+                    [customClass]="'w-100'"
+                    (buttonClick)="onSaveName()"
+                    [disabled]="tripForm.invalid"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+        </app-dialog>
+
+        <!-- Package Information -->
+        <app-booking-summary-card
+          [holiday]="true"
+          title="HOLIDAY_DETAILS.PACKAGE_INFORMATION"
+          [hotelData]="hotelCardData()"
+          (editClick)="goToHolidayList()" />
+
+        <!-- Traveler Details -->
+        <section class="mb-5">
+          <h3 class="section-header mb-3">
+            {{ 'HOLIDAY_DETAILS.PASSENGER_DETAILS' | translate }}
+          </h3>
+          <app-travelar-details
+            [travelersDetails]="travelersDetails()"
+            [availableTravelers]="availableTravelers()"
+            [loading]="travelersDetailsLoading()"
+            [error]="travelersDetailsError()"
+            [readOnly]="false"
+            [apiMode]="true"
+            (travelerDelete)="onTravelerDelete($event)"
+            (travelersDetailsChange)="onTravelersDetailsChange($event)">
+          </app-travelar-details>
+        </section>
+
+        <!-- Trip Protection -->
+        <section class="mb-5">
+          <h3 class="section-header head-theme mb-3 ms-2">
+            {{ 'FLIGHT_BOOKING.TRIP_PROTECTION' | translate }}
+          </h3>
+
+          <div class="card rounded-4 bg-theme-card">
+            <div class="card-body rounded-4">
+              <!-- Header -->
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="text-success fs-4">
+                  <img
+                    src="/assets/icons/surface1.svg"
+                    alt="Insurance"
+                    class="insurance-icon"
+                  />
+                </div>
+                <div>
+                  <h3 class="section-header fs-6">
+                    {{ 'FLIGHT_BOOKING.INSURANCE_TITLE' | translate }}
+                  </h3>
+                  <p class="small theme-text-main mt-1">
+                    {{ 'FLIGHT_BOOKING.INSURANCE_DESC' | translate }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Insurance Box -->
+              <div class="insurance-gradient-bg rounded-3 p-4">
+                <div
+                  class="d-flex justify-content-between align-items-start mb-3"
+                >
+                  <h4 class="h6 fw-bold mb-0 head-theme">
+                    {{ selectedInsurancePlan()?.name || ('FLIGHT_BOOKING.MEDICAL_INSURANCE' | translate) }}
+                  </h4>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-dark">
+                      {{ selectedInsurancePlan()?.currency }} {{ selectedInsurancePlan()?.price }}
+                    </span>
+                    <input
+                      type="checkbox"
+                      class="form-check-input mt-0 rounded-4 border-muted"
+                      [checked]="true"
+                      disabled
+                    />
+                  </div>
+                </div>
+
+                <ul class="list-unstyled mb-0">
+                  @for (point of selectedInsurancePlan()?.coverage_points ?? []; track point) {
+                    <li class="d-flex align-items-start gap-2 mb-2 small theme-text-main">
+                      <i class="fa-solid fa-check green-color mt-1"></i>
+                      <span>{{ point }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <p class="small theme-text-main mt-3 mb-0 ps-1 padd">
+                {{ 'FLIGHT_BOOKING.INSURANCE_PROVIDER_NOTE' | translate }}
+                <a class="link text-decoration-underline" href="#">
+                  {{ 'FLIGHT_BOOKING.POLICY_HERE' | translate }}
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cancellation & Change Policies -->
+        <section>
+          <h3 class="section-header mb-3">
+            {{ 'FLIGHT_BOOKING.POLICIES_TITLE' | translate }}
+          </h3>
+          <div class="rounded-4 bg-theme-card">
+            <div
+              class="policy-item d-flex justify-content-between align-items-center p-3 cursor-pointer"
+              (click)="openCancellationDrawer.set(true)"
+            >
+              <div>
+                <h6 class="mb-1 head-theme">
+                  {{ 'FLIGHT_BOOKING.CANCELLATION_FEE' | translate }}
+                </h6>
+                <p class="mb-0 theme-text-main small">
+                  {{ 'FLIGHT_BOOKING.FROM' | translate }} {{ cancellationFeeSummary() }}
+                </p>
+              </div>
+              <i class="fa-solid fa-chevron-right head-theme flip-rtl"></i>
+            </div>
+
+            <div
+              class="policy-item d-flex justify-content-between align-items-center p-3 border-color cursor-pointer"
+              (click)="openModificationDrawer.set(true)"
+            >
+              <div>
+                <h6 class="mb-1 head-theme">
+                  {{ 'FLIGHT_BOOKING.CHANGE_FEE' | translate }}
+                </h6>
+                <p class="mb-0 theme-text-main small">
+                  {{ 'FLIGHT_BOOKING.FROM' | translate }} {{ modificationFeeSummary() }}
+                </p>
+              </div>
+              <i class="fa-solid fa-chevron-right head-theme flip-rtl"></i>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Fare Summary -->
+      <div class="col-lg-3">
+        <div class="sticky-top" style="top: 30px">
+          <app-fare-summary
+            [titleKey]="'HOLIDAY_DETAILS.PRICE_SUMMARY'"
+            [baseFare]="fareSummary().baseFare"
+            [baseFareTranslateParams]="fareSummary().baseFareTranslateParams"
+            [otherServices]="fareSummary().otherServices"
+            [discounts]="fareSummary().discounts"
+            [totalCost]="fareSummary().totalCost"
+            [currency]="fareSummary().currency"
+            [isLoading]="fareLoading()"
+            [currentStep]="2"
+            (action)="onFareAction()"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cancellation Policy Drawer -->
+<app-drawer
+  [(visible)]="openCancellationDrawer"
+  [header]="'HOLIDAY_DETAILS.CANCELLATION_POLICY' | translate"
+  width="928px"
+>
+  <app-cancelation-holiday-drawer
+    [packageName]="header()?.name ?? ''"
+    [policies]="cancellationPolicies()" />
+</app-drawer>
+
+<!-- Modification / Change Fee Drawer -->
+<app-drawer
+  [(visible)]="openModificationDrawer"
+  [header]="'HOLIDAY_DETAILS.MODIFICATION_POLICY' | translate"
+  width="928px"
+>
+  <app-modification-holiday-drawer
+    [packageName]="header()?.name ?? ''"
+    [policies]="modificationPolicies()" />
+</app-drawer>

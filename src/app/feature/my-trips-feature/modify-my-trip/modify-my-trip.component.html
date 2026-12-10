@@ -1,0 +1,270 @@
+<div class="modify-my-trip">
+  <section class="modify-my-trip-header">
+    <button type="button" class="back-btn mb-3" (click)="onBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+
+    <app-booking-page-head
+      [title]="'MODIFICATION_REQUEST' | translate"
+    />
+    <p class="modify-description">{{ 'MODIFICATION_DESCRIPTION' | translate }}</p>
+  </section>
+
+  @if (data(); as d) {
+    <div class="modify-content row g-4">
+      <!-- Left Column -->
+      <div class="col-12 col-lg-9 left-column">
+        <!-- Select Passenger(s) -->
+        <div class="choice-passenger">
+          <label class="form-label">
+            {{ 'GROUND_SERVICE.SELECT_PASSENGERS' | translate }} <span class="required">*</span>
+          </label>
+          <app-select-input
+            [(ngModel)]="selectedPassengerIdsValue"
+            [options]="passengerOptions()"
+            [placeholder]="'SELECT_AN_OPTION' | translate"
+            [multiple]="true"
+            [customStyle]="true"
+            [required]="true"
+          />
+        </div>
+
+        @if (isMultiCity()) {
+          <!-- Multi-city: Flight Details with Old vs Updated comparison -->
+          <div class="section-card collapsible">
+            <button type="button" class="section-header-btn" (click)="toggleFlightDetails()" [attr.aria-expanded]="!flightDetailsCollapsed()">
+              <h2 class="section-title">{{ 'FLIGHT_DETAILS' | translate }}</h2>
+              <span class="collapse-icon" [class.collapsed]="flightDetailsCollapsed()">
+                <i class="fas" [class.fa-plus]="flightDetailsCollapsed()" [class.fa-minus]="!flightDetailsCollapsed()" aria-hidden="true"></i>
+              </span>
+            </button>
+            @if (!flightDetailsCollapsed()) {
+              <div class="flight-details-content multi-city-flights">
+                @for (comp of flightSegmentsComparison(); track $index; let i = $index) {
+                  <div class="flight-comparison-row">
+                    <div class="comparison-col">
+                      <h3 class="flight-section-title">{{ (i === 0 ? 'MY_TRIPS.BOOKING.DEPARTURE_OLD' : 'MY_TRIPS.BOOKING.RETURN_OLD') | translate }}</h3>
+                      <app-modify-flight-segment-card
+                        [segment]="comp.old"
+                        [showChangeButton]="false"
+                      />
+                    </div>
+                    <div class="comparison-col">
+                      <h3 class="flight-section-title">{{ (i === 0 ? 'MY_TRIPS.BOOKING.DEPARTURE_UPDATED' : 'MY_TRIPS.BOOKING.RETURN_UPDATED') | translate }}</h3>
+                      <app-modify-flight-segment-card
+                        [segment]="comp.updated"
+                        [showChangeButton]="true"
+                        (changeClick)="onChangeSegment(i)"
+                      />
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Hotel Details (multi_city) -->
+          @if (hotelCardData(); as hotel) {
+            <div class="section-card hotel-details-section">
+              <h2 class="section-title">{{ 'HOLIDAY_DETAILS.HOTEL_DETAILS' | translate }}</h2>
+              <div class="hotel-card-wrap">
+                <app-booking-summary-card
+                  [hotelData]="hotel"
+                  [editIcon]="false"
+                  title="HOTEL_BOOKING.HOTEL_SUMMARY"
+                />
+                <button type="button" class="change-link hotel-change" (click)="onChangeHotel()">
+                  {{ 'MY_TRIPS.CHANGE' | translate | titlecase}}
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- Fare Comparison table (multi_city) -->
+          @if (previousFareSummary(); as prev) {
+            <div class="section-card fare-comparison-card collapsible">
+              <button type="button" class="section-header-btn" (click)="toggleFareComparison()" [attr.aria-expanded]="!fareComparisonCollapsed()">
+                <h2 class="section-title">{{ 'MY_TRIPS.BOOKING.FARE_COMPARISON' | translate }}</h2>
+                <span class="collapse-icon" [class.collapsed]="fareComparisonCollapsed()">
+                  <i class="fas" [class.fa-plus]="fareComparisonCollapsed()" [class.fa-minus]="!fareComparisonCollapsed()" aria-hidden="true"></i>
+                </span>
+              </button>
+              @if (!fareComparisonCollapsed()) {
+                <div class="fare-comparison-table-wrap">
+                  <table class="fare-comparison-table">
+                    <thead>
+                      <tr>
+                        <th>{{ 'GROUND_SERVICE.BOOKINGS' | translate }}</th>
+                        <th>{{ 'MY_TRIPS.BOOKING.PREVIOUS_BOOKING_FARE' | translate }}</th>
+                        <th>{{ 'MY_TRIPS.BOOKING.NEW_BOOKING_FARE' | translate }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>{{ 'FLIGHT' | translate }}</td>
+                        <td>{{ formatCurrency(prev.baseFareFlight, prev.currency) }}</td>
+                        <td [class.fare-changed]="prev.baseFareFlight !== d.fareSummary.baseFareFlight">
+                          {{ formatCurrency(d.fareSummary.baseFareFlight, d.fareSummary.currency) }}
+                        </td>
+                      </tr>
+                      @if (prev.baseFareRoom > 0 || d.fareSummary.baseFareRoom > 0) {
+                        <tr>
+                          <td>{{ 'HOTEL' | translate }}</td>
+                          <td>{{ formatCurrency(prev.baseFareRoom, prev.currency) }}</td>
+                          <td [class.fare-changed]="prev.baseFareRoom !== d.fareSummary.baseFareRoom">
+                            {{ formatCurrency(d.fareSummary.baseFareRoom, d.fareSummary.currency) }}
+                          </td>
+                        </tr>
+                      }
+                      <tr>
+                        <td>{{ 'TAXES_FEES' | translate }}</td>
+                        <td>{{ formatCurrency(prev.taxesAndFees, prev.currency) }}</td>
+                        <td>{{ formatCurrency(d.fareSummary.taxesAndFees, d.fareSummary.currency) }}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'PLATFORM_FEES' | translate }}</td>
+                        <td>{{ formatCurrency(prev.platformFees, prev.currency) }}</td>
+                        <td>{{ formatCurrency(d.fareSummary.platformFees, d.fareSummary.currency) }}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'DISCOUNTS' | translate }}</td>
+                        <td>-{{ formatCurrency(prev.discounts.amount, prev.currency) }}</td>
+                        <td>-{{ formatCurrency(d.fareSummary.discounts.amount, d.fareSummary.currency) }}</td>
+                      </tr>
+                      <tr class="total-row">
+                        <td>{{ 'TOTAL_FARE' | translate }}</td>
+                        <td>{{ formatCurrency(prev.totalFare, prev.currency) }}</td>
+                        <td [class.fare-changed]="prev.totalFare !== d.fareSummary.totalFare">
+                          {{ formatCurrency(d.fareSummary.totalFare, d.fareSummary.currency) }}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              }
+            </div>
+          }
+        } @else {
+          <!-- Round-trip / One-way: Flight Details -->
+          <div class="section-card collapsible">
+            <button type="button" class="section-header-btn" (click)="toggleFlightDetails()" [attr.aria-expanded]="!flightDetailsCollapsed()">
+              <h2 class="section-title">{{ 'FLIGHT_DETAILS' | translate }}</h2>
+              <span class="collapse-icon" [class.collapsed]="flightDetailsCollapsed()">
+                <i class="fas" [class.fa-plus]="flightDetailsCollapsed()" [class.fa-minus]="!flightDetailsCollapsed()" aria-hidden="true"></i>
+              </span>
+            </button>
+            @if (!flightDetailsCollapsed()) {
+              <div class="flight-details-content">
+                <div class="flight-section">
+                  <h3 class="flight-section-title">{{ 'DEPARTURE_INFORMATION' | translate }}</h3>
+                  <app-modify-flight-segment-card
+                    [segment]="d.departureFlight"
+                    (changeClick)="onChangeDeparture()"
+                  />
+                </div>
+                <div class="flight-section">
+                  <h3 class="flight-section-title">{{ 'RETURN_INFORMATION' | translate }}</h3>
+                  <app-modify-flight-segment-card
+                    [segment]="d.returnFlight"
+                    (changeClick)="onChangeReturn()"
+                  />
+                </div>
+              </div>
+            }
+          </div>
+
+
+          <!-- Hotel Details -->
+          <div class="section-card collapsible">
+            <button type="button" class="section-header-btn" (click)="toggleHotelDetails()" [attr.aria-expanded]="!hotelDetailsCollapsed()">
+              <h2 class="section-title">{{ 'HOLIDAY_DETAILS.HOTEL_DETAILS' | translate }}</h2>
+              <span class="collapse-icon" [class.collapsed]="hotelDetailsCollapsed()">
+                <i class="fas" [class.fa-plus]="hotelDetailsCollapsed()" [class.fa-minus]="!hotelDetailsCollapsed()" aria-hidden="true"></i>
+              </span>
+            </button>
+            @if (!hotelDetailsCollapsed() && hotelCardData(); as hotel) {
+              <div class="hotel-card-wrap">
+                <app-booking-summary-card
+                  [hotelData]="hotel"
+                  [editIcon]="false"
+                  title=""
+                />
+                <button type="button" class="change-link hotel-change" (click)="onChangeHotel()">
+                  {{ 'MY_TRIPS.CHANGE' | translate  | titlecase}}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-12 col-lg-3 right-column">
+        <div class="fare-summary-sticky">
+          @if (isMultiCity()) {
+            <app-fars-card-details
+              [titleKey]="'MY_TRIPS.BOOKING.UPDATED_SUMMARY'"
+              [baseFare]="baseFare()"
+              [otherServices]="d.fareSummary.otherServices"
+              [totalTaxes]="d.fareSummary.taxesAndFees"
+              [platformFees]="d.fareSummary.platformFees"
+              [discounts]="d.fareSummary.discounts.amount > 0 ? d.fareSummary.discounts : undefined"
+              [totalCost]="d.fareSummary.totalFare"
+              [currency]="d.fareSummary.currency"
+              [showActionButtons]="false"
+            />
+          } @else {
+            <app-fars-card-details
+              [titleKey]="'MY_TRIPS.BOOKING.LATEST_SUMMARY'"
+              [baseFare]="baseFare()"
+              [otherServices]="d.fareSummary.otherServices"
+              [totalTaxes]="d.fareSummary.taxesAndFees"
+              [platformFees]="d.fareSummary.platformFees"
+              [discounts]="d.fareSummary.discounts.amount > 0 ? d.fareSummary.discounts : undefined"
+              [totalCost]="d.fareSummary.totalFare"
+              [currency]="d.fareSummary.currency"
+              [showActionButtons]="false"
+            />
+          }
+
+          <label class="form-label">
+            {{ 'REMARK' | translate }} <span class="required">*</span>
+          </label>
+          <app-textarea-input
+            [(ngModel)]="remarkValue"
+            [placeholder]="'ENTER_YOUR_REMARKS' | translate"
+            [rows]="4"
+            [required]="true"
+          />
+
+          <h3 class="section-title">{{ 'IMPORTANT' | translate }}</h3>
+          <p class="section-description">
+            {{ 'IMPORTANT_QUESTION' | translate }}
+          </p>
+          <app-select-input
+            [(ngModel)]="importantOptionValue"
+            [options]="importantOptions"
+            [placeholder]="'SELECT_AN_OPTION' | translate"
+            [required]="true"
+            [customStyle]="true"
+          />
+
+          <div class="action-section">
+            <app-custom-btn
+              [text]="'MY_TRIPS.BOOKING.SEND_REQUEST' | translate"
+              [variant]="'primary'"
+              [customClass]="'send-request-btn'"
+              [type]="'button'"
+              (buttonClick)="onSendRequest()"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="no-data">
+      <p>{{ 'MY_TRIPS.BOOKING.NO_DETAILS' | translate }}</p>
+    </div>
+  }
+</div>

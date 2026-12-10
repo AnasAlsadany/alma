@@ -1,0 +1,120 @@
+<section>
+  <div class="review-booking-container">
+    <div class="container-header">
+      <app-booking-page-head
+        [title]="'REVIEW_YOUR_BOOKING' | translate"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="bookingDataComputed().trip_name || 'Jeddah to Dubai'"
+        ></app-booking-page-head>
+    </div>
+    <div class="review-booking-details-body">
+
+      @if (isLoading()) {
+        <div class="text-center py-5">
+          <p>{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+        </div>
+      } @else if (transformedFlightSegments().length > 0) {
+        @if (flightType() === 'One Way') {
+
+          <app-trip-details-card
+            [flight]="transformedFlightSegments()[0]"
+            [title]="'FLIGHT_BOOKING.FLIGHTS_SUMMARY' | translate"
+            [dropdown]="false"></app-trip-details-card>
+        } @else if (flightType() === 'Round Trip') {
+
+          <app-trip-details-card
+            [flight]="transformedFlightSegments()[0]"
+            [dropdown]="false"
+            [isRoundTrip]="true"
+            [index]="0"></app-trip-details-card>
+          @if (transformedFlightSegments()[1]) {
+            <app-trip-details-card
+              [flight]="transformedFlightSegments()[1]"
+              [dropdown]="false"
+              [isRoundTrip]="true"
+              [index]="1"></app-trip-details-card>
+          }
+        } @else if (flightType() === 'Multi City') {
+
+          @for (segment of transformedFlightSegments(); track segment?.id ?? $index; let index = $index) {
+            @if (segment) {
+              <app-trip-details-card
+                [flight]="segment"
+                [dropdown]="false"
+                [index]="index"></app-trip-details-card>
+            }
+          }
+        }
+      }
+
+
+      <section class="mb-1">
+        <app-line-details-card
+          [titleKey]="'FLIGHT_BOOKING.TRAVELER_DETAILS' | translate"
+          [lineDetails]="travelerLineDetails()"></app-line-details-card>
+
+      </section>
+
+
+      <section class="mb-1">
+        <app-line-details-card
+          [titleKey]="'FLIGHT_BOOKING.SEAT_MEALS' | translate"
+          [lineDetails]="seatAndMealDetails()"></app-line-details-card>
+
+      </section>
+
+
+
+
+
+
+
+      <section class="mb-1">
+        <app-company-billing-details-form [prefill]="billingPrefill()" />
+      </section>
+
+      <app-payment-options-card
+        [useCorporateWallet]="useCorporateWallet()"
+        [useAmazonPay]="useAmazonPay()"
+        (corporateWalletChange)="onCorporateWalletChange($event)"
+        (amazonPayChange)="onAmazonPayChange($event)"></app-payment-options-card>
+    </div>
+  </div>
+
+</section>
+
+
+<app-booking-success-modal
+  [open]="BookingService.isOpen()"
+  [title]="BookingService.modalTitle()"
+  [icon]="BookingService.modalIcon()"
+  [subtitle]="BookingService.modalSubtitle()"
+  [description]="BookingService.modalDescription()"
+  (close)="BookingService.closeModal()">
+</app-booking-success-modal>
+
+
+<app-booking-success-modal
+  [open]="BookingService.isApprovalDialogOpen()"
+  [title]="BookingService.approvalModalTitle()"
+  [icon]="BookingService.approvalModalIcon()"
+  [subtitle]="BookingService.approvalModalSubtitle()"
+  [description]="BookingService.approvalModalDescription()"
+  (close)="BookingService.closeApprovalModal()">
+</app-booking-success-modal>
+
+
+<div class="booking-note">
+  <p class="note-label mb-2">{{ 'NOTE' | translate }}:</p>
+  <p class="note-text">
+    {{ 'COMPLETE_BOOKINGS_NOTE' | translate }}
+    <span class="note-bold">"{{ 'CONFIRM_PAY' | translate }}"</span>
+    {{ 'AND' | translate }}
+    <a href="#" class="note-link">{{ 'FARE_RULES' | translate }}</a>,
+    <a href="#" class="note-link">{{ 'PRIVACY_POLICY' | translate }}</a>,
+    <a href="#" class="note-link">{{ 'USER_AGREEMENT' | translate }}</a>,
+    {{ 'AND' | translate }}
+    <a href="#" class="note-link">{{ 'TERMS_OF_SERVICE' | translate }}</a>
+    {{ 'OF_ALMA_TRAVELS' | translate }}
+  </p>
+</div>

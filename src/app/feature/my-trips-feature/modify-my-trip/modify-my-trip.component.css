@@ -1,0 +1,351 @@
+.modify-my-trip {
+  display: flex;
+  flex-direction: column;
+}
+
+.modify-my-trip-header {
+  margin-bottom: 0.5rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--user-theme-color);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  opacity: 0.8;
+}
+
+.back-btn i {
+  font-size: 14px;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.modify-description {
+  font-size: 16px;
+  color: var(--main-text);
+  margin: 0.25rem 0 0 0;
+}
+
+
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.choice-passenger {
+width: 400px;
+}
+
+.fare-summary-sticky {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+.section-card {
+  background: var(--main-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--main-border);
+}
+
+.section-card.collapsible {
+  padding-top: 12px;
+}
+
+.section-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  cursor: pointer;
+  text-align: left;
+  border-bottom: 1px solid var(--main-border);
+}
+
+.section-header-btn .section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0;
+}
+
+.collapse-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  color: var(--secoundary-text);
+}
+
+.collapse-icon.collapsed i.fa-minus {
+  display: none;
+}
+
+.collapse-icon:not(.collapsed) i.fa-plus {
+  display: none;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-label .required {
+  color: var(--third-bg);
+}
+
+/* Flight Details content */
+.flight-details-content {
+  margin-top: 16px;
+}
+
+.flight-section {
+  margin-bottom: 20px;
+}
+
+.flight-section:last-child {
+  margin-bottom: 0;
+}
+
+.flight-section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text);
+  margin: 0 0 12px 0;
+}
+
+.hotel-card-wrap {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.change-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--third-bg);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.change-link:hover {
+  opacity: 0.85;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--secoundary-text);
+  margin: 0 0 8px 0;
+}
+
+.section-description {
+  font-size: 14px;
+  color: var(--main-text);
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+.action-section {
+  margin-top: 0;
+}
+
+.send-request-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.no-data {
+  padding: 24px;
+  text-align: center;
+  color: var(--main-text);
+}
+
+/* Multi-city: Old vs Updated flight comparison */
+.multi-city-flights {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flight-comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.comparison-col {
+  min-width: 0;
+}
+
+.comparison-col .flight-section-title {
+  margin-bottom: 8px;
+}
+
+/* Multi-city: Fare comparison table */
+.fare-comparison-card {
+  margin-top: 0;
+}
+
+.fare-comparison-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+  border: 1px solid var(--main-border);
+  border-radius: 8px;
+}
+
+.fare-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.fare-comparison-table th,
+.fare-comparison-table td {
+  padding: 16px 24px;
+  text-align: left;
+}
+
+.fare-comparison-table th {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--main-border);
+}
+
+.fare-comparison-table th:not(:last-child),
+.fare-comparison-table td:not(:last-child) {
+  border-right: 1px solid var(--main-border);
+}
+
+.fare-comparison-table td {
+  color: var(--secoundary-text);
+}
+
+.fare-comparison-table td:first-child {
+  font-weight: 500;
+  color: var(--secoundary-text);
+}
+
+.fare-comparison-table .fare-changed {
+  color: var(--user-theme-color);
+  font-weight: 600;
+}
+
+.fare-comparison-table .total-row td {
+  font-weight: 600;
+  color: var(--secoundary-text);
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.fare-comparison-table .total-row .fare-changed {
+  color: var(--user-theme-color);
+  font-weight: 600;
+}
+
+/* Hotel card wrap: Change link sits inline to the right */
+.hotel-card-wrap app-booking-summary-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.hotel-card-wrap .hotel-change {
+  flex-shrink: 0;
+  margin-top: 8px;
+  border-inline-start: 1px solid var(--main-border);
+  padding-inline-start: 8px;
+}
+
+::ng-deep .hotel-card-wrap .booking-card-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+::ng-deep .hotel-card-wrap .card {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+::ng-deep .hotel-card-wrap section.mb-3 {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .hotel-card-wrap .card.mt-3 {
+  margin-top: 0 !important;
+}
+
+::ng-deep .hotel-card-wrap .section-header {
+  display: none !important;
+}
+
+@media (max-width: 991px) {
+  .fare-summary-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .modify-description {
+    font-size: 14px;
+  }
+
+  .flight-comparison-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-card-wrap {
+    flex-wrap: wrap;
+  }
+}
+
+
+
+
+::ng-deep .flight-card-inner {
+  gap: 1px !important;
+}
+
+::ng-deep  .flight-meta{
+  gap: 8px !important;
+}

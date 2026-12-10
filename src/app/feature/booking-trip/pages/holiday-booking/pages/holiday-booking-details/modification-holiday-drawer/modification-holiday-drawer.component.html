@@ -1,0 +1,49 @@
+<div class="modification-drawer-content">
+  <p class="subtitle head-theme mb-3">
+    {{ 'HOLIDAY_DETAILS.HOLIDAY_MODIFICATION_POLICIES' | translate }}
+  </p>
+
+  <div class="mb-4">
+    <h6 class="package-name head-theme mb-3">{{ packageName() }}</h6>
+  </div>
+
+  <div class="mb-4">
+    <h6 class="section-title head-theme mb-2">
+      {{ 'HOLIDAY_DETAILS.MODIFICATION_FEE_PER_PASSENGER' | translate }}
+    </h6>
+
+    @if (policies().length) {
+      <ul class="policy-list mb-4">
+        @for (policy of policies(); track policy.id) {
+          <li class="d-flex align-items-start gap-2 mb-2 theme-text-main">
+            <i class="fa-solid fa-check green-color mt-1"></i>
+            <span>{{ policy.information }}</span>
+          </li>
+        }
+      </ul>
+
+      <div class="table-wrap mb-4">
+        <table class="table mb-0 modification-table">
+          <thead>
+            <tr>
+              <th>{{ 'HOLIDAY_DETAILS.REQUEST' | translate }}</th>
+              <th>{{ 'HOLIDAY_DETAILS.MODIFICATION_FEE' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (policy of policies(); track policy.id) {
+              <tr>
+                <td>
+                  <div>{{ policy.days_prior }} {{ 'HOLIDAY_DETAILS.DAYS_PRIOR' | translate }}</div>
+                </td>
+                <td class="fee-text">{{ formatFee(policy) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="theme-text-main mb-0">{{ 'HOLIDAY_DETAILS.NO_MODIFICATION_POLICIES' | translate }}</p>
+    }
+  </div>
+</div>

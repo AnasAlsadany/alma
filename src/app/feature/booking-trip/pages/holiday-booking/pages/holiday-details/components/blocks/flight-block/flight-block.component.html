@@ -1,0 +1,31 @@
+<div class="service-section">
+  <div class="service-content">
+    <div class="service-subtitle">
+      <div class="service-indicator"></div>
+      <span class="service-label">Flight</span>
+      <span class="service-text">From {{ data().from.city }} to {{ data().to.city }}</span>
+      <span class="service-separator">·</span>
+      <span class="service-text">{{ data().duration }}</span>
+    </div>
+    <div class="flight-route">
+      <div class="route-point origin">
+        <div class="point-circle"></div>
+        <div class="point-content">
+          <div class="point-label">{{ data().from.city }}</div>
+          <div class="point-detail">{{ data().from.airport }}</div>
+
+        </div>
+      </div>
+      <div class="line-duration">{{ data().duration }}</div>
+      <div class="route-line">
+      </div>
+      <div class="route-point destination">
+        <div class="point-circle"></div>
+        <div class="point-content">
+          <div class="point-label">{{ data().to.city }}</div>
+          <div class="point-detail">{{ data().to.airport }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

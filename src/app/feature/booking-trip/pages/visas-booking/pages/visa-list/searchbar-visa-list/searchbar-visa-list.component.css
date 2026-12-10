@@ -1,0 +1,140 @@
+.searchbar-container {
+  padding: 10px 0;
+  background: transparent;
+}
+
+.search-form {
+  max-width: 100%;
+}
+
+.search-field {
+  background: var(--main-bg);
+  border: 1px solid var(--main-border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  position: relative;
+  height: 52px;
+  justify-content: center;
+  cursor: pointer;
+}
+::ng-deep .selected-tags{
+  display: none !important;
+}
+.field-label {
+  font-size: 11px;
+  color: var(--main-text);
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.entry-type-field,
+.destination-field,
+.visa-type-field,
+.travelers-field {
+  flex: 1 1 0;
+  min-width: 140px;
+}
+
+.date-field {
+  flex: 0 0 15%;
+  min-width: 130px;
+}
+
+.value-overlay {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secoundary-text) !important;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.search-btn {
+  background-color: var(--user-theme-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  height: 52px;
+  min-width: 52px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.search-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+::ng-deep app-searchbar-visa-list .search-field app-select-input,
+::ng-deep app-searchbar-visa-list .search-field app-custom-date-picker {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 5;
+  display: block !important;
+}
+
+::ng-deep app-searchbar-visa-list .search-field app-select-input .select-container,
+::ng-deep app-searchbar-visa-list .search-field app-select-input .custom-select-wrapper,
+::ng-deep app-searchbar-visa-list .search-field app-select-input .custom-select-display,
+::ng-deep app-searchbar-visa-list .search-field app-custom-date-picker .custom-date-picker-container,
+::ng-deep app-searchbar-visa-list .search-field app-custom-date-picker .date-picker-wrapper,
+::ng-deep app-searchbar-visa-list .search-field app-custom-date-picker .date-picker-input {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+::ng-deep app-searchbar-visa-list app-select-input .custom-select-value,
+::ng-deep app-searchbar-visa-list app-custom-date-picker .date-picker-input {
+  opacity: 0 !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2;
+}
+
+::ng-deep app-searchbar-visa-list app-select-input .select-label,
+::ng-deep app-searchbar-visa-list app-custom-date-picker .date-picker-label,
+::ng-deep app-searchbar-visa-list app-select-input .custom-select-arrow,
+::ng-deep app-searchbar-visa-list app-custom-date-picker .date-picker-icon {
+  display: none !important;
+}
+
+@media (max-width: 992px) {
+  .search-form {
+    flex-wrap: wrap;
+  }
+
+  .entry-type-field,
+  .destination-field,
+  .visa-type-field,
+  .travelers-field,
+  .date-field {
+    flex: 1 1 45%;
+  }
+}
+
+@media (max-width: 576px) {
+  .entry-type-field,
+  .destination-field,
+  .visa-type-field,
+  .travelers-field,
+  .date-field {
+    flex: 1 1 100%;
+  }
+}

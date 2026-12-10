@@ -1,0 +1,9 @@
+<span
+  class="cq-status-pill"
+  [ngClass]="cssClass()"
+  [style.color]="colors().foreground"
+  [style.background-color]="colors().background"
+  [style.border-color]="colors().border"
+>
+  {{ labelKey() | translate }}
+</span>

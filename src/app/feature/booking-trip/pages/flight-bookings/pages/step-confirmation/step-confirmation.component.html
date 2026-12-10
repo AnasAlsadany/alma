@@ -1,0 +1,94 @@
+<div class="container mt-4">
+  <header>
+    <app-booking-page-head
+      [title]="'FLIGHT_BOOKING.COMPLETE_YOUR_BOOKINGS' | translate"
+      [bookingDetails]="bookingDetails()"
+      [tripName]="bookingData().trip_name"
+      [action]="action | translate"
+      (actionClick)="backToHome()"></app-booking-page-head>
+  </header>
+
+  <main class="mt-3">
+
+    @if (isLoading()) {
+      <div class="text-center py-5">
+        <p>{{ 'FLIGHT_BOOKING.LOADING' | translate }}</p>
+      </div>
+    } @else if (transformedFlightSegments().length > 0) {
+      @if (flightType() === 'One Way') {
+
+        <app-trip-details-card
+          [flight]="transformedFlightSegments()[0]"
+          [title]="'FLIGHT_BOOKING.FLIGHTS_SUMMARY' | translate"
+          (backClick)="navigateToFlightList()"></app-trip-details-card>
+      } @else if (flightType() === 'Round Trip') {
+
+        <app-trip-details-card
+          [flight]="transformedFlightSegments()[0]"
+          [dropdown]="false"
+          [isRoundTrip]="true"
+          [index]="0"
+          (backClick)="navigateToFlightList()"></app-trip-details-card>
+        @if (transformedFlightSegments()[1]) {
+          <app-trip-details-card
+            [flight]="transformedFlightSegments()[1]"
+            [dropdown]="false"
+            [isRoundTrip]="true"
+            [index]="1"
+            (backClick)="navigateToFlightList()"></app-trip-details-card>
+        }
+      } @else if (flightType() === 'Multi City') {
+
+        @for (segment of transformedFlightSegments(); track segment?.id ?? $index; let index = $index) {
+          @if (segment) {
+            <app-trip-details-card
+              [flight]="segment"
+              [dropdown]="false"
+              [index]="index"
+              (backClick)="navigateToFlightList()"></app-trip-details-card>
+          }
+        }
+      }
+    }
+
+
+    <section class="mb-3">
+      <app-line-details-card
+        [titleKey]="'FLIGHT_BOOKING.TRAVELER_DETAILS' | translate"
+        [lineDetails]="bookingData().traveler_name"
+        [editable]="true"
+        (editClick)="navigateToTravelerDetailsEdit()"></app-line-details-card>
+
+    </section>
+
+
+    <section class="mb-3 fs-4">
+      <app-line-details-card
+        [titleKey]="'FLIGHT_BOOKING.SEAT_MEALS' | translate"
+        [lineDetails]="seatAndMealDetails()"
+        [editable]="true"
+        (editClick)="navigateToFlightList()"
+        class="fs-4"></app-line-details-card>
+    </section>
+
+
+    <!-- <app-step-conformation-multi-service-card
+      (backToHome)="backToHome()"></app-step-conformation-multi-service-card> -->
+
+  </main>
+
+
+  @if (outOfPolicy()) {
+    <div>
+      <app-no-policy-corp-staff-payment></app-no-policy-corp-staff-payment>
+
+      <div class="mt-4">
+        <app-payment-options-card
+          [titleKey]="'FLIGHT_BOOKING.PAYMENT_VIA'"
+          [personal]="true"
+          [useCorporateWallet]="false"
+          class="payment-via-card"></app-payment-options-card>
+      </div>
+    </div>
+  }
+</div>

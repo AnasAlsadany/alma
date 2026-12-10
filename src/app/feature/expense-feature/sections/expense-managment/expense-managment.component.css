@@ -1,0 +1,146 @@
+.expense-managment-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+}
+
+.expense-managment-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.filter-container .show-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secoundary-text);
+}
+
+.filter-container .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-container .date-filter {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-container {
+  margin-top: 24px;
+}
+
+/* Status Badge Styles */
+:host ::ng-deep .status-pending {
+  background-color: #FFF3CD !important;
+  color: #856404 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-accepted {
+  background-color: #D4EDDA !important;
+  color: #155724 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-modified {
+  background-color: #E2E3E5 !important;
+  color: #383D41 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-rejected {
+  background-color: #F8D7DA !important;
+  color: #721C24 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:host ::ng-deep .status-paid {
+  background-color: #D4EDDA !important;
+  color: #155724 !important;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .filter-container {
+    gap: 12px;
+  }
+
+  .filter-container .filter-group {
+    width: 100%;
+  }
+
+  .filter-container .date-filter {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-container .search-filter {
+    width: 100%;
+  }
+}
+
+.no-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: var(--secoundary-text);
+}

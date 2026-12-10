@@ -1,0 +1,50 @@
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--forth-bg);
+  padding: 1rem 0;
+  border-radius: 12px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-inline: 5px;
+  margin-block: 5px;
+  color: var(--main-text);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar-nav-item:hover:not(.sidebar-nav-item--disabled) {
+  background: var(--forth-bg, #f3f4f6);
+  color: var(--secoundary-text, #1f2937);
+}
+
+.sidebar-nav-item--disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sidebar-nav-item.active {
+  background: var(--main-bg);
+  color: var(--secoundary-text);
+  font-weight: 400;
+  font-size: 16px;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  margin-inline: 5px;
+  margin-block: 5px;
+}
+
+.sidebar-nav-icon {
+  width: 20px !important;
+  text-align: center;
+  opacity: 0.85;
+}

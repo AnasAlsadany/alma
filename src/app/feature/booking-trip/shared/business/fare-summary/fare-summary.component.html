@@ -1,0 +1,129 @@
+<div class="fare-summary-container">
+  <div [class]="cardClass()">
+    <h3>{{ titleKey() | translate }}</h3>
+
+    <div class="fare-breakdown">
+      <!-- Base Fare -->
+      @if (baseFareItems().length > 0) {
+      <div class="fare-section">
+        <div class="section-title">
+          {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.BASE_FARE" | translate }}
+        </div>
+
+        @for (item of baseFareItems(); track item.name) {
+        <div class="fare-item">
+          <span class="item-name">
+            @if (bookingType() === 'hotel') {
+              {{ item.name }}
+            } @else {
+              {{ item.name | translate: baseFareTranslateParams() }}
+            }
+          </span>
+          <span class="item-amount">
+            {{ item.amount | currency : currency() }}
+          </span>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Other Services -->
+      @if (otherServices().length > 0) {
+      <div class="fare-section">
+        <div class="section-title">
+          {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.OTHER_SERVICES" | translate }}
+        </div>
+
+        @for (service of otherServices(); track (service.id ?? service.name + '_' + $index)) {
+        <div class="fare-item">
+          <span class="item-name">{{ service.name | translate }}</span>
+          <span class="item-amount">
+            {{ service.amount | currency : currency() }}
+          </span>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Discounts -->
+      @if (discounts().amount > 0) {
+      <div class="fare-section">
+        <div class="fare-item discount">
+          {{ "FLIGHT_BOOKING.FARE_SUMMARY_OGB.DISCOUNTS" | translate }} ({{
+            discounts().percentage
+          }}%)
+          <span class="item-amount">
+            -{{ discounts().amount | currency : currency() }}
+          </span>
+        </div>
+      </div>
+      }
+
+      <!-- Total -->
+      <div class="fare-total">
+        <span class="total-label">{{
+          "FLIGHT_BOOKING.FARE_SUMMARY_OGB.TOTAL_FARE" | translate
+        }}</span>
+        <span class="total-amount">
+          {{ totalCost() | currency : currency() }}
+        </span>
+      </div>
+
+      <!-- Gift Card Section (Steps 4, 6) -->
+      <!-- @if (stepConfig().showGiftCard) {
+        <section class="gift-card-section mb-4">
+          <h2 class="fw-bold fs-5 mb-3">{{ 'FLIGHT_BOOKING.FARE_SUMMARY_OGB.GIFT_CARD' | translate }}</h2>
+          <div class="position-relative w-100 gift-card-wrapper">
+            <input
+              type="text"
+              aria-label="Gift Card Code"
+              class="form-control gift-card-input"
+            />
+            <div class="gift-card-btn-wrapper">
+              <app-custom-btn
+                [text]="'FLIGHT_BOOKING.FARE_SUMMARY_OGB.VERIFIED' | translate"
+                [variant]="'primary'"
+                (buttonClick)="onVerifyGiftCard()"
+                customClass="py-1 px-3"
+              ></app-custom-btn>
+            </div>
+          </div>
+        </section>
+      } -->
+    </div>
+  </div>
+
+  <!-- Actions sit below the fare card (Continue + Processing Hold) -->
+  @if (stepConfig(); as config) {
+    <div class="fare-actions d-flex flex-column gap-2">
+      @if (config.primary && (config.primary.action !== 'book' || !requiresApproval())) {
+        <app-custom-btn
+          [text]="config.primary.text | translate"
+          [variant]="config.primary.variant"
+          (buttonClick)="handleAction(config.primary.action)"
+          [customClass]="config.primary.customClass || ''"
+          [disabled]="((config.primary.action === 'book' || config.primary.action === 'continue') && isBookDisabled()) || isLoading()"
+        ></app-custom-btn>
+      }
+
+      @if (
+        config.secondary &&
+        (config.secondary.action !== 'submit_approval' || requiresApproval())
+      ) {
+        <app-custom-btn
+          [text]="config.secondary.text | translate"
+          [variant]="config.secondary.variant"
+          (buttonClick)="handleAction(config.secondary.action)"
+          [customClass]="config.secondary.customClass || ''"
+          [disabled]="((config.secondary.action === 'submit_approval' && isBookDisabled()) || isLoading())"
+        ></app-custom-btn>
+      }
+
+      @if (errorMessage()) {
+        <p class="fare-summary-error small mb-0 mt-1" role="alert">
+          {{ errorMessage() }}
+        </p>
+      }
+    </div>
+  }
+</div>

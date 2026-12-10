@@ -1,0 +1,464 @@
+
+    .search-section {
+        margin-bottom: 20px;
+    }
+    .search-bar {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 0;
+    }
+
+    .search-fields {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        flex: 3;
+        min-width: 0;
+    }
+
+    .search-fields .search-field {
+        flex: 1;
+    }
+
+    /* Position the swap button so it sits overlapping the two card edges (upwards) */
+    .swap-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        right: -20px;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 32px;
+        height: 32px;
+    }
+
+    .swap-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid var(--main-border);
+        background: var(--main-bg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.2s ease;
+    }
+
+    .swap-btn:hover {
+        background: var(--forth-bg);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .swap-btn svg { transform: scale(1.1); }
+    .swap-btn img, .swap-btn .swap-icon {
+        transform: scale(1.1);
+        width: 16px;
+        height: 16px;
+        display: block;
+    }
+
+    /* RTL: flip and reposition the swap icon when an ancestor has dir="rtl" */
+    :host-context([dir="rtl"]) .swap-wrap {
+        right: auto;
+        left: -20px;
+    }
+
+    :host-context([dir="rtl"]) .swap-wrap .swap-btn svg {
+        transform: scaleX(-1) scale(1.1);
+    }
+    :host-context([dir="rtl"]) .swap-wrap .swap-btn img,
+    :host-context([dir="rtl"]) .swap-wrap .swap-btn .swap-icon {
+        transform: scaleX(-1) scale(1.1);
+    }
+
+    .search-field {
+        border-right: none;
+        padding: 0px 0px;
+        flex: 1;
+    }
+
+    .search-field label {
+        font-size: 12px;
+        color: var(--main-text);
+        display: block;
+        margin-bottom: 4px;
+        padding: 5px ;
+    }
+    .input-value {
+        font-weight: 600;
+        font-size: 12px;
+    }
+    .sub-text {
+        font-size: 12px;
+        color: var(--svg-color);
+    }
+    .placeholder {
+        color: var(--svg-color);
+    }
+    .search-actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .search-btn {
+        background: #f53f3f;
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 4px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* Scoped override for app-radio-input used in this component only */
+    ::ng-deep .home-search app-radio-input .radio-custom.checked {
+        background-color: var(--user-theme-color) !important;
+        border-color: var(--user-theme-color) !important;
+        background-image: url('/assets/icons/ic_check.svg');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 12px 12px;
+        width: 14px;
+        height: 14px;
+    }
+    ::ng-deep .home-search app-radio-input .radio-custom {
+        width: 14px;
+        height: 14px;
+    }
+
+    ::ng-deep .home-search app-radio-input .radio-custom .radio-dot {
+        display: none !important;
+    }
+
+    ::ng-deep .home-search app-radio-input .radio-option {
+        gap: 10px;
+    }
+
+    .search-main-bar{
+      border: 1px solid var(--main-border);
+        border-radius: 16px;
+        padding: 20px;
+        padding-bottom:50px ;
+        box-shadow: 0 2px 2px rgba(177, 177, 177, 0.1);
+    }
+
+    .trip-type{
+      margin: 2px;
+      margin-bottom: 20px;
+    }
+
+    .calender-icon {
+      position: absolute;
+      top: 14%;
+      right: 6%;
+      color: var(--user-theme-color);
+      font-size: 16px;
+    }
+
+    /* Dropdown icon color - use main-text instead of theme color */
+    .calender-icon.fa-angle-down {
+      color: var(--main-text);
+    }
+
+    /* RTL: reposition calendar icon when an ancestor has dir="rtl" */
+    :host-context([dir="rtl"]) .calender-icon {
+      right: auto;
+      left: 6%;
+    }
+
+    ::ng-deep app-custom-date-picker  .date-picker-icon {
+      display: none !important;
+    }
+
+    ::ng-deep app-custom-date-picker .date-display {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+
+    ::ng-deep app-custom-date-picker .date-picker-wrapper {
+      position: relative;
+    }
+
+    .search-field .date-formatted {
+      position: absolute;
+      top: 38px;
+      left: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--secoundary-text);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .search-field .date-day-name {
+      position: absolute;
+      top: 70px;
+      left: 12px;
+      font-size: 12px;
+      color: var(--forth-text);
+      line-height: 1.2;
+      z-index: 1;
+    }
+
+    /* RTL: reposition date text when an ancestor has dir="rtl" */
+    :host-context([dir="rtl"]) .search-field .date-formatted,
+    :host-context([dir="rtl"]) .search-field .date-day-name {
+      left: auto;
+      right: 12px;
+    }
+
+    .multi-city-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .multi-row {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .multi-row .search-fields {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        flex: 0 0 calc(50% - 50px);
+        min-width: 0;
+    }
+
+    .multi-row .search-fields .search-field {
+        flex: 1;
+    }
+
+    .multi-row > .search-field {
+        flex: 0 0 calc(16.666% - -4px);
+        min-width: 0;
+    }
+
+    .add-city-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        padding: 0;
+    }
+
+    .add-city-action .add-city-link {
+        border: none;
+        background: transparent;
+        color: var(--user-theme-color);
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: underline;
+        white-space: nowrap;
+    }
+
+    .add-city-action .add-city-link:hover {
+        text-decoration: underline;
+    }
+
+    .row-spacer {
+        flex: 1;
+    }
+
+    .multi-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0;
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .remove-city-btn {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .remove-city-btn:hover svg circle {
+        fill: #e0e0e0;
+    }
+
+    .add-city-link {
+        border: none;
+        background: transparent;
+        color: #f53f3f;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .add-city-link:hover {
+        text-decoration: underline;
+    }
+
+    .search-addons {
+        padding: 8px 6px;
+        border-top: 0;
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .addons-flex {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+    .addon-item {
+        display: flex;
+        align-items: center;
+    }
+
+::ng-deep .search-bar .search-field app-select-input .select-wrapper,
+::ng-deep .search-bar .search-field app-select-input .custom-select-display {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    max-height: 10px !important;
+}
+
+::ng-deep .search-bar .search-field app-select-input .clear-button,
+::ng-deep .search-bar .search-field app-select-input .custom-clear-button {
+    display: none !important;
+}
+
+::ng-deep .home-search app-input-text .input-wrapper,
+::ng-deep .home-search app-input-text .input-wrapper input {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+::ng-deep .home-search app-select-input .select-wrapper,
+::ng-deep .home-search app-select-input .custom-select-display {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+::ng-deep .home-search app-select-input.travel-class-select .select-wrapper,
+::ng-deep .home-search app-select-input.travel-class-select .custom-select-display {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.search-field {
+    border: 1px solid var(--main-border);
+    border-radius: 10px;
+    background: var(--main-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 10px;
+}
+
+::ng-deep .search-field app-select-input .select-label {
+    font-size: 12px;
+    color: var(--main-text);
+    margin: 0;
+}
+::ng-deep .search-field app-custom-date-picker .date-picker-label {
+    font-size: 12px;
+    color: var(--main-text);
+    padding-bottom: 17px;
+}
+
+::ng-deep .search-field app-select-input .custom-select-value {
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--secoundary-text);
+    display: block;
+}
+
+::ng-deep .search-field app-select-input .custom-select-arrow {
+    display: none !important;
+}
+
+.search-field .sub-text {
+    font-size: 12px;
+    color: var(--svg-color);
+}
+
+.search-field.no-border-field {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+::ng-deep .search-field app-select-input .custom-select-display,
+::ng-deep .search-field app-select-input .select-wrapper {
+    background: transparent !important;
+    border: none !important;
+    max-height: 10px !important;
+}
+
+::ng-deep .home-search app-custom-date-picker .date-picker-input {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 6px 12px !important;
+}
+
+::ng-deep .home-search app-custom-date-picker .date-picker-input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+::ng-deep .home-search app-checkbox-input .checkbox-wrapper {
+    width: 14px !important;
+    height: 15px !important;
+    min-width: 14px !important;
+    min-height: 15px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-top: 2px;
+}
+
+::ng-deep .home-search app-checkbox-input .checkbox-custom {
+    width: 100% !important;
+    height: 100% !important;
+    align-items: center !important;
+}
+
+::ng-deep .home-search app-checkbox-input .checkbox-checkmark {
+    font-size: 10px !important;
+    line-height: 1 !important;
+    align-items: center !important;
+}
+
+.form-errors {
+    color: red !important;
+    font-size: 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.width-guest {
+    width: 23% !important;
+}

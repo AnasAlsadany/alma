@@ -1,0 +1,32 @@
+<section class="mb-5">
+  <div class="mb-4">
+    <h2 class="fw-medium  title-theme fs-4">{{ 'TOP_REASONS.TITLE' | translate
+      }}</h2>
+    <p class="subtitle-theme small mt-1">
+      {{ 'TOP_REASONS.SUBTITLE' | translate }}
+    </p>
+  </div>
+
+  <div class="row g-4">
+
+    @for (f of features(); track $index) {
+    <div class="col-12 col-md-6 col-lg-3">
+      <div
+        class="feature-card p-4 rounded-4 border border-transparent shadow-sm h-100"
+        [ngStyle]="{ 'background': f.bg }">
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="fs-3">{{ f.icon }}</span>
+          <h3 class="fw-bold text-dark fs-6 mb-0">{{ f.title | translate }}</h3>
+        </div>
+
+        <p class="text-muted small lh-base mb-0">
+          {{ f.description | translate }}
+        </p>
+
+      </div>
+    </div>
+    }
+
+  </div>
+</section>

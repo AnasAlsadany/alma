@@ -1,0 +1,39 @@
+<div class="page-container">
+  <div class="header">
+    <app-page-head
+      [subTitle]="'Client' | translate"
+      [title]="corporateDetailsName"
+    ></app-page-head>
+    <!-- FORM ACTIONS -->
+    <div class="actions">
+      <app-custom-btn
+        [text]="'CANCEL' | translate"
+        [variant]="'secondary'"
+        [type]="'button'"
+        [disabled]="loading"
+        (click)="onFormCancel()"
+      ></app-custom-btn>
+      <app-custom-btn
+        [text]="loading ? ('UPDATING' | translate) : ('UPDATE' | translate)"
+        [variant]="'primary'"
+        [disabled]="submitted || loading"
+        [type]="'button'"
+        (click)="triggerFormSubmit()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <p>{{ "LOADING_CLIENT_DATA" | translate }}</p>
+  </div>
+
+  <app-client-form
+    *ngIf="!loading && clientData"
+    [mode]="'edit'"
+    [clientData]="clientData"
+    [submitted]="submitted"
+    [loading]="loading"
+    (formSubmit)="onFormSubmit($event)"
+    (formCancel)="onFormCancel()"
+  ></app-client-form>
+</div>

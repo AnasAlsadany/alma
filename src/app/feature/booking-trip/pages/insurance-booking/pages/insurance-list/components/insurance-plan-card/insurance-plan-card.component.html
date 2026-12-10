@@ -1,0 +1,70 @@
+<div class="plan-card">
+  <!-- Top Section -->
+  <div class="plan-card-header">
+    <div class="header-left">
+      <div class="insurer-logo-wrapper">
+        <img
+          [src]="plan.logo || 'assets/FakeImage/insturance.svg'"
+          [alt]="plan.insurerName"
+          class="logo-img" />
+      </div>
+      <div class="insurer-info">
+        <h3 class="insurer-name">{{ plan.insurerName }}</h3>
+        <p class="plan-name">{{ plan.planName }}</p>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <i class="fa-solid fa-flag price-flag" aria-hidden="true"></i>
+      <span class="price-text">{{ plan.currency || 'SAR' }} {{ plan.price }}</span>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="plan-card-divider"></div>
+
+  <!-- Bottom Section -->
+  <div class="plan-card-body">
+    <div class="benefits-row">
+      <!-- Medical Expenses -->
+      <div class="benefit-item">
+        <span class="benefit-label">{{ 'INSURANCE_LIST.MEDICAL_EXPENSES' | translate }}</span>
+        <span class="benefit-value">SAR {{ plan.medicalExpenses }}</span>
+      </div>
+      
+      <div class="vertical-divider"></div>
+
+      <!-- Loss of Passport -->
+      <div class="benefit-item">
+        <span class="benefit-label">{{ 'INSURANCE_LIST.LOSS_OF_PASSPORT' | translate }}</span>
+        <span class="benefit-value">SAR {{ plan.lossOfPassport }}</span>
+      </div>
+
+      <div class="vertical-divider"></div>
+
+      <!-- Baggage Loss -->
+      <div class="benefit-item">
+        <span class="benefit-label">{{ 'INSURANCE_LIST.BAGGAGE_LOSS' | translate }}</span>
+        <span class="benefit-value">SAR {{ plan.baggageLoss }}</span>
+      </div>
+
+      <div class="vertical-divider"></div>
+
+      <!-- View Details -->
+      <div class="view-details-wrapper">
+        <button type="button" class="view-details-btn" (click)="onViewDetails()">
+          {{ 'INSURANCE_LIST.VIEW_DETAILS' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="share-btn" aria-label="Share">
+        <i class="fa-solid fa-share-nodes"></i>
+      </button>
+      <button type="button" class="select-btn" (click)="onSelect()">
+        {{ 'INSURANCE_LIST.SELECT' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

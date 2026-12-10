@@ -1,0 +1,230 @@
+<section>
+  <app-page-head
+    [title]="'INVOICE_PROFILE' | translate"
+    [description]="'INVOICE_PROFILE_DESCRIPTION' | translate"
+  />
+
+  <div class="invoice-profile-container">
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'BILLING_INFO' | translate }}</h2>
+        <app-custom-btn
+          [text]="'ADD_INVOICE_PROFILE' | translate"
+          [variant]="'primary'"
+          [type]="'button'"
+          (buttonClick)="onAddBillingProfile()"
+          [icon]="'fas fa-plus'"
+        />
+      </div>
+
+      @if (profileFacade.loading()) {
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+        </div>
+      } @else if (profileFacade.items().length > 0) {
+        <div class="profile-card-grid">
+          @for (profile of profileFacade.items(); track profile.id) {
+            <div class="profile-card">
+              <div class="card-header">
+                <div class="company-info">
+                  <div class="company-name-wrapper">
+                    <span class="company-name">{{ profile.display_name }}</span>
+                    @if (profile.is_default) {
+                      <span class="default-badge">{{ 'DEFAULT' | translate }}</span>
+                    }
+                  </div>
+                </div>
+                <div class="card-actions">
+                  @if (!profile.is_default) {
+                    <button
+                      class="action-btn"
+                      (click)="onSetDefaultBilling(profile)"
+                      (mouseenter)="showTooltip($event, 'Set as Default')"
+                      (mouseleave)="hideTooltip()"
+                    >
+                      <i class="fas fa-star"></i>
+                    </button>
+                  }
+                  <button
+                    class="action-btn"
+                    (click)="onEditBillingProfile(profile)"
+                    (mouseenter)="showTooltip($event, 'Edit')"
+                    (mouseleave)="hideTooltip()"
+                  >
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button
+                    class="action-btn"
+                    (click)="onDeleteBillingProfile(profile)"
+                    (mouseenter)="showTooltip($event, 'Delete')"
+                    (mouseleave)="hideTooltip()"
+                  >
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="info-grid">
+                  <div class="info-line">
+                    <span class="label">{{ 'WORK_EMAIL' | translate }}:</span>
+                    <span class="value">{{ profile.contact_work_email }}</span>
+                  </div>
+                  <!-- <div class="info-line">
+                    <span class="label">{{ 'ROLE' | translate }}:</span>
+                    <span class="value">{{ profile.role }}</span>
+                  </div> -->
+                </div>
+                <div class="info-grid">
+                  <div class="info-line">
+                    <span class="label">{{ 'BILLING_PREFERENCE' | translate }}:</span>
+                    <span class="value">{{ profile.currency }}</span>
+                  </div>
+                  <div class="info-line">
+                    <span class="label">{{ 'BILLING_ENTITY_CODE' | translate }}:</span>
+                    <span class="value">{{ profile.billing_entity_code }}</span>
+                  </div>
+                </div>
+                <div class="info-line">
+                  <span class="label">{{ 'ADDRESS' | translate }}:</span>
+                  <span class="value">{{ profile.address_summary }}</span>
+                </div>
+                <div class="info-line">
+                  <span class="label">{{ 'TAX_DESCRIPTION' | translate }}:</span>
+                  <span class="value tax-description">{{ profile.tax_description }}</span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>{{ 'NO_BILLING_PROFILES' | translate }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'ADDRESS' | translate }}</h2>
+        <app-custom-btn
+          [text]="'ADD_ADDRESS' | translate"
+          [variant]="'primary'"
+          [type]="'button'"
+          (buttonClick)="onAddAddress()"
+          [icon]="'fas fa-plus'"
+        />
+      </div>
+
+      @if (addressFacade.loading()) {
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+        </div>
+      } @else if (addressFacade.items().length > 0) {
+        <div class="cards-grid">
+          @for (address of addressFacade.items(); track address.id) {
+            <div class="address-card">
+              <div class="card-header">
+                <div class="company-info">
+                  <div class="company-name-wrapper">
+                    <span class="company-name">{{ address.address_display_name }}</span>
+                    @if (address.is_default) {
+                      <span class="default-badge">{{ 'DEFAULT' | translate }}</span>
+                    }
+                  </div>
+                </div>
+                <div class="card-actions">
+                  @if (!address.is_default) {
+                    <button
+                      class="action-btn"
+                      (click)="onSetDefaultAddress(address)"
+                      (mouseenter)="showTooltip($event, 'Set as Default')"
+                      (mouseleave)="hideTooltip()"
+                    >
+                      <i class="fas fa-star"></i>
+                    </button>
+                  }
+                  <button
+                    class="action-btn"
+                    (click)="onEditAddress(address)"
+                    (mouseenter)="showTooltip($event, 'Edit')"
+                    (mouseleave)="hideTooltip()"
+                  >
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button
+                    class="action-btn"
+                    (click)="onDeleteAddress(address)"
+                    (mouseenter)="showTooltip($event, 'Delete')"
+                    (mouseleave)="hideTooltip()"
+                  >
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="info-line">
+                  <span class="value">{{ address.address }}</span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>{{ 'NO_ADDRESSES' | translate }}</p>
+        </div>
+      }
+    </div>
+
+    @if (tooltipVisible()) {
+      <div
+        class="custom-tooltip"
+        [style.left.px]="tooltipX()"
+        [style.top.px]="tooltipY()"
+      >
+        {{ tooltipText() }}
+      </div>
+    }
+
+    <app-confirm-card
+      [showBackdrop]="showDeleteBillingConfirm()"
+      [icon]="'fas fa-trash'"
+      [title]="'DELETE_BILLING_PROFILE' | translate"
+      [description]="'DELETE_BILLING_PROFILE_CONFIRM' | translate"
+      [confirmText]="'DELETE' | translate"
+      [cancelText]="'CANCEL' | translate"
+      [confirmClass]="'btn-danger'"
+      [cancelClass]="'btn-secondary'"
+      (confirmClick)="confirmDeleteBilling()"
+      (cancelClick)="cancelDeleteBilling()"
+      (backdropClick)="cancelDeleteBilling()"
+    />
+
+    <app-confirm-card
+      [showBackdrop]="showDeleteAddressConfirm()"
+      [icon]="'fas fa-trash'"
+      [title]="'DELETE_ADDRESS' | translate"
+      [description]="'DELETE_ADDRESS_CONFIRM' | translate"
+      [confirmText]="'DELETE' | translate"
+      [cancelText]="'CANCEL' | translate"
+      [confirmClass]="'btn-danger'"
+      [cancelClass]="'btn-secondary'"
+      (confirmClick)="confirmDeleteAddress()"
+      (cancelClick)="cancelDeleteAddress()"
+      (backdropClick)="cancelDeleteAddress()"
+    />
+
+    <app-add-address-details
+      [open]="showAddressSlider() && !editAddressData()"
+      (close)="onCloseAddressSlider()"
+      (save)="onSaveAddress($event)"
+    />
+
+    <app-edit-address-details
+      [open]="showAddressSlider() && !!editAddressData()"
+      [data]="editAddressData()"
+      (close)="onCloseAddressSlider()"
+      (save)="onSaveAddress($event)"
+    />
+  </div>
+</section>

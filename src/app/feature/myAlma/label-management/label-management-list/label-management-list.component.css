@@ -1,0 +1,140 @@
+.lm-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: var(--user-theme-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-add:hover { opacity: 0.85; }
+
+.lm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.show-entries {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--secoundary-text);
+  flex-shrink: 0;
+}
+
+.page-size-select { width: 75px; }
+.search-box { min-width: 220px; }
+
+::ng-deep .lm-body .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+::ng-deep .lm-body .table-controls {
+  display: none !important;
+}
+
+::ng-deep .lm-body .table-wrapper {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow-x: auto;
+}
+
+::ng-deep .lm-body .custom-table {
+  min-width: 600px;
+}
+
+::ng-deep .lm-body .table-header-cell {
+  background-color: var(--forth-bg) !important;
+  padding: 12px 16px !important;
+}
+
+::ng-deep .lm-body .table-cell {
+  background-color: var(--secondary-bg) !important;
+  white-space: normal !important;
+}
+
+::ng-deep .lm-body .table-row {
+  border: none !important;
+  border-bottom: 1px solid var(--secondary-border-color) !important;
+}
+
+::ng-deep .lm-body .table-row:last-child .table-cell,
+::ng-deep .lm-body .table-row:last-child .actions-cell {
+  border-bottom: none !important;
+}
+
+::ng-deep .lm-body .actions-cell,
+::ng-deep .lm-body .selection-cell {
+  background-color: var(--secondary-bg) !important;
+}
+
+::ng-deep .lm-body .empty-cell {
+  background-color: var(--secondary-bg) !important;
+}
+
+::ng-deep .lm-body .cell-content {
+  max-width: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+
+::ng-deep .lm-body .action-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 4px !important;
+  color: var(--svg-color) !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+::ng-deep .lm-body .action-btn:hover {
+  background: var(--secondary-border-color) !important;
+  border-radius: 4px !important;
+}
+
+@media (max-width: 600px) {
+  .lm-header  { flex-direction: column; gap: 12px; }
+  .filter-bar { flex-direction: column; align-items: flex-start; }
+  .search-box { width: 100%; }
+}

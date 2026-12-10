@@ -1,0 +1,27 @@
+.complete {
+  background-color: var(--card-bg);
+  color: black !important;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 400;
+  background-color: #F9F2E5;
+  border-color: #FFC398;
+}
+
+
+
+
+.complete a {
+  color: var(--user-theme-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}

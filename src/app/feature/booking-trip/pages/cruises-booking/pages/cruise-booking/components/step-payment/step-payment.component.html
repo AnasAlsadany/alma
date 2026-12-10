@@ -1,0 +1,45 @@
+<div class="container mt-4 mb-5 pb-5">
+  <header>
+    <app-booking-page-head
+      [title]="'Review Your Bookings'"
+      [bookingDetails]="bookingDetails"
+      [tripName]="tripName"
+    ></app-booking-page-head>
+  </header>
+
+  <main class="mt-4" [formGroup]="paymentForm">
+    <!-- Traveler Details -->
+    <section class="mb-4">
+      <app-line-details-card
+        [titleKey]="'Traveler Details'"
+        [lineDetails]="travelerDisplayName()"
+      ></app-line-details-card>
+    </section>
+
+    <!-- Company & Billing Details -->
+    <section class="mb-4">
+      <app-company-billing-details-form [prefill]="billingPrefill()" />
+    </section>
+
+    <!-- Payment Options -->
+    <section class="mb-4">
+      <app-payment-options-card
+        [corporateWalletBalance]="walletBalance"
+        [currency]="'SAR'"
+        [useCorporateWallet]="useCorporateWallet"
+        (corporateWalletChange)="onCorporateWalletChange($event)">
+      </app-payment-options-card>
+    </section>
+  </main>
+</div>
+
+<!-- Success Modal -->
+<app-booking-success-modal
+  [open]="bookingService.isOpen()"
+  [title]="bookingService.modalTitle()"
+  [icon]="bookingService.modalIcon()"
+  [subtitle]="bookingService.modalSubtitle()"
+  [description]="bookingService.modalDescription()"
+  [okExternalUrl]="pendingAmazonPayUrl()"
+  (close)="bookingService.closeModal()">
+</app-booking-success-modal>

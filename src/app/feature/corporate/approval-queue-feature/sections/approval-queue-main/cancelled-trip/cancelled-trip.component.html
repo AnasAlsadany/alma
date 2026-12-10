@@ -1,0 +1,138 @@
+<div class="cancelled-trip-container">
+  @if (!loading() && trips().length) {
+    <div class="trips-list">
+      @for (trip of trips(); track trip) {
+        <div class="trip-card">
+          <div class="card-header">
+            <div class="trip-badge cancelled-badge">
+              <span class="badge-text">{{ 'CANCELLED' | translate }}</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="trip-title">
+              <div class="right-side">
+                <div class="trip-image">
+                  <i [class]="getTripIcon(trip.type)"></i>
+                </div>
+                <div class="trip-info">
+                  <div class="top">
+                    <div class="trip-type">
+                      @if (trip.type) {
+                        <p>{{ trip.type }}: {{ trip.provider }}</p>
+                      }
+                    </div>
+                    <div class="trip-name">
+                      @if (getTripName(trip)) {
+                        <p>{{ getTripName(trip) }}</p>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="left-side">
+                <div class="trip-info">
+                  <span class="requester">{{ getRequesterName() }}</span>
+                  <span class="requester-role">{{ 'EMPLOYEE' | translate }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trip-details">
+              <div class="detail-row">
+                <span class="label">{{ 'TRIP_ID' | translate }}</span>
+                <span class="value">{{ trip.trip_id }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">{{ 'TRIP_NAME' | translate }}</span>
+                <span class="value">{{ trip.location || getTripName(trip) }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">{{ 'COST_CENTER' | translate }}</span>
+                <span class="value">{{ getCostCenter(trip) }}</span>
+              </div>
+
+              @if (trip.type === 'Flight') {
+                <div class="detail-row">
+                  <span class="label">{{ 'REQUESTED_ON' | translate }}:</span>
+                  <span class="value">{{ formatDate(trip.requested_on) }}</span>
+                </div>
+              }
+              @if (trip.type === 'Flight' && trip.departure_date) {
+                <div class="detail-row">
+                  <span class="label">{{ 'DEPARTURE' | translate }}:</span>
+                  <span class="value">{{ formatDate(trip.departure_date) }}</span>
+                </div>
+              }
+              @if (trip.type === 'Flight' && trip.fare_class) {
+                <div class="detail-row">
+                  <span class="label">{{ 'FARE_CLASS' | translate }}:</span>
+                  <span class="value">{{ trip.fare_class }}</span>
+                </div>
+              }
+
+              @if (trip.type === 'Cruise') {
+                <div class="detail-row">
+                  <span class="label">{{ 'REQUESTED_ON' | translate }}:</span>
+                  <span class="value">{{ formatDate(trip.requested_on) }}</span>
+                </div>
+              }
+              @if (trip.type === 'Cruise' && trip.start_date && trip.end_date) {
+                <div class="detail-row">
+                  <span class="label">{{ 'DEPART_ARRIVAL_DATE' | translate }}:</span>
+                  <span class="value">{{ formatDate(trip.start_date) }} - {{ formatDate(trip.end_date) }}</span>
+                </div>
+              }
+
+              @if (trip.cancelled_on) {
+                <div class="detail-row">
+                  <span class="label">{{ 'CANCELLED_ON' | translate }}:</span>
+                  <span class="value">{{ formatDate(trip.cancelled_on) }}</span>
+                </div>
+              }
+              @if (trip.cancellation_reason) {
+                <div class="detail-row">
+                  <span class="label">{{ 'CANCELLATION_REASON' | translate }}:</span>
+                  <span class="value">{{ trip.cancellation_reason }}</span>
+                </div>
+              }
+
+              @if (trip.refund_amount) {
+                <div class="detail-row refund-amount">
+                  <span class="label">{{ 'REFUND_AMOUNT' | translate }}:</span>
+                  <span class="value">{{ formatCurrency(trip.refund_amount, trip?.price?.currency) }}</span>
+                </div>
+              }
+
+              @if (hasTripPrice(trip)) {
+                <div class="detail-row">
+                  <span class="label">{{ 'PRICE' | translate }}:</span>
+                  <span class="value">{{ formatTripPrice(trip) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && !trips().length) {
+    <div class="empty-state">
+      <app-no-data
+        [title]="'NO_CANCELLED_TRIP_REQUESTS' | translate"
+        [desc]="'NO_CANCELLED_TRIP_DESCRIPTION' | translate"
+        [isBtn]="false">
+      </app-no-data>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>{{ 'LOADING' | translate }}</p>
+      </div>
+    </div>
+  }
+</div>

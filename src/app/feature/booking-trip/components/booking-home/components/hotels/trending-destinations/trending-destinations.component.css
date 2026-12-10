@@ -1,0 +1,114 @@
+.category-card {
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.1);
+}
+
+.category-image {
+  width: 100%;
+  transition: transform 0.7s ease;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+.category-title {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  color: white;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+/* Swiper Navigation Button Customization */
+
+/* Hide default Swiper content */
+:host ::ng-deep swiper-container::part(button)::after,
+:host ::ng-deep swiper-container::part(button-next)::after,
+:host ::ng-deep swiper-container::part(button-prev)::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Custom button design matching .nav-btn */
+:host ::ng-deep swiper-container::part(button) {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: transform 0.2s ease !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+/* Remove inherited styles */
+:host ::ng-deep swiper-container::part(button-next),
+:host ::ng-deep swiper-container::part(button-prev) {
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+/* Hover effect */
+:host ::ng-deep swiper-container::part(button):hover {
+  transform: scale(1.1) !important;
+}
+
+/* Custom arrow symbols */
+:host ::ng-deep swiper-container::part(button-next)::before {
+  content: "\f054" !important;
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important; /* مهم علشان يظهر */
+  font-size: 15px !important;
+  color: var(--main-text) !important;
+  line-height: 1 !important;
+  display: block !important;
+  background-color: white;
+ padding: 15px;
+ border-radius: 50%;
+ margin-left:10px ;
+ border: 1px solid white;
+}
+
+:host ::ng-deep swiper-container::part(button-prev)::before {
+  content: "\f053" !important; /* fa-chevron-left */
+   font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important; /* مهم علشان يظهر */
+  font-size: 15px !important;
+  color: var(--main-text) !important;
+  line-height: 1 !important;
+  display: block !important;
+  background-color: white;
+ padding: 15px;
+ border-radius: 50%;
+ margin-left:10px ;
+ border: 1px solid white;
+}
+
+/* Disabled state */
+:host ::ng-deep swiper-container::part(button-disabled) {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+:host ::ng-deep swiper-container::part(button-disabled):hover {
+  transform: none !important;
+}
+
+h2{
+  color: var(--secoundary-text);
+}
+p{
+  color: var(--main-text);
+}

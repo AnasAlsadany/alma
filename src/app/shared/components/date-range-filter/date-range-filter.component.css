@@ -1,0 +1,11 @@
+.date-range-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.date-range-filter app-select-input {
+  min-width: 160px;
+}
+

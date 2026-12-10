@@ -1,0 +1,137 @@
+section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.details {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.details-item {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.details-separator {
+  color: var(--main-text);
+}
+
+.details-value {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detail-item {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.page-trip-name {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+}
+
+.page-trip-name-text {
+  color: var(--main-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.page-trip-name-value {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.page-trip-name-status.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-badge.status-draft {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-badge.status-in-progress,
+.status-badge.status-pending {
+  background-color: #fff9c4;
+  color: #f57f17;
+}
+
+.status-badge.status-cancelled {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.status-badge.status-booked,
+.status-badge.status-completed {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge.status-declined {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+.status-badge.status-default {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+/* Legacy class names used by older screens */
+.status-badge.draft {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-badge.in-progress {
+  background-color: #fff9c4;
+  color: #f57f17;
+}
+
+.status-badge.cancelled {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.status-badge.declined {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+.status-badge.booked {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+.action_btn .btn{
+  text-decoration: underline;
+  color: var(--user-theme-color);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline;
+}

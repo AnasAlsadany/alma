@@ -1,0 +1,153 @@
+.service-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.service-loading {
+  margin: 0;
+  color: var(--main-text);
+  font-size: 14px;
+}
+
+.service-top {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-top--compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service-card--oop {
+  grid-column: 1;
+}
+
+.service-top ::ng-deep .custom-card {
+  height: 100%;
+  min-width: 0;
+}
+
+.service-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.top-chart-card,
+.top-table-card {
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  background: var(--section-bg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.top-chart-card h3,
+.top-table-card h3 {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.top-chart-layout {
+  display: grid;
+  grid-template-columns: minmax(132px, 0.36fr) minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.top-chart-labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top-chart-labels li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-chart {
+  flex: 0 0 auto;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+}
+
+.top-chart canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 4px 0 8px;
+  color: var(--main-text);
+  font-size: 14px;
+}
+
+@media (max-width: 1200px) {
+  .service-top,
+  .service-top--compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-card--oop {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .service-top,
+  .service-top--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .service-content {
+    grid-template-columns: 1fr;
+  }
+
+  .top-chart-layout {
+    grid-template-columns: minmax(100px, 0.42fr) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+}
+
+::ng-deep .custom-table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: var(--section-bg) !important;
+  background-color: var(--section-bg) !important;
+}
+
+::ng-deep .custom-table-container .table-wrapper,
+::ng-deep .custom-table-container .table-cell {
+  background: var(--section-bg) !important;
+  background-color: var(--section-bg) !important;
+  box-shadow: none !important;
+}

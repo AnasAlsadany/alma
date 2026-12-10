@@ -1,0 +1,67 @@
+.my-trips-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.my-trips-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.my-trips-header app-page-head {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-trips-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-trips-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--secondary-border-color, #e9ecef);
+  width: fit-content;
+}
+
+.my-trips-tab {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--therdy-text, #666);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.my-trips-tab:hover {
+  color: var(--secoundary-text, #333);
+}
+
+.my-trips-tab-active {
+  color: #ef4137;
+  border-bottom-color: #ef4137;
+}
+
+.my-trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.my-trips-empty {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--therdy-text, #666);
+  margin: 0;
+}

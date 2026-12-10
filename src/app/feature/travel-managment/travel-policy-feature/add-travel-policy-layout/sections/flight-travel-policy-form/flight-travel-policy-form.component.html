@@ -1,0 +1,92 @@
+<div class="flight-policy-form">
+
+  <form [formGroup]="headerForm" class="header-section mb-4">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <h3 class="section-title mb-2">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.TRAVEL_POLICY_NAME' | translate }}</h3>
+        <p class="readonly-label mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.DEFAULT_CABIN_CLASS_DESC' | translate }}</p>
+      </div>
+      <div class="col-md-6">
+        <div class="mb-3">
+          <app-input-text
+            formControlName="name"
+            [placeholder]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.DEFAULT_TRAVEL_POLICY' | translate"
+          />
+        </div>
+        <app-select-input
+          formControlName="business_type"
+          [label]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.BUSINESS_TYPE' | translate"
+          [required]="true"
+          [showError]="isHeaderFieldInvalid('business_type')"
+          [errorMessage]="'FIELD_REQUIRED' | translate"
+          [options]="businessTypeOptions()"
+          [customStyle]="true"
+        />
+      </div>
+    </div>
+  </form>
+
+  <section class="flight-policy-section">
+    <div class="row align-items-center form-header mb-3">
+      <div class="col-md-6">
+        <h3 class="flight-policy-title mb-0">{{ 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.FLIGHT_POLICY' | translate }}</h3>
+      </div>
+      <div class="col-md-6 actions">
+        <div class="d-inline-flex gap-2">
+          <app-custom-btn
+            type="button"
+            [text]="'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.CANCEL' | translate"
+            variant="secondary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            (buttonClick)="onCancel()"
+          />
+          <app-custom-btn
+            type="button"
+            [text]="(state.mode() === 'edit' ? 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.UPDATE' : 'ADD_TRAVEL_POLICY_LAYOUT.FLIGHT.SAVE') | translate"
+            variant="primary"
+            padding="10px 20px"
+            fontSize="12px"
+            fontWeight="600"
+            [disabled]="travelPolicyFacade.saving()"
+            (buttonClick)="onSave()"
+          />
+        </div>
+      </div>
+    </div>
+
+    @if(state.mode() !== 'edit') {
+      <div class="scope-group-choice mb-3">
+        <app-radio-input
+          class="scope-group-radio"
+          [ngModel]="scopeGroup()"
+          (ngModelChange)="onScopeGroupChange($event)"
+          [options]="scopeGroupOptions"
+          name="flightScopeGroup"
+          direction="horizontal"
+        />
+      </div>
+    }
+
+    <app-tabs [tabs]="visibleTabKeys()" [(activeTab)]="activeTab" variant="underline" />
+
+    <div class="tab-panels">
+      <div [hidden]="!isHaulScopeGroup() || activeTab() !== tabShortHaul">
+        <app-flight-policy-distance-form #shortHaulForm scopeKey="short_haul" [isLTA]="state.isLTA()" />
+      </div>
+      <div [hidden]="!isHaulScopeGroup() || activeTab() !== tabLongHaul">
+        <app-flight-policy-distance-form #longHaulForm scopeKey="long_haul" [isLTA]="state.isLTA()" />
+      </div>
+      <div [hidden]="isHaulScopeGroup() || activeTab() !== tabDomestic">
+        <app-flight-policy-shared-form #domesticForm scopeKey="domestic" />
+      </div>
+      <div [hidden]="isHaulScopeGroup() || activeTab() !== tabInternational">
+        <app-flight-policy-shared-form #internationalForm scopeKey="international" />
+      </div>
+      <div [hidden]="activeTab() !== tabException">
+        <app-policy-exception-form #exceptionForm [preset]="exceptionPreset()" />
+      </div>
+    </div>
+  </section>
+</div>

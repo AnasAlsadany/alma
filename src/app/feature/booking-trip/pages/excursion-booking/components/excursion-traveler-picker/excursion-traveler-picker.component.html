@@ -1,0 +1,92 @@
+<div class="traveler-picker">
+  <button
+    type="button"
+    class="traveler-trigger"
+    [class.is-open]="isOpen"
+    [attr.aria-expanded]="isOpen"
+    (click)="toggleDropdown()">
+    <span class="traveler-trigger-text" [class.is-placeholder]="!displayValue">
+      {{ displayValue || placeholder }}
+    </span>
+    <i
+      class="fa-solid traveler-trigger-icon"
+      [class.fa-chevron-up]="isOpen"
+      [class.fa-chevron-down]="!isOpen"></i>
+  </button>
+
+  @if (isOpen) {
+    <div class="traveler-dropdown" (click)="$event.stopPropagation()">
+      <div class="counter-row">
+        <div class="counter-label">
+          <span class="label-main">{{ 'EXCURSION_DETAIL.ADULTS' | translate }}</span>
+          <span class="label-sub">{{ 'EXCURSION_DETAIL.AGE_ADULTS' | translate }}</span>
+        </div>
+        <div class="counter-controls">
+          <button
+            type="button"
+            class="btn-circle minus"
+            [disabled]="adults <= 1"
+            (click)="decrement('adults')">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="counter-value">{{ adults }}</span>
+          <button
+            type="button"
+            class="btn-circle plus"
+            [disabled]="adults >= 20"
+            (click)="increment('adults')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="counter-row">
+        <div class="counter-label">
+          <span class="label-main">{{ 'EXCURSION_DETAIL.CHILD' | translate }}</span>
+          <span class="label-sub">{{ 'EXCURSION_DETAIL.AGE_CHILD' | translate }}</span>
+        </div>
+        <div class="counter-controls">
+          <button
+            type="button"
+            class="btn-circle minus"
+            [disabled]="children <= 0"
+            (click)="decrement('children')">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="counter-value">{{ children }}</span>
+          <button
+            type="button"
+            class="btn-circle plus"
+            [disabled]="children >= 10"
+            (click)="increment('children')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="counter-row">
+        <div class="counter-label">
+          <span class="label-main">{{ 'EXCURSION_DETAIL.SENIOR' | translate }}</span>
+          <span class="label-sub">{{ 'EXCURSION_DETAIL.AGE_SENIOR' | translate }}</span>
+        </div>
+        <div class="counter-controls">
+          <button
+            type="button"
+            class="btn-circle minus"
+            [disabled]="seniors <= 0"
+            (click)="decrement('seniors')">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="counter-value">{{ seniors }}</span>
+          <button
+            type="button"
+            class="btn-circle plus"
+            [disabled]="seniors >= 10"
+            (click)="increment('seniors')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

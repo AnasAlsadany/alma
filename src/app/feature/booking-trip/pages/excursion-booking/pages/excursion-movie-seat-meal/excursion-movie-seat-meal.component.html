@@ -1,0 +1,311 @@
+<div class="movie-seat-meal-container">
+  <div class="mb-6">
+    <button type="button" class="back-btn mb-3" (click)="goBack()">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>{{ 'BACK' | translate }}</span>
+    </button>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-9">
+      <!-- Trip Details header -->
+      <app-booking-page-head
+        [title]="'MOVIE_SEAT_MEAL.TRIP_DETAILS' | translate"
+        [bookingDetails]="bookingDetails()"
+        [tripName]="tripName()"
+        [action]="'HOTEL_BOOKING.CHANGE_FARE' | translate"
+        [status]="''"
+        (actionClick)="onChangeFare()"
+      >
+      </app-booking-page-head>
+
+      <!-- Movie Summary -->
+      <section class="section-card mb-4">
+        <h3 class="section-header head-theme mb-2 mt-3">{{ 'MOVIE_SEAT_MEAL.MOVIE_SUMMARY' | translate }}</h3>
+        <div class="movie-summary-card">
+          <img [src]="movieSummary().posterUrl" [alt]="movieSummary().title" class="movie-summary-poster" />
+          <div class="movie-summary-body">
+            <h4 class="movie-summary-title head-theme">{{ movieSummary().title }}</h4>
+            <p class="movie-summary-venue theme-text-main mb-2">{{ movieSummary().venue }}</p>
+            <div class="movie-summary-meta d-flex flex-wrap align-items-center gap-3">
+              <span class="movie-meta-item theme-text-main d-inline-flex align-items-center gap-1">
+                <svg class="movie-meta-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M19.4427 5.97162C19.3341 4.16522 17.8257 2.75 16.009 2.75H15.1245V2.0625C15.1245 1.683 14.8165 1.375 14.437 1.375C14.0575 1.375 13.7495 1.683 13.7495 2.0625V2.75H8.24954V2.0625C8.24954 1.683 7.94154 1.375 7.56204 1.375C7.18254 1.375 6.87454 1.683 6.87454 2.0625V2.75H5.99007C4.173 2.75 2.66463 4.16522 2.55635 5.97162C2.3525 9.36925 2.35629 12.8157 2.56769 16.215C2.67494 17.9413 4.05785 19.3242 5.78416 19.4315C7.51425 19.5391 9.25672 19.5927 10.9992 19.5927C12.7413 19.5927 14.4841 19.5391 16.2142 19.4315C17.9405 19.3242 19.3234 17.9413 19.4307 16.215C19.6424 12.8174 19.6462 9.37131 19.4427 5.97162ZM18.0588 16.1298C17.9942 17.1655 17.1647 17.995 16.1293 18.0592C12.7255 18.2707 9.27357 18.2707 5.86975 18.0592C4.83404 17.9946 4.00457 17.1652 3.94029 16.1298C3.77769 13.5162 3.74435 10.8752 3.83132 8.25H18.1681C18.2547 10.8763 18.2214 13.5173 18.0588 16.1298ZM7.56204 5.5C7.94154 5.5 8.24954 5.192 8.24954 4.8125V4.125H13.7495V4.8125C13.7495 5.192 14.0575 5.5 14.437 5.5C14.8165 5.5 15.1245 5.192 15.1245 4.8125V4.125H16.009C17.0997 4.125 18.0052 4.97234 18.0701 6.05378C18.0863 6.32672 18.0932 6.60138 18.1066 6.875H3.8925C3.90625 6.60138 3.91279 6.32672 3.92894 6.05378C3.99391 4.97234 4.899 4.125 5.99007 4.125H6.87454V4.8125C6.87454 5.192 7.18254 5.5 7.56204 5.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                {{ movieSummary().date }}
+              </span>
+              <span class="movie-meta-item theme-text-main d-inline-flex align-items-center gap-1">
+                <svg class="movie-meta-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M11.0002 19.8031C15.8519 19.8031 19.8002 15.8548 19.8002 11.0031C19.8002 6.1514 15.852 2.20312 11.0002 2.20312C6.14842 2.20312 2.2002 6.1514 2.2002 11.0031C2.2002 15.8548 6.14847 19.8031 11.0002 19.8031ZM11.0002 3.37644C15.2066 3.37644 18.6269 6.79669 18.6269 11.0031C18.6269 15.2096 15.2066 18.6298 11.0002 18.6298C6.79376 18.6298 3.37351 15.2096 3.37351 11.0031C3.37351 6.79669 6.79381 3.37644 11.0002 3.37644Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M13.5664 13.8108C13.675 13.8988 13.804 13.9399 13.9331 13.9399C14.1061 13.9399 14.2763 13.8636 14.3907 13.7199C14.5931 13.4676 14.552 13.098 14.2997 12.8956L11.5864 10.725V6.31322C11.5864 5.99055 11.3224 5.72656 10.9997 5.72656C10.6771 5.72656 10.4131 5.99055 10.4131 6.31322V11.0066C10.4131 11.1855 10.4952 11.3527 10.6331 11.4642L13.5664 13.8108Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                {{ movieSummary().time }}
+              </span>
+            </div>
+          </div>
+          <div class="movie-summary-status d-flex align-items-center">
+            <div class="movie-summary-status-labels d-flex flex-column align-items-start gap-1">
+              <div
+                class="movie-summary-refund d-flex align-items-center gap-1"
+                [class.movie-summary-refund--non]="movieSummary().nonRefundable"
+                [class.movie-summary-refund--yes]="!movieSummary().nonRefundable"
+              >
+                <span class="refund-dot"></span>
+                <span>
+                  @if (movieSummary().refundableLabel) {
+                    {{ movieSummary().refundableLabel }}
+                  } @else {
+                    {{ refundStatusKey() | translate }}
+                  }
+                </span>
+              </div>
+              <div
+                class="movie-summary-policy d-flex align-items-center gap-1"
+                [class.movie-summary-policy--in]="movieSummary().isInPolicy"
+                [class.movie-summary-policy--out]="!movieSummary().isInPolicy"
+              >
+                @if (movieSummary().isInPolicy) {
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                } @else {
+                  <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                }
+                <span>{{ policyStatusKey() | translate }}</span>
+              </div>
+            </div>
+            <!-- <span class="movie-summary-status-divider" aria-hidden="true"></span> -->
+            <!-- <button
+              type="button"
+              class="btn-edit-icon movie-summary-edit"
+              [attr.aria-label]="('EDIT' | translate)"
+              (click)="onEditTripName()"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z" fill="#EF4137"/>
+                <path d="M20.202 20.7496H13.4363C12.9971 20.7496 12.6406 20.3931 12.6406 19.9539C12.6406 19.5147 12.9971 19.1582 13.4363 19.1582H20.202C20.6412 19.1582 20.9977 19.5147 20.9977 19.9539C20.9977 20.3931 20.6412 20.7496 20.202 20.7496Z" fill="#EF4137"/>
+              </svg>
+            </button> -->
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-4">
+        <app-line-details-card
+          [titleKey]="'HOTEL_BOOKING.TRAVELER_DETAILS'"
+          [lineDetails]="selectedTravelersLabel()"
+          [editable]="false"
+        ></app-line-details-card>
+      </section>
+
+      <!-- Seat & Meal -->
+      <section class="section-card seat-meal-section">
+        <h3 class="section-header head-theme mb-3">{{ 'MOVIE_SEAT_MEAL.SEAT_AND_MEAL' | translate }}</h3>
+
+        <!-- Main tabs — underline style matching design -->
+        <div class="main-tabs-bar">
+          <button
+            type="button"
+            class="main-tab-btn"
+            [class.active]="activeMainTab() === 'MOVIE_SEAT_MEAL.SEAT'"
+            (click)="activeMainTab.set('MOVIE_SEAT_MEAL.SEAT')">
+            {{ 'MOVIE_SEAT_MEAL.SEAT' | translate }}
+          </button>
+          <button
+            type="button"
+            class="main-tab-btn"
+            [class.active]="activeMainTab() === 'MOVIE_SEAT_MEAL.FOOD_AND_BEVERAGE'"
+            (click)="activeMainTab.set('MOVIE_SEAT_MEAL.FOOD_AND_BEVERAGE')">
+            {{ 'MOVIE_SEAT_MEAL.FOOD_AND_BEVERAGE' | translate }}
+          </button>
+        </div>
+
+        @if (activeMainTab() === 'MOVIE_SEAT_MEAL.SEAT') {
+          <div class="seat-tab-outer">
+            <div class="seat-tab-content d-flex">
+            <div class="seat-legend">
+              <div class="legend-item">
+                <span class="legend-seat legend-available">A1</span>
+                <span class="legend-label">{{ 'MOVIE_SEAT_MEAL.AVAILABLE' | translate }}</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-seat legend-selected"><i class="fa-solid fa-check"></i></span>
+                <span class="legend-label">{{ 'MOVIE_SEAT_MEAL.SELECTED' | translate }}</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-seat legend-booked"></span>
+                <span class="legend-label">{{ 'MOVIE_SEAT_MEAL.BOOKED' | translate }}</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-seat legend-wheelchair"><i class="fa-solid fa-wheelchair"></i></span>
+                <span class="legend-label">{{ 'MOVIE_SEAT_MEAL.WHEELCHAIR' | translate }}</span>
+              </div>
+            </div>
+            <div class="seat-map-wrap">
+              <div class="screen-wrap">
+                <div class="screen-label">{{ 'MOVIE_SEAT_MEAL.SCREEN' | translate }}</div>
+              </div>
+              @for (section of seatSections(); track section.name; let sectionIndex = $index) {
+                <div
+                  class="seat-section-label"
+                  [class.seat-section-label-prime]="sectionIndex > 0"
+                >
+                  {{ section.name }}
+                  @if (section.price) {
+                    (SAR {{ section.price }})
+                  }
+                </div>
+                <div class="seat-grid">
+                  @for (row of section.rows; track row.row) {
+                    <div class="seat-row">
+                      <span class="row-label">{{ row.row }}</span>
+                      <div class="seat-row-seats">
+                        @for (cell of row.seats; track getSeatId(cell)) {
+                          @if (cell.number === 4) {
+                            <span class="seat-gap"></span>
+                          }
+                          <button
+                            type="button"
+                            class="seat-btn"
+                            [class.seat-available]="(cell.status === 'available' || cell.status === 'wheelchair') && !isSeatSelected(cell)"
+                            [class.seat-selected]="isSeatSelected(cell)"
+                            [class.seat-booked]="cell.status === 'booked'"
+                            [class.seat-wheelchair]="cell.status === 'wheelchair' && !isSeatSelected(cell)"
+                            [disabled]="cell.status === 'booked'"
+                            [attr.aria-label]="cell.status === 'booked' ? null : ('Seat ' + cell.label)"
+                            (click)="selectSeat(cell)">
+                            @if (isSeatSelected(cell)) {
+                              <i class="fa-solid fa-check seat-check-icon" aria-hidden="true"></i>
+                            } @else if (cell.status === 'wheelchair') {
+                              <i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+                            } @else if (cell.status === 'available') {
+                              {{ cell.label }}
+                            }
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+            </div>
+          </div>
+        }
+
+        @if (activeMainTab() === 'MOVIE_SEAT_MEAL.FOOD_AND_BEVERAGE') {
+          <!-- Bordered card wrapping sub-tabs + food list -->
+          <div class="food-card">
+
+            <!-- Food sub-tabs — underline style inside card -->
+            <div class="food-sub-tabs">
+              @for (tab of FOOD_SUB_TABS(); track tab.key) {
+                <button
+                  type="button"
+                  class="food-sub-tab"
+                  [class.active]="foodSubTab() === tab.key"
+                  (click)="setFoodSubTab(tab.key)">
+                  {{ tab.label || (tab.labelKey | translate) }}
+                </button>
+              }
+            </div>
+
+            <!-- Food items for the active sub-tab -->
+            <div class="food-items-list">
+              @for (item of currentTabItems(); track item.id) {
+                <div class="food-item-row">
+                  <!-- Icon circle — combo meal illustration -->
+                  <div class="food-item-icon">
+                    @if (item.imageUrl) {
+                      <img [src]="item.imageUrl" [alt]="item.name" />
+                    } @else {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48" fill="none">
+                      <!-- Cup -->
+                      <path d="M8 14h10l-1.5 16H9.5L8 14z" stroke="#6b7280" stroke-width="1.5" stroke-linejoin="round" fill="#f9fafb"/>
+                      <!-- Cup lid -->
+                      <rect x="7" y="11" width="12" height="3" rx="1.5" stroke="#6b7280" stroke-width="1.5" fill="#f3f4f6"/>
+                      <!-- Straw -->
+                      <line x1="16" y1="8" x2="14" y2="18" stroke="#ef4137" stroke-width="1.5" stroke-linecap="round"/>
+                      <!-- Dot accent -->
+                      <circle cx="11" cy="20" r="1" fill="#ef4137"/>
+                      <!-- Burger bun top -->
+                      <path d="M24 18 Q32 13 40 18" stroke="#6b7280" stroke-width="1.5" fill="#f9fafb" stroke-linejoin="round"/>
+                      <!-- Burger body -->
+                      <rect x="24" y="18" width="16" height="12" rx="1" stroke="#6b7280" stroke-width="1.5" fill="#f9fafb"/>
+                      <!-- Burger bun bottom -->
+                      <rect x="23" y="30" width="18" height="3" rx="1.5" stroke="#6b7280" stroke-width="1.5" fill="#f3f4f6"/>
+                      <!-- Lettuce line -->
+                      <path d="M25 22 Q32 20 39 22" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 1"/>
+                      <!-- Tomato dot -->
+                      <circle cx="32" cy="25" r="1.5" fill="#ef4137"/>
+                    </svg>
+                    }
+                  </div>
+                  <!-- Name -->
+                  <span class="food-item-name">{{ item.name || (item.nameKey | translate) }}</span>
+                  <!-- Thin vertical divider -->
+                  <span class="food-pipe" aria-hidden="true"></span>
+                  <!-- Price -->
+                  <span class="food-item-price">SAR {{ item.price }}</span>
+                  <!-- Action: ADD or qty control -->
+                  <div class="food-item-action">
+                    @if (item.hasQty) {
+                      <div class="qty-control">
+                        <button type="button" class="qty-op" (click)="decrementQty(item)" aria-label="Decrease">−</button>
+                        <span class="qty-val">{{ item.qty }}</span>
+                        <button type="button" class="qty-op" (click)="incrementQty(item)" [disabled]="(item.qty ?? 0) >= 20" aria-label="Increase">+</button>
+                      </div>
+                    } @else {
+                      <button type="button" class="btn-add" (click)="addFoodItem(item)">
+                        {{ 'MOVIE_SEAT_MEAL.ADD' | translate }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+
+          </div>
+        }
+      </section>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="sticky-top sidebar-wrap" style="top: 30px; z-index: 0;">
+        <div class="free-cancellation-banner">
+          <p class="mb-0">
+            {{ 'FLIGHT_BOOKING.FREE_CANCELLATION' | translate }}
+            {{ movieSummary().date }}
+          </p>
+        </div>
+        @if (noSeatSelected()) {
+          <p class="seat-continue-hint theme-text-main small mb-2" role="status">
+            {{ 'MOVIE_SEAT_MEAL.SELECT_AT_LEAST_ONE_SEAT' | translate }}
+          </p>
+        }
+        <app-fare-summary
+          [titleKey]="'HOLIDAY_DETAILS.FARE_SUMMARY'"
+          [baseFare]="baseFare()"
+          [baseFareTranslateParams]="baseFareParams()"
+          [otherServices]="otherServices()"
+          [discounts]="discounts()"
+          [totalCost]="totalCost()"
+          [currency]="currency()"
+          [currentStep]="1"
+          [bookingType]="'movie'"
+          [isLoading]="false"
+          [isBookDisabled]="noSeatSelected()"
+          [errorMessage]="fareError()"
+          (action)="onFareAction($event)"
+        />
+      </div>
+    </div>
+  </div>
+</div>
