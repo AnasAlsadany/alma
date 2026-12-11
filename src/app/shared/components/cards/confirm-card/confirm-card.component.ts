@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, HostListener, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -32,5 +32,12 @@ export class ConfirmCardComponent {
 
   onCancel() {
     this.cancelClick.emit();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.showBackdrop) {
+      this.cancelClick.emit();
+    }
   }
 }

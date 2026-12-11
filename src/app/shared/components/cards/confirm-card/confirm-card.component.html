@@ -3,7 +3,7 @@
        [style.opacity]="backdropOpacity"
        (click)="onBackdropClick()">
   </div>
-  <div class="confirm-card">
+  <div class="confirm-card" role="dialog" aria-modal="true" [attr.aria-label]="title">
     <div class="icon">
       <i class='{{ icon }}'  ></i>
     </div>
