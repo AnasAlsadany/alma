@@ -18,6 +18,7 @@ import {
 } from '../../../../shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from '../../../../shared/components/inputs/input-text/input-text.component';
 import { CustomDatePickerComponent } from '../../../../shared/components/inputs/custom-date-picker/custom-date-picker.component';
+import { NoDataComponent } from '../../../../shared/components/no-data/no-data.component';
 import { SnackbarService } from '../../../../shared/components/snackbar/snackbar.service';
 import { CashbackService } from '../cashback.service';
 import {
@@ -48,6 +49,7 @@ interface AchievementRow {
     FormsModule,
     TranslateModule,
     CustomTableComponent,
+    NoDataComponent,
     SelectInputComponent,
     InputTextComponent,
     CustomDatePickerComponent,

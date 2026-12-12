@@ -65,15 +65,25 @@
     </div>
   </div>
 
-  <app-custom-table
-    [data]="pageRows"
-    [columns]="columns"
-    [actions]="actions"
-    [config]="config"
-    [loading]="loading"
-    [emptyMessage]="'NO_DATA_FOUND' | translate"
-    (rowClick)="viewRow($event)"
-  ></app-custom-table>
+  @if (loading || rows.length > 0) {
+    <app-custom-table
+      [data]="pageRows"
+      [columns]="columns"
+      [actions]="actions"
+      [config]="config"
+      [loading]="loading"
+      [emptyMessage]="'NO_DATA_FOUND' | translate"
+      (rowClick)="viewRow($event)"
+    ></app-custom-table>
+  }
+
+  @if (!loading && rows.length === 0) {
+    <app-no-data
+      [title]="'NO_DATA_FOUND' | translate"
+      [desc]="'CASHBACK_NO_ACHIEVEMENTS_DESCRIPTION' | translate"
+      [isBtn]="false"
+    ></app-no-data>
+  }
 
   @if (rows.length > 0) {
     <div class="pagination-section">

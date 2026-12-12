@@ -9,6 +9,7 @@ import {
   TableColumn,
   TableConfig,
 } from '../../../../shared/components/tables/custom-table/custom-table.component';
+import { NoDataComponent } from '../../../../shared/components/no-data/no-data.component';
 import { SnackbarService } from '../../../../shared/components/snackbar/snackbar.service';
 import { CashbackService } from '../cashback.service';
 import { CashbackScheme } from '../models/cashback.model';
@@ -32,7 +33,7 @@ interface SchemeRow {
 
 @Component({
   selector: 'app-cashback-schema',
-  imports: [CustomTableComponent, TranslateModule],
+  imports: [CustomTableComponent, NoDataComponent, TranslateModule],
   templateUrl: './cashback-schema.component.html',
   styleUrl: './cashback-schema.component.css',
 })
@@ -147,6 +148,10 @@ export class CashbackSchemaComponent implements OnInit {
       period: this.translate.instant('YEARLY'),
       startDate: formatDate(scheme.start_date),
     };
+  }
+
+  addScheme(): void {
+    this.router.navigate(['/alma/cashback/create-cashback-schema']);
   }
 
   editRow(row: SchemeRow): void {

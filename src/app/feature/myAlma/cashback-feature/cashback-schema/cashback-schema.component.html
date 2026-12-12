@@ -1,8 +1,19 @@
-<app-custom-table
-  [data]="rows"
-  [columns]="columns"
-  [actions]="actions"
-  [config]="config"
-  [loading]="loading"
-  [emptyMessage]="'NO_DATA_FOUND' | translate"
-></app-custom-table>
+@if (loading || rows.length > 0) {
+  <app-custom-table
+    [data]="rows"
+    [columns]="columns"
+    [actions]="actions"
+    [config]="config"
+    [loading]="loading"
+    [emptyMessage]="'NO_DATA_FOUND' | translate"
+  ></app-custom-table>
+}
+
+@if (!loading && rows.length === 0) {
+  <app-no-data
+    [title]="'NO_DATA_FOUND' | translate"
+    [desc]="'CASHBACK_NO_SCHEMES_DESCRIPTION' | translate"
+    [btnText]="'ADD_CASHBACK_SCHEMA' | translate"
+    (buttonClick)="addScheme()"
+  ></app-no-data>
+}

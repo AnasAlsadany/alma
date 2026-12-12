@@ -2360,6 +2360,8 @@
   "CASHBACK_RECEIPT_INVALID_TYPE": "Receipt must be a jpg, jpeg, png or webp image",
   "CASHBACK_RECEIPT_TOO_LARGE": "Receipt must be 5 MB or smaller",
   "CASHBACK_RECEIPT_HINT": "jpg, jpeg, png, webp \u00b7 max 5 MB",
+  "CASHBACK_NO_SCHEMES_DESCRIPTION": "No cashback schemes yet. Add a scheme to start issuing cashback to corporates.",
+  "CASHBACK_NO_ACHIEVEMENTS_DESCRIPTION": "No cashback achievements match the current filters.",
   "BASIC_INFORMATION": "Basic Information",
   "BREAKDOWN_OF_EARNINGS": "Breakdown of Earnings",
   "LOAD_BALANCE": "LOAD BALANCE",

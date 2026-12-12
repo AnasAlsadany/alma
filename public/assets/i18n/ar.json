@@ -2308,6 +2308,8 @@
   "CASHBACK_RECEIPT_INVALID_TYPE": "الإيصال يجب أن يكون صورة jpg أو jpeg أو png أو webp",
   "CASHBACK_RECEIPT_TOO_LARGE": "حجم الإيصال يجب أن يكون 5 ميجابايت أو أقل",
   "CASHBACK_RECEIPT_HINT": "jpg, jpeg, png, webp \u00b7 الحد الأقصى 5 ميجابايت",
+  "CASHBACK_NO_SCHEMES_DESCRIPTION": "لا توجد مخططات استرداد نقدي بعد. أضف مخططًا لبدء صرف الاسترداد النقدي للشركات.",
+  "CASHBACK_NO_ACHIEVEMENTS_DESCRIPTION": "لا توجد استحقاقات استرداد نقدي مطابقة للفلاتر الحالية.",
   "BASIC_INFORMATION": "المعلومات الأساسية",
   "BREAKDOWN_OF_EARNINGS": "تفاصيل الأرباح",
   "LOAD_BALANCE": "تحميل الرصيد",
