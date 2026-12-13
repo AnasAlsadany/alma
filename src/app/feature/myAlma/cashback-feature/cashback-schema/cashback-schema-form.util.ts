@@ -17,13 +17,10 @@ import {
 } from '../models/cashback.model';
 import { parseApiDate, toApiDate, toNumber } from '../utils/cashback-format.util';
 
-/** The only applicable rule that takes an amount. */
 export const APPLICABLE_AMOUNT_RULE_KEY = 'minimum_booking_amount';
 
-/** The only exclusion rule that takes an amount. */
 export const EXCLUSION_AMOUNT_RULE_KEY = 'below_amount';
 
-/** The API only accepts a yearly period today. */
 export const CASHBACK_PERIOD = 'yearly';
 
 export function atLeastOneSelected(): ValidatorFn {
@@ -33,7 +30,6 @@ export function atLeastOneSelected(): ValidatorFn {
   };
 }
 
-/** Required and greater than zero; used on the two rule amounts. */
 export function positiveAmount(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     if (control.value === null || control.value === undefined || control.value === '') {
@@ -44,7 +40,6 @@ export function positiveAmount(): ValidatorFn {
   };
 }
 
-/** Greater than 0 and at most 100, as the API validates it. */
 export function percentageInRange(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     if (control.value === null || control.value === undefined || control.value === '') {
@@ -57,7 +52,6 @@ export function percentageInRange(): ValidatorFn {
   };
 }
 
-/** The API requires maximum > minimum (equal is rejected). */
 export function maxGreaterThanMin(): ValidatorFn {
   return (group: AbstractControl): ValidationErrors | null => {
     const min = group.get('minimumAmount')?.value;
@@ -91,10 +85,6 @@ export function buildCashbackSchemaForm(fb: FormBuilder): FormGroup {
   return form;
 }
 
-/**
- * Keeps the amount control in step with its rule selection: required while the
- * amount rule is selected, cleared and validator-free otherwise.
- */
 export function syncRuleAmountControl(
   form: FormGroup,
   rulesControlName: string,
