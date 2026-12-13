@@ -137,6 +137,26 @@
                 />
               }
             }
+            @case ('esim') {
+              @if (d.esim) {
+                <app-esim-summary-card
+                  [plan]="d.esim"
+                  [showEditButton]="false"
+                  [supportedCountries]="d.esimSupportedCountries ?? []"
+                  [coverageClickable]="(d.esimSupportedCountries?.length ?? 0) > 0"
+                />
+              }
+            }
+            @case ('excursion') {
+              @if (d.excursion) {
+                <app-booking-summary-card
+                  [type]="'excursion'"
+                  title="HOTEL_BOOKING.EXCURSION_SUMMARY"
+                  [hotelData]="d.excursion"
+                  [editIcon]="false"
+                />
+              }
+            }
           }
 
           <app-ground-service-details-card

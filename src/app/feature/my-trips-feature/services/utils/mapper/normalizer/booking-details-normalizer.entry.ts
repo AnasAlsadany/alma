@@ -7,6 +7,8 @@ import type {
   FlightBookingPayloadDto,
   HolidayPackageBookingPayloadDto,
   HotelBookingPayloadDto,
+  BookingDetailsCancellationDto,
+  EsimBookingPayloadDto,
   InsuranceBookingPayloadDto,
   TrainBookingPayloadDto,
   VisaBookingPayloadDto,
@@ -14,6 +16,7 @@ import type {
 import {
   flattenCabBookingDetails,
   flattenCruiseBookingDetails,
+  flattenEsimBookingDetails,
   flattenExcursionBookingDetails,
   flattenFlightBookingDetails,
   flattenGenericNestedBooking,
@@ -122,6 +125,14 @@ const DETAILS_NORMALIZERS: Record<string, NestedNormalizer> = {
     flattenExcursionBookingDetails(tripId, serviceType, serviceSubtype, booking as never),
   activity: (tripId, serviceType, serviceSubtype, booking) =>
     flattenExcursionBookingDetails(tripId, serviceType, serviceSubtype, booking as never),
+  esim: (tripId, serviceType, serviceSubtype, booking) =>
+    flattenEsimBookingDetails(tripId, serviceType, serviceSubtype, booking as EsimBookingPayloadDto),
+  esims: (tripId, serviceType, serviceSubtype, booking) =>
+    flattenEsimBookingDetails(tripId, serviceType, serviceSubtype, booking as EsimBookingPayloadDto),
+  e_sim: (tripId, serviceType, serviceSubtype, booking) =>
+    flattenEsimBookingDetails(tripId, serviceType, serviceSubtype, booking as EsimBookingPayloadDto),
+  'e-sim': (tripId, serviceType, serviceSubtype, booking) =>
+    flattenEsimBookingDetails(tripId, serviceType, serviceSubtype, booking as EsimBookingPayloadDto),
 };
 
 function isNestedDataWrapper(
@@ -172,6 +183,10 @@ export function normalizeBookingDetailsResponse(raw: unknown): BookingDetailsApi
       return {
         ...normalized,
         is_upcoming: normalized.is_upcoming ?? bookingUpcoming ?? data.is_upcoming ?? false,
+        cancellation:
+          readCancellation(data.booking) ??
+          readCancellation(data) ??
+          normalized.cancellation,
       };
     }
 
@@ -179,4 +194,15 @@ export function normalizeBookingDetailsResponse(raw: unknown): BookingDetailsApi
   }
 
   return data as BookingDetailsApiResponse;
+}
+
+function readCancellation(booking: unknown): BookingDetailsCancellationDto | undefined {
+  if (!booking || typeof booking !== 'object') {
+    return undefined;
+  }
+
+  const cancellation = (booking as { cancellation?: BookingDetailsCancellationDto | null })
+    .cancellation;
+
+  return cancellation ?? undefined;
 }

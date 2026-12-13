@@ -1,6 +1,7 @@
 export {
   flattenCabBookingDetails,
   flattenCruiseBookingDetails,
+  flattenEsimBookingDetails,
   flattenExcursionBookingDetails,
   flattenFlightBookingDetails,
   flattenGenericNestedBooking,

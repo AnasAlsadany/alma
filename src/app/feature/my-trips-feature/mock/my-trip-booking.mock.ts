@@ -26,7 +26,7 @@ export interface TripBookingData {
   tripType: string;
   tripName: string;
   status: string;
-  flight: ViewPnrFlightData;
+  flight?: ViewPnrFlightData;
   hotel?: HotelSummary;
   cancelledRefund?: CancelledTripRefund;
   travellers: { label: string; name: string; role?: string; avatarUrl?: string }[];

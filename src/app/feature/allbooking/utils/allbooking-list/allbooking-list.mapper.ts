@@ -8,8 +8,19 @@ import type {
 export function mapServiceTypeForTable(serviceType: string): string {
   const normalized = serviceType.trim().toLowerCase();
 
-  if (normalized === 'hotels') {
+  if (normalized === 'hotels' || normalized === 'hotel') {
     return 'hotel';
+  }
+  if (normalized === 'cabs' || normalized === 'cab') {
+    return 'cab';
+  }
+  if (
+    normalized === 'esim' ||
+    normalized === 'esims' ||
+    normalized === 'e_sim' ||
+    normalized === 'e-sim'
+  ) {
+    return 'esim';
   }
   if (
     normalized === 'holiday_packages' ||

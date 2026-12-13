@@ -5,7 +5,7 @@ import type {
 } from '../../../model/booking-details-ui.model';
 import { resolveBookingDetailsActions } from '../../helpers/mytrips-booking-actions.helper';
 import { capitalize, capitalizeStatus } from '../../shared/mytrips-format.util';
-import { formatDate } from '../../shared/mytrips-date.util';
+import { formatDate, parseApiDate } from '../../shared/mytrips-date.util';
 import { mapFareSummary } from '../../shared/mytrips-fare.mapper';
 import {
   mapAdditionalInfo,
@@ -30,6 +30,9 @@ export function buildCommonViewModel(
       | 'holiday'
       | 'visa'
       | 'insurance'
+      | 'esim'
+      | 'esimSupportedCountries'
+      | 'excursion'
     >
   >,
 ): MyTripDetailsViewModel {
@@ -48,6 +51,9 @@ export function buildCommonViewModel(
     is_upcoming: dto.is_upcoming ?? false,
     approval_status: dto.approval_status ? 'true' : 'false',
     cancelledRefund: mapCancelledRefund(dto),
+    requestDate: formatRequestDate(dto.created_at),
+    travelRemark: dto.travel_remark ?? '',
+    tmcRemark: dto.cancellation?.reason ?? '',
     travellers: mapTravellers(dto),
     bookingDetails: mapBookingDetailsSection(dto),
     companyBillingDetails: mapCompanyBillingDetails(dto),
@@ -56,4 +62,19 @@ export function buildCommonViewModel(
     ...serviceCard,
     actions: resolveBookingDetailsActions(dto.status, dto.is_upcoming ?? false),
   };
+}
+
+function formatRequestDate(value: string | null | undefined): string {
+  if (!value) {
+    return '-';
+  }
+
+  const parsed = parseApiDate(value);
+  if (!parsed) {
+    return value;
+  }
+
+  const day = String(parsed.getDate()).padStart(2, '0');
+  const month = String(parsed.getMonth() + 1).padStart(2, '0');
+  return `${day}/${month}/${parsed.getFullYear()}`;
 }

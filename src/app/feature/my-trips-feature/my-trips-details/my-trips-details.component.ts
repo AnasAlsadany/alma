@@ -10,6 +10,7 @@ import { CabCompleateCardComponent } from 'src/app/feature/booking-trip/shared/b
 import { TrainGroundServiceCardComponent } from 'src/app/feature/bookings/ground-service/train-ground-service-feature/train-ground-details/components/train-ground-service-card/train-ground-service-card.component';
 import { CruiseGroundServiceCardComponent } from 'src/app/feature/bookings/ground-service/cruise-ground-service-feature/cruise-ground-details/components/cruise-ground-service-card/cruise-ground-service-card.component';
 import { BookingSummaryCardComponent } from 'src/app/feature/booking-trip/shared/business/booking-summary-card/booking-summary-card.component';
+import { EsimSummaryCardComponent } from 'src/app/feature/booking-trip/pages/esim-booking/shared/components/esim-summary-card/esim-summary-card.component';
 import { FarsCardDetailsComponent } from 'src/app/shared/components/cards/fars-card-details/fars-card-details.component';
 import { CancellationRequestGroundPopupComponent } from 'src/app/feature/bookings/ground-service/components/cancellation-request-ground-popup/cancellation-request-ground-popup.component';
 import type { PrimaryTraveller } from 'src/app/shared/components/cards/ground-service-details-card/ground-service-details-card.model';
@@ -35,6 +36,7 @@ import { TranslateModule } from '@ngx-translate/core';
     TrainGroundServiceCardComponent,
     CruiseGroundServiceCardComponent,
     BookingSummaryCardComponent,
+    EsimSummaryCardComponent,
     FarsCardDetailsComponent,
     CancellationRequestGroundPopupComponent,
   ],
@@ -142,6 +144,12 @@ export class MyTripsDetailsComponent implements OnInit {
     if (serviceType === 'insurance') {
       return 'INSURANCE_DETAILS.INSURANCE_SUMMARY';
     }
+    if (serviceType === 'esim') {
+      return 'ESIM_BOOKING.ESIM_SUMMARY';
+    }
+    if (serviceType === 'excursion') {
+      return 'HOTEL_BOOKING.EXCURSION_SUMMARY';
+    }
     return 'FARE_SUMMARY';
   });
 
@@ -187,7 +195,12 @@ export class MyTripsDetailsComponent implements OnInit {
     const d = this.store.details();
     const statusKey = getStatusKey(d?.status);
     if (statusKey === 'upcoming' || (statusKey === 'completed' && d?.is_upcoming)) {
-      if (d?.serviceType === 'visa' || d?.serviceType === 'insurance') {
+      if (
+        d?.serviceType === 'visa' ||
+        d?.serviceType === 'insurance' ||
+        d?.serviceType === 'esim' ||
+        d?.serviceType === 'excursion'
+      ) {
         return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
       }
       return 'MY_TRIPS.DETAILS.DOWNLOAD_TICKET';

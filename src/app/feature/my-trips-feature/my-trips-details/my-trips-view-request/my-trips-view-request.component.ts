@@ -32,10 +32,19 @@ export class MyTripsViewRequestComponent {
   readonly primaryPassengerName = computed(() => this.trip().travellers[0]?.name ?? '');
 
   readonly refundSectorLabel = computed(() => {
-    const t = this.trip();
-    const from = `${t.flight.departure.city} to ${t.flight.arrival.city}`;
-    const date = 'Sun, 22 Jun 2025';
-    return `${from} (${date})`;
+    const trip = this.trip();
+    const flight = trip.flight;
+    if (flight) {
+      const from = `${flight.departure.city} to ${flight.arrival.city}`;
+      const date = flight.departure.date || 'Sun, 22 Jun 2025';
+      return `${from} (${date})`;
+    }
+
+    if (trip.hotel) {
+      return `${trip.hotel.hotelName} (${trip.hotel.checkIn})`;
+    }
+
+    return trip.tripName;
   });
 
   readonly remarkText = model<string>('Cancelling trip');

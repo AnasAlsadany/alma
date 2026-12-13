@@ -14,7 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { finalize } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize } from 'rxjs';
 
 import { PageHeadComponent } from 'shared/components/page-head/page-head.component';
 import { NoDataComponent } from 'shared/components/no-data/no-data.component';
@@ -52,7 +52,6 @@ import {
   TRIP_STATUS_FILTER_OPTIONS,
 } from '../constants/allbooking-list.constants';
 import {
-  applyClientBookingFilters,
   isSuperAdminRole,
   mapApiBookingToTableRow,
   mapApiFilterOptionsToSelectOptions,
@@ -91,6 +90,9 @@ export class AllbookingListComponent implements AfterViewInit {
   @ViewChild('travelersCellTemplate', { static: true })
   travelersCellTemplate!: TemplateRef<{ $implicit: AllBookingTableRow }>;
 
+  @ViewChild(CustomTableComponent)
+  private bookingTable?: CustomTableComponent;
+
   readonly userRole = signal('');
   readonly actions = signal<TableAction[]>([]);
   readonly apiBookingRows = signal<AllBookingTableRow[]>([]);
@@ -98,6 +100,8 @@ export class AllbookingListComponent implements AfterViewInit {
   readonly paginationMeta = signal<AllBookingListPaginationMeta | null>(null);
   readonly isLoading = signal(false);
   readonly searchQuery = signal('');
+  readonly currentPage = signal(ALLBOOKING_DEFAULT_PAGE);
+  private readonly searchSubject = new Subject<string>();
 
   readonly selectedShowEntries = model<number>(ALLBOOKING_DEFAULT_PER_PAGE);
   readonly selectedServiceType = model<string>(ALLBOOKING_FILTER_ALL_VALUE);
@@ -123,9 +127,7 @@ export class AllbookingListComponent implements AfterViewInit {
 
   readonly noAllBookingDataSvg = AllBookingNoDataComponent;
 
-  readonly allBookingData = computed(() =>
-    applyClientBookingFilters(this.apiBookingRows(), this.searchQuery()),
-  );
+  readonly allBookingData = computed(() => this.apiBookingRows());
 
   readonly hasApiBookingData = computed(() => this.apiBookingRows().length > 0);
   readonly totalItemCount = computed(() => this.paginationMeta()?.total ?? 0);
@@ -135,7 +137,8 @@ export class AllbookingListComponent implements AfterViewInit {
     () =>
       resolveApiFilterParam(this.selectedServiceType()) !== undefined ||
       resolveApiFilterParam(this.selectedStatus()) !== undefined ||
-      resolveApiFilterParam(this.selectedBookingType()) !== undefined,
+      resolveApiFilterParam(this.selectedBookingType()) !== undefined ||
+      this.searchQuery().trim() !== '',
   );
 
   readonly showEmptyState = computed(
@@ -155,6 +158,7 @@ export class AllbookingListComponent implements AfterViewInit {
     this.applyShowEntriesOptions();
     this.loadBookingFilters();
     this.registerLanguageChangeListener();
+    this.registerSearchListener();
     this.loadBookings(ALLBOOKING_DEFAULT_PAGE);
   }
 
@@ -185,11 +189,11 @@ export class AllbookingListComponent implements AfterViewInit {
   }
 
   onBookingTypeChange(): void {
-    // Booking type is applied client-side on the current page until the API supports it.
+    this.loadBookings(ALLBOOKING_DEFAULT_PAGE);
   }
 
   onSearchChange(query: string): void {
-    this.searchQuery.set(query);
+    this.searchSubject.next(query ?? '');
   }
 
   onPageChange(paginationInfo: PaginationInfo): void {
@@ -234,6 +238,19 @@ export class AllbookingListComponent implements AfterViewInit {
     ]);
   }
 
+  private registerSearchListener(): void {
+    this.searchSubject
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((query) => {
+        this.searchQuery.set(query.trim());
+        this.loadBookings(ALLBOOKING_DEFAULT_PAGE);
+      });
+  }
+
   private registerLanguageChangeListener(): void {
     this.translate.onLangChange
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -253,7 +270,7 @@ export class AllbookingListComponent implements AfterViewInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
-          if (response?.success && response.data) {
+          if (response.success && response.data) {
             this.filtersData.set(response.data);
             this.applyFilterOptionsFromApi(response.data);
             return;
@@ -266,11 +283,19 @@ export class AllbookingListComponent implements AfterViewInit {
 
   private applyFilterOptionsFromApi(data: AllBookingFiltersData): void {
     this.serviceOptions.set(
-      mapApiFilterOptionsToSelectOptions(data.service_types),
+      data.service_types.length
+        ? mapApiFilterOptionsToSelectOptions(data.service_types)
+        : this.toTranslatedSelectOptions(SERVICE_FILTER_OPTIONS),
     );
-    this.tripStatusOptions.set(mapApiFilterOptionsToSelectOptions(data.statuses));
+    this.tripStatusOptions.set(
+      data.statuses.length
+        ? mapApiFilterOptionsToSelectOptions(data.statuses)
+        : this.toTranslatedSelectOptions(TRIP_STATUS_FILTER_OPTIONS),
+    );
     this.bookingTypeOptions.set(
-      mapApiFilterOptionsToSelectOptions(data.business_types),
+      data.business_types.length
+        ? mapApiFilterOptionsToSelectOptions(data.business_types)
+        : this.toTranslatedSelectOptions(BOOKING_TYPE_FILTER_OPTIONS),
     );
   }
 
@@ -307,12 +332,15 @@ export class AllbookingListComponent implements AfterViewInit {
 
   private loadBookings(page: number): void {
     this.isLoading.set(true);
+    this.currentPage.set(page);
+    this.syncTablePage(page);
 
     const serviceType =
       resolveApiFilterParam(this.selectedServiceType()) ??
       ALLBOOKING_DEFAULT_SERVICE_TYPE;
     const status = resolveApiFilterParam(this.selectedStatus());
     const businessType = resolveApiFilterParam(this.selectedBookingType());
+    const search = this.searchQuery().trim();
 
     this.allBookingApi
       .getBookings({
@@ -321,6 +349,7 @@ export class AllbookingListComponent implements AfterViewInit {
         per_page: this.selectedShowEntries(),
         ...(status ? { status } : {}),
         ...(businessType ? { business_type: businessType } : {}),
+        ...(search ? { search } : {}),
       })
       .pipe(
         finalize(() => this.isLoading.set(false)),
@@ -328,19 +357,26 @@ export class AllbookingListComponent implements AfterViewInit {
       )
       .subscribe({
         next: (response) => {
-          if (response?.success && Array.isArray(response.data)) {
+          if (Array.isArray(response.data)) {
             this.apiBookingRows.set(response.data.map(mapApiBookingToTableRow));
             this.paginationMeta.set(response.meta);
             this.allBookingConfig.update((config) => ({
               ...config,
               pageSize: response.meta?.per_page ?? this.selectedShowEntries(),
             }));
+            this.syncTablePage(response.meta?.current_page ?? page);
             return;
           }
           this.clearBookingList();
         },
         error: () => this.clearBookingList(),
       });
+  }
+
+  private syncTablePage(page: number): void {
+    if (this.bookingTable) {
+      this.bookingTable.pagination.currentPage = page;
+    }
   }
 
   private clearBookingList(): void {

@@ -891,14 +891,17 @@ export function mapBookingDetailsApiToPageState(
 
 /** Table `service` column value → API `service_type` query param. */
 export function mapTableServiceToApiServiceType(service: string): string {
-  if (service === 'hotel') {
+  if (service === 'hotel' || service === 'hotels') {
     return 'hotels';
   }
-  if (service === 'cab') {
+  if (service === 'cab' || service === 'cabs') {
     return 'cabs';
   }
-  if (service === 'holiday') {
+  if (service === 'holiday' || service === 'holiday_packages') {
     return 'holiday_packages';
+  }
+  if (service === 'esim' || service === 'e-sim' || service === 'e_sim') {
+    return 'esim';
   }
   return service;
 }

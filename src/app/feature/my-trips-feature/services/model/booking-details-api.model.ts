@@ -95,9 +95,13 @@ export interface BookingDetailsAirlineDto {
 }
 
 export interface BookingDetailsCancellationDto {
+  id?: number;
+  reason?: string | null;
   cancelled_on?: string;
-  refund_amount?: number;
+  cancelled_at?: string;
+  refund_amount?: number | string;
   currency?: string;
+  refund_status?: string;
 }
 
 export interface CruiseBookingPayloadDto {
@@ -440,6 +444,127 @@ export interface BookingDetailsInsuranceDto {
   plan_name?: string;
   plan_type?: string;
   provider_name?: string;
+}
+
+export interface BookingDetailsExcursionDto {
+  name?: string;
+  location?: string;
+  image?: string;
+  check_in?: string;
+  check_out?: string;
+  duration?: string;
+  excursion_type?: string;
+  refund_policy?: string;
+  policy_status?: string;
+  is_refundable?: boolean;
+  is_in_policy?: boolean;
+}
+
+export interface BookingDetailsEsimDto {
+  destination_country?: string;
+  plan_name?: string;
+  data_allowance?: string;
+  validity?: string;
+  coverage?: string;
+  image?: string;
+  refundable?: boolean;
+  in_policy?: boolean;
+  provider_name?: string;
+  coverage_type?: string;
+  supported_countries?: { name: string; image: string }[];
+}
+
+export interface EsimBookingPayloadDto {
+  id: number;
+  booking_id?: string | null;
+  booking_reference?: string | null;
+  confirmation_number?: string | null;
+  status?: string | null;
+  booking_for?: string | null;
+  booking_type?: string | null;
+  trip_name?: string | null;
+  trip_date?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
+  coverage_type?: string | null;
+  plan_type?: string | null;
+  country_snapshot?: unknown;
+  provider_snapshot?: unknown;
+  plan_snapshot?: unknown;
+  data_snapshot?: unknown;
+  validity_snapshot?: unknown;
+  flag_snapshot?: string | null;
+  supported_countries_count?: number | null;
+  quantity?: number;
+  pricing?: {
+    base_fare?: number;
+    taxes_fees?: number;
+    taxes_and_fees?: number;
+    taxes?: number;
+    platform_fee?: number;
+    platform_fees?: number;
+    discount_amount?: number;
+    discount_percentage?: number;
+    total_amount?: number;
+    total?: number;
+    currency?: string;
+  };
+  fare?: EsimBookingPayloadDto['pricing'];
+  fare_summary?: EsimBookingPayloadDto['pricing'];
+  is_refundable?: boolean;
+  is_in_policy?: boolean;
+  is_upcoming?: boolean;
+  invoice_id?: number | string | null;
+  tr_number?: string | null;
+  payment_status?: string | null;
+  payment_method?: string | null;
+  created_at?: string;
+  confirmed_at?: string | null;
+  booked_by?: unknown;
+  billing_entity?: unknown;
+  bill_to_client?: boolean;
+  reason_for_travel?: string | null;
+  travel_remarks?: string | null;
+  destination?: {
+    id?: number;
+    name?: string;
+    iso2?: string | null;
+    flag_url?: string | null;
+  } | null;
+  provider?: { name?: string } | null;
+  esim?: {
+    name?: string;
+    coverage_type?: string;
+    supported_countries_count?: number;
+    provider?: { name?: string } | null;
+    destination?: EsimBookingPayloadDto['destination'];
+    countries?: Array<string | { name?: string; flag_url?: string; image?: string; iso2?: string | null }>;
+  } | null;
+  plan?: {
+    name?: string;
+    plan_type?: string;
+    data_allowance?: number | null;
+    data_unit?: string | null;
+    validity_days?: number | null;
+    is_refundable?: boolean;
+    is_in_policy?: boolean;
+  } | null;
+  policy?: {
+    in_policy?: boolean;
+    is_in_policy?: boolean;
+    out_of_policy_reason?: string | null;
+    out_of_policy_reasons?: string[];
+  } | null;
+  travelers?: Array<{
+    id?: number;
+    name?: string;
+    full_name?: string;
+    first_name?: string | null;
+    middle_name?: string | null;
+    last_name?: string | null;
+  }>;
+  countries?: Array<string | { name?: string; flag_url?: string; image?: string; iso2?: string | null }>;
+  supported_countries?: Array<string | { name?: string; flag_url?: string; image?: string; iso2?: string | null }>;
 }
 
 export interface HolidayPackageBookingPayloadDto {
@@ -871,6 +996,7 @@ export interface BookingDetailsDataWrapper {
     | HolidayPackageBookingPayloadDto
     | VisaBookingPayloadDto
     | InsuranceBookingPayloadDto
+    | EsimBookingPayloadDto
     | Record<string, unknown>;
 }
 
@@ -912,6 +1038,8 @@ export interface BookingDetailsApiResponse extends BookingDto {
   holiday_details?: BookingDetailsHolidayDto;
   visa_details?: BookingDetailsVisaDto;
   insurance_details?: BookingDetailsInsuranceDto;
+  esim_details?: BookingDetailsEsimDto;
+  excursion_details?: BookingDetailsExcursionDto;
   cancellation?: BookingDetailsCancellationDto;
 }
 

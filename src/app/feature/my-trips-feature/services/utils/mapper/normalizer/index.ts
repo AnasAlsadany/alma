@@ -8,3 +8,4 @@ export { flattenVisaBookingDetails } from './flatten-visa-booking.normalizer';
 export { flattenInsuranceBookingDetails } from './flatten-insurance-booking.normalizer';
 export { flattenFlightBookingDetails } from './flatten-flight-booking.normalizer';
 export { flattenExcursionBookingDetails } from './flatten-excursion-booking.normalizer';
+export { flattenEsimBookingDetails } from './flatten-esim-booking.normalizer';

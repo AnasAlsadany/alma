@@ -119,15 +119,18 @@ export function mapAdditionalInfo(dto: BookingDetailsApiResponse): MyTripDetails
 }
 
 export function mapCancelledRefund(dto: BookingDetailsApiResponse) {
-  if (getStatusKey(dto.status) !== 'cancelled' || !dto.cancellation) {
+  const statusKey = getStatusKey(dto.status);
+  if ((statusKey !== 'cancelled' && statusKey !== 'canceled') || !dto.cancellation) {
     return undefined;
   }
 
   const amount = dto.cancellation.refund_amount;
   const currency = dto.cancellation.currency ?? dto.currency ?? 'SAR';
+  const cancelledAt =
+    dto.cancellation.cancelled_at ?? dto.cancellation.cancelled_on ?? dto.created_at;
 
   return {
-    cancelledOn: dto.cancellation.cancelled_on ?? formatDateTime(dto.created_at),
-    refundAmount: amount != null ? `${currency} ${amount}` : `${currency} 0`,
+    cancelledOn: formatDateTime(cancelledAt),
+    refundAmount: amount != null && amount !== '' ? `${currency} ${amount}` : `${currency} 0`,
   };
 }

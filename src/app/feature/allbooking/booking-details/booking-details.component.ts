@@ -4,83 +4,40 @@ import {
   DestroyRef,
   computed,
   inject,
+  model,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { combineLatest, filter, finalize, map, switchMap, take } from 'rxjs';
-import { CancellationRequestGroundPopupComponent } from '../../bookings/ground-service/components/cancellation-request-ground-popup/cancellation-request-ground-popup.component';
+
 import { BookingDetailsService } from '../../my-trips-feature/services/api/booking-details.service';
 import { BookingInvoiceDownloadService } from '../../my-trips-feature/services/api/booking-invoice-download.service';
-
+import { mapBookingDetails } from '../../my-trips-feature/services/utils/mapper/details/booking-details.mapper';
+import type { MyTripDetailsViewModel } from '../../my-trips-feature/services/model/booking-details-ui.model';
+import type { TripBookingData } from '../../my-trips-feature/mock/my-trip-booking.mock';
+import { MyTripsViewRequestComponent } from '../../my-trips-feature/my-trips-details/my-trips-view-request/my-trips-view-request.component';
+import { getStatusKey } from '../../my-trips-feature/services/utils/shared/mytrips-format.util';
 import {
   BookingDetail,
   BookingPageHeadComponent,
 } from '../../../shared/components/booking-page-head/booking-page-head.component';
+import { GroundServiceDetailsCardComponent } from '../../../shared/components/cards/ground-service-details-card/ground-service-details-card.component';
+import type { PrimaryTraveller } from '../../../shared/components/cards/ground-service-details-card/ground-service-details-card.model';
+import { PersonalTipDetailsCardComponent } from '../../booking-trip/pages/flight-bookings/pages/step-trip-details/personal-tip-details-card/personal-tip-details-card.component';
+import { HotelGroundServiceCardComponent } from '../../bookings/ground-service/hotel-ground-service-feature/hotel-ground-details/components/hotel-ground-service-card/hotel-ground-service-card.component';
+import { CabCompleateCardComponent } from '../../booking-trip/shared/business/cab-compleate-card/cab-compleate-card.component';
+import { TrainGroundServiceCardComponent } from '../../bookings/ground-service/train-ground-service-feature/train-ground-details/components/train-ground-service-card/train-ground-service-card.component';
+import { CruiseGroundServiceCardComponent } from '../../bookings/ground-service/cruise-ground-service-feature/cruise-ground-details/components/cruise-ground-service-card/cruise-ground-service-card.component';
+import { BookingSummaryCardComponent } from '../../booking-trip/shared/business/booking-summary-card/booking-summary-card.component';
+import { EsimSummaryCardComponent } from '../../booking-trip/pages/esim-booking/shared/components/esim-summary-card/esim-summary-card.component';
 import {
   BaseFare,
   FarsCardDetailsComponent,
 } from '../../../shared/components/cards/fars-card-details/fars-card-details.component';
-import type { CabCardData } from '../../booking-trip/shared/business/cab-compleate-card/cab-compleate-card.component';
-import type { BookingCardData } from '../../booking-trip/shared/business/booking-summary-card/booking-summary-card.component';
-import type { ViewPnrFlightData } from 'src/app/feature/bookings/import-pnr-feature/mock/view-pnr.mock';
-import type {
-  BookingDetailsCruiseView,
-  BookingDetailsHotelView,
-  BookingDetailsPageState,
-  BookingDetailsTrainView,
-} from '../models/booking-details.models';
-import {
-  isCabBookingDetails,
-  isCruiseBookingDetails,
-  isExcursionBookingDetails,
-  isHolidayBookingDetails,
-  isHotelBookingDetails,
-  isInsuranceBookingDetails,
-  isTrainBookingDetails,
-  isVisaBookingDetails,
-} from '../models/booking-details.models';
-import { AuthService } from '../../Auth/auth.service';
-import { ProfileService } from '../../profile/profile.service';
-import { AllBookingApiService } from '../services/allbooking-api.service';
-import type { PrimaryTraveller } from '../../../shared/components/cards/ground-service-details-card/ground-service-details-card.model';
-import {
-  asBookingViewModel,
-  buildAdditionalInfoItemsForService,
-  buildAdditionalTravellerItemsForService,
-  buildBookingDetailItemsForService,
-  buildCompanyBillingItemsForService,
-  isApiBookedBookingStatus,
-  isApiCancelledBookingStatus,
-  isApiDraftBookingStatus,
-  isGroundBookingServiceType,
-  mapBookingDetailsApiToPageState,
-  mapTableServiceToApiServiceType,
-  normalizeApiBookingStatus,
-  parseBaseFare,
-  parseFareSummary,
-  resolveCabServiceSubtype,
-  resolveDraftActionLabel,
-  resolveFareCurrency,
-  resolveUserRole,
-  toDisplayValue,
-} from '../utils/booking-details';
-import {
-  DEFAULT_SERVICE_TYPE,
-  FARE_SUMMARY_TITLE_KEYS,
-  LOAD_ERROR_MESSAGE,
-  SERVICE_TYPES,
-} from '../constants/booking-details.constants';
-import type {
-  BookingDetailsCancelledRefundView,
-  BookingDetailsFareCardViewModel,
-  BookingDetailsViewModel,
-} from '../models/booking-details.view-model';
-import { resolveBookingStatusClass } from '../utils/allbooking-shared';
-import { BookingDetailsSummarySectionComponent } from './components/booking-details-summary-section/booking-details-summary-section.component';
-import { BookingDetailsInfoSectionComponent } from './components/booking-details-info-section/booking-details-info-section.component';
+import { DEFAULT_SERVICE_TYPE } from '../constants/booking-details.constants';
+import { mapTableServiceToApiServiceType } from '../utils/booking-details';
 
 interface BookingRouteParams {
   readonly tripId: string;
@@ -91,13 +48,18 @@ interface BookingRouteParams {
   selector: 'app-booking-details',
   standalone: true,
   imports: [
-    CommonModule,
     TranslateModule,
     BookingPageHeadComponent,
+    GroundServiceDetailsCardComponent,
+    PersonalTipDetailsCardComponent,
+    HotelGroundServiceCardComponent,
+    CabCompleateCardComponent,
+    TrainGroundServiceCardComponent,
+    CruiseGroundServiceCardComponent,
+    BookingSummaryCardComponent,
+    EsimSummaryCardComponent,
     FarsCardDetailsComponent,
-    BookingDetailsSummarySectionComponent,
-    BookingDetailsInfoSectionComponent,
-    CancellationRequestGroundPopupComponent,
+    MyTripsViewRequestComponent,
   ],
   templateUrl: './booking-details.component.html',
   styleUrl: './booking-details.component.css',
@@ -106,240 +68,195 @@ interface BookingRouteParams {
 export class BookingDetailsComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly translate = inject(TranslateService);
-  private readonly authService = inject(AuthService);
-  private readonly profileService = inject(ProfileService);
-  private readonly allBookingApi = inject(AllBookingApiService);
   private readonly bookingDetailsService = inject(BookingDetailsService);
   private readonly bookingInvoiceDownload = inject(BookingInvoiceDownloadService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly showCancelConfirmPopup = signal(false);
-  readonly cancelSubmitting = signal(false);
-  readonly cancelError = signal<string | null>(null);
-  readonly invoiceDownloading = signal(false);
-
-  readonly bookingData = signal<BookingDetailsViewModel>({});
-  readonly flightSegments = signal<ViewPnrFlightData[]>([]);
-  readonly hotelSummary = signal<BookingDetailsHotelView | null>(null);
-  readonly cabSummary = signal<CabCardData | null>(null);
-  readonly trainSummary = signal<BookingDetailsTrainView | null>(null);
-  readonly cruiseSummary = signal<BookingDetailsCruiseView | null>(null);
-  readonly holidaySummary = signal<BookingCardData | null>(null);
-  readonly visaSummary = signal<BookingCardData | null>(null);
-  readonly insuranceSummary = signal<BookingCardData | null>(null);
-  readonly excursionSummary = signal<BookingCardData | null>(null);
+  readonly details = signal<MyTripDetailsViewModel | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
-  readonly isAdmin = signal(false);
-  readonly isCorporate = signal(false);
-  readonly tripName = signal('');
-  readonly status = signal('');
-  readonly rawStatus = signal('');
-  readonly action = signal('');
   readonly serviceType = signal<string>(DEFAULT_SERVICE_TYPE);
-
-  readonly isDraft = computed(() => isApiDraftBookingStatus(this.rawStatus()));
-  readonly isBooked = computed(() => isApiBookedBookingStatus(this.rawStatus()));
-  readonly isCancelled = computed(() =>
-    isApiCancelledBookingStatus(this.rawStatus()),
-  );
-  readonly statusBadgeClass = computed(() =>
-    resolveBookingStatusClass(this.rawStatus()),
-  );
-  readonly isFlightService = computed(
-    () => this.serviceType() === SERVICE_TYPES.FLIGHT,
-  );
-  readonly isFlightDraft = computed(() => this.isFlightService() && this.isDraft());
-  readonly isHotelService = computed(() => isHotelBookingDetails(this.serviceType()));
-  readonly isCabService = computed(() => isCabBookingDetails(this.serviceType()));
-  readonly isTrainService = computed(() => isTrainBookingDetails(this.serviceType()));
-  readonly isCruiseService = computed(() => isCruiseBookingDetails(this.serviceType()));
-  readonly isHolidayService = computed(() => isHolidayBookingDetails(this.serviceType()));
-  readonly isVisaService = computed(() => isVisaBookingDetails(this.serviceType()));
-  readonly isInsuranceService = computed(() =>
-    isInsuranceBookingDetails(this.serviceType()),
-  );
-  readonly isExcursionService = computed(() =>
-    isExcursionBookingDetails(this.serviceType()),
-  );
-  readonly isGroundBookingService = computed(() =>
-    isGroundBookingServiceType(this.serviceType()),
-  );
-  readonly cabServiceSubtype = computed(() =>
-    resolveCabServiceSubtype(this.bookingData()),
-  );
-  readonly fallbackServiceType = computed(() =>
-    toDisplayValue(this.bookingData().service),
-  );
-  readonly draftTravelerName = computed(() =>
-    toDisplayValue(this.bookingData().traveler_name),
-  );
+  readonly showViewRequest = model(false);
+  readonly invoiceDownloading = signal(false);
 
   readonly bookingDetailsHead = computed((): BookingDetail[] => {
-    const booking = this.bookingData();
+    const details = this.details();
+    if (!details) {
+      return [];
+    }
+
     return [
-      { key: 'BOOKING_ON_BEHALF', value: toDisplayValue(booking.requestedBy) },
-      { key: 'TRIP_DATE', value: toDisplayValue(booking.trip_date) },
-      { key: 'TRIP_ID', value: toDisplayValue(booking.trip_id) },
-      { key: 'TRIP_TYPE', value: toDisplayValue(booking.trip_type) },
+      { key: 'TRIP_DATE', value: details.tripDate },
+      { key: 'TRIP_ID', value: details.tripId },
+      { key: 'TRIP_TYPE', value: details.tripType },
     ];
   });
 
-  readonly cancelledRefundInfo = computed((): BookingDetailsCancelledRefundView | null => {
-    if (!this.isCancelled()) {
-      return null;
-    }
-
-    const booking = this.bookingData();
-    return {
-      refundAmount: `${toDisplayValue(booking.refundAmount)} SAR`,
-      cancelledOn: toDisplayValue(booking.cancelledOn),
-    };
-  });
-
   readonly primaryTraveller = computed((): PrimaryTraveller | undefined => {
-    const booking = this.bookingData();
-    const primary = booking._primaryTraveller;
-
-    if (primary?.name) {
-      return { name: primary.name, role: primary.role ?? '' };
-    }
-
-    const name = toDisplayValue(booking.traveler_name);
-    const role = toDisplayValue(booking.role);
-
-    if (!name) {
+    const first = this.details()?.travellers[0];
+    if (!first?.role) {
       return undefined;
     }
 
-    return { name, role: role || '' };
+    return { name: first.name, role: first.role, avatarUrl: first.avatarUrl };
   });
 
-  readonly seatsAndMealLine = computed(() =>
-    toDisplayValue(this.bookingData()._seatsAndMealLine),
+  readonly travellerItems = computed(
+    (): { label: string; value: string | number | null }[] => {
+      const travellers = this.details()?.travellers ?? [];
+      const start = this.primaryTraveller() ? 1 : 0;
+      return travellers.slice(start).map((traveller) => ({
+        label: traveller.label,
+        value: traveller.name,
+      }));
+    },
   );
 
-  readonly additionalTravellerItems = computed(() =>
-    buildAdditionalTravellerItemsForService(
-      this.isGroundBookingService(),
-      this.bookingData(),
-    ),
+  readonly bookingDetailItems = computed(
+    (): { label: string; value: string | number | null }[] => {
+      return (this.details()?.bookingDetails ?? []).map((item) => ({
+        label: item.label,
+        value: item.value,
+      }));
+    },
   );
 
-  readonly bookingDetailItems = computed(() =>
-    buildBookingDetailItemsForService(
-      this.isGroundBookingService(),
-      this.bookingData(),
-    ),
+  readonly companyBillingItems = computed(
+    (): { label: string; value: string | number | null }[] => {
+      return (this.details()?.companyBillingDetails ?? []).map((item) => ({
+        label: item.label,
+        value: item.value,
+      }));
+    },
   );
 
-  readonly companyBillingItems = computed(() =>
-    buildCompanyBillingItemsForService(
-      this.isGroundBookingService(),
-      this.bookingData(),
-    ),
+  readonly additionalInfoItems = computed(
+    (): { label: string; value: string | number | null }[] => {
+      return (this.details()?.additionalInfo ?? []).map((item) => ({
+        label: item.label,
+        value: item.value,
+      }));
+    },
   );
 
-  readonly additionalInfoItems = computed(() =>
-    buildAdditionalInfoItemsForService(
-      this.isGroundBookingService(),
-      this.bookingData(),
-    ),
-  );
-
-  readonly fareSummary = computed(() => parseFareSummary(this.bookingData()));
-
-  readonly baseFare = computed((): BaseFare => parseBaseFare(this.fareSummary()));
-
-  readonly bookingStatusKey = computed(() =>
-    normalizeApiBookingStatus(this.rawStatus() || this.status()),
-  );
-
-  readonly isBookingUpcoming = computed(() => Boolean(this.bookingData().is_upcoming));
-
-  /** Pending, or completed + upcoming only. */
-  readonly showCancelRequest = computed(() => {
-    const statusKey = this.bookingStatusKey();
-    if (statusKey === 'cancelled') {
-      return false;
+  readonly baseFare = computed((): BaseFare => {
+    const details = this.details();
+    if (!details) {
+      return {};
     }
-    if (statusKey === 'pending') {
-      return true;
-    }
-    return statusKey === 'completed' && this.isBookingUpcoming();
-  });
-
-  /** Download on completed only; hidden for pending and cancelled. */
-  readonly showFareActionButtons = computed(() => {
-    const statusKey = this.bookingStatusKey();
-    if (statusKey === 'cancelled' || statusKey === 'pending') {
-      return false;
-    }
-    return statusKey === 'completed';
-  });
-
-  readonly primaryFareButtonKey = computed(() => {
-    const statusKey = this.bookingStatusKey();
-    if (statusKey === 'upcoming' || (statusKey === 'completed' && this.isBookingUpcoming())) {
-      return 'MY_TRIPS.DETAILS.DOWNLOAD_TICKET';
-    }
-    return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
-  });
-
-  readonly fareCardViewModel = computed((): BookingDetailsFareCardViewModel | null => {
-    const summary = this.fareSummary();
-    if (!summary) {
-      return null;
-    }
-
-    const booking = this.bookingData();
-    const isGround = this.isGroundBookingService();
 
     return {
-      titleKey: isGround
-        ? FARE_SUMMARY_TITLE_KEYS.GROUND
-        : FARE_SUMMARY_TITLE_KEYS.FLIGHT,
-      groundService: isGround,
-      bookings: booking.bookings ?? [],
-      baseFare: this.baseFare(),
-      otherServices: summary.otherServices ?? [],
-      totalTaxes: summary.taxesAndFees ?? 0,
-      platformFees: summary.platformFees ?? 0,
-      discounts: summary.discounts,
-      totalCost: summary.total ?? 0,
-      currency: resolveFareCurrency(summary.currency),
+      adult:
+        details.fareSummary.baseFareAdult ?? details.fareSummary.baseFareFlight ?? 0,
     };
   });
 
+  readonly fareSummaryCommon = computed(() => this.details()?.fareSummary ?? null);
+
+  readonly fareTitleKey = computed(() => {
+    const serviceType = this.details()?.serviceType;
+    if (serviceType === 'visa') {
+      return 'VISAS_BOOKING.E_VISA';
+    }
+    if (serviceType === 'insurance') {
+      return 'INSURANCE_DETAILS.INSURANCE_SUMMARY';
+    }
+    if (serviceType === 'esim') {
+      return 'ESIM_BOOKING.ESIM_SUMMARY';
+    }
+    if (serviceType === 'excursion') {
+      return 'HOTEL_BOOKING.EXCURSION_SUMMARY';
+    }
+    return 'FARE_SUMMARY';
+  });
+
+  readonly isBooked = computed(() => {
+    const statusKey = getStatusKey(this.details()?.status);
+    return statusKey === 'completed' || statusKey === 'booked' || statusKey === 'confirmed';
+  });
+
+  readonly cancelledRefundInfo = computed(() => {
+    const details = this.details();
+    const statusKey = getStatusKey(details?.status);
+    if (!details || (statusKey !== 'cancelled' && statusKey !== 'canceled')) {
+      return null;
+    }
+
+    return details.cancelledRefund ?? null;
+  });
+
+  readonly showViewRequestLink = computed(() =>
+    this.isPendingOrInProcess(this.details()?.status),
+  );
+
+  readonly viewRequestTrip = computed((): TripBookingData | null => {
+    const details = this.details();
+    if (!details) {
+      return null;
+    }
+
+    return this.toTripBookingData(details);
+  });
+
+  readonly showFareActionButtons = computed(() =>
+    this.canDownloadForStatus(this.details()?.status),
+  );
+
+  readonly primaryFareButtonKey = computed(() => {
+    const details = this.details();
+    const statusKey = this.normalizeStatusKey(details?.status);
+
+    if (
+      statusKey === 'pending' ||
+      statusKey === 'in_progress' ||
+      statusKey === 'cancelled'
+    ) {
+      return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
+    }
+
+    if (
+      statusKey === 'upcoming' ||
+      ((statusKey === 'completed' || statusKey === 'booked' || statusKey === 'confirmed') &&
+        details?.is_upcoming)
+    ) {
+      if (
+        details?.serviceType === 'visa' ||
+        details?.serviceType === 'insurance' ||
+        details?.serviceType === 'esim' ||
+        details?.serviceType === 'excursion'
+      ) {
+        return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
+      }
+      return 'MY_TRIPS.DETAILS.DOWNLOAD_TICKET';
+    }
+
+    return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
+  });
+
   constructor() {
-    this.initializeUserRole();
     this.loadBookingFromRoute();
   }
 
-  onActionClick(): void {
-    // Preserved from AllbookingDetailsComponent
-  }
-
   onDownloadTicket(): void {
-    const tripId = this.bookingData().trip_id;
+    const details = this.details();
+    const bookingId = details?.bookingId || details?.tripId;
     const serviceType = this.serviceType().toLowerCase();
 
-    if (!tripId) {
+    if (!bookingId) {
       return;
     }
 
-    if (serviceType === SERVICE_TYPES.FLIGHT) {
+    if (serviceType === 'flight') {
       const url = this.router.serializeUrl(
-        this.router.createUrlTree(['/alma/booking-trip/flights/e-ticket', tripId]),
+        this.router.createUrlTree(['/alma/booking-trip/flights/e-ticket', bookingId]),
       );
       window.open(url, '_blank');
       return;
     }
 
-    if (serviceType === SERVICE_TYPES.TRAIN) {
+    if (serviceType === 'train') {
       const url = this.router.serializeUrl(
-        this.router.createUrlTree(['/view-train-invoice', tripId]),
+        this.router.createUrlTree(['/view-train-invoice', bookingId]),
       );
       window.open(url, '_blank');
       return;
@@ -349,17 +266,19 @@ export class BookingDetailsComponent {
   }
 
   onDownloadInvoice(): void {
-    const booking = this.bookingData();
-    const tripId = booking.trip_id;
+    const details = this.details();
+    const bookingId = details?.bookingId || details?.tripId;
     const serviceType = this.serviceType()?.trim();
-    if (!tripId || !serviceType || this.invoiceDownloading()) {
+
+    if (!bookingId || !serviceType || this.invoiceDownloading()) {
       return;
     }
 
     this.invoiceDownloading.set(true);
     this.bookingInvoiceDownload
       .download({
-        tripId,
+        tripId: bookingId,
+        invoiceId: details.invoiceId,
         serviceType,
       })
       .pipe(
@@ -370,8 +289,23 @@ export class BookingDetailsComponent {
   }
 
   onPrimaryFareAction(): void {
-    const statusKey = this.bookingStatusKey();
-    if (statusKey === 'upcoming' || (statusKey === 'completed' && this.isBookingUpcoming())) {
+    const details = this.details();
+    const statusKey = this.normalizeStatusKey(details?.status);
+
+    if (
+      statusKey === 'pending' ||
+      statusKey === 'in_progress' ||
+      statusKey === 'cancelled'
+    ) {
+      this.onDownloadInvoice();
+      return;
+    }
+
+    if (
+      statusKey === 'upcoming' ||
+      ((statusKey === 'completed' || statusKey === 'booked' || statusKey === 'confirmed') &&
+        details?.is_upcoming)
+    ) {
       this.onDownloadTicket();
       return;
     }
@@ -379,88 +313,73 @@ export class BookingDetailsComponent {
     this.onDownloadInvoice();
   }
 
-  onCancelRequest(): void {
-    this.cancelError.set(null);
-    this.showCancelConfirmPopup.set(true);
+  private canDownloadForStatus(status: string | undefined): boolean {
+    const statusKey = this.normalizeStatusKey(status);
+    return (
+      statusKey === 'pending' ||
+      statusKey === 'in_progress' ||
+      statusKey === 'completed' ||
+      statusKey === 'booked' ||
+      statusKey === 'confirmed' ||
+      statusKey === 'upcoming' ||
+      statusKey === 'cancelled'
+    );
   }
 
-  onCancelPopupDismiss(): void {
-    this.showCancelConfirmPopup.set(false);
-  }
-
-  onCancelPopupConfirm(): void {
-    const tripId = this.route.snapshot.paramMap.get('id') ?? '';
-    const serviceType = this.serviceType();
-
-    if (!tripId || !serviceType || this.cancelSubmitting()) {
+  onViewRequest(): void {
+    if (!this.showViewRequestLink()) {
       return;
     }
 
-    this.cancelSubmitting.set(true);
-    this.cancelError.set(null);
-
-    this.bookingDetailsService
-      .cancelBooking(tripId, serviceType)
-      .pipe(finalize(() => this.cancelSubmitting.set(false)))
-      .subscribe({
-        next: () => {
-          this.showCancelConfirmPopup.set(false);
-          this.reloadCurrentBooking();
-        },
-        error: () => {
-          this.cancelError.set('MY_TRIPS.DETAILS.ERROR_CANCELLING');
-        },
-      });
+    this.showViewRequest.set(true);
   }
 
-  private reloadCurrentBooking(): void {
-    const tripId = this.route.snapshot.paramMap.get('id') ?? '';
-    const serviceType = this.serviceType();
-
-    if (!tripId) {
-      return;
-    }
-
-    this.beginLoading(serviceType);
-    this.allBookingApi
-      .getBookingDetails({ trip_id: tripId, service_type: serviceType })
-      .subscribe({
-        next: (response) => {
-          this.loading.set(false);
-
-          if (!response?.success || !response.data) {
-            this.handleLoadFailure();
-            return;
-          }
-
-          this.applyPageState(mapBookingDetailsApiToPageState(response));
-        },
-        error: () => {
-          this.handleLoadFailure();
-        },
-      });
+  private toTripBookingData(details: MyTripDetailsViewModel): TripBookingData {
+    return {
+      tripDate: details.tripDate,
+      tripId: details.tripId,
+      tripType: details.tripType,
+      tripName: details.tripName,
+      status: details.status,
+      flight: details.flights?.[0] ?? details.flight,
+      hotel: details.hotel,
+      cancelledRefund: details.cancelledRefund,
+      travellers: details.travellers,
+      bookingDetails: details.bookingDetails,
+      companyBillingDetails: details.companyBillingDetails,
+      additionalInfo: details.additionalInfo,
+      fareSummary: {
+        baseFareFlight:
+          details.fareSummary.baseFareFlight ?? details.fareSummary.baseFareAdult ?? 0,
+        baseFareRoom: details.fareSummary.baseFareRoom,
+        otherServices: details.fareSummary.otherServices,
+        taxesAndFees: details.fareSummary.taxesAndFees,
+        platformFees: details.fareSummary.platformFees,
+        discounts: details.fareSummary.discounts,
+        totalFare: details.fareSummary.totalFare,
+        currency: details.fareSummary.currency,
+      },
+      actions: details.actions ?? {
+        canModify: false,
+        canViewRequest: false,
+        canCancelRequest: false,
+      },
+    };
   }
 
-  private initializeUserRole(): void {
-    const user = this.authService.getCurrentUser();
-    this.applyUserRole(user);
-
-    if (!user) {
-      this.profileService
-        .getProfile()
-        .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe({
-          next: (response) => {
-            this.applyUserRole(response.user ?? response);
-          },
-        });
-    }
+  private isPendingOrInProcess(status: string | undefined): boolean {
+    const statusKey = this.normalizeStatusKey(status);
+    return (
+      statusKey === 'pending' ||
+      statusKey === 'in_progress' ||
+      statusKey === 'inprogress' ||
+      statusKey === 'in_process' ||
+      statusKey === 'inprocess'
+    );
   }
 
-  private applyUserRole(user: { role?: string } | null | undefined): void {
-    const roleState = resolveUserRole(user);
-    this.isAdmin.set(roleState.isAdmin);
-    this.isCorporate.set(roleState.isCorporate);
+  private normalizeStatusKey(status: string | undefined): string {
+    return getStatusKey(status).replace(/[\s-]+/g, '_');
   }
 
   private loadBookingFromRoute(): void {
@@ -473,10 +392,7 @@ export class BookingDetailsComponent {
         filter(({ tripId }) => tripId.length > 0),
         switchMap(({ tripId, serviceType }) => {
           this.beginLoading(serviceType);
-          return this.allBookingApi.getBookingDetails({
-            trip_id: tripId,
-            service_type: serviceType,
-          });
+          return this.bookingDetailsService.getDetails(tripId, serviceType);
         }),
         takeUntilDestroyed(this.destroyRef),
       )
@@ -484,12 +400,37 @@ export class BookingDetailsComponent {
         next: (response) => {
           this.loading.set(false);
 
-          if (!response?.success || !response.data) {
+          if (!response) {
             this.handleLoadFailure();
             return;
           }
 
-          this.applyPageState(mapBookingDetailsApiToPageState(response));
+          this.details.set(mapBookingDetails(response));
+          this.error.set(null);
+        },
+        error: () => {
+          this.handleLoadFailure();
+        },
+      });
+  }
+
+  private loadDetails(tripId: string, serviceType: string): void {
+    this.beginLoading(serviceType);
+
+    this.bookingDetailsService
+      .getDetails(tripId, serviceType)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.loading.set(false);
+
+          if (!response) {
+            this.handleLoadFailure();
+            return;
+          }
+
+          this.details.set(mapBookingDetails(response));
+          this.error.set(null);
         },
         error: () => {
           this.handleLoadFailure();
@@ -501,12 +442,12 @@ export class BookingDetailsComponent {
     params: { get(name: string): string | null },
     query: { get(name: string): string | null },
   ): BookingRouteParams {
+    const rawServiceType =
+      query.get('service_type') ?? query.get('service') ?? DEFAULT_SERVICE_TYPE;
+
     return {
       tripId: params.get('id') ?? '',
-      serviceType:
-        query.get('service_type') ??
-        mapTableServiceToApiServiceType(query.get('service') ?? '') ??
-        DEFAULT_SERVICE_TYPE,
+      serviceType: mapTableServiceToApiServiceType(rawServiceType) || DEFAULT_SERVICE_TYPE,
     };
   }
 
@@ -514,51 +455,13 @@ export class BookingDetailsComponent {
     this.loading.set(true);
     this.error.set(null);
     this.serviceType.set(serviceType);
+    this.details.set(null);
+    this.showViewRequest.set(false);
   }
 
   private handleLoadFailure(): void {
     this.loading.set(false);
-    this.error.set(LOAD_ERROR_MESSAGE);
-    this.clearSummaries();
+    this.error.set('MY_TRIPS.DETAILS.ERROR_LOADING');
+    this.details.set(null);
   }
-
-  private applyPageState(pageState: BookingDetailsPageState): void {
-    this.bookingData.set(asBookingViewModel(pageState.bookingData));
-    this.flightSegments.set(pageState.flightSegments);
-    this.hotelSummary.set(pageState.hotelSummary);
-    this.cabSummary.set(pageState.cabSummary);
-    this.trainSummary.set(pageState.trainSummary);
-    this.cruiseSummary.set(pageState.cruiseSummary);
-    this.holidaySummary.set(pageState.holidaySummary ?? null);
-    this.visaSummary.set(pageState.visaSummary ?? null);
-    this.insuranceSummary.set(pageState.insuranceSummary ?? null);
-    this.excursionSummary.set(pageState.excursionSummary ?? null);
-    this.serviceType.set(pageState.serviceType);
-
-    const viewModel = asBookingViewModel(pageState.bookingData);
-
-    this.tripName.set(toDisplayValue(viewModel.trip_name));
-    this.rawStatus.set(toDisplayValue(viewModel.raw_status ?? viewModel.status));
-    this.status.set(toDisplayValue(viewModel.status));
-    this.action.set(
-      resolveDraftActionLabel(
-        this.rawStatus(),
-        this.translate.instant('DELETE_TRIP'),
-      ),
-    );
-  }
-
-  private clearSummaries(): void {
-    this.bookingData.set({});
-    this.flightSegments.set([]);
-    this.hotelSummary.set(null);
-    this.cabSummary.set(null);
-    this.trainSummary.set(null);
-    this.cruiseSummary.set(null);
-    this.holidaySummary.set(null);
-    this.visaSummary.set(null);
-    this.insuranceSummary.set(null);
-    this.excursionSummary.set(null);
-  }
-
 }

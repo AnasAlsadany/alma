@@ -5,6 +5,7 @@ export interface AllBookingListQueryParams {
   readonly per_page: number;
   readonly status?: string;
   readonly business_type?: string;
+  readonly search?: string;
 }
 
 export interface AllBookingFilterOption {

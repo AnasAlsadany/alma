@@ -14,6 +14,11 @@ const SERVICE_IMAGES: Record<string, string> = {
   visas: 'assets/FakeImage/Saudi Arabia (SA).svg',
   insurance: 'assets/FakeImage/insturance.svg',
   insurances: 'assets/FakeImage/insturance.svg',
+  esim: 'assets/FakeImage/esim.svg',
+  esims: 'assets/FakeImage/esim.svg',
+  excursion: 'assets/FakeImage/excuuser.svg',
+  excursions: 'assets/FakeImage/excuuser.svg',
+  activity: 'assets/FakeImage/excuuser.svg',
 };
 
 const STATUS_LABELS: Record<string, string> = {

@@ -1,5 +1,6 @@
 import type { CabCardData } from 'src/app/feature/booking-trip/shared/business/cab-compleate-card/cab-compleate-card.component';
 import type { BookingCardData } from 'src/app/feature/booking-trip/shared/business/booking-summary-card/booking-summary-card.component';
+import type { EsimPlan } from 'src/app/feature/booking-trip/pages/esim-booking/shared/models/esim-plan.model';
 import type { ViewPnrFlightData } from 'src/app/feature/bookings/import-pnr-feature/mock/view-pnr.mock';
 import type { HotelSummary, CancelledTripRefund } from '../../mock/my-trip-booking.mock';
 
@@ -11,7 +12,9 @@ export type MyTripServiceType =
   | 'cruise'
   | 'holiday_packages'
   | 'visa'
-  | 'insurance';
+  | 'insurance'
+  | 'esim'
+  | 'excursion';
 
 export interface MyTripDetailsTraveller {
   label: string;
@@ -84,6 +87,9 @@ export interface MyTripDetailsViewModel {
   status: string;
   approval_status: string;
   cancelledRefund?: CancelledTripRefund;
+  requestDate?: string;
+  travelRemark?: string;
+  tmcRemark?: string;
   travellers: MyTripDetailsTraveller[];
   bookingDetails: MyTripDetailsLabelValue[];
   companyBillingDetails: MyTripDetailsLabelValue[];
@@ -98,5 +104,8 @@ export interface MyTripDetailsViewModel {
   holiday?: BookingCardData;
   visa?: BookingCardData;
   insurance?: BookingCardData;
+  esim?: EsimPlan;
+  esimSupportedCountries?: { name: string; image: string }[];
+  excursion?: BookingCardData;
   actions?: MyTripDetailsActions;
 }

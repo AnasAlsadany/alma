@@ -69,6 +69,9 @@ interface ExcursionBookingSource {
     is_in_policy?: boolean;
     out_of_policy_reasons?: string[];
   } | null;
+  excursion_type?: string | null;
+  duration_hours?: number | null;
+  departure_date?: string | null;
   activity?: {
     name?: string | null;
     title?: string | null;
@@ -78,8 +81,10 @@ interface ExcursionBookingSource {
     duration?: string | null;
     date?: string | null;
     time?: string | null;
+    type?: string | null;
+    excursion_type?: string | null;
   } | null;
-  excursion?: ExcursionBookingSource['activity'];
+  excursion?: ExcursionBookingSource['activity'] & { type?: string | null };
   package?: {
     title?: string | null;
     name?: string | null;
@@ -144,7 +149,14 @@ export function flattenExcursionBookingDetails(
     booking.duration_badge ??
     booking.duration ??
     activity.duration ??
-    undefined;
+    (booking.duration_hours != null ? `${booking.duration_hours} Hours` : undefined);
+  const excursionType = readExcursionType(booking, serviceSubtype);
+  const startTime =
+    booking.start_time ??
+    booking.time ??
+    activity.time ??
+    booking.time_slot?.start_time ??
+    '';
   const location =
     booking.location_snapshot ?? booking.location ?? activity.location ?? '';
   const name =
@@ -182,12 +194,7 @@ export function flattenExcursionBookingDetails(
     cost_center: billing.costCenter || undefined,
     start_date: startDate,
     end_date: startDate,
-    start_time:
-      booking.start_time ??
-      booking.time ??
-      activity.time ??
-      booking.time_slot?.start_time ??
-      '',
+    start_time: startTime,
     end_time: '',
     trip_type: duration ?? null,
     segments: [],
@@ -228,9 +235,46 @@ export function flattenExcursionBookingDetails(
       is_refundable: booking.is_refundable,
       is_in_policy: inPolicy,
     },
+    excursion_details: {
+      name,
+      location: String(location || ''),
+      image: String(image),
+      check_in: formatItineraryDate(startDate),
+      check_out: startTime ? startTime.slice(0, 5) : undefined,
+      duration,
+      excursion_type: excursionType,
+      refund_policy: resolveRefundPolicyLabel(booking.is_refundable),
+      policy_status: resolvePolicyStatusLabel(inPolicy),
+      is_refundable: booking.is_refundable,
+      is_in_policy: inPolicy,
+    },
     is_upcoming: booking.is_upcoming ?? false,
     invoice_id: readInvoiceId(booking),
   };
+}
+
+function readExcursionType(
+  booking: ExcursionBookingSource,
+  serviceSubtype: string | null | undefined,
+): string | undefined {
+  const packageTitle = booking.package?.title?.trim() || booking.package?.name?.trim();
+  if (packageTitle) {
+    return packageTitle;
+  }
+  const type =
+    booking.activity?.excursion_type ??
+    booking.excursion_type ??
+    booking.excursion?.type ??
+    booking.activity?.type ??
+    serviceSubtype ??
+    booking.trip_type;
+  if (!type?.trim()) {
+    return undefined;
+  }
+  return type
+    .trim()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 function mapExcursionTravelers(

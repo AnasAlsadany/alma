@@ -1,69 +1,102 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { CustomTableComponent } from '../../../../shared/components/tables/custom-table/custom-table.component';
-import { CheckboxInputComponent } from "../../../../shared/components/inputs/checkbox-input/checkbox-input.component";
-import { TextareaInputComponent } from "../../../../shared/components/inputs";
+import { TranslateModule } from '@ngx-translate/core';
+import {
+  CustomTableComponent,
+  TableAction,
+  TableColumn,
+  TableConfig,
+} from '../../../../shared/components/tables/custom-table/custom-table.component';
+import { CheckboxInputComponent } from '../../../../shared/components/inputs/checkbox-input/checkbox-input.component';
+import { TextareaInputComponent } from '../../../../shared/components/inputs';
+
+interface RequestViewRow {
+  requested_date: string;
+  type: string;
+  status: string;
+}
+
+interface RequestViewOption {
+  id: number;
+  label: string;
+  selected: boolean;
+}
 
 @Component({
   selector: 'app-request-view',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule, CustomTableComponent, CheckboxInputComponent, TextareaInputComponent],
+  imports: [
+    FormsModule,
+    TranslateModule,
+    CustomTableComponent,
+    CheckboxInputComponent,
+    TextareaInputComponent,
+  ],
   templateUrl: './request-view.component.html',
   styleUrl: './request-view.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RequestViewComponent {
-  @Input() visible: boolean = false;
-  @Output() close = new EventEmitter<void>();
+  readonly visible = input(false);
+  readonly requestDate = input('');
+  readonly requestType = input('');
+  readonly requestStatus = input('');
+  readonly passengerNames = input<readonly string[]>([]);
+  readonly refundSectorLabels = input<readonly string[]>([]);
+  readonly remark = input('');
+  readonly tmcRemark = input('');
+  readonly close = output<void>();
 
-  constructor(private translate: TranslateService) {}
-
-  data = signal<any[]>([
+  readonly data = computed((): RequestViewRow[] => [
     {
-      requested_date: '14/05/2025',
-      type: 'Reissue (FullBooking)',
-      status: 'Inprogress',
+      requested_date: this.requestDate() || '-',
+      type: this.requestType() || '-',
+      status: this.requestStatus() || '-',
     },
   ]);
 
-  passengers = signal<any[]>([
-    { id: 1, name: 'Ahmed Raisi', selected: true },
-  ]);
+  readonly passengers = computed((): RequestViewOption[] =>
+    this.passengerNames().map((name, index) => ({
+      id: index + 1,
+      label: name,
+      selected: true,
+    })),
+  );
 
-  refundSectors = signal<any[]>([
-    { id: 1, sector: 'Jeddah to Dubai (Sun, 22 Jun 2025)', selected: true },
-  ]);
+  readonly refundSectors = computed((): RequestViewOption[] =>
+    this.refundSectorLabels().map((label, index) => ({
+      id: index + 1,
+      label,
+      selected: true,
+    })),
+  );
 
-  remark = signal<string>('Modifying trip');
-  tmcRemark = signal<string>('Modifying trip');
-  
-  columns = signal<any[]>([
-    { key: 'requested_date', label: 'REQUESTED_DATE' },
-    { key: 'type', label: 'REQUEST_TYPE' },
-    { key: 'status', label: 'STATUS' },
-  ]);
-  
-  actions = signal<any[]>([
-    { label: '', icon: 'view', action: (row: any) => this.viewRequest(row) },
-  ]);
+  readonly columns: TableColumn[] = [
+    { key: 'requested_date', label: 'MY_TRIPS.REQUEST_DATE' },
+    { key: 'type', label: 'MY_TRIPS.TYPE' },
+    { key: 'status', label: 'MY_TRIPS.STATUS' },
+  ];
 
-  viewRequest(row: any): void {
-    // Handle view request action
-  }
-  
-  config = signal<any>({
+  readonly actions: TableAction[] = [
+    { label: '', icon: 'view', action: () => undefined },
+  ];
+
+  readonly config: TableConfig = {
     showSearch: false,
     showPagination: false,
     showBulkActions: false,
     showPageSizeSelector: false,
     pageSize: 10,
-    pageSizeOptions: [10, 25, 50]
-  });
+    pageSizeOptions: [10, 25, 50],
+  };
 
   onClose(): void {
     this.close.emit();
   }
 }
-

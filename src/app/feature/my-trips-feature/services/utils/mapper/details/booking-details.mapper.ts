@@ -7,6 +7,8 @@ import { mapFlightBookingDetails } from './flight-mytrips-details.mapper';
 import { mapHolidayPackageBookingDetails } from './holiday-mytrips-details.mapper';
 import { mapHotelBookingDetails } from './hotel-mytrips-details.mapper';
 import { mapInsuranceBookingDetails } from './insurance-mytrips-details.mapper';
+import { mapEsimBookingDetails } from './esim-mytrips-details.mapper';
+import { mapExcursionBookingDetails } from './excursion-mytrips-details.mapper';
 import { mapTrainBookingDetails } from './train-mytrips-details.mapper';
 import { mapVisaBookingDetails } from './visa-mytrips-details.mapper';
 
@@ -18,6 +20,8 @@ export { mapCruiseBookingDetails } from './cruise-mytrips-details.mapper';
 export { mapHolidayPackageBookingDetails } from './holiday-mytrips-details.mapper';
 export { mapVisaBookingDetails } from './visa-mytrips-details.mapper';
 export { mapInsuranceBookingDetails } from './insurance-mytrips-details.mapper';
+export { mapEsimBookingDetails } from './esim-mytrips-details.mapper';
+export { mapExcursionBookingDetails } from './excursion-mytrips-details.mapper';
 
 const DOMAIN_MAPPERS: Record<
   ReturnType<typeof normalizeServiceType>,
@@ -31,6 +35,8 @@ const DOMAIN_MAPPERS: Record<
   holiday_packages: mapHolidayPackageBookingDetails,
   visa: mapVisaBookingDetails,
   insurance: mapInsuranceBookingDetails,
+  esim: mapEsimBookingDetails,
+  excursion: mapExcursionBookingDetails,
 };
 
 export function mapBookingDetails(dto: BookingDetailsApiResponse): MyTripDetailsViewModel {

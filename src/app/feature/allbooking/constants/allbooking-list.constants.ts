@@ -25,11 +25,13 @@ export const SERVICE_FILTER_OPTIONS: readonly FilterOptionDefinition[] = [
   { id: 'all', name: 'ALL_SERVICES' },
   { id: 'flight', name: 'FLIGHT' },
   { id: 'hotels', name: 'HOTELS' },
+  { id: 'cabs', name: 'CAB' },
   { id: 'cruise', name: 'CRUISE' },
   { id: 'train', name: 'TRAIN' },
   { id: 'holiday_packages', name: 'HOLIDAY_PACKAGES' },
   { id: 'visa', name: 'VISA' },
   { id: 'insurance', name: 'INSURANCE' },
+  { id: 'esim', name: 'ESIM' },
   { id: 'excursion', name: 'EXCURSION' },
 ];
 

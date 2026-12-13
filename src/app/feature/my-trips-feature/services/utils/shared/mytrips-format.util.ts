@@ -56,6 +56,24 @@ export function normalizeServiceType(value: string | null | undefined): MyTripSe
     return 'insurance';
   }
 
+  if (
+    normalized === 'esim' ||
+    normalized === 'esims' ||
+    normalized === 'e_sim' ||
+    normalized === 'e-sim'
+  ) {
+    return 'esim';
+  }
+
+  if (
+    normalized === 'excursion' ||
+    normalized === 'excursions' ||
+    normalized === 'activity' ||
+    normalized === 'activities'
+  ) {
+    return 'excursion';
+  }
+
   return 'flight';
 }
 
