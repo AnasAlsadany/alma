@@ -54,6 +54,7 @@ export class CashbackListComponent {
       .subscribe((event) => this.syncTab(event.urlAfterRedirects));
   }
 
+  /** Export belongs to the achievements tab, Add belongs to the schemes tab. */
   get isCorporateTab(): boolean {
     return this.activeTab === 'corporate';
   }

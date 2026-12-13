@@ -49,6 +49,7 @@ export class CashbackSchemaComponent implements OnInit {
   loading = false;
   deletingId: number | null = null;
 
+  /** service key -> display label, from the options endpoint. */
   private serviceLabels: Record<string, string> = {};
 
   columns: TableColumn[] = [
@@ -109,6 +110,7 @@ export class CashbackSchemaComponent implements OnInit {
           this.rows = this.schemes.map((scheme) => this.toRow(scheme));
         },
         error: () => {
+          // The list still works without labels; keys are shown instead.
         },
       });
   }

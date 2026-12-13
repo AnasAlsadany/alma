@@ -1,11 +1,18 @@
+/**
+ * Types for the cashback API (`/api/cashback`).
+ * Money values are decimal strings with two places ("44000.00").
+ * `achieved_at` / `issued_at` are `Y-m-d H:i:s`; period dates and `start_date` are `Y-m-d`.
+ */
 
 export type CashbackPayoutMethod = 'bank' | 'wallet';
 
 export type CashbackStatus = 'pending' | 'issued';
 
+/** One entry of the options catalog (service or rule). */
 export interface CashbackOption {
   key: string;
   label: string;
+  /** Only true for `minimum_booking_amount` and `below_amount`. */
   requires_amount?: boolean;
 }
 
@@ -15,11 +22,13 @@ export interface CashbackSchemeOptions {
   exclusion_rules: CashbackOption[];
 }
 
+/** A rule as stored on a scheme. */
 export interface CashbackRule {
   key: string;
   amount: string | null;
 }
 
+/** A rule as sent on create/update. `amount` must be omitted for rules that take none. */
 export interface CashbackRulePayload {
   key: string;
   amount?: number;
@@ -50,6 +59,7 @@ export interface CashbackSchemePayload {
   exclusion_rules: CashbackRulePayload[];
 }
 
+/** One row of the achievements list: one corporate per scheme year. */
 export interface CashbackAchievement {
   id: number;
   corporate_name: string | null;
@@ -62,6 +72,7 @@ export interface CashbackAchievement {
 
 export interface CashbackAchievementLine {
   service: string;
+  /** `fare` or `tax`. */
   component: string;
   amount: string;
   included: boolean;
@@ -72,6 +83,7 @@ export interface CashbackAchievementLine {
 
 export interface CashbackAchievementTier {
   tier_level: string;
+  /** The slice paid by this tier, not the running total. */
   achieved_amount: string;
   percentage: string;
   cashback_amount: string;
@@ -94,14 +106,18 @@ export interface CashbackAchievementDetail extends CashbackAchievement {
 export interface CashbackAchievementFilters {
   tier?: string;
   status?: string;
+  /** Y-m-d */
   date_from?: string;
+  /** Y-m-d */
   date_to?: string;
   search?: string;
 }
 
 export interface CashbackRedeemRequest {
   payout_method: CashbackPayoutMethod;
+  /** Required for bank payouts. */
   bank_transaction_id?: string;
+  /** Required for bank payouts: jpg, jpeg, png or webp, max 5 MB. */
   receipt?: File | null;
 }
 

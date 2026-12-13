@@ -1,0 +1,199 @@
+<div class="cashback-achievement-details-container">
+  <div class="cashback-achievement-details-header">
+    <div class="header-content">
+      <nav class="cashback-achievement-details-breadcrumb" aria-label="Breadcrumb">
+        <a
+          class="cashback-achievement-details-breadcrumb-link"
+          [routerLink]="corporateListPath"
+        >
+          {{ 'CASHBACK_SCHEME' | translate }}
+        </a>
+        <span class="cashback-achievement-details-breadcrumb-sep" aria-hidden="true">
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+        <span class="cashback-achievement-details-breadcrumb-current">
+          {{ viewModel()?.breadcrumbLabel ?? '-' }}
+        </span>
+      </nav>
+      <h1 class="cashback-achievement-details-title">
+        {{ viewModel()?.pageTitle ?? '-' }}
+      </h1>
+    </div>
+    <div class="header-actions">
+      <app-custom-btn
+        [text]="'LOAD_BALANCE' | translate"
+        [variant]="'primary'"
+        [customClass]="'load-balance-btn'"
+        [fontWeight]="'700'"
+        [borderRadius]="'6px'"
+        (buttonClick)="onLoadBalance()"
+      ></app-custom-btn>
+    </div>
+  </div>
+
+  <div class="details-content">
+    @if (loading()) {
+      <div class="details-loading">{{ 'LOADING...' | translate }}</div>
+    } @else if (error() || !viewModel()) {
+      <div class="details-loading">{{ 'NO_DATA_FOUND' | translate }}</div>
+    } @else {
+      @if (viewModel(); as vm) {
+        <div class="details-section">
+          <h3 class="section-title">{{ 'BASIC_INFORMATION' | translate }}</h3>
+          <div class="details-grid">
+            <div class="detail-item">
+              <label class="detail-label">{{ 'CORPORATE_NAME' | translate }}</label>
+              <span class="detail-value">{{ vm.corporateName }}</span>
+            </div>
+            <div class="detail-item">
+              <label class="detail-label">{{ 'ACHIEVED_DATE' | translate }}</label>
+              <span class="detail-value">{{ vm.achievedDate }}</span>
+            </div>
+            <div class="detail-item">
+              <label class="detail-label">{{ 'TOTAL_ACHIEVED_AMOUNT' | translate }}</label>
+              <span class="detail-value">{{ vm.totalAchievedAmount }}</span>
+            </div>
+            <div class="detail-item">
+              <label class="detail-label">{{ 'TIER_LEVEL' | translate }}</label>
+              <span class="detail-value">{{ vm.tierLevel }}</span>
+            </div>
+            <div class="detail-item">
+              <label class="detail-label">{{ 'CASHBACK_EARNED' | translate }}</label>
+              <span class="detail-value">{{ vm.cashbackEarned }}</span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="details-section">
+          <h3 class="section-title">{{ 'BREAKDOWN_OF_EARNINGS' | translate }}</h3>
+          @for (line of vm.lines; track $index) {
+            <div class="details-grid breakdown-row">
+              <div class="detail-item">
+                <label class="detail-label">{{ 'SERVICE' | translate }}</label>
+                <span class="detail-value">{{ line.service }}</span>
+              </div>
+              <div class="detail-item">
+                <label class="detail-label">{{ 'APPLICABLE_RULE' | translate }}</label>
+                <span class="detail-value">{{ line.applicableRule }}</span>
+              </div>
+              <div class="detail-item">
+                <label class="detail-label">{{ 'EXCLUDED_RULE' | translate }}</label>
+                <span class="detail-value">{{ line.excludedRule }}</span>
+              </div>
+              <div class="detail-item">
+                <label class="detail-label">{{ 'STATUS' | translate }}</label>
+                <span class="detail-value">{{ line.status }}</span>
+              </div>
+            </div>
+          } @empty {
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-value">-</span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>
+
+@if (showRedeemDialog()) {
+  <div class="modal-overlay" (click)="closeRedeemDialog()">
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="redeem-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <h3 class="modal-title" id="redeem-dialog-title">{{ 'REDEEM_CASHBACK' | translate }}</h3>
+        <button
+          type="button"
+          class="close-btn"
+          [attr.aria-label]="'CLOSE' | translate"
+          (click)="closeRedeemDialog()"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="redeem-summary">
+          <div class="detail-row">
+            <span class="detail-label">{{ 'CORPORATE_NAME' | translate }}:</span>
+            <span class="detail-value">{{ viewModel()?.corporateName ?? '-' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'CASHBACK_EARNED' | translate }}:</span>
+            <span class="detail-value amount-value">{{ viewModel()?.cashbackEarned ?? '-' }}</span>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <app-select-input
+            [label]="'PAYOUT_METHOD' | translate"
+            [placeholder]="'PAYOUT_METHOD' | translate"
+            [options]="payoutOptions"
+            [required]="true"
+            [customStyle]="true"
+            [ngModel]="payoutMethod()"
+            (valueChange)="onPayoutMethodChange($event)"
+          ></app-select-input>
+        </div>
+
+        @if (isBankPayout()) {
+          <div class="modal-field">
+            <app-input-text
+              [label]="'BANK_TRANSACTION_ID' | translate"
+              [placeholder]="'BANK_TRANSACTION_ID' | translate"
+              [required]="true"
+              [ngModel]="bankTransactionId()"
+              (ngModelChange)="onBankTransactionIdChange($event)"
+            ></app-input-text>
+          </div>
+
+          <div class="modal-field">
+            <label class="detail-label">{{ 'RECEIPT' | translate }}</label>
+            <input
+              class="file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onReceiptSelected($event)"
+            />
+            <span class="field-hint">{{ 'CASHBACK_RECEIPT_HINT' | translate }}</span>
+            @if (receiptFile(); as file) {
+              <span class="field-hint selected-file">{{ file.name }}</span>
+            }
+            @if (receiptError()) {
+              <span class="field-error">{{ receiptError() }}</span>
+            }
+          </div>
+        }
+
+        @if (redeemError()) {
+          <div class="redeem-error">{{ redeemError() }}</div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <app-custom-btn
+          [text]="'CANCEL' | translate"
+          [variant]="'secondary'"
+          (buttonClick)="closeRedeemDialog()"
+        ></app-custom-btn>
+        <app-custom-btn
+          [text]="'REDEEM' | translate"
+          [variant]="'primary'"
+          [disabled]="!canSubmitRedeem()"
+          (buttonClick)="submitRedeem()"
+        ></app-custom-btn>
+      </div>
+    </div>
+  </div>
+}

@@ -1,5 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
+/**
+ * Pulls the most useful message out of a failed cashback call.
+ * Handles the Laravel validation body (`message` + `errors`), the plain
+ * `{success, message}` body, and blob responses (where the body is a Blob).
+ */
 export function cashbackErrorMessage(error: unknown): string {
   const httpError = error as HttpErrorResponse;
   const body = httpError?.error;

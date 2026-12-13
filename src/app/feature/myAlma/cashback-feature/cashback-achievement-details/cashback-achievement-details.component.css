@@ -1,10 +1,10 @@
-.cashback-corporate-details-container {
+.cashback-achievement-details-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.cashback-corporate-details-header {
+.cashback-achievement-details-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -19,7 +19,7 @@
   gap: 4px;
 }
 
-.cashback-corporate-details-breadcrumb {
+.cashback-achievement-details-breadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -29,7 +29,7 @@
   font-weight: 400;
 }
 
-.cashback-corporate-details-breadcrumb-link {
+.cashback-achievement-details-breadcrumb-link {
   color: var(--secoundary-text, #6b7280);
   font-size: 14px;
   font-weight: 400;
@@ -37,27 +37,23 @@
   cursor: pointer;
 }
 
-.cashback-corporate-details-breadcrumb-link:hover {
+.cashback-achievement-details-breadcrumb-link:hover {
   color: var(--main-text);
   text-decoration: none;
 }
 
-.cashback-corporate-details-breadcrumb-sep {
+.cashback-achievement-details-breadcrumb-sep {
   color: var(--secoundary-text, #6b7280);
   font-size: 14px;
 }
 
-.cashback-corporate-details-breadcrumb-current {
+.cashback-achievement-details-breadcrumb-current {
   color: var(--secoundary-text, #6b7280);
   font-size: 14px;
   font-weight: 400;
 }
 
-.cashback-corporate-details-title-wrap {
-  margin-bottom: 4px;
-}
-
-.cashback-corporate-details-title {
+.cashback-achievement-details-title {
   margin: 0;
   color: var(--secoundary-text);
   font-weight: 600;
@@ -68,6 +64,11 @@
 .header-actions {
   display: flex;
   gap: 12px;
+}
+
+:host ::ng-deep .load-balance-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .details-content {
@@ -127,45 +128,24 @@
   word-break: break-word;
 }
 
-.amount-value {
-
-  font-weight: 400;
-  color: var(--secoundary-text);
-}
-
-.status-value {
-  display: inline-block;
-  border-radius: 4px;
+.details-loading {
+  padding: 24px 0;
   font-size: 16px;
-  font-weight: 400;
-}
-
-.status-value.issued {
-  background-color: #d1fae5;
-  color: #065f46;
-}
-
-.status-value.pending {
-  background-color: #fef3c7;
-  color: #92400e;
+  color: var(--secoundary-text, #6b7280);
 }
 
 @media (max-width: 1200px) {
   .details-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .detail-item.full-width {
-    grid-column: span 2;
-  }
 }
 
 @media (max-width: 768px) {
-  .cashback-corporate-details-container {
+  .cashback-achievement-details-container {
     padding: 16px;
   }
 
-  .cashback-corporate-details-header {
+  .cashback-achievement-details-header {
     flex-direction: column;
     align-items: stretch;
   }
@@ -186,86 +166,11 @@
     grid-template-columns: 1fr;
     gap: 20px;
   }
-
-  .detail-item.full-width {
-    grid-column: span 1;
-  }
 }
 
-
-.details-loading {
-  padding: 24px 0;
-  font-size: 16px;
-  color: var(--secoundary-text, #6b7280);
-}
-
-.receipt-link {
-  color: var(--user-theme-color, #2563eb);
-  text-decoration: underline;
-}
-
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.breakdown-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.breakdown-table th {
-  text-align: start;
-  font-weight: 500;
-  color: var(--main-text);
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--secondary-border-color);
-  background-color: var(--forth-bg, #f7f7f7);
-  white-space: nowrap;
-}
-
-.breakdown-table td {
-  padding: 12px 16px;
+.amount-value {
+  font-weight: 400;
   color: var(--secoundary-text);
-  border-bottom: 1px solid var(--secondary-border-color);
-}
-
-.breakdown-table .numeric {
-  text-align: end;
-}
-
-.breakdown-table .excluded-line td {
-  opacity: 0.7;
-}
-
-.breakdown-table .empty-row {
-  text-align: center;
-  padding: 24px;
-}
-
-.breakdown-table .total-row td {
-  font-weight: 600;
-  color: var(--main-text);
-  border-bottom: none;
-}
-
-.line-status {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.line-status.included {
-  background-color: #d1fae5;
-  color: #065f46;
-}
-
-.line-status.excluded {
-  background-color: #fee2e2;
-  color: #991b1b;
 }
 
 .modal-overlay {
