@@ -76,7 +76,6 @@ export class CashbackCorporateDetailsComponent implements OnInit {
   lineRows: LineRow[] = [];
   tierRows: TierRow[] = [];
 
-  // Redeem dialog
   showRedeemDialog = false;
   redeeming = false;
   payoutMethod: CashbackPayoutMethod | '' = '';

@@ -87,7 +87,6 @@ export class DetailsCashbackSchemaComponent implements OnInit {
           this.applyScheme();
         },
         error: () => {
-          // Keys are shown when the catalog is unavailable.
         },
       });
   }

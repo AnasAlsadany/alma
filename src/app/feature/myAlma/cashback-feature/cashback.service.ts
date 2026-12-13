@@ -20,12 +20,9 @@ import {
 })
 export class CashbackService {
   private readonly http = inject(HttpClient);
-  /** Same convention as the other features: base URL + `/api/<resource>`. */
   private readonly baseUrl = `${environment.API_URL}/api/cashback`;
 
-  // ---------------------------------------------------------------- schemes
 
-  /** Service list and rule catalog that the create form is built from. */
   getSchemeOptions(): Observable<CashbackApiResponse<CashbackSchemeOptions>> {
     return this.http.get<CashbackApiResponse<CashbackSchemeOptions>>(
       `${this.baseUrl}/schemes/options`,
@@ -69,7 +66,6 @@ export class CashbackService {
     );
   }
 
-  // ----------------------------------------------------------- achievements
 
   getAchievements(
     filters: CashbackAchievementFilters = {},
@@ -88,7 +84,6 @@ export class CashbackService {
     );
   }
 
-  /** Same filters as the list; the response is the xlsx file itself. */
   exportAchievements(
     filters: CashbackAchievementFilters = {},
   ): Observable<Blob> {
@@ -98,10 +93,6 @@ export class CashbackService {
     });
   }
 
-  /**
-   * Pays the achievement. Wallet payouts are JSON, bank payouts are
-   * multipart because of the receipt image.
-   */
   redeemAchievement(
     id: number | string,
     request: CashbackRedeemRequest,

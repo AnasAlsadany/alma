@@ -177,7 +177,6 @@ export class CashbackCorporateComponent implements OnInit {
     ];
   }
 
-  /** Tiers are not exposed by their own endpoint; they come from the schemes. */
   private loadTierOptions(): void {
     this.cashbackService
       .getSchemes()
@@ -198,7 +197,6 @@ export class CashbackCorporateComponent implements OnInit {
           ];
         },
         error: () => {
-          // The list still works without the tier dropdown being populated.
         },
       });
   }
