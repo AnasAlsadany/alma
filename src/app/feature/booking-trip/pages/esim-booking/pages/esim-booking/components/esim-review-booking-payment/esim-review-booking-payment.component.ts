@@ -91,7 +91,25 @@ export class EsimReviewBookingPaymentComponent implements OnInit {
   readonly useCorporateWallet = signal(false);
   readonly paymentError = signal<string | null>(null);
   readonly pendingAmazonPayUrl = signal<string | null>(null);
-  readonly ordersRedirectPath = this.routingUtil.buildRoute('esim');
+  readonly isCompletedBooking = computed(() => {
+    const booking = this.stateService.lastCreatedBooking();
+    if (!booking) {
+      return false;
+    }
+    return booking.creation_outcome
+      ? booking.creation_outcome === 'completed'
+      : booking.status === 'confirmed';
+  });
+  readonly ordersRedirectPath = computed(() => {
+    const booking = this.stateService.lastCreatedBooking();
+    if (this.isCompletedBooking() && booking) {
+      return this.routingUtil.buildRoute(`esim/order-success/${booking.id}`);
+    }
+    return this.routingUtil.buildRoute('esim');
+  });
+  readonly ordersOkText = computed(() =>
+    this.isCompletedBooking() ? 'ESIM_BOOKING.GO_TO_MY_ORDER' : 'OK',
+  );
 
   @ViewChild(CompanyBillingDetailsFormComponent)
   billingFormComp?: CompanyBillingDetailsFormComponent;

@@ -44,6 +44,9 @@ export class BookingSuccessModalComponent {
   /** Translation key for modal description */
   readonly description = input<string>('FLIGHT_BOOKING.BOOKING_CONFIRMED_DESC');
 
+  /** Optional translation key for the primary button. Defaults to the plain OK label. */
+  readonly okText = input<string>('OK');
+
   /** Optional route path for OK button. Falls back to the last home-search tab. */
   readonly redirectOnOk = input<string | null>(null);
 

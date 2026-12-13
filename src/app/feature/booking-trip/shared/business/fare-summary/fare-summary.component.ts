@@ -52,6 +52,8 @@ export class FareSummaryComponent {
   readonly isLoading = input<boolean>(false);
   readonly isBookDisabled = input<boolean>(false);
   readonly errorMessage = input<string | null>(null);
+  /** When false the action buttons are hidden, for read-only fare summaries. */
+  readonly showActions = input<boolean>(true);
 
 
   readonly action = output<BookingAction>();
@@ -76,6 +78,10 @@ export class FareSummaryComponent {
 
   readonly stepConfig = computed(() => {
     return resolveStepConfig(this.bookingType(), this.currentStep());
+  });
+
+  readonly activeStepConfig = computed(() => {
+    return this.showActions() ? this.stepConfig() : null;
   });
 
 

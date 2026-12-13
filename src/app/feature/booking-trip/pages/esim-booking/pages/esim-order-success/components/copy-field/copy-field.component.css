@@ -1,0 +1,50 @@
+.copy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.copy-field-label {
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.copy-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.copy-field-value {
+  color: var(--therdy-text);
+  font-size: 14px;
+  line-height: 21px;
+  word-break: break-all;
+}
+
+.copy-field-empty {
+  color: var(--forth-text);
+}
+
+.copy-field-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--main-color, #d32f2f);
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.copy-field-btn:hover {
+  opacity: 0.75;
+}

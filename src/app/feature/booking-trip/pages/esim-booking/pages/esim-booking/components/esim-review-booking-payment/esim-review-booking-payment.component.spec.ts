@@ -178,7 +178,23 @@ describe('EsimReviewBookingPaymentComponent (EB-001/EB-003/EB-004)', () => {
   });
 
   it('wires success modal redirectOnOk to esim home (EB-006)', () => {
-    expect(component.ordersRedirectPath).toBe('/alma/booking-trip/esim');
+    expect(component.ordersRedirectPath()).toBe('/alma/booking-trip/esim');
+  });
+
+  it('points a completed booking at the order success page', () => {
+    state.setLastCreatedBooking({ id: 77, status: 'confirmed', creation_outcome: 'completed' } as never);
+
+    expect(component.ordersRedirectPath()).toBe(
+      '/alma/booking-trip/esim/order-success/77',
+    );
+    expect(component.ordersOkText()).toBe('ESIM_BOOKING.GO_TO_MY_ORDER');
+  });
+
+  it('keeps the plain OK label and esim home for a hold booking', () => {
+    state.setLastCreatedBooking({ id: 78, status: 'on_hold', creation_outcome: 'hold' } as never);
+
+    expect(component.ordersRedirectPath()).toBe('/alma/booking-trip/esim');
+    expect(component.ordersOkText()).toBe('OK');
   });
 
   it('keeps confirmed success copy and home redirect (EB-006/EB-017)', () => {
@@ -198,7 +214,7 @@ describe('EsimReviewBookingPaymentComponent (EB-001/EB-003/EB-004)', () => {
     expect(state.successModalTitle()).toBe(
       'ESIM_BOOKING.BOOKING_CONFIRMED_TITLE',
     );
-    expect(component.ordersRedirectPath).toMatch(/\/esim$/);
+    expect(component.ordersRedirectPath()).toMatch(/\/esim$/);
     expect(component.pendingAmazonPayUrl()).toBeNull();
   });
 
@@ -216,7 +232,7 @@ describe('EsimReviewBookingPaymentComponent (EB-001/EB-003/EB-004)', () => {
     });
 
     expect(state.successModalTitle()).toBe('HOTEL_BOOKING.TRIP_REQUEST');
-    expect(component.ordersRedirectPath).toMatch(/\/esim$/);
+    expect(component.ordersRedirectPath()).toMatch(/\/esim$/);
   });
 
   it('keeps hold success copy (EB-006/EB-017)', () => {
@@ -235,7 +251,7 @@ describe('EsimReviewBookingPaymentComponent (EB-001/EB-003/EB-004)', () => {
     expect(state.successModalTitle()).toBe(
       'ESIM_BOOKING.PROCESSING_HOLD_TITLE',
     );
-    expect(component.ordersRedirectPath).toMatch(/\/esim$/);
+    expect(component.ordersRedirectPath()).toMatch(/\/esim$/);
   });
 
   it('shows review title and keeps TR/approval forms deferred (EB-008/EB-011)', () => {
@@ -271,7 +287,7 @@ describe('EsimReviewBookingPaymentComponent (EB-001/EB-003/EB-004)', () => {
     expect(component.pendingAmazonPayUrl()).toBe(
       'https://pay.amazon.example/checkout',
     );
-    expect(component.ordersRedirectPath).toMatch(/\/esim$/);
+    expect(component.ordersRedirectPath()).toMatch(/\/esim$/);
   });
 
   it('fills cost center and billing entity from the eSIM plan', () => {

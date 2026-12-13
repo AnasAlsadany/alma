@@ -2096,6 +2096,7 @@
     "DESELECT_ALL": "Deselect All"
   },
   "DOWNLOAD": "Download",
+  "QR_CODE": "QR code",
   "NO_CURRENT_USER_FOUND": "No Current User Found",
   "NO_CURRENT_USER_FOUND_DESCRIPTION": "Unable to load current user information. Please refresh the page or contact support.",
   "SELECT_TIMEZONE": "Select Timezone",
@@ -4343,6 +4344,9 @@
     "PROCESSING_HOLD_DESCRIPTION": "Your eSIM booking has been placed on hold. You will receive a confirmation email shortly.",
     "GO_TO_MY_ORDER": "GO TO MY ORDER",
     "ORDER_SUCCESS_TITLE": "Your order has been successful",
+    "ORDER_ID": "Order ID",
+    "ORDER_QR_PENDING": "Your eSIM is being prepared. The QR code and activation details will arrive by email shortly.",
+    "ORDER_LOAD_ERROR": "We could not load this order. Please try again.",
     "CONFIRMATION_CODE": "Confirmation Code",
     "ACTIVATION_CODE": "Activation Code",
     "SMDP_ADDRESS": "SMDP + Address",

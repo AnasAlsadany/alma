@@ -1,0 +1,129 @@
+<div class="order-success-page">
+  <h1 class="order-success-title">
+    {{ 'ESIM_BOOKING.ORDER_SUCCESS_TITLE' | translate }}
+  </h1>
+
+  @if (loading()) {
+    <div class="order-success-state">
+      <app-loading-spinner size="medium"></app-loading-spinner>
+    </div>
+  } @else if (failed()) {
+    <div class="order-success-state order-success-error" role="alert">
+      {{ 'ESIM_BOOKING.ORDER_LOAD_ERROR' | translate }}
+    </div>
+  } @else if (booking()) {
+    <div class="row">
+      <div class="col-lg-9">
+        <section class="order-card">
+          <app-esim-summary-card
+            [apiPlan]="plan()"
+            [apiProduct]="product()"
+            [inPolicyOverride]="isInPolicy()"
+            [destination]="destination()"
+            [providerName]="providerName()"
+            [supportedCountriesCount]="supportedCountriesCount()"
+            [supportedCountries]="supportedCountries()"
+            [showEditButton]="false"
+            [coverageClickable]="true"
+          ></app-esim-summary-card>
+
+          <div class="order-fulfillment">
+            <div class="order-fulfillment-qr">
+              <app-qr-code
+                [value]="lpaValue()"
+                [fileName]="'esim-' + bookingReference()"
+                [size]="160"
+              ></app-qr-code>
+              <span class="order-booking-id">
+                {{ 'ESIM_BOOKING.ORDER_ID' | translate }}:
+                {{ bookingReference() }}
+              </span>
+            </div>
+
+            <div class="order-fulfillment-codes">
+              <app-copy-field
+                [label]="'ESIM_BOOKING.CONFIRMATION_CODE' | translate"
+                [value]="confirmationCode()"
+              ></app-copy-field>
+              <app-copy-field
+                [label]="'ESIM_BOOKING.ACTIVATION_CODE' | translate"
+                [value]="activationCode()"
+              ></app-copy-field>
+              <app-copy-field
+                [label]="'ESIM_BOOKING.SMDP_ADDRESS' | translate"
+                [value]="smdpAddress()"
+              ></app-copy-field>
+
+              @if (!hasFulfillment()) {
+                <p class="order-pending-note">
+                  {{ 'ESIM_BOOKING.ORDER_QR_PENDING' | translate }}
+                </p>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="order-card">
+          <h2 class="order-card-title">
+            {{ 'ESIM_BOOKING.INSTRUCTION_STEPS' | translate }}
+          </h2>
+
+          <div class="instruction-block">
+            <h3 class="instruction-title">
+              1 - {{ 'ESIM_BOOKING.INSTRUCTIONS_IOS_TITLE' | translate }}
+            </h3>
+            <p class="instruction-text">
+              {{ 'ESIM_BOOKING.INSTRUCTIONS_IOS_PREREQ' | translate }}
+            </p>
+            <p class="instruction-text">
+              1 - {{ 'ESIM_BOOKING.INSTRUCTIONS_IOS_STEP1' | translate }}
+            </p>
+            <p class="instruction-text">
+              2 - {{ 'ESIM_BOOKING.INSTRUCTIONS_IOS_STEP2' | translate }}
+            </p>
+            <p class="instruction-text">
+              {{ 'ESIM_BOOKING.INSTRUCTIONS_CONCLUDE' | translate }}
+            </p>
+          </div>
+
+          <div class="instruction-block">
+            <h3 class="instruction-title">
+              2 - {{ 'ESIM_BOOKING.INSTRUCTIONS_ANDROID_TITLE' | translate }}
+            </h3>
+            <p class="instruction-text">
+              1 - {{ 'ESIM_BOOKING.INSTRUCTIONS_ANDROID_STEP1' | translate }}
+            </p>
+            <p class="instruction-text">
+              2 - {{ 'ESIM_BOOKING.INSTRUCTIONS_ANDROID_STEP2' | translate }}
+            </p>
+            <p class="instruction-text">
+              3 - {{ 'ESIM_BOOKING.INSTRUCTIONS_ANDROID_STEP3' | translate }}
+            </p>
+            <p class="instruction-text">
+              4 - {{ 'ESIM_BOOKING.INSTRUCTIONS_ANDROID_STEP4' | translate }}
+            </p>
+            <p class="instruction-text">
+              {{ 'ESIM_BOOKING.INSTRUCTIONS_CONCLUDE' | translate }}
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="sticky-top order-summary-sidebar">
+          <app-fare-summary
+            [titleKey]="'ESIM_BOOKING.ESIM_SUMMARY'"
+            [bookingType]="'esim'"
+            [baseFare]="fareSummary().baseFare"
+            [baseFareTranslateParams]="baseFareTranslateParams()"
+            [otherServices]="fareSummary().otherServices"
+            [discounts]="fareSummary().discounts"
+            [totalCost]="fareSummary().totalCost"
+            [currency]="fareSummary().currency"
+            [showActions]="false"
+          ></app-fare-summary>
+        </div>
+      </div>
+    </div>
+  }
+</div>

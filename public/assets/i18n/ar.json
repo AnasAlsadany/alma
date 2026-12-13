@@ -2038,6 +2038,7 @@
     "DESELECT_ALL": "إلغاء اختيار الكل"
   },
   "DOWNLOAD": "تحميل",
+  "QR_CODE": "رمز QR",
   "COMPANY_ADDRESS": "عنوان الشركة",
   "NO_CURRENT_USER_FOUND": "لم يتم العثور على موظف مؤسسي",
   "NO_CURRENT_USER_FOUND_DESCRIPTION": "لا يوجد موظف مؤسسي متاح. يرجى التأكد من تكوين الموظف المؤسسي بشكل صحيح.",
@@ -4298,6 +4299,9 @@
     "PROCESSING_HOLD_DESCRIPTION": "تم وضع حجز eSIM الخاص بك قيد الانتظار. سوف تتلقى رسالة تأكيد عبر البريد الإلكتروني قريباً.",
     "GO_TO_MY_ORDER": "الذهاب إلى طلبي",
     "ORDER_SUCCESS_TITLE": "تم تنفيذ طلبك بنجاح",
+    "ORDER_ID": "رقم الطلب",
+    "ORDER_QR_PENDING": "جارٍ تجهيز شريحة eSIM. سيصلك رمز QR وتفاصيل التفعيل عبر البريد الإلكتروني قريبًا.",
+    "ORDER_LOAD_ERROR": "تعذر تحميل هذا الطلب. يرجى المحاولة مرة أخرى.",
     "CONFIRMATION_CODE": "رمز التأكيد",
     "ACTIVATION_CODE": "رمز التفعيل",
     "SMDP_ADDRESS": "SMDP + العنوان",

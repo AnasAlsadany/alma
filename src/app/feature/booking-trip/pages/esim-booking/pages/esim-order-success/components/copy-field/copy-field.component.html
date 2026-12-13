@@ -1,0 +1,13 @@
+<div class="copy-field">
+  <span class="copy-field-label">{{ label() }}</span>
+  <div class="copy-field-row">
+    <span class="copy-field-value" [class.copy-field-empty]="!value()">
+      {{ value() || ('ESIM_BOOKING.NOT_AVAILABLE' | translate) }}
+    </span>
+    @if (value()) {
+      <button type="button" class="copy-field-btn" (click)="copy()" [attr.aria-label]="'COPY' | translate">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,118 @@
+.order-success-page {
+  padding: 24px;
+}
+
+.order-success-title {
+  margin: 0 0 24px;
+  color: var(--secoundary-text);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.order-success-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.order-success-error {
+  color: var(--error-color, #d32f2f);
+  font-size: 15px;
+}
+
+.order-card {
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 12px;
+  background: var(--main-bg);
+}
+
+.order-card-title {
+  margin: 0 0 16px;
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.order-fulfillment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.order-fulfillment-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-booking-id {
+  color: var(--therdy-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.order-fulfillment-codes {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 260px;
+}
+
+.order-pending-note {
+  margin: 0;
+  color: var(--therdy-text);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.instruction-block {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--secondary-bg);
+}
+
+.instruction-block:last-child {
+  margin-bottom: 0;
+}
+
+.instruction-title {
+  margin: 0 0 12px;
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.instruction-text {
+  margin: 0 0 6px;
+  color: var(--therdy-text);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.instruction-text:last-child {
+  margin-bottom: 0;
+}
+
+.order-summary-sidebar {
+  top: 24px;
+}
+
+@media (max-width: 991px) {
+  .order-success-page {
+    padding: 16px;
+  }
+
+  .order-summary-sidebar {
+    margin-top: 8px;
+  }
+}

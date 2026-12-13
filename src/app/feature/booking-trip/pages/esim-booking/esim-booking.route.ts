@@ -24,6 +24,11 @@ export const ESIM_BOOKING_ROUTES: Routes = [
     title: 'Complete eSIM Booking'
   },
   {
+    path: 'order-success/:id',
+    loadComponent: () => import('./pages/esim-order-success/esim-order-success.component').then(m => m.EsimOrderSuccessComponent),
+    title: 'eSIM Order Success'
+  },
+  {
     path: 'review-booking-payment/:id',
     loadComponent: () => import('./pages/esim-booking/components/esim-review-booking-payment/esim-review-booking-payment.component').then(m => m.EsimReviewBookingPaymentComponent),
     title: 'Review eSIM Booking'

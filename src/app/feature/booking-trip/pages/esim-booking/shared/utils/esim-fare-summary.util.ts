@@ -9,8 +9,13 @@ export interface EsimFareSummaryView {
   currency: string;
 }
 
+export type EsimFareSummarySource = Pick<
+  EsimFarePreview,
+  'base_fare' | 'taxes_fees' | 'platform_fee' | 'discount_amount' | 'total_amount' | 'currency'
+> & { gift_voucher_discount?: number };
+
 export function buildEsimFareSummary(
-  fare: EsimFarePreview | null,
+  fare: EsimFareSummarySource | null,
 ): EsimFareSummaryView {
   if (!fare) {
     return {
@@ -32,10 +37,10 @@ export function buildEsimFareSummary(
       amount: -fare.discount_amount,
     });
   }
-  if (fare.gift_voucher_discount > 0) {
+  if ((fare.gift_voucher_discount ?? 0) > 0) {
     otherServices.push({
       name: 'ESIM_BOOKING.GIFT_VOUCHER_DISCOUNT',
-      amount: -fare.gift_voucher_discount,
+      amount: -(fare.gift_voucher_discount ?? 0),
     });
   }
 

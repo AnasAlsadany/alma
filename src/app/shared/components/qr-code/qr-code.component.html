@@ -1,0 +1,13 @@
+<div class="qr-code" [style.--qr-size.px]="size()">
+  @if (hasImage()) {
+    <img class="qr-code-image" [src]="source()" [alt]="'QR_CODE' | translate" [width]="size()" [height]="size()" />
+  } @else {
+    <div class="qr-code-placeholder" [class.qr-code-error]="hasError()"></div>
+  }
+
+  @if (showDownload() && hasImage()) {
+    <button type="button" class="qr-code-download" (click)="download()" [attr.aria-label]="'DOWNLOAD' | translate">
+      <i class="fa-solid fa-download" aria-hidden="true"></i>
+    </button>
+  }
+</div>

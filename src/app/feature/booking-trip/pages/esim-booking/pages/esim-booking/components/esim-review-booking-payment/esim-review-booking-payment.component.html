@@ -86,7 +86,8 @@
   [icon]="stateService.successModalIcon()"
   [subtitle]="stateService.successModalSubtitle()"
   [description]="stateService.successModalDescription()"
-  [redirectOnOk]="ordersRedirectPath"
+  [okText]="ordersOkText()"
+  [redirectOnOk]="ordersRedirectPath()"
   [okExternalUrl]="pendingAmazonPayUrl()"
   (close)="onSuccessModalClose()">
 </app-booking-success-modal>

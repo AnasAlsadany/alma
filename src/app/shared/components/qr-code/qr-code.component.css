@@ -1,0 +1,49 @@
+.qr-code {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.qr-code-image {
+  display: block;
+  width: var(--qr-size, 160px);
+  height: var(--qr-size, 160px);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.qr-code-placeholder {
+  width: var(--qr-size, 160px);
+  height: var(--qr-size, 160px);
+  border-radius: 8px;
+  border: 1px dashed var(--secondary-border-color);
+  background: var(--card-bg);
+}
+
+.qr-code-error {
+  border-color: var(--error-color, #d32f2f);
+}
+
+.qr-code-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--main-color, #d32f2f);
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.qr-code-download:hover {
+  opacity: 0.75;
+}
+
+[dir='rtl'] .qr-code {
+  align-items: flex-end;
+}
