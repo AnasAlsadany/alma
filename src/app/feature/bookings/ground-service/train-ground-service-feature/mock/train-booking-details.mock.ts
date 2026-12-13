@@ -1,5 +1,7 @@
+import type { TrainGroundDetails } from '../../services/model/train-ground-details.model';
 import type { TrainBooking } from './train-bookings.mock';
 import { TRAIN_BOOKINGS_MOCK } from './train-bookings.mock';
+import { TRAIN_REQUEST_QUEUE_MOCK } from './train-request-queue.mock';
 
 export interface TrainBookingDetails extends TrainBooking {
   tripDetails: {
@@ -287,4 +289,43 @@ export function getTrainBookingDetailsById(id: string): TrainBookingDetails | nu
   return (
     TRAIN_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? TRAIN_BOOKING_DETAILS_MOCK[0]
   );
+}
+
+export function getTrainRequestQueueDetails(id: string): TrainGroundDetails | null {
+  const mock = getTrainBookingDetailsById(id);
+  if (!mock) {
+    return null;
+  }
+  const queueItem = TRAIN_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: queueItem?.booking_type ?? mock.booking_type,
+    tripDetails: mock.tripDetails,
+    trainSummary: {
+      ...mock.trainSummary,
+      from: queueItem?.from ?? mock.trainSummary.from,
+      to: queueItem?.to ?? mock.trainSummary.to,
+      route: queueItem
+        ? `${queueItem.from} → ${queueItem.to}`
+        : mock.trainSummary.route,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

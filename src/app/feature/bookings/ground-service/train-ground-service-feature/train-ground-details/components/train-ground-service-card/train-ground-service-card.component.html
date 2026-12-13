@@ -6,20 +6,18 @@
   <div class="train-main">
     <img src="assets/FakeImage/Trains.svg" alt="Train" class="train-logo" />
     <div class="train-info">
-      @if (trainNumber()) {
-        <div class="train-amount-block">
-          <span class="train-number">{{ trainNumber() }}.</span>
-          <span class="train-currency">{{ currency() }}</span>
-        </div>
-      }
-      <p class="train-route">{{ from() }} <i class="fa-solid fa-arrow-right theme"></i> {{ to() }}</p>
+      <div class="train-amount-block">
+        <span class="train-number">{{ trainNumber() | groundServiceDash }}</span>
+        <span class="train-currency">{{ currency() | groundServiceDash }}</span>
+      </div>
+      <p class="train-route">{{ from() | groundServiceDash }} <i class="fa-solid fa-arrow-right theme"></i> {{ to() | groundServiceDash }}</p>
     </div>
   </div>
 
   <div class="booking-details-row">
     <div class="detail-col">
       <span class="detail-label">{{ 'CLASS' | translate }}</span>
-      <span class="detail-value">{{ travelClass() }}</span>
+      <span class="detail-value">{{ travelClass() | groundServiceDash }}</span>
     </div>
     <div class="detail-col detail-col-baggage">
       <div class="baggage-row baggage-included">
@@ -40,7 +38,7 @@
     </div>
     <div class="detail-col detail-col-last-ticket">
       <span class="detail-label">{{ 'GROUND_SERVICE.LAST_TICKET_DATE_UTC' | translate }}</span>
-      <span class="detail-value">{{ lastTicketDateUtc() }}</span>
+      <span class="detail-value">{{ lastTicketDateUtc() | groundServiceDash }}</span>
     </div>
     <div class="detail-col detail-col-policy">
       <div class="policy-row">

@@ -7,8 +7,12 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { CustomBtnComponent } from 'src/app/shared/components/button/custom-btn/custom-btn.component';
+import { navigateToHotelBooking } from '../../services/ground-service-hotel-booking.util';
+import { GroundServiceDashPipe } from '../../utils/ground-service-dash.pipe';
+import { combineLatest, Subscription } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
 
 import { BookingPageHeadComponent } from 'src/app/shared/components/booking-page-head/booking-page-head.component';
 import { GroundServiceDetailsCardComponent } from 'src/app/shared/components/cards/ground-service-details-card/ground-service-details-card.component';
@@ -17,8 +21,16 @@ import { CabCompleateCardComponent } from 'src/app/feature/booking-trip/shared/b
 import { CancellationRequestGroundComponent } from 'src/app/feature/bookings/ground-service/components/cancellation-request-ground/cancellation-request-ground.component';
 import { CancellationRequestGroundPopupComponent } from 'src/app/feature/bookings/ground-service/components/cancellation-request-ground-popup/cancellation-request-ground-popup.component';
 
-import type { CabBookingDetails } from '../mock/cab-booking-details.mock';
-import { getCabBookingDetailsById } from '../mock/cab-booking-details.mock';
+import type { CabGroundDetails } from '../../services/model/cab-ground-details.model';
+import {
+  GroundServicesApiService,
+  groundServiceErrorMessage,
+} from '../../services/ground-services-api.service';
+import {
+  GROUND_SERVICE_REQUEST_QUEUE_QUERY,
+  isGroundServiceRequestQueue,
+} from '../../utils/ground-service-request-queue.util';
+import { getCabRequestQueueDetails } from '../mock/cab-booking-details.mock';
 
 @Component({
   selector: 'app-cab-ground-details',
@@ -31,6 +43,8 @@ import { getCabBookingDetailsById } from '../mock/cab-booking-details.mock';
     CabCompleateCardComponent,
     CancellationRequestGroundComponent,
     CancellationRequestGroundPopupComponent,
+    CustomBtnComponent,
+    GroundServiceDashPipe,
   ],
   templateUrl: './cab-ground-details.component.html',
   styleUrl: './cab-ground-details.component.css',
@@ -38,9 +52,23 @@ import { getCabBookingDetailsById } from '../mock/cab-booking-details.mock';
 export class CabGroundDetailsComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly groundServicesApi = inject(GroundServicesApiService);
+  private readonly toastr = inject(ToastrService);
   private paramSub: Subscription | null = null;
+  private detailsSub: Subscription | null = null;
+  private isRequestQueue = false;
 
-  data = signal<CabBookingDetails | null>(null);
+  data = signal<CabGroundDetails | null>(null);
+  notFoundMessage = signal('');
+
+  get primaryTraveller(): { name: string; role: string; avatarUrl?: string } {
+    const traveller = this.data()?.travellerDetails?.[0];
+    return {
+      name: traveller?.name ?? '',
+      role: traveller?.role ?? '',
+      avatarUrl: traveller?.avatarUrl,
+    };
+  }
 
   /** Additional traveller items (2nd, 3rd, …); only present when traveller exists. */
   get additionalTravellerItems(): { label: string; value: string }[] {
@@ -69,21 +97,38 @@ export class CabGroundDetailsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.data.set(getCabBookingDetailsById(id));
-    this.paramSub = this.route.paramMap.subscribe((params) => {
-      const nextId = params.get('id') ?? '';
-      this.data.set(getCabBookingDetailsById(nextId));
+    this.paramSub = combineLatest([
+      this.route.paramMap,
+      this.route.queryParamMap,
+    ]).subscribe(([params, query]) => {
+      this.isRequestQueue = isGroundServiceRequestQueue(
+        query.get(GROUND_SERVICE_REQUEST_QUEUE_QUERY),
+      );
+      this.loadDetails(params.get('id') ?? '');
     });
   }
 
   ngOnDestroy(): void {
     this.paramSub?.unsubscribe();
+    this.detailsSub?.unsubscribe();
+  }
+
+  goToHotelBooking(): void {
+    navigateToHotelBooking(this.router);
   }
 
   onDownloadInvoice(): void {
-    const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.router.navigate(['/alma/ground-service/cab/invoice', id], { relativeTo: this.route });
+    if (this.isRequestQueue) {
+      const id = this.route.snapshot.paramMap.get('id') ?? '';
+      const base = this.router.url.startsWith('/corporate') ? 'corporate' : 'alma';
+      this.router.navigate([base, 'ground-service', 'cab', 'invoice', id]);
+      return;
+    }
+    this.groundServicesApi.downloadInvoice(this.data()?.invoice).subscribe({
+      error: (error: unknown) => {
+        this.toastr.error(groundServiceErrorMessage(error, 'Invoice not found'));
+      },
+    });
   }
 
   onCancelRequest(): void {
@@ -96,5 +141,39 @@ export class CabGroundDetailsComponent implements OnInit, OnDestroy {
 
   onCancellationSendRequest(payload: Record<string, unknown>): void {
     console.log('Cancellation request payload:', payload);
+  }
+
+  private loadDetails(id: string): void {
+    this.detailsSub?.unsubscribe();
+    this.data.set(null);
+    this.notFoundMessage.set('');
+    if (!id) {
+      this.notFoundMessage.set('Booking not found');
+      return;
+    }
+    if (this.isRequestQueue) {
+      const payload = getCabRequestQueueDetails(id);
+      if (!payload) {
+        this.notFoundMessage.set('Booking not found');
+        return;
+      }
+      this.data.set(payload);
+      return;
+    }
+    this.detailsSub = this.groundServicesApi.getCabBookingDetails(id).subscribe({
+      next: (payload) => {
+        if (!payload) {
+          this.notFoundMessage.set('Booking not found');
+          return;
+        }
+        this.data.set(payload);
+      },
+      error: (error: unknown) => {
+        this.data.set(null);
+        this.notFoundMessage.set(
+          groundServiceErrorMessage(error, 'No details found for this booking.'),
+        );
+      },
+    });
   }
 }

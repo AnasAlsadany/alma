@@ -20,7 +20,7 @@
           (click)="handlePassengerRowClick($any($index), $event)"
         >
           <app-checkbox-input
-            [label]="p.name"
+            [label]="p.name || '-'"
             [ngModel]="isPassengerSelected($any($index))"
             [ngModelOptions]="{standalone: true}"
             (ngModelChange)="togglePassenger($any($index))"
@@ -38,7 +38,7 @@
           (click)="handleSectorRowClick(s.id, $event)"
         >
           <app-checkbox-input
-            [label]="s.label"
+            [label]="s.label || '-'"
             [ngModel]="isSectorSelected(s.id)"
             [ngModelOptions]="{standalone: true}"
             (ngModelChange)="toggleSector(s.id)"
@@ -79,8 +79,8 @@
           <tbody>
             @for (row of cancellationTableRows; track $index) {
               <tr>
-                <td>{{ row.date }}</td>
-                <td>{{ row.charge }}</td>
+                <td>{{ row.date || '-' }}</td>
+                <td>{{ row.charge || '-' }}</td>
               </tr>
             }
           </tbody>

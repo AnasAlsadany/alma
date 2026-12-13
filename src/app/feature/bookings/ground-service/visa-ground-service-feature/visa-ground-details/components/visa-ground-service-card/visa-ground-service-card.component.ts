@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
+import { GroundServiceDashPipe } from '../../../../utils/ground-service-dash.pipe';
 
 export interface VisaGroundServiceCardData {
   visaType: string;
@@ -15,7 +16,7 @@ export interface VisaGroundServiceCardData {
 @Component({
   selector: 'app-visa-ground-service-card',
   standalone: true,
-  imports: [TranslateModule, RouterModule],
+  imports: [TranslateModule, RouterModule, GroundServiceDashPipe],
   templateUrl: './visa-ground-service-card.component.html',
   styleUrl: './visa-ground-service-card.component.css',
 })

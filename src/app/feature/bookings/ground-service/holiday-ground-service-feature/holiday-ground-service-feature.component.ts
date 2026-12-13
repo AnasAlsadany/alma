@@ -33,6 +33,8 @@ import { Subject, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
+import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
+import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
 import {
   HOLIDAY_BOOKINGS_MOCK,
   HolidayBooking,
@@ -48,6 +50,7 @@ import {
     PageHeadComponent,
     TabsComponent,
     TranslateModule,
+    GroundServiceDashPipe,
     FormsModule,
     NoDataComponent,
     CustomTableComponent,
@@ -225,7 +228,7 @@ export class HolidayGroundServiceFeatureComponent
           sortable: true,
         },
       ];
-      this.tableColumns.set(cols);
+      this.tableColumns.set(withGroundServiceEmptyDash(cols));
     } else {
       const cols: TableColumn[] = [
         { key: 'trip_id', label: 'TRIP_ID', sortable: true },
@@ -244,7 +247,7 @@ export class HolidayGroundServiceFeatureComponent
           sortable: true,
         },
       ];
-      this.tableColumns.set(cols);
+      this.tableColumns.set(withGroundServiceEmptyDash(cols));
     }
   }
 

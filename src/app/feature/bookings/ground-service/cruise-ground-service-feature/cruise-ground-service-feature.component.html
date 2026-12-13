@@ -4,13 +4,12 @@
     [description]="'GROUND_SERVICE.CRUISE_DESCRIPTION' | translate"
   />
   @if(userRole() === 'super_admin'){
-
   <app-tabs
     [tabs]="tabLabels"
     [(activeTab)]="activeTab"
   />
   }
-  @if (displayData().length === 0) {
+  @if (!showBookingsTable()) {
     <div class="cruise-ground-service-body-no-data">
       <app-no-data
         [svgComponent]="noDataSvg"
@@ -18,11 +17,13 @@
         [desc]="'NO_BOOKINGS_YET_DESCRIPTION' | translate"
         [isBtn]="true"
         [btnText]="'BOOK_A_TRIP' | translate"
+        [btnVariant]="'primary'"
+        (buttonClick)="goToHotelBooking()"
       />
     </div>
   }
 
-  @if (displayData().length > 0) {
+  @if (showBookingsTable()) {
     <div class="cruise-ground-service-body-data">
       <div class="filter-container">
         <div class="filter-group">
@@ -35,20 +36,40 @@
           />
           <span>{{ 'ENTRIES' | translate }}</span>
         </div>
-        <div class="filter-group">
+        <div class="filter-group cruise-filters-row">
           <app-select-input
             [options]="bookingTypeOptions()"
             [placeholder]="'ALL_BOOKING_TYPE' | translate"
             (valueChange)="onBookingTypeChange($event)"
             [customStyle]="true"
           />
-
           <app-select-input
             [options]="tripStatusOptions()"
             [placeholder]="'ALL_TRIP_STATUS' | translate"
             (valueChange)="onTripStatusChange($event)"
             [customStyle]="true"
           />
+          <div class="date-filter">
+            <app-select-input
+              [ngModel]="selectedDateRange()"
+              [options]="dateRangeOptions()"
+              [placeholder]="'DATE_RANGE' | translate"
+              [customStyle]="true"
+              (valueChange)="onDateRangeChange($event)"
+            />
+            @if (showCustomRange()) {
+              <app-custom-date-picker
+                [ngModel]="dateFrom()"
+                [placeholder]="'FROM_DATE' | translate"
+                (dateChange)="onDateFromChange($event)"
+              />
+              <app-custom-date-picker
+                [ngModel]="dateTo()"
+                [placeholder]="'TO_DATE' | translate"
+                (dateChange)="onDateToChange($event)"
+              />
+            }
+          </div>
           <app-input-text
             [placeholder]="'SEARCH' | translate"
             [(ngModel)]="searchTerm"
@@ -63,6 +84,8 @@
         [config]="tableConfig()"
         [columns]="tableColumns()"
         [actions]="actions()"
+        [emptyMessage]="'NO_DATA_FOUND' | translate"
+        [totalItemCount]="activeTab() === 'GROUND_SERVICE.BOOKINGS' ? bookingsTotal() : undefined"
         (pageChange)="onPageChange($event)"
       />
     </div>
@@ -72,7 +95,7 @@
 <ng-template #statusBadgeTemplate let-row="$implicit">
   @if (row) {
     <span [class]="'status-badge ' + getStatusClass(row.status)">
-      {{ row.status }}
+      {{ row.status | groundServiceDash }}
     </span>
   }
 </ng-template>

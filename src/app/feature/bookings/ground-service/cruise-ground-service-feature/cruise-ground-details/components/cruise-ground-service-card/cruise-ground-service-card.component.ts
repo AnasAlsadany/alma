@@ -1,12 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { GroundServiceDashPipe } from '../../../../utils/ground-service-dash.pipe';
 
 export const CRUISE_GROUND_DEFAULT_IMAGE = 'assets/FakeImage/image-5.png';
 
 @Component({
   selector: 'app-cruise-ground-service-card',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, GroundServiceDashPipe],
   templateUrl: './cruise-ground-service-card.component.html',
   styleUrl: './cruise-ground-service-card.component.css',
 })

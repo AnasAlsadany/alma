@@ -33,6 +33,8 @@ import { Subject, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
+import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
+import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
 import {
   EXCURSION_BOOKINGS_MOCK,
   ExcursionBooking,
@@ -49,6 +51,7 @@ import {
     PageHeadComponent,
     TabsComponent,
     TranslateModule,
+    GroundServiceDashPipe,
     FormsModule,
     NoDataComponent,
     CustomTableComponent,
@@ -237,7 +240,7 @@ export class ExcursionGroundServiceFeatureComponent
         { key: 'duration', label: 'HOME_SEARCH.DURATION', sortable: true },
         { key: 'status', label: 'STATUS', customTemplate: this.statusTemplate, sortable: true },
       ];
-      this.tableColumns.set(cols);
+      this.tableColumns.set(withGroundServiceEmptyDash(cols));
     } else {
       const cols: TableColumn[] = [
         { key: 'excursion_type', label: 'GROUND_SERVICE.EXCURSION_TYPE', sortable: true },
@@ -249,7 +252,7 @@ export class ExcursionGroundServiceFeatureComponent
         { key: 'duration', label: 'HOME_SEARCH.DURATION', sortable: true },
         { key: 'status', label: 'STATUS', customTemplate: this.statusTemplate, sortable: true },
       ];
-      this.tableColumns.set(cols);
+      this.tableColumns.set(withGroundServiceEmptyDash(cols));
     }
   }
 

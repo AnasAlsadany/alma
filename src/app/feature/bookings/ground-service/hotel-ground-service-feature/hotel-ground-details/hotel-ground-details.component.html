@@ -3,6 +3,7 @@
     <div class="row g-4">
       <div class="col-12 col-lg-9">
         <app-booking-page-head
+          [emptyAsDash]="true"
           [title]="'GROUND_SERVICE.TRIP_DETAILS' | translate"
           [bookingDetails]="[
             { key: 'BOOKING_ON_BEHALF', value: data.tripDetails.bookingOnBehalf },
@@ -28,11 +29,7 @@
 
         <app-ground-service-details-card
           title="GROUND_SERVICE.TRAVELLER_DETAILS"
-          [primaryTraveller]="{
-            name: data.travellerDetails[0].name,
-            role: data.travellerDetails[0].role,
-            avatarUrl: data.travellerDetails[0].avatarUrl
-          }"
+          [primaryTraveller]="primaryTraveller"
           [items]="additionalTravellerItems"
         />
 
@@ -90,7 +87,7 @@
             [discounts]="{ percentage: data.fareSummary.discount.percentage, amount: data.fareSummary.discount.amount < 0 ? -data.fareSummary.discount.amount : data.fareSummary.discount.amount }"
             [totalCost]="data.fareSummary.totalFare"
             [currency]="data.fareSummary.currency"
-            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || data.actions.canCancelRequest)"
+            [showActionButtons]="data.status !== 'Cancelled'"
             [showBookingButton]="data.status === 'Cancelled'"
             [bookingButtonType]="data.status"
             [primaryButtonKey]="'GROUND_SERVICE.DOWNLOAD_INVOICE'"
@@ -114,11 +111,11 @@
           <app-booking-summary-card
           [groundService]="true"
             [hotelData]="{
-              name: data.hotelSummary.hotelName,
-              location: data.hotelSummary.location,
-              checkIn: data.hotelSummary.checkIn,
-              checkOut: data.hotelSummary.checkOut,
-              policy: data.hotelSummary.refundPolicy,
+              name: data.hotelSummary.hotelName | groundServiceDash,
+              location: data.hotelSummary.location | groundServiceDash,
+              checkIn: data.hotelSummary.checkIn | groundServiceDash,
+              checkOut: data.hotelSummary.checkOut | groundServiceDash,
+              policy: data.hotelSummary.refundPolicy | groundServiceDash,
               isInPolicy: data.hotelSummary.inPolicy,
               price: data.fareSummary.totalFare,
               image: 'assets/FakeImage/hotel1.svg'
@@ -137,7 +134,13 @@
   </div>
 } @else {
   <div class="no-data">
-    <p>{{ 'GROUND_SERVICE.NO_DETAILS' | translate }}</p>
+    <p>{{ notFoundMessage() || ('GROUND_SERVICE.NO_DETAILS' | translate) }}</p>
+    <app-custom-btn
+      [text]="'BOOK_A_TRIP' | translate"
+      [variant]="'primary'"
+      [icon]="''"
+      (buttonClick)="goToHotelBooking()"
+    />
   </div>
 }
 

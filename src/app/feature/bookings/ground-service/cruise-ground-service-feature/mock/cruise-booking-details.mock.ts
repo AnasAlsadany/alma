@@ -1,5 +1,7 @@
+import type { CruiseGroundDetails } from '../../services/model/cruise-ground-details.model';
 import type { CruiseBooking } from './cruise-bookings.mock';
 import { CRUISE_BOOKINGS_MOCK } from './cruise-bookings.mock';
+import { CRUISE_REQUEST_QUEUE_MOCK } from './cruise-request-queue.mock';
 
 export interface CruiseBookingDetails extends CruiseBooking {
   tripDetails: {
@@ -286,4 +288,39 @@ export const CRUISE_BOOKING_DETAILS_MOCK: CruiseBookingDetails[] = [
 
 export function getCruiseBookingDetailsById(id: string): CruiseBookingDetails | null {
   return CRUISE_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? CRUISE_BOOKING_DETAILS_MOCK[0];
+}
+
+export function getCruiseRequestQueueDetails(id: string): CruiseGroundDetails | null {
+  const mock = getCruiseBookingDetailsById(id);
+  if (!mock) {
+    return null;
+  }
+  const queueItem = CRUISE_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: queueItem?.booking_type ?? mock.booking_type,
+    tripDetails: mock.tripDetails,
+    cruiseSummary: {
+      ...mock.cruiseSummary,
+      title: queueItem?.cruise ?? mock.cruiseSummary.title,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

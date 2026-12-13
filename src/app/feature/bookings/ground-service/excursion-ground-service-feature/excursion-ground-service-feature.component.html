@@ -77,7 +77,7 @@
 <ng-template #statusBadgeTemplate let-row="$implicit">
   @if (row) {
     <span [class]="'status-badge ' + getStatusClass(row.status)">
-      {{ row.status }}
+      {{ row.status | groundServiceDash }}
     </span>
   }
 </ng-template>

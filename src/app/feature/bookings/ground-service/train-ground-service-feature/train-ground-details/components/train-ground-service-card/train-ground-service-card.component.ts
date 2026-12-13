@@ -1,10 +1,11 @@
 import { Component, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { GroundServiceDashPipe } from '../../../../utils/ground-service-dash.pipe';
 
 @Component({
   selector: 'app-train-ground-service-card',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, GroundServiceDashPipe],
   templateUrl: './train-ground-service-card.component.html',
   styleUrl: './train-ground-service-card.component.css',
 })

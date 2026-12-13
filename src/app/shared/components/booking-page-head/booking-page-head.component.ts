@@ -26,6 +26,7 @@ export class BookingPageHeadComponent {
   @Input() title: string = 'Booking Details';
   @Input() deleteTrip: boolean = false;
   @Input() showEditIcon: boolean = false;
+  @Input() emptyAsDash = false;
   @Output() actionClick: EventEmitter<void> = new EventEmitter<void>();
   @Output() deleteTripClick: EventEmitter<void> = new EventEmitter<void>();
 
@@ -33,6 +34,16 @@ export class BookingPageHeadComponent {
   getStatusClass(status: string): string {
     if (!status) return '';
     return status.toLowerCase().replace(/\s+/g, '-');
+  }
+
+  displayValue(value: string | null | undefined): string {
+    if (!this.emptyAsDash) {
+      return value ?? '';
+    }
+    if (value == null || String(value).trim() === '') {
+      return '-';
+    }
+    return String(value);
   }
 
 }

@@ -1,5 +1,7 @@
+import type { CabGroundDetails } from '../../services/model/cab-ground-details.model';
 import type { CabBooking } from './cab-bookings.mock';
 import { CAB_BOOKINGS_MOCK } from './cab-bookings.mock';
+import { CAB_REQUEST_QUEUE_MOCK } from './cab-request-queue.mock';
 
 export interface CabBookingDetails extends CabBooking {
   tripDetails: {
@@ -281,4 +283,43 @@ export const CAB_BOOKING_DETAILS_MOCK: CabBookingDetails[] = [
  */
 export function getCabBookingDetailsById(id: string): CabBookingDetails | null {
   return CAB_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? CAB_BOOKING_DETAILS_MOCK[0];
+}
+
+export function getCabRequestQueueDetails(id: string): CabGroundDetails | null {
+  const mock = getCabBookingDetailsById(id);
+  if (!mock) {
+    return null;
+  }
+  const queueItem = CAB_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: queueItem?.transfer_type ?? mock.transfer_type,
+    transfer_type: queueItem?.transfer_type ?? mock.transfer_type,
+    tripDetails: mock.tripDetails,
+    rentalCarSummary: {
+      ...mock.rentalCarSummary,
+      type: queueItem?.cab_type ?? mock.rentalCarSummary.type,
+      model: queueItem?.vehicle_type ?? mock.rentalCarSummary.model,
+      location: queueItem?.pickup_location ?? mock.rentalCarSummary.location,
+      dropOffLocation: queueItem?.drop_location ?? mock.rentalCarSummary.dropOffLocation,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

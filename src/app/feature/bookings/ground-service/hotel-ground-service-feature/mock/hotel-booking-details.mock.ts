@@ -1,5 +1,7 @@
+import type { HotelGroundDetails } from '../../services/model/hotel-ground-details.model';
 import type { HotelBooking } from './hotel-bookings.mock';
 import { HOTEL_BOOKINGS_MOCK } from './hotel-bookings.mock';
+import { HOTEL_REQUEST_QUEUE_MOCK } from './hotel-request-queue.mock';
 
 export interface HotelBookingDetails extends HotelBooking {
   tripDetails: {
@@ -314,4 +316,40 @@ export const HOTEL_BOOKING_DETAILS_MOCK: HotelBookingDetails[] = [
  */
 export function getHotelBookingDetailsById(id: string): HotelBookingDetails | null {
   return HOTEL_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? null;
+}
+
+export function getHotelRequestQueueDetails(id: string): HotelGroundDetails | null {
+  const mock =
+    getHotelBookingDetailsById(id) ?? HOTEL_BOOKING_DETAILS_MOCK[0] ?? null;
+  if (!mock) {
+    return null;
+  }
+  const queueItem = HOTEL_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: queueItem?.booking_type ?? mock.booking_type,
+    tripDetails: mock.tripDetails,
+    hotelSummary: {
+      ...mock.hotelSummary,
+      hotelName: queueItem?.hotel_name ?? mock.hotelSummary.hotelName,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
+import { GroundServiceDashPipe } from '../../../../utils/ground-service-dash.pipe';
 
 export interface InsuranceGroundServiceCardData {
   providerName: string;
@@ -15,7 +16,7 @@ export interface InsuranceGroundServiceCardData {
 @Component({
   selector: 'app-insurance-ground-service-card',
   standalone: true,
-  imports: [TranslateModule, RouterModule],
+  imports: [TranslateModule, RouterModule, GroundServiceDashPipe],
   templateUrl: './insurance-ground-service-card.component.html',
   styleUrl: './insurance-ground-service-card.component.css',
 })

@@ -23,6 +23,7 @@ import {
   TableConfig,
   TableColumn,
   TableAction,
+  PaginationInfo,
 } from '../../../../shared/components/tables/custom-table/custom-table.component';
 import {
   SelectInputComponent,
@@ -30,18 +31,31 @@ import {
   SelectOption,
 } from '../../../../shared/components/inputs';
 import { AllBookingNoDataComponent } from '../../../../shared/svg/all-booking-no-data/all-booking-no-data.component';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
-import {
-  TRAIN_BOOKINGS_MOCK,
-  TrainBooking,
-} from './mock/train-bookings.mock';
+import { ToastrService } from 'ngx-toastr';
 import {
   TRAIN_REQUEST_QUEUE_MOCK,
   TrainRequestQueueItem,
 } from './mock/train-request-queue.mock';
+import {
+  GroundServicesApiService,
+  clampPerPage,
+  groundServiceErrorMessage,
+  normalizeFilterValue,
+} from '../services/ground-services-api.service';
+import type { GroundServiceFilters, GroundServiceListQuery } from '../services/model';
+import type { TrainGroundBooking } from '../services/model/train-ground-booking.model';
+import { navigateToHotelBooking } from '../services/ground-service-hotel-booking.util';
+import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
+import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
+import { requestQueueDetailsQuery } from '../utils/ground-service-request-queue.util';
+
+interface TrainBookingRow extends TrainGroundBooking {
+  cost_center_name?: string;
+}
 
 @Component({
   selector: 'app-train-ground-service-feature',
@@ -50,6 +64,7 @@ import {
     PageHeadComponent,
     TabsComponent,
     TranslateModule,
+    GroundServiceDashPipe,
     FormsModule,
     NoDataComponent,
     CustomTableComponent,
@@ -71,7 +86,11 @@ export class TrainGroundServiceFeatureComponent
   private readonly authService = inject(AuthService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
+  private readonly groundServicesApi = inject(GroundServicesApiService);
+  private readonly toastr = inject(ToastrService);
   private readonly destroy$ = new Subject<void>();
+  private readonly search$ = new Subject<string>();
+  private cachedFilters: GroundServiceFilters | null = null;
 
   tabLabels = ['GROUND_SERVICE.BOOKINGS', 'GROUND_SERVICE.REQUEST_QUEUE'];
   activeTab = model<string>('GROUND_SERVICE.BOOKINGS');
@@ -80,10 +99,14 @@ export class TrainGroundServiceFeatureComponent
   dateRangeValue: Date | null = null;
 
   userRole = signal<string>('');
-  trainBookingsData = signal<TrainBooking[]>([]);
+  trainBookingsData = signal<TrainBookingRow[]>([]);
   requestQueueData = signal<TrainRequestQueueItem[]>([]);
+  bookingsTotal = signal(0);
   actions = signal<TableAction[]>([]);
   tableColumns = signal<TableColumn[]>([]);
+  selectedBookingType = '';
+  selectedStatus = '';
+  currentPage = 1;
 
   tableConfig = signal<TableConfig>({
     title: '',
@@ -93,6 +116,7 @@ export class TrainGroundServiceFeatureComponent
     showPageSizeSelector: false,
     pageSize: 10,
     pageSizeOptions: [5, 10, 15],
+    serverSidePagination: true,
   });
 
   noDataSvg = AllBookingNoDataComponent;
@@ -128,6 +152,21 @@ export class TrainGroundServiceFeatureComponent
       : this.requestQueueData()
   );
 
+  hasActiveFilters(): boolean {
+    if (this.activeTab() !== 'GROUND_SERVICE.BOOKINGS') {
+      return false;
+    }
+    return (
+      this.searchTerm.trim().length > 0 ||
+      !!this.selectedBookingType ||
+      !!this.selectedStatus
+    );
+  }
+
+  showBookingsTable(): boolean {
+    return this.displayData().length > 0 || this.hasActiveFilters();
+  }
+
   constructor() {
     const currentUser = this.authService.getCurrentUser();
     this.userRole.set((currentUser as { role?: string })?.role ?? '');
@@ -136,6 +175,8 @@ export class TrainGroundServiceFeatureComponent
       this.profileService.getProfile().subscribe({
         next: (res: { role?: string; user?: { role?: string } }) => {
           this.userRole.set(res?.role ?? res?.user?.role ?? '');
+          this.buildColumns();
+          this.cdr.markForCheck();
         },
       });
     }
@@ -145,7 +186,11 @@ export class TrainGroundServiceFeatureComponent
     ]);
 
     effect(() => {
-      void this.activeTab();
+      const tab = this.activeTab();
+      this.tableConfig.update((config) => ({
+        ...config,
+        serverSidePagination: tab === 'GROUND_SERVICE.BOOKINGS',
+      }));
       if (this.statusTemplate) {
         this.buildColumns();
         this.cdr.markForCheck();
@@ -177,6 +222,8 @@ export class TrainGroundServiceFeatureComponent
         label: String(option.id),
       }))
     );
+
+    this.applyApiFilters();
   }
 
   ngOnInit(): void {
@@ -189,8 +236,18 @@ export class TrainGroundServiceFeatureComponent
         this.cdr.markForCheck();
       });
 
-    this.trainBookingsData.set([...TRAIN_BOOKINGS_MOCK]);
+    this.search$
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
+      .subscribe(() => {
+        if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+          this.currentPage = 1;
+          this.loadBookings();
+        }
+      });
+
     this.requestQueueData.set([...TRAIN_REQUEST_QUEUE_MOCK]);
+    this.loadFilters();
+    this.loadBookings();
   }
 
   ngAfterViewInit(): void {
@@ -208,11 +265,18 @@ export class TrainGroundServiceFeatureComponent
   private buildColumns(): void {
     const isBookings = this.activeTab() === 'GROUND_SERVICE.BOOKINGS';
     const isSuperAdmin = this.userRole() === 'super_admin';
+    const isCorporateAdmin = this.userRole() === 'corporate_admin';
 
     if (isBookings) {
       const cols: TableColumn[] = [
         { key: 'trip_id', label: 'TRIP_ID', sortable: true },
         { key: 'booking_type', label: 'BOOKING_TYPE', sortable: true },
+        ...(isSuperAdmin
+          ? [{ key: 'corporate_name', label: 'CORPORATE_NAME', sortable: true }]
+          : []),
+        ...(isCorporateAdmin
+          ? [{ key: 'cost_center_name', label: 'GROUND_SERVICE.COST_CENTER', sortable: true }]
+          : []),
         { key: 'train_name', label: 'GROUND_SERVICE.TRAIN_NAME', sortable: true },
         { key: 'from', label: 'FROM', sortable: true },
         { key: 'to', label: 'TO', sortable: true },
@@ -226,7 +290,7 @@ export class TrainGroundServiceFeatureComponent
           sortable: true,
         },
       ];
-      this.tableColumns.set(cols);
+      this.tableColumns.set(withGroundServiceEmptyDash(cols));
     } else {
       const cols: TableColumn[] = [
         { key: 'trip_id', label: 'TRIP_ID', sortable: true },
@@ -248,7 +312,7 @@ export class TrainGroundServiceFeatureComponent
           sortable: true,
         },
       ];
-      this.tableColumns.set(cols);
+      this.tableColumns.set(withGroundServiceEmptyDash(cols));
     }
   }
 
@@ -277,24 +341,46 @@ export class TrainGroundServiceFeatureComponent
     this.selectedShowEntries.set(pageSize);
     this.tableConfig.update((config) => ({
       ...config,
-      pageSize,
+      pageSize: clampPerPage(pageSize),
     }));
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+      this.currentPage = 1;
+      this.loadBookings();
+    }
     this.cdr.markForCheck();
   }
 
-  onPageChange(_paginationInfo?: unknown): void {
+  onPageChange(paginationInfo?: PaginationInfo | unknown): void {
+    const info = paginationInfo as PaginationInfo | undefined;
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS' && info?.currentPage) {
+      if (info.currentPage !== this.currentPage) {
+        this.currentPage = info.currentPage;
+        this.loadBookings();
+      }
+    }
     this.cdr.markForCheck();
   }
 
   onSearchChange(): void {
+    this.search$.next(this.searchTerm);
     this.cdr.markForCheck();
   }
 
-  onBookingTypeChange(_event?: string | number | (string | number)[]): void {
+  onBookingTypeChange(event?: string | number | (string | number)[]): void {
+    this.selectedBookingType = normalizeFilterValue(event);
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+      this.currentPage = 1;
+      this.loadBookings();
+    }
     this.cdr.markForCheck();
   }
 
-  onTripStatusChange(_event?: string | number | (string | number)[]): void {
+  onTripStatusChange(event?: string | number | (string | number)[]): void {
+    this.selectedStatus = normalizeFilterValue(event);
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+      this.currentPage = 1;
+      this.loadBookings();
+    }
     this.cdr.markForCheck();
   }
 
@@ -302,15 +388,92 @@ export class TrainGroundServiceFeatureComponent
     this.cdr.markForCheck();
   }
 
+  goToHotelBooking(): void {
+    navigateToHotelBooking(this.router);
+  }
+
   viewRow(row: unknown): void {
     const r = row as { trip_id?: string };
     const base = this.userRole() === 'super_admin' ? 'alma' : 'corporate';
-    this.router.navigate([
-      base,
-      'ground-service',
-      'train',
-      'details',
-      r?.trip_id ?? '',
-    ]);
+    const isRequestQueue = this.activeTab() === 'GROUND_SERVICE.REQUEST_QUEUE';
+    this.router.navigate(
+      [base, 'ground-service', 'train', 'details', r?.trip_id ?? ''],
+      isRequestQueue ? { queryParams: requestQueueDetailsQuery() } : {},
+    );
+  }
+
+  private loadFilters(): void {
+    this.groundServicesApi
+      .getFilters()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (filters) => {
+          this.cachedFilters = filters;
+          this.applyApiFilters();
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  private applyApiFilters(): void {
+    const filters = this.cachedFilters;
+    if (!filters) {
+      return;
+    }
+    if (filters.booking_types?.length) {
+      this.bookingTypeOptions.set([
+        { value: 'all', label: this.translate.instant('ALL_BOOKING_TYPE') },
+        ...filters.booking_types.map((option) => ({
+          value: option.value,
+          label: option.label,
+        })),
+      ]);
+    }
+    if (filters.statuses?.length) {
+      this.tripStatusOptions.set([
+        { value: 'all', label: this.translate.instant('ALL_TRIP_STATUS') },
+        ...filters.statuses.map((option) => ({
+          value: option.value,
+          label: option.label,
+        })),
+      ]);
+    }
+  }
+
+  private loadBookings(): void {
+    this.groundServicesApi
+      .getBookings<TrainBookingRow>('train', this.buildQuery())
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (result) => {
+          this.trainBookingsData.set(result.rows);
+          this.bookingsTotal.set(result.meta.total ?? result.rows.length);
+          this.cdr.markForCheck();
+        },
+        error: (error: unknown) => {
+          this.trainBookingsData.set([]);
+          this.bookingsTotal.set(0);
+          this.toastr.error(groundServiceErrorMessage(error, 'Unable to load bookings'));
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  private buildQuery(): GroundServiceListQuery {
+    const query: GroundServiceListQuery = {
+      page: this.currentPage,
+      per_page: clampPerPage(Number(this.selectedShowEntries()) || 10),
+    };
+    const search = this.searchTerm.trim();
+    if (search) {
+      query.search = search;
+    }
+    if (this.selectedBookingType) {
+      query.booking_type = this.selectedBookingType;
+    }
+    if (this.selectedStatus) {
+      query.status = this.selectedStatus;
+    }
+    return query;
   }
 }

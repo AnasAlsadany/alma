@@ -6,9 +6,10 @@ import {
   OnInit,
   OnDestroy,
 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
+import { combineLatest, Subscription } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
 
 import { BookingPageHeadComponent } from 'src/app/shared/components/booking-page-head/booking-page-head.component';
 import { GroundServiceDetailsCardComponent } from 'src/app/shared/components/cards/ground-service-details-card/ground-service-details-card.component';
@@ -18,8 +19,20 @@ import { BookingSummaryCardComponent } from 'src/app/feature/booking-trip/shared
 import { CancellationRequestGroundComponent } from 'src/app/feature/bookings/ground-service/components/cancellation-request-ground/cancellation-request-ground.component';
 import { CancellationRequestGroundPopupComponent } from 'src/app/feature/bookings/ground-service/components/cancellation-request-ground-popup/cancellation-request-ground-popup.component';
 
-import type { HotelBookingDetails } from '../mock/hotel-booking-details.mock';
-import { getHotelBookingDetailsById } from '../mock/hotel-booking-details.mock';
+import type { HotelGroundDetails } from '../../services/model/hotel-ground-details.model';
+import {
+  GroundServicesApiService,
+  groundServiceErrorMessage,
+} from '../../services/ground-services-api.service';
+import { Router } from '@angular/router';
+import { CustomBtnComponent } from 'src/app/shared/components/button/custom-btn/custom-btn.component';
+import { navigateToHotelBooking } from '../../services/ground-service-hotel-booking.util';
+import { GroundServiceDashPipe } from '../../utils/ground-service-dash.pipe';
+import {
+  GROUND_SERVICE_REQUEST_QUEUE_QUERY,
+  isGroundServiceRequestQueue,
+} from '../../utils/ground-service-request-queue.util';
+import { getHotelRequestQueueDetails } from '../mock/hotel-booking-details.mock';
 
 @Component({
   selector: 'app-hotel-ground-details',
@@ -33,6 +46,8 @@ import { getHotelBookingDetailsById } from '../mock/hotel-booking-details.mock';
     BookingSummaryCardComponent,
     CancellationRequestGroundComponent,
     CancellationRequestGroundPopupComponent,
+    CustomBtnComponent,
+    GroundServiceDashPipe,
   ],
   templateUrl: './hotel-ground-details.component.html',
   styleUrl: './hotel-ground-details.component.css',
@@ -40,9 +55,14 @@ import { getHotelBookingDetailsById } from '../mock/hotel-booking-details.mock';
 export class HotelGroundDetailsComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly groundServicesApi = inject(GroundServicesApiService);
+  private readonly toastr = inject(ToastrService);
   private paramSub: Subscription | null = null;
+  private detailsSub: Subscription | null = null;
+  private isRequestQueue = false;
 
-  data = signal<HotelBookingDetails | null>(null);
+  data = signal<HotelGroundDetails | null>(null);
+  notFoundMessage = signal('');
 
   showCancellationDrawer = model<boolean>(false);
   showCancelConfirmPopup = signal<boolean>(false);
@@ -61,21 +81,38 @@ export class HotelGroundDetailsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.data.set(getHotelBookingDetailsById(id));
-    this.paramSub = this.route.paramMap.subscribe((params) => {
-      const nextId = params.get('id') ?? '';
-      this.data.set(getHotelBookingDetailsById(nextId));
+    this.paramSub = combineLatest([
+      this.route.paramMap,
+      this.route.queryParamMap,
+    ]).subscribe(([params, query]) => {
+      this.isRequestQueue = isGroundServiceRequestQueue(
+        query.get(GROUND_SERVICE_REQUEST_QUEUE_QUERY),
+      );
+      this.loadDetails(params.get('id') ?? '');
     });
   }
 
   ngOnDestroy(): void {
     this.paramSub?.unsubscribe();
+    this.detailsSub?.unsubscribe();
+  }
+
+  goToHotelBooking(): void {
+    navigateToHotelBooking(this.router);
   }
 
   onDownloadInvoice(): void {
-    const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.router.navigate(['/alma/ground-service/hotel/invoice', id], { relativeTo: this.route });
+    if (this.isRequestQueue) {
+      const id = this.route.snapshot.paramMap.get('id') ?? '';
+      const base = this.router.url.startsWith('/corporate') ? 'corporate' : 'alma';
+      this.router.navigate([base, 'ground-service', 'hotel', 'invoice', id]);
+      return;
+    }
+    this.groundServicesApi.downloadInvoice(this.data()?.invoice).subscribe({
+      error: (error: unknown) => {
+        this.toastr.error(groundServiceErrorMessage(error, 'Invoice not found'));
+      },
+    });
   }
 
   /** Preserves previous BookingSummaryCard internal edit navigation */
@@ -95,6 +132,15 @@ export class HotelGroundDetailsComponent implements OnInit, OnDestroy {
     console.log('Cancellation request payload:', payload);
   }
 
+  get primaryTraveller(): { name: string; role: string; avatarUrl?: string } {
+    const traveller = this.data()?.travellerDetails?.[0];
+    return {
+      name: traveller?.name ?? '',
+      role: traveller?.role ?? '',
+      avatarUrl: traveller?.avatarUrl,
+    };
+  }
+
   get additionalTravellerItems(): { label: string; value: string }[] {
     const d = this.data();
     if (!d?.travellerDetails?.length) return [];
@@ -102,5 +148,39 @@ export class HotelGroundDetailsComponent implements OnInit, OnDestroy {
       label: `GROUND_SERVICE.TRAVELLER_${i + 2}`,
       value: t.name,
     }));
+  }
+
+  private loadDetails(id: string): void {
+    this.detailsSub?.unsubscribe();
+    this.data.set(null);
+    this.notFoundMessage.set('');
+    if (!id) {
+      this.notFoundMessage.set('Booking not found');
+      return;
+    }
+    if (this.isRequestQueue) {
+      const payload = getHotelRequestQueueDetails(id);
+      if (!payload) {
+        this.notFoundMessage.set('Booking not found');
+        return;
+      }
+      this.data.set(payload);
+      return;
+    }
+    this.detailsSub = this.groundServicesApi.getHotelBookingDetails(id).subscribe({
+      next: (payload) => {
+        if (!payload) {
+          this.notFoundMessage.set('Booking not found');
+          return;
+        }
+        this.data.set(payload);
+      },
+      error: (error: unknown) => {
+        this.data.set(null);
+        this.notFoundMessage.set(
+          groundServiceErrorMessage(error, 'No details found for this booking.'),
+        );
+      },
+    });
   }
 }

@@ -83,6 +83,9 @@ export class FarsCardDetailsComponent {
   }
 
   getFormattedCurrency(amount: number, currency: string): string {
+    if (this.groundService && (amount == null || (amount as unknown) === '')) {
+      return '-';
+    }
     if (this.formatCurrency) {
       return this.formatCurrency(amount, currency);
     }

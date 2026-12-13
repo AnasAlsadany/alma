@@ -5,7 +5,7 @@
       @for (detail of bookingDetails; track detail.key; let index = $index) {
       <div class="details-item">
         <span class="detail-item"> {{ detail.key | translate }}: </span>
-        <div class="details-value">{{ detail.value | translate }}</div>
+        <div class="details-value">{{ displayValue(detail.value) | translate }}</div>
       </div>
       <div
         class="details-separator"
@@ -20,21 +20,21 @@
       </div>
 
     </div>
-    <div class="page-trip-name" *ngIf="tripName">
+    <div class="page-trip-name" *ngIf="tripName || emptyAsDash">
       <span class="page-trip-name-text">{{ nameLabelKey | translate }}:</span>
-      <span class="page-trip-name-value">{{ tripName }}</span>
+      <span class="page-trip-name-value">{{ displayValue(tripName) }}</span>
       <ng-content select="[icon]"></ng-content>
       <span
-        *ngIf="status"
+        *ngIf="status || emptyAsDash"
         [class]="
           'page-trip-name-status status-badge ' +
           (statusBadgeClass || getStatusClass(status))
         "
       >
         @if (translateStatus) {
-          {{ status | translate }}
+          {{ displayValue(status) | translate }}
         } @else {
-          {{ status }}
+          {{ displayValue(status) }}
         }
       </span>
     </div>

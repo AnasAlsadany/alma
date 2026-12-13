@@ -11,8 +11,8 @@
         class="primary-traveller-avatar"
       />
       <div class="primary-traveller-info">
-        <span class="primary-traveller-name">{{ primaryTraveller.name }}</span>
-        <span class="primary-traveller-role">{{ primaryTraveller.role }}</span>
+        <span class="primary-traveller-name">{{ primaryTraveller.name | groundServiceDash }}</span>
+        <span class="primary-traveller-role">{{ primaryTraveller.role | groundServiceDash }}</span>
       </div>
     </div>
   }
@@ -21,7 +21,7 @@
     @for (item of items; track item.label) {
       <div class="info-item">
         <span class="label">{{ item.label | translate }}:</span>
-        <span class="value">{{ item.value }}</span>
+        <span class="value">{{ item.value | groundServiceDash }}</span>
       </div>
     }
   </div>

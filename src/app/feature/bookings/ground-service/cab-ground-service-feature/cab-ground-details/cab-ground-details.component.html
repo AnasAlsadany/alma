@@ -3,6 +3,7 @@
     <div class="row g-4">
       <div class="col-12 col-lg-9">
         <app-booking-page-head
+          [emptyAsDash]="true"
           [title]="'GROUND_SERVICE.TRIP_DETAILS' | translate"
           [bookingDetails]="[
             { key: 'BOOKING_ON_BEHALF', value: data.tripDetails.bookingOnBehalf },
@@ -16,12 +17,12 @@
 
         <app-cab-compleate-card
           [cabData]="{
-            type: data.rentalCarSummary.type,
-            model: data.rentalCarSummary.model,
-            location: data.rentalCarSummary.location,
-            dropOffLocation: data.rentalCarSummary.dropOffLocation,
-            pickUpDate: data.rentalCarSummary.pickUpDate,
-            pickUpTime: data.rentalCarSummary.pickUpTime,
+            type: data.rentalCarSummary.type | groundServiceDash,
+            model: data.rentalCarSummary.model | groundServiceDash,
+            location: data.rentalCarSummary.location | groundServiceDash,
+            dropOffLocation: data.rentalCarSummary.dropOffLocation | groundServiceDash,
+            pickUpDate: data.rentalCarSummary.pickUpDate | groundServiceDash,
+            pickUpTime: data.rentalCarSummary.pickUpTime | groundServiceDash,
             refundable: data.rentalCarSummary.refundable,
             inPolicy: data.rentalCarSummary.inPolicy,
             image: data.rentalCarSummary.image
@@ -32,11 +33,7 @@
 
         <app-ground-service-details-card
           [title]="'GROUND_SERVICE.TRAVELLER_DETAILS' | translate"
-          [primaryTraveller]="{
-            name: data.travellerDetails[0].name,
-            role: data.travellerDetails[0].role,
-            avatarUrl: data.travellerDetails[0].avatarUrl
-          }"
+          [primaryTraveller]="primaryTraveller"
           [items]="additionalTravellerItems"
         />
 
@@ -93,7 +90,7 @@
             [discounts]="{ percentage: data.fareSummary.discount.percentage, amount: data.fareSummary.discount.amount < 0 ? -data.fareSummary.discount.amount : data.fareSummary.discount.amount }"
             [totalCost]="data.fareSummary.totalFare"
             [currency]="data.fareSummary.currency"
-            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || data.actions.canCancelRequest)"
+            [showActionButtons]="data.status !== 'Cancelled'"
             [showBookingButton]="data.status === 'Cancelled'"
             [bookingButtonType]="data.status"
             [primaryButtonKey]="'GROUND_SERVICE.DOWNLOAD_INVOICE'"
@@ -116,12 +113,12 @@
       <div cardContent>
         <app-cab-compleate-card
           [cabData]="{
-            type: data.rentalCarSummary.type,
-            model: data.rentalCarSummary.model,
-            location: data.rentalCarSummary.location,
-            dropOffLocation: data.rentalCarSummary.dropOffLocation,
-            pickUpDate: data.rentalCarSummary.pickUpDate,
-            pickUpTime: data.rentalCarSummary.pickUpTime,
+            type: data.rentalCarSummary.type | groundServiceDash,
+            model: data.rentalCarSummary.model | groundServiceDash,
+            location: data.rentalCarSummary.location | groundServiceDash,
+            dropOffLocation: data.rentalCarSummary.dropOffLocation | groundServiceDash,
+            pickUpDate: data.rentalCarSummary.pickUpDate | groundServiceDash,
+            pickUpTime: data.rentalCarSummary.pickUpTime | groundServiceDash,
             refundable: data.rentalCarSummary.refundable,
             inPolicy: data.rentalCarSummary.inPolicy,
             image: data.rentalCarSummary.image,
@@ -142,6 +139,12 @@
   </div>
 } @else {
   <div class="no-data">
-    <p>{{ 'GROUND_SERVICE.NO_DETAILS' | translate }}</p>
+    <p>{{ notFoundMessage() || ('GROUND_SERVICE.NO_DETAILS' | translate) }}</p>
+    <app-custom-btn
+      [text]="'BOOK_A_TRIP' | translate"
+      [variant]="'primary'"
+      [icon]="''"
+      (buttonClick)="goToHotelBooking()"
+    />
   </div>
 }

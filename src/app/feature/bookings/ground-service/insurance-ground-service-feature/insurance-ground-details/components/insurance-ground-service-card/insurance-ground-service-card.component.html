@@ -14,15 +14,15 @@
         <div class="px-2 flex-grow-1">
           <!-- Top row: Provider name (left) | Policy statuses (right) -->
           <div class="d-flex justify-content-between align-items-center w-100">
-            <h4 class="m-0 head-theme">{{ insuranceData().providerName }}</h4>
+            <h4 class="m-0 head-theme">{{ insuranceData().providerName | groundServiceDash }}</h4>
               <div class="d-flex align-items-center gap-1  flex-column">
                 @if (cancellationRequest()) {
                 <span class="policy-text">SAR {{ insuranceData().price }}</span>
 
                 }@else{
-                <span class="policy-text"> <span class="policy-bullet"></span> {{ insuranceData().refundPolicy }}</span>
+                <span class="policy-text"> <span class="policy-bullet"></span> {{ insuranceData().refundPolicy | groundServiceDash }}</span>
 
-                <span class="policy-status green-color"> <i class="fa-solid fa-circle-check green-color"></i> {{ insuranceData().policyStatus }}</span>
+                <span class="policy-status green-color"> <i class="fa-solid fa-circle-check green-color"></i> {{ insuranceData().policyStatus | groundServiceDash }}</span>
                 }
               </div>
           </div>
@@ -31,12 +31,12 @@
           <div [class]="{'mt-2': cancellationRequest()}" class="d-flex align-items-center gap-2 flex-wrap ">
             <div class="d-flex align-items-center gap-1">
               <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
-              <span class="theme-text-main small">{{ insuranceData().startDate }}</span>
+              <span class="theme-text-main small">{{ insuranceData().startDate | groundServiceDash }}</span>
             </div>
             <span class="text-theme small">{{ 'TO' | translate }}</span>
             <div class="d-flex align-items-center gap-1">
               <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
-              <span class="theme-text-main small">{{ insuranceData().endDate }}</span>
+              <span class="theme-text-main small">{{ insuranceData().endDate | groundServiceDash }}</span>
             </div>
           </div>
 

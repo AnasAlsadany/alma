@@ -17,4 +17,12 @@ export const TRAIN_GROUND_ROUTES: Routes = [
       ).then((m) => m.TrainGroundDetailsComponent),
     title: 'Train Details',
   },
+  {
+    path: 'invoice/:id',
+    loadComponent: () =>
+      import(
+        '../../../../feature/bookings/ground-service/train-ground-service-feature/train-invoice/train-invoice.component'
+      ).then((m) => m.TrainInvoiceComponent),
+    title: 'Train Invoice',
+  },
 ];

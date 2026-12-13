@@ -7,7 +7,7 @@
     <img [src]="image" [alt]="excursionName" class="excursion-image" />
 
     <div class="excursion-info">
-      <h4 class="excursion-name">{{ excursionName }}</h4>
+      <h4 class="excursion-name">{{ excursionName | groundServiceDash }}</h4>
       <div class="excursion-location">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -22,7 +22,7 @@
           />
           <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
         </svg>
-        <span class="location-text">{{ location }}</span>
+        <span class="location-text">{{ location | groundServiceDash }}</span>
       </div>
     </div>
   </div>
@@ -30,20 +30,20 @@
   <div class="booking-details-row">
     <div class="detail-col">
       <span class="detail-label">{{ 'GROUND_SERVICE.EXCURSION_TYPE' | translate }}</span>
-      <span class="detail-value">{{ excursionType }}</span>
+      <span class="detail-value">{{ excursionType | groundServiceDash }}</span>
     </div>
     <div class="detail-col">
       <span class="detail-label">{{ 'GROUND_SERVICE.START_DATE' | translate }}</span>
-      <span class="detail-value">{{ startDate }}</span>
+      <span class="detail-value">{{ startDate | groundServiceDash }}</span>
     </div>
     <div class="detail-col">
       <span class="detail-label">{{ 'GROUND_SERVICE.DURATION' | translate }}</span>
-      <span class="detail-value">{{ duration }}</span>
+      <span class="detail-value">{{ duration | groundServiceDash }}</span>
     </div>
     <div class="detail-col detail-col-policy">
       <div class="policy-row">
         <span class="policy-dot"></span>
-        <span class="policy-text">{{ policy }}</span>
+        <span class="policy-text">{{ policy | groundServiceDash }}</span>
       </div>
       <div class="policy-row policy-status-row">
         <svg
@@ -62,7 +62,7 @@
             stroke-linejoin="round"
           />
         </svg>
-        <span class="policy-status-text">{{ policyStatus }}</span>
+        <span class="policy-status-text">{{ policyStatus | groundServiceDash }}</span>
       </div>
     </div>
   </div>

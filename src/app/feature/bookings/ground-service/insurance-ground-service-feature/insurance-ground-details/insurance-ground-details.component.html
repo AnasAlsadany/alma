@@ -3,6 +3,7 @@
     <div class="row g-4">
       <div class="col-12 col-lg-9">
         <app-booking-page-head
+          [emptyAsDash]="true"
           [title]="'GROUND_SERVICE.TRIP_DETAILS' | translate"
           [bookingDetails]="[
             { key: 'BOOKING_ON_BEHALF', value: data.tripDetails.bookingOnBehalf },
