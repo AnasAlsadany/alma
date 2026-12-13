@@ -4,12 +4,14 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { By } from '@angular/platform-browser';
 
 import { EsimOrderSuccessComponent } from './esim-order-success.component';
 import { EsimBookingStateService } from '../../shared/state/esim-booking-state.service';
 import { EsimBookingService } from '../../shared/services/esim-booking.service';
 import { EsimBookingsApiService } from '../../shared/api/esim-bookings-api.service';
 import { EsimBooking } from '../../shared/models/esim-bookings.model';
+import { QrCodeComponent } from 'src/app/shared/components/qr-code/qr-code.component';
 
 const booking = (overrides: Partial<EsimBooking> = {}): EsimBooking =>
   ({
@@ -106,21 +108,90 @@ describe('EsimOrderSuccessComponent', () => {
     expect(component.booking()?.booking_id).toBe('ESIM-77');
   });
 
-  it('builds the LPA string from the smdp address and activation code', async () => {
-    await setup('77', { cached: booking() });
+  it('feeds the QR the exact activation code the API returns', async () => {
+    await setup('77', {
+      cached: booking({
+        fulfillment: {
+          id: 1,
+          booking_id: 77,
+          status: 'issued',
+          confirmation_code: 'UBNH6KU4',
+          activation_code: 'LPA:1$stub.smdp.invalid$UBNH6KU4DAS498GX',
+          smdp_address: 'other.smdp.example',
+        },
+      }),
+    });
 
-    expect(component.lpaValue()).toBe(
-      'LPA:1$rsp.phone.com$TN2023101015193358E4ACC3',
-    );
-    expect(component.hasFulfillment()).toBe(true);
+    const qr = fixture.debugElement
+      .query(By.directive(QrCodeComponent))
+      .componentInstance as QrCodeComponent;
+
+    expect(qr.value()).toBe('LPA:1$stub.smdp.invalid$UBNH6KU4DAS498GX');
   });
 
-  it('leaves the QR empty while fulfillment is pending', async () => {
+  it('never rebuilds the QR value from the smdp address', async () => {
+    await setup('77', {
+      cached: booking({
+        fulfillment: {
+          id: 1,
+          booking_id: 77,
+          status: 'issued',
+          confirmation_code: 'UBNH6KU4',
+          activation_code: 'LPA:1$stub.smdp.invalid$UBNH6KU4DAS498GX',
+          smdp_address: 'other.smdp.example',
+        },
+      }),
+    });
+
+    const qr = fixture.debugElement
+      .query(By.directive(QrCodeComponent))
+      .componentInstance as QrCodeComponent;
+
+    expect(qr.value()).not.toContain('other.smdp.example');
+    expect(qr.value()).toBe(component.activationCode());
+    expect(component.smdpAddress()).toBe('other.smdp.example');
+  });
+
+  it('shows the booking id below the QR without putting it in the QR value', async () => {
+    await setup('77', { cached: booking() });
+
+    const qr = fixture.debugElement
+      .query(By.directive(QrCodeComponent))
+      .componentInstance as QrCodeComponent;
+    const html = fixture.nativeElement as HTMLElement;
+
+    expect(component.bookingReference()).toBe('ESIM-77');
+    expect(html.textContent).toContain('ESIM-77');
+    expect(qr.value()).not.toContain('ESIM-77');
+  });
+
+  it('shows the activation code exactly as the API returns it', async () => {
+    await setup('77', {
+      cached: booking({
+        fulfillment: {
+          id: 1,
+          booking_id: 77,
+          status: 'issued',
+          confirmation_code: 'UBNH6KU4',
+          activation_code: 'LPA:1$stub.smdp.invalid$UBNH6KU4DAS498GX',
+          smdp_address: 'stub.smdp.invalid',
+        },
+      }),
+    });
+
+    expect(component.activationCode()).toBe(
+      'LPA:1$stub.smdp.invalid$UBNH6KU4DAS498GX',
+    );
+    expect(component.smdpAddress()).toBe('stub.smdp.invalid');
+    expect(component.confirmationCode()).toBe('UBNH6KU4');
+  });
+
+  it('reports no fulfillment while it is pending', async () => {
     await setup('77', { cached: booking({ fulfillment: null }) });
 
-    expect(component.lpaValue()).toBe('');
     expect(component.hasFulfillment()).toBe(false);
     expect(component.confirmationCode()).toBe('');
+    expect(component.activationCode()).toBe('');
   });
 
   it('marks an invalid id as failed without calling the API', async () => {

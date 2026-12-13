@@ -30,7 +30,7 @@
           <div class="order-fulfillment">
             <div class="order-fulfillment-qr">
               <app-qr-code
-                [value]="lpaValue()"
+                [value]="activationCode()"
                 [fileName]="'esim-' + bookingReference()"
                 [size]="160"
               ></app-qr-code>

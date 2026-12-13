@@ -79,12 +79,12 @@ export class EsimOrderSuccessComponent implements OnInit {
     () => this.booking()?.fulfillment?.smdp_address ?? '',
   );
 
-  readonly lpaValue = computed(() => {
-    const smdp = this.smdpAddress().trim();
-    const activation = this.activationCode().trim();
-    return smdp && activation ? `LPA:1$${smdp}$${activation}` : '';
-  });
-  readonly hasFulfillment = computed(() => !!this.lpaValue());
+  readonly hasFulfillment = computed(
+    () =>
+      !!this.confirmationCode() ||
+      !!this.activationCode() ||
+      !!this.smdpAddress(),
+  );
 
   readonly fareSummary = computed(() =>
     buildEsimFareSummary(this.booking()?.pricing ?? null),
