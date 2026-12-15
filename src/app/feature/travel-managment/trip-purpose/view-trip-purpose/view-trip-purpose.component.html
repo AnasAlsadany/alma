@@ -5,6 +5,7 @@
       <p>{{ 'VIEW_TRIP_PURPOSE_DESCRIPTION' | translate }}</p>
     </div>
 
+      <div class="modal-body">
     <div class="inputs">
       <div class="field-group">
         <label class="field-label">{{ 'TRIP_FOR' | translate }}</label>
@@ -62,6 +63,8 @@
         </div>
       }
     </div>
+
+      </div>
 
     <div class="btn-action">
       <app-custom-btn [text]="'CLOSE' | translate" [variant]="'secondary'" (click)="onClose()"

@@ -9,19 +9,19 @@
   z-index: 1000;
 }
 
-.modal-content {
+.modal-overlay .modal-content {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0;
   width: 760px;
   max-width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
   background: var(--main-bg);
   border-radius: 16px;
-  padding-block: 40px 32px;
-  padding-inline: 48px;
+  padding: 0;
   box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.3s ease-in-out;
   text-align: start;
@@ -39,79 +39,150 @@
   }
 }
 
-.header-content h1 {
+.modal-content .header-content {
+  flex: 0 0 auto;
+  padding-block: 28px 0;
+  padding-inline: 48px;
+}
+
+.modal-content .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: 48px;
+  padding-block-end: 4px;
+}
+
+.modal-content .header-content h1 {
   color: var(--secoundary-text);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1.2;
-  margin: 0 0 14px;
+  line-height: 1.25;
+  margin: 0 0 8px;
   text-align: start;
 }
 
-.header-content p {
+.modal-content .header-content p {
   color: var(--main-text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
   margin: 0;
   text-align: start;
 }
 
-.inputs {
+.modal-content .inputs {
   display: flex;
   flex-direction: row;
   width: 100%;
-  gap: 32px;
-  align-items: flex-start;
-  margin-block-start: 36px;
+  gap: 24px;
+  align-items: stretch;
+  margin-block-start: 24px;
 }
 
-.field-group {
+.modal-content .inputs div {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+}
+
+.modal-overlay ::ng-deep app-select-input,
+.modal-overlay ::ng-deep app-input-text,
+.modal-overlay ::ng-deep app-textarea-input {
+  display: block;
   width: 100%;
 }
 
-.field-label {
+.modal-overlay ::ng-deep .input-container,
+.modal-overlay ::ng-deep .select-container,
+.modal-overlay ::ng-deep .textarea-container {
+  width: 100%;
+}
+
+.modal-overlay ::ng-deep .input-label,
+.modal-overlay ::ng-deep .select-label,
+.modal-overlay ::ng-deep .textarea-label {
   color: var(--secoundary-text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
+  line-height: 1.4;
+  margin-block: 0 8px;
   text-align: start;
 }
 
-.field-value {
+.modal-overlay ::ng-deep .form-input,
+.modal-overlay ::ng-deep .custom-select-display,
+.modal-overlay ::ng-deep .form-textarea {
   color: var(--main-text);
-  font-size: 18px;
+  font-size: 16px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding-block: 18px;
-  padding-inline: 20px;
-  background: var(--main-bg);
-  min-height: 60px;
   box-sizing: border-box;
   text-align: start;
+}
+
+.modal-overlay ::ng-deep .form-input,
+.modal-overlay ::ng-deep .custom-select-display {
+  height: 52px;
+  min-height: 52px;
+  padding-block: 0;
+  padding-inline: 16px;
+}
+
+.modal-overlay ::ng-deep .custom-select-wrapper,
+.modal-overlay ::ng-deep .select-wrapper,
+.modal-overlay ::ng-deep .input-wrapper {
+  min-height: 52px;
+}
+
+.modal-overlay ::ng-deep .form-textarea {
+  min-height: 112px;
+  padding-block: 14px;
+  padding-inline: 16px;
+}
+
+.modal-overlay ::ng-deep .form-input::placeholder,
+.modal-overlay ::ng-deep .form-textarea::placeholder {
+  color: var(--forth-text);
+  font-size: 16px;
+}
+
+.modal-overlay ::ng-deep .custom-select-value {
+  color: var(--main-text);
+  font-size: 16px;
+}
+
+.modal-overlay ::ng-deep .required-asterisk {
+  color: var(--user-theme-color);
+  margin-inline-start: 4px;
+}
+
+/* Disabled textarea inside this dialog follows the active theme */
+.modal-overlay ::ng-deep .form-textarea.textarea-disabled {
+  background-color: var(--muted-bg);
+  color: var(--svg-color);
 }
 
 .content {
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin-block-start: 40px;
+  margin-block-start: 24px;
 }
 
-.define h2 {
+.modal-content .content h2 {
   color: var(--secoundary-text);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   text-align: start;
 }
 
-.define p {
+.modal-content .define p {
   color: var(--main-text);
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.45;
   margin: 0;
   text-align: start;
 }
@@ -119,111 +190,127 @@
 .check-choise {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-block-start: 24px;
+  gap: 12px;
+  margin-block-start: 16px;
 }
 
-.readonly-option {
+.check-choise div {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.radio-mark {
-  display: inline-grid;
-  place-content: center;
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--border-color);
+.check-choise input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--border-color);
   border-radius: 50%;
   background: var(--main-bg);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 0.15s ease-in-out;
 }
 
-.radio-mark.checked {
+.check-choise input[type="radio"]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+  transform: scale(0);
+  transition: transform 0.15s ease-in-out;
+}
+
+.check-choise input[type="radio"]:checked {
   border-color: var(--user-theme-color);
 }
 
-.radio-mark.checked::after {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--user-theme-color);
+.check-choise input[type="radio"]:checked::before {
+  transform: scale(1);
 }
 
-.radio-label {
+.check-choise input[type="radio"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.check-choise input[type="radio"]:disabled + label {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.check-choise label {
   color: var(--secoundary-text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
-  text-align: start;
+  line-height: 1.4;
+  cursor: pointer;
 }
 
 .trip-purpose-text {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-block-start: 36px;
+  margin-block-start: 20px;
 }
 
-.description-text {
-  min-height: 168px;
-  white-space: pre-wrap;
-  word-wrap: break-word;
+.select-section-create {
+  margin-block-start: 18px;
 }
 
-.readonly-checkbox-row {
+.select-section-create label {
+  color: var(--secoundary-text);
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
-  margin-block-start: 28px;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-.readonly-checkbox {
+.select-section-create input {
+  display: none;
+}
+
+.select-section-create span {
   display: inline-flex;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 5px;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border: 1.5px solid var(--border-color);
-  border-radius: 6px;
   color: transparent;
+  cursor: pointer;
   flex-shrink: 0;
 }
 
-.readonly-checkbox.checked {
+.select-section-create input:checked + span {
   background-color: var(--user-theme-color);
   border-color: var(--user-theme-color);
   color: white;
 }
 
-.readonly-checkbox-label {
-  color: var(--secoundary-text);
-  font-size: 18px;
-  font-weight: 400;
-  text-align: start;
-}
-
-.view-meta {
-  display: flex;
-  flex-direction: row;
-  gap: 32px;
-  margin-block-start: 40px;
-}
-
-.view-meta .field-value {
-  min-height: auto;
-}
-
 .btn-action {
+  flex: 0 0 auto;
   display: flex;
   flex-direction: row;
   width: 100%;
   justify-content: space-between;
-  gap: 32px;
-  margin-block-start: 40px;
+  gap: 24px;
+  margin-block-start: 0;
+  padding-block: 18px 24px;
+  padding-inline: 48px;
+  background: var(--main-bg);
+  border-end-start-radius: 16px;
+  border-end-end-radius: 16px;
+  box-sizing: border-box;
 }
 
 .btn-action app-custom-btn {
@@ -235,7 +322,7 @@
 }
 
 .modal-overlay ::ng-deep .btn-action .custom-btn {
-  min-height: 56px;
+  min-height: 52px;
   border-radius: 6px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -249,10 +336,132 @@
 
 .close-icon {
   position: absolute;
-  inset-block-start: 20px;
+  inset-block-start: 18px;
   inset-inline-end: 24px;
   color: var(--svg-color);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
+  z-index: 1;
+}
+
+.modal-overlay .modal-content .inputs {
+  align-items: flex-start;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.field-label {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.field-value {
+  color: var(--main-text);
+  font-size: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding-block: 14px;
+  padding-inline: 16px;
+  background: var(--main-bg);
+  min-height: 52px;
+  box-sizing: border-box;
+  text-align: start;
+}
+
+.description-text {
+  min-height: 112px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.readonly-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.radio-mark {
+  display: inline-grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--main-bg);
+  flex-shrink: 0;
+}
+
+.radio-mark.checked {
+  border-color: var(--user-theme-color);
+}
+
+.radio-mark.checked::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+}
+
+.radio-label {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.readonly-checkbox-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 18px;
+}
+
+.readonly-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 5px;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.readonly-checkbox.checked {
+  background-color: var(--user-theme-color);
+  border-color: var(--user-theme-color);
+  color: white;
+}
+
+.readonly-checkbox-label {
+  color: var(--secoundary-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.view-meta {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  margin-block-start: 24px;
+}
+
+.view-meta .field-value {
+  min-height: auto;
 }
