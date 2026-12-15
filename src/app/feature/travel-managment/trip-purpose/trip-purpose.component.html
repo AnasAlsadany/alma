@@ -63,72 +63,25 @@
       <div class="inputs">
         <div>
           <app-select-input [label]="'TRIP_FOR' | translate" [options]="tripsFor" formControlName="trip_for"
-            [searchable]="true" [errorMessage]="getFieldError('trip_for')"
-            [showError]="isFieldInvalid('trip_for')"></app-select-input>
+            [searchable]="true"></app-select-input>
         </div>
         <div>
           <app-input-text [label]="'TRIP_CODE' | translate" [placeholder]="'ENTER_TRIP_CODE' | translate"
-            [style]="'padding : 8px 16px'" formControlName="trip_code"
-            [errorMessage]="getFieldError('trip_code')" [showError]="isFieldInvalid('trip_code')"></app-input-text>
+            [style]="'padding : 8px 16px'" formControlName="trip_code"></app-input-text>
         </div>
       </div>
 
       <div class="content">
-        @if (userRole === 'corporate_admin') {
-          <div class="user-selection">
-            <app-select-input [label]="'USER_NAME' | translate" [options]="userOptions" formControlName="user_id"
-              [searchable]="true" (valueChange)="onUserSearch($event)"></app-select-input>
-          </div>
-        }
-        <div class="define">
-          <h2>{{ 'DEFINE_TRIP_PURPOSE' | translate }}</h2>
-          <p>
-            {{ 'CHOOSE_PREDEFINED_OPTIONS' | translate }}
-          </p>
-        </div>
-        <div class="check-choise">
-          <div>
-            <input type="radio" name="trip_purpose_type" id="client" value="client_meeting"
-              formControlName="trip_purpose_type" />
-            <label for="client">{{ 'CLIENT_MEETING' | translate }}</label>
-          </div>
-          <div>
-            <input type="radio" name="trip_purpose_type" id="sales" value="sales_call"
-              formControlName="trip_purpose_type" />
-            <label for="sales">{{ 'SALES_CALL' | translate }}</label>
-          </div>
-          <div>
-            <input type="radio" name="trip_purpose_type" id="travel" value="relocation_travel"
-              formControlName="trip_purpose_type" />
-            <label for="travel">{{ 'RELOCATION_TRAVEL' | translate }}</label>
-          </div>
-          <div>
-            <input type="radio" name="trip_purpose_type" id="conference" value="conference"
-              formControlName="trip_purpose_type" />
-            <label for="conference">{{ 'CONFERENCE' | translate }}</label>
-          </div>
-        </div>
         <div class="trip-purpose-text">
-          <label for="purpose-text">{{ 'TRIP_PURPOSE_TYPE' | translate }}</label>
-          <app-textarea-input [placeholder]="'WRITE_HERE' | translate"
-            formControlName="trip_purpose_description"
-            [errorMessage]="getFieldError('trip_purpose_description') || getFieldError('trip_purpose')"
-            [showError]="isFieldInvalid('trip_purpose_description') || isFieldInvalid('trip_purpose')"></app-textarea-input>
-        </div>
-        <div class="select-section-create">
-          <label>
-            <input type="checkbox" formControlName="mandatory_for_all_trips" />
-            <span><i class="fas fa-check"></i></span>
-            {{ 'MANDATORY_FOR_ALL_TRIPS' | translate }}
-          </label>
+          <app-input-text [label]="'TRIP_PURPOSE' | translate" [placeholder]="'ENTER_TRIP_PURPOSE' | translate"
+            [style]="'padding : 8px 16px'" formControlName="trip_purpose"></app-input-text>
         </div>
       </div>
       <div class="btn-action">
         <app-custom-btn [text]="'CANCEL' | translate" (buttonClick)="changeModalView()"
-          [variant]="'secondary'"></app-custom-btn>
+          [variant]="'secondary'" type="button"></app-custom-btn>
         <app-custom-btn [text]="loading ? ('CREATING' | translate) : ('SUBMIT' | translate)" [variant]="'primary'"
           type="submit" [disabled]="tripPurposeForm.invalid || loading"></app-custom-btn>
-
       </div>
 
       <span class="close-icon" (click)="changeModalView()"> <i class="fas fa-close "></i> </span>

@@ -19,45 +19,9 @@
       </div>
 
       <div class="content">
-        <div class="define">
-          <h2>{{ 'DEFINE_TRIP_PURPOSE' | translate }}</h2>
-          <p>
-            {{ 'CHOOSE_PREDEFINED_OPTIONS' | translate }}
-          </p>
-        </div>
-        <div class="check-choise">
-          <div>
-            <input type="radio" name="trip_purpose_type" id="client" value="client_meeting"
-              formControlName="trip_purpose_type" />
-            <label for="client">{{ 'CLIENT_MEETING' | translate }}</label>
-          </div>
-          <div>
-            <input type="radio" name="trip_purpose_type" id="sales" value="sales_call"
-              formControlName="trip_purpose_type" />
-            <label for="sales">{{ 'SALES_CALL' | translate }}</label>
-          </div>
-          <div>
-            <input type="radio" name="trip_purpose_type" id="travel" value="relocation_travel"
-              formControlName="trip_purpose_type" />
-            <label for="travel">{{ 'RELOCATION_TRAVEL' | translate }}</label>
-          </div>
-          <div>
-            <input type="radio" name="trip_purpose_type" id="conference" value="conference"
-              formControlName="trip_purpose_type" />
-            <label for="conference">{{ 'CONFERENCE' | translate }}</label>
-          </div>
-        </div>
         <div class="trip-purpose-text">
-          <label for="purpose-text">{{ 'TRIP_PURPOSE_TYPE' | translate }}</label>
-          <app-textarea-input [placeholder]="'WRITE_HERE' | translate"
-            formControlName="trip_purpose_description"></app-textarea-input>
-        </div>
-        <div class="select-section-create">
-          <label>
-            <input type="checkbox" formControlName="mandatory_for_all_trips" />
-            <span><i class="fas fa-check"></i></span>
-            {{ 'MANDATORY_FOR_ALL_TRIPS' | translate }}
-          </label>
+          <app-input-text [label]="'TRIP_PURPOSE' | translate" [placeholder]="'ENTER_TRIP_PURPOSE' | translate"
+            [style]="'padding : 8px 16px'" formControlName="trip_purpose"></app-input-text>
         </div>
       </div>
       <div class="btn-action">

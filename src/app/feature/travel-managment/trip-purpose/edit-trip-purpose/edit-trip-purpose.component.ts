@@ -1,79 +1,80 @@
-import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, OnChanges, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  OnDestroy,
+  OnChanges,
+  SimpleChanges,
+  inject,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { TripPurposeService, UpdateTripPurposeRequest } from '../trip-purpose.service';
+import { TripPurposeService } from '../trip-purpose.service';
+import {
+  TripPurpose,
+  TripPurposeSelectOption,
+  UpdateTripPurposeRequest,
+} from '../model/trip-purpose.model';
 import { Subscription } from 'rxjs';
 import { SelectInputComponent } from '../../../../shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from '../../../../shared/components/inputs/input-text/input-text.component';
-import { TextareaInputComponent } from '../../../../shared/components/inputs/textarea-input/textarea-input.component';
 import { CustomBtnComponent } from '../../../../shared/components/button/custom-btn/custom-btn.component';
+import { SnackbarService } from '../../../../shared/components/snackbar';
 
 @Component({
   selector: 'app-edit-trip-purpose',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslateModule, SelectInputComponent, InputTextComponent, TextareaInputComponent, CustomBtnComponent],
+  imports: [
+    ReactiveFormsModule,
+    TranslateModule,
+    SelectInputComponent,
+    InputTextComponent,
+    CustomBtnComponent,
+  ],
   templateUrl: './edit-trip-purpose.component.html',
-  styleUrls: ['./edit-trip-purpose.component.css']
+  styleUrls: ['./edit-trip-purpose.component.css'],
 })
-export class EditTripPurposeComponent implements OnInit, OnDestroy, OnChanges {
+export class EditTripPurposeComponent implements OnDestroy, OnChanges {
+  private readonly fb = inject(FormBuilder);
+  private readonly tripPurposeService = inject(TripPurposeService);
+  private readonly snackbarService = inject(SnackbarService);
+
   @Input() isVisible = false;
-  @Input() initialData: any = null;
+  @Input() initialData: TripPurpose | null = null;
   @Output() close = new EventEmitter<void>();
-  @Output() save = new EventEmitter<any>();
+  @Output() save = new EventEmitter<TripPurpose>();
 
   tripPurposeForm: FormGroup;
   loading = false;
-  private subscription = new Subscription();
-
-  tripsFor = [
-    { value: 'business', label: 'BUSINESS' },
-    { value: 'personal', label: 'PERSONAL' },
+  tripsFor: TripPurposeSelectOption[] = [
+    { value: 'business', label: 'Business' },
+    { value: 'personal', label: 'Personal' },
     { value: 'lta', label: 'LTA' },
-    { value: 'guest', label: 'GUEST' }
+    { value: 'guest', label: 'Guest' },
   ];
 
-  constructor(
-    private fb: FormBuilder,
-    private tripPurposeService: TripPurposeService
-  ) {
+  private readonly subscription = new Subscription();
+  private enumsLoaded = false;
+
+  constructor() {
     this.tripPurposeForm = this.fb.group({
-      trip_for: ['', [Validators.required]],
-      trip_code: ['', [Validators.required]],
-      trip_purpose_type: ['', [Validators.required]],
-      trip_purpose_description: ['', [Validators.required]],
-      mandatory_for_all_trips: [false],
-      is_active: [true]
+      trip_for: ['', Validators.required],
+      trip_code: [''],
+      trip_purpose: ['', Validators.required],
     });
   }
 
-  ngOnInit(): void {
-    if (this.initialData) {
-      this.populateForm();
-    }
-    this.loadTripForOptions();
-  }
-
-  private loadTripForOptions(): void {
-    this.subscription.add(
-      this.tripPurposeService.getTripForOptions().subscribe({
-        next: (options) => {
-          Object.entries(options ?? {}).forEach(([value, label]) => {
-            if (!label) return;
-            const exists = this.tripsFor.some((option) => option.value === value);
-            if (!exists) {
-              this.tripsFor.push({ value, label });
-            }
-          });
-        },
-        error: () => {
-          // Keep the built-in options when the enums endpoint is unavailable.
-        },
-      }),
-    );
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['initialData'] && changes['initialData'].currentValue) {
+    if (changes['isVisible']?.currentValue && !this.enumsLoaded) {
+      this.loadTripForOptions();
+    }
+    if (changes['initialData'] && this.initialData) {
       this.populateForm();
     }
   }
@@ -82,49 +83,86 @@ export class EditTripPurposeComponent implements OnInit, OnDestroy, OnChanges {
     this.subscription.unsubscribe();
   }
 
-  private populateForm(): void {
-    if (this.initialData) {
-      this.tripPurposeForm.patchValue({
-        trip_for: this.initialData.trip_for,
-        trip_code: this.initialData.trip_code,
-        trip_purpose_type: this.initialData.trip_purpose_type,
-        trip_purpose_description:
-          this.initialData.trip_purpose ??
-          this.initialData.trip_purpose_description,
-        mandatory_for_all_trips: this.initialData.mandatory_for_all_trips,
-        is_active: this.initialData.is_active
-      });
+  private loadTripForOptions(): void {
+    this.subscription.add(
+      this.tripPurposeService.getEnumOptions().subscribe({
+        next: (enums) => {
+          const options = this.tripPurposeService.mapEnumOptions(
+            enums.trip_for_options
+          );
+          if (options.length) {
+            this.tripsFor = options;
+          }
+          this.enumsLoaded = true;
+        },
+        error: () => {
+          this.enumsLoaded = true;
+        },
+      })
+    );
+  }
 
-      this.tripPurposeForm.markAsTouched();
+  private populateForm(): void {
+    if (!this.initialData) {
+      return;
     }
+
+    const purpose =
+      this.initialData.trip_purpose ||
+      this.initialData.trip_purpose_description ||
+      '';
+
+    this.tripPurposeForm.patchValue({
+      trip_for: this.initialData.trip_for,
+      trip_code: this.initialData.trip_code ?? '',
+      trip_purpose: purpose,
+    });
   }
 
   onClose(): void {
-    this.tripPurposeForm.reset();
+    this.tripPurposeForm.reset({
+      trip_for: '',
+      trip_code: '',
+      trip_purpose: '',
+    });
     this.close.emit();
   }
 
   onSubmit(): void {
-    if (this.tripPurposeForm.valid && this.initialData) {
-      this.loading = true;
-      const formData: UpdateTripPurposeRequest = {
-        ...this.tripPurposeForm.value,
-        trip_purpose: this.tripPurposeForm.value.trip_purpose_description,
-      };
+    if (this.tripPurposeForm.invalid || !this.initialData?.id) {
+      this.tripPurposeForm.markAllAsTouched();
+      return;
+    }
 
-      this.subscription.add(
-        this.tripPurposeService.updateTripPurpose(this.initialData.id, formData).subscribe({
+    this.loading = true;
+    const formData = this.tripPurposeForm.value;
+    const payload: UpdateTripPurposeRequest = {
+      trip_for: formData.trip_for,
+      trip_purpose: formData.trip_purpose,
+      trip_code: formData.trip_code?.trim() || undefined,
+    };
+
+    this.subscription.add(
+      this.tripPurposeService
+        .updateTripPurpose(this.initialData.id, payload)
+        .subscribe({
           next: (response) => {
-            this.save.emit(response);
-            this.onClose();
+            this.snackbarService.success(
+              response.message || 'Trip purpose updated successfully'
+            );
+            this.save.emit(response.data);
             this.loading = false;
+            this.onClose();
           },
           error: (error) => {
-            console.error('Error updating trip purpose:', error);
+            this.snackbarService.error(
+              error.error?.message ||
+                error.message ||
+                'Failed to update trip purpose'
+            );
             this.loading = false;
-          }
+          },
         })
-      );
-    }
+    );
   }
 }

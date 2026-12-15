@@ -17,22 +17,8 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label">{{ 'TRIP_PURPOSE_TYPE' | translate }}</label>
-        <div class="field-value">{{ getTripPurposeTypeLabel(tripPurposeData?.trip_purpose_type) }}</div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">{{ 'TRIP_PURPOSE_DESCRIPTION' | translate }}</label>
-        <div class="field-value description-text">{{ tripPurposeData?.trip_purpose || tripPurposeData?.trip_purpose_description || 'N/A' }}</div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">{{ 'MANDATORY_FOR_ALL_TRIPS' | translate }}</label>
-        <div class="field-value">
-          <span class="status-badge" [class.active]="tripPurposeData?.mandatory_for_all_trips">
-            {{ tripPurposeData?.mandatory_for_all_trips ? ('YES' | translate) : ('NO' | translate) }}
-          </span>
-        </div>
+        <label class="field-label">{{ 'TRIP_PURPOSE' | translate }}</label>
+        <div class="field-value description-text">{{ getTripPurposeValue() }}</div>
       </div>
 
       <div class="field-group">
@@ -47,7 +33,7 @@
       @if (tripPurposeData?.created_at) {
         <div class="field-group">
           <label class="field-label">{{ 'CREATED_AT' | translate }}</label>
-          <div class="field-value">{{ tripPurposeData.created_at | date:'medium' }}</div>
+          <div class="field-value">{{ tripPurposeData!.created_at | date:'medium' }}</div>
         </div>
       }
     </div>

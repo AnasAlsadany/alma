@@ -1,136 +1,116 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject, map, shareReplay, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment.development';
-
-export interface TripPurpose {
-  id?: number;
-  trip_for: string;
-  trip_code: string;
-  trip_purpose_type: string;
-  trip_purpose_description: string;
-  trip_purpose?: string;
-  mandatory_for_all_trips?: boolean;
-  is_active?: boolean;
-  created_at?: string;
-  updated_at?: string;
-}
-
-export interface TripPurposeResponse {
-  data: TripPurpose[];
-  message?: string;
-  success?: boolean;
-}
-
-export interface CreateTripPurposeRequest {
-  trip_for: string;
-  trip_code: string;
-  trip_purpose_type: string;
-  trip_purpose_description: string;
-  trip_purpose?: string;
-  mandatory_for_all_trips?: boolean;
-  is_active?: boolean;
-}
-
-export interface UpdateTripPurposeRequest {
-  trip_for?: string;
-  trip_code?: string;
-  trip_purpose_type?: string;
-  trip_purpose_description?: string;
-  trip_purpose?: string;
-  mandatory_for_all_trips?: boolean;
-  is_active?: boolean;
-}
-
-export interface TripPurposeEnumsResponse {
-  success?: boolean;
-  message?: string;
-  data?: {
-    trip_for_options?: Record<string, string>;
-    [key: string]: unknown;
-  };
-}
+import {
+  CreateTripPurposeRequest,
+  TripPurpose,
+  TripPurposeApiResponse,
+  TripPurposeEnums,
+  TripPurposeListParams,
+  TripPurposeSelectOption,
+  UpdateTripPurposeRequest,
+} from './model/trip-purpose.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TripPurposeService {
-  private API_BASE_URL = environment.API_URL;
+  private readonly http = inject(HttpClient);
+  private readonly API_BASE_URL = environment.API_URL;
+  private readonly basePath = `${this.API_BASE_URL}/api/trip-purposes`;
+
   private readonly changesSubject = new Subject<void>();
-  private tripForOptions$?: Observable<Record<string, string>>;
   readonly changes$ = this.changesSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  private enumsCache$?: Observable<TripPurposeEnums>;
 
-  getAllTripPurposes(params?: { is_active?: boolean; search?: string }): Observable<TripPurposeResponse> {
-    let url = `${this.API_BASE_URL}/api/trip-purposes`;
+  getAllTripPurposes(
+    params?: TripPurposeListParams
+  ): Observable<TripPurposeApiResponse<TripPurpose[]>> {
+    let httpParams = new HttpParams();
+
     if (params) {
-      const queryParams = new URLSearchParams();
       if (params.is_active !== undefined) {
-        queryParams.append('is_active', params.is_active.toString());
+        httpParams = httpParams.set('is_active', String(params.is_active));
       }
       const search = params.search?.trim();
       if (search) {
-        queryParams.append('search', search);
+        httpParams = httpParams.set('search', search);
       }
-      if (queryParams.toString()) {
-        url += `?${queryParams.toString()}`;
+      if (params.trip_for) {
+        httpParams = httpParams.set('trip_for', params.trip_for);
       }
-    }
-    return this.http.get<TripPurposeResponse>(url);
-  }
-
-  getTripPurposeById(id: number): Observable<TripPurpose> {
-    return this.http.get<TripPurpose>(`${this.API_BASE_URL}/api/trip-purposes/${id}`);
-  }
-
-  createTripPurpose(tripPurpose: CreateTripPurposeRequest): Observable<TripPurpose> {
-    return this.http.post<TripPurpose>(`${this.API_BASE_URL}/api/trip-purposes`, tripPurpose).pipe(
-      tap(() => this.changesSubject.next()),
-    );
-  }
-
-  updateTripPurpose(id: number, tripPurpose: UpdateTripPurposeRequest): Observable<TripPurpose> {
-    return this.http.put<TripPurpose>(`${this.API_BASE_URL}/api/trip-purposes/${id}`, tripPurpose);
-  }
-
-  deleteTripPurpose(id: number): Observable<any> {
-    return this.http.delete(`${this.API_BASE_URL}/api/trip-purposes/${id}`);
-  }
-
-  /** Trip for options from the API, cached once per session. */
-  getTripForOptions(): Observable<Record<string, string>> {
-    if (!this.tripForOptions$) {
-      this.tripForOptions$ = this.http
-        .get<TripPurposeEnumsResponse>(
-          `${this.API_BASE_URL}/api/trip-purposes/options/enums`,
-        )
-        .pipe(
-          map((response) => response.data?.trip_for_options ?? {}),
-          shareReplay(1),
+      if (params.trip_purpose_type) {
+        httpParams = httpParams.set('trip_purpose_type', params.trip_purpose_type);
+      }
+      if (params.mandatory_for_all_trips !== undefined) {
+        httpParams = httpParams.set(
+          'mandatory_for_all_trips',
+          String(params.mandatory_for_all_trips)
         );
+      }
+      if (params.user_id !== undefined) {
+        httpParams = httpParams.set('user_id', String(params.user_id));
+      }
     }
-    return this.tripForOptions$;
+
+    return this.http.get<TripPurposeApiResponse<TripPurpose[]>>(this.basePath, {
+      params: httpParams,
+    });
   }
 
-  /** Archives an active row (DELETE on an active row archives it). */
-  archiveTripPurpose(id: number): Observable<any> {
-    return this.http.delete(`${this.API_BASE_URL}/api/trip-purposes/${id}`).pipe(
-      tap(() => this.changesSubject.next()),
-    );
+  getTripPurposeById(id: number): Observable<TripPurposeApiResponse<TripPurpose>> {
+    return this.http.get<TripPurposeApiResponse<TripPurpose>>(`${this.basePath}/${id}`);
   }
 
-  /** Restores an archived row. */
-  unarchiveTripPurpose(id: number): Observable<any> {
+  createTripPurpose(
+    tripPurpose: CreateTripPurposeRequest
+  ): Observable<TripPurposeApiResponse<TripPurpose>> {
     return this.http
-      .post(`${this.API_BASE_URL}/api/trip-purposes/${id}/unarchive`, {})
+      .post<TripPurposeApiResponse<TripPurpose>>(this.basePath, tripPurpose)
       .pipe(tap(() => this.changesSubject.next()));
   }
 
-  /** Permanently deletes an archived row (DELETE on an archived row). */
-  permanentlyDeleteTripPurpose(id: number): Observable<any> {
-    return this.http.delete(`${this.API_BASE_URL}/api/trip-purposes/${id}`).pipe(
-      tap(() => this.changesSubject.next()),
-    );
+  updateTripPurpose(
+    id: number,
+    tripPurpose: UpdateTripPurposeRequest
+  ): Observable<TripPurposeApiResponse<TripPurpose>> {
+    return this.http
+      .put<TripPurposeApiResponse<TripPurpose>>(`${this.basePath}/${id}`, tripPurpose)
+      .pipe(tap(() => this.changesSubject.next()));
+  }
+
+  /** Active → archive; Archived → permanent delete */
+  deleteTripPurpose(id: number): Observable<TripPurposeApiResponse<unknown>> {
+    return this.http
+      .delete<TripPurposeApiResponse<unknown>>(`${this.basePath}/${id}`)
+      .pipe(tap(() => this.changesSubject.next()));
+  }
+
+  unarchiveTripPurpose(id: number): Observable<TripPurposeApiResponse<TripPurpose>> {
+    return this.http
+      .post<TripPurposeApiResponse<TripPurpose>>(`${this.basePath}/${id}/unarchive`, {})
+      .pipe(tap(() => this.changesSubject.next()));
+  }
+
+  /** Cache once per session for dropdowns */
+  getEnumOptions(): Observable<TripPurposeEnums> {
+    if (!this.enumsCache$) {
+      this.enumsCache$ = this.http
+        .get<TripPurposeApiResponse<TripPurposeEnums>>(`${this.basePath}/options/enums`)
+        .pipe(
+          map((response) => response.data),
+          shareReplay(1)
+        );
+    }
+    return this.enumsCache$;
+  }
+
+  mapEnumOptions(options?: Record<string, string>): TripPurposeSelectOption[] {
+    if (!options) {
+      return [];
+    }
+    return Object.entries(options).map(([value, label]) => ({ value, label }));
   }
 }

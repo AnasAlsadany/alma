@@ -1,12 +1,17 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CustomTableComponent } from '../../../../shared/components/tables/custom-table/custom-table.component';
-import { TripPurposeService, TripPurpose } from '../trip-purpose.service';
-import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
-import { EditTripPurposeComponent } from "../edit-trip-purpose/edit-trip-purpose.component";
-import { ViewTripPurposeComponent } from "../view-trip-purpose/view-trip-purpose.component";
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {
+  CustomTableComponent,
+  TableAction,
+  TableColumn,
+} from '../../../../shared/components/tables/custom-table/custom-table.component';
 import { ConfirmCardComponent } from '../../../../shared/components/cards/confirm-card/confirm-card.component';
 import { SnackbarService } from '../../../../shared/components/snackbar';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TripPurposeService } from '../trip-purpose.service';
+import { TripPurpose } from '../model/trip-purpose.model';
+import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
+import { EditTripPurposeComponent } from '../edit-trip-purpose/edit-trip-purpose.component';
+import { ViewTripPurposeComponent } from '../view-trip-purpose/view-trip-purpose.component';
 
 @Component({
   selector: 'app-active-trip-purpose',
@@ -21,33 +26,41 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   styleUrl: './active-trip-purpose.component.css',
 })
 export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
+  private readonly tripPurposeService = inject(TripPurposeService);
+  private readonly snackbarService = inject(SnackbarService);
+  private readonly translate = inject(TranslateService);
+
   showEditModal = false;
   showViewModal = false;
-  pendingArchiveRow: any = null;
-  selectedRow: any = null;
+  showArchiveConfirm = false;
+  selectedRow: TripPurpose | null = null;
+  rowPendingArchive: TripPurpose | null = null;
   ActiveTripPurpose: TripPurpose[] = [];
   loading = false;
-  private subscription = new Subscription();
+
+  private readonly subscription = new Subscription();
   private loadSubscription?: Subscription;
   private searchTerm = '';
   private readonly searchTerm$ = new Subject<string>();
 
-  columns = [
+  private readonly tripForLabels: Record<string, string> = {
+    business: 'BUSINESS',
+    personal: 'PERSONAL',
+    lta: 'LTA',
+    guest: 'GUEST',
+  };
+
+  columns: TableColumn[] = [
     {
       key: 'trip_for',
       label: 'TRIP_FOR',
       sortable: true,
       filterable: true,
+      formatter: (value: string) => this.formatTripFor(value),
     },
     {
       key: 'trip_code',
       label: 'TRIP_CODE',
-      sortable: true,
-      filterable: true,
-    },
-    {
-      key: 'trip_purpose_type',
-      label: 'TRIP_PURPOSE_TYPE',
       sortable: true,
       filterable: true,
     },
@@ -65,14 +78,14 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
     },
   ];
 
-  actions = [
-    { label: '' , icon: 'edit', action: (row: any) => this.editRow(row)},
-    { label: '' , icon: 'view', action: (row: any) => this.viewRow(row)},
+  actions: TableAction[] = [
+    { label: '', icon: 'edit', action: (row) => this.editRow(row) },
+    { label: '', icon: 'view', action: (row) => this.viewRow(row) },
     {
-      label: 'DELETE',
+      label: '',
       icon: 'delete',
       skipConfirmation: true,
-      action: (row: any) => this.archiveRow(row),
+      action: (row) => this.openArchiveConfirm(row),
     },
   ];
 
@@ -84,16 +97,10 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
     showPageSizeSelector: true,
   };
 
-  constructor(
-    private tripPurposeService: TripPurposeService,
-    private snackbarService: SnackbarService,
-    private translate: TranslateService
-  ) {}
-
   ngOnInit(): void {
     this.loadTripPurposes();
     this.subscription.add(
-      this.tripPurposeService.changes$.subscribe(() => this.loadTripPurposes()),
+      this.tripPurposeService.changes$.subscribe(() => this.loadTripPurposes())
     );
     this.subscription.add(
       this.searchTerm$
@@ -101,7 +108,7 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
         .subscribe((term) => {
           this.searchTerm = term;
           this.loadTripPurposes();
-        }),
+        })
     );
   }
 
@@ -117,18 +124,22 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
       .getAllTripPurposes({ is_active: true, search: this.searchTerm })
       .subscribe({
         next: (response) => {
-          this.ActiveTripPurpose = response.data || [];
+          this.ActiveTripPurpose = (response.data || []).map((row) => ({
+            ...row,
+            trip_purpose:
+              row.trip_purpose || row.trip_purpose_description || '',
+          }));
           this.loading = false;
         },
         error: (error) => {
-          console.error('Error loading trip purposes:', error);
           this.ActiveTripPurpose = [];
           this.loading = false;
           this.snackbarService.error(
-            error?.error?.message ||
-              this.translate.instant('TRIP_PURPOSE_LOAD_ERROR')
+            error.error?.message ||
+              error.message ||
+              'Failed to get trip purposes'
           );
-        }
+        },
       });
   }
 
@@ -136,60 +147,74 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
     this.searchTerm$.next(filters.search ?? '');
   }
 
-  archiveRow(row: any) {
-    this.pendingArchiveRow = row;
-  }
-
-  cancelArchive() {
-    this.pendingArchiveRow = null;
-  }
-
-  confirmArchive() {
-    const row = this.pendingArchiveRow;
-    this.pendingArchiveRow = null;
-    if (!row?.id) return;
-    this.tripPurposeService.archiveTripPurpose(row.id).subscribe({
-      next: () => {
-        this.snackbarService.success(
-          this.translate.instant('TRIP_PURPOSE_ARCHIVED')
-        );
-      },
-      error: (error) => {
-        this.snackbarService.error(
-          error?.error?.message ||
-            this.translate.instant('TRIP_PURPOSE_ACTION_ERROR')
-        );
-      },
-    });
-  }
-
-  viewRow(row: any) {
+  viewRow(row: TripPurpose): void {
     this.selectedRow = row;
     this.showViewModal = true;
   }
 
-  editRow(row: any) {
+  editRow(row: TripPurpose): void {
     this.selectedRow = row;
     this.showEditModal = true;
   }
 
-  onEditTripPurpose(updatedTripPurpose: any) {
-    this.loadTripPurposes();
+  openArchiveConfirm(row: TripPurpose): void {
+    this.rowPendingArchive = row;
+    this.showArchiveConfirm = true;
+  }
+
+  cancelArchiveConfirm(): void {
+    this.showArchiveConfirm = false;
+    this.rowPendingArchive = null;
+  }
+
+  confirmArchive(): void {
+    if (!this.rowPendingArchive?.id) {
+      this.cancelArchiveConfirm();
+      return;
+    }
+
+    const id = this.rowPendingArchive.id;
+    this.subscription.add(
+      this.tripPurposeService.deleteTripPurpose(id).subscribe({
+        next: (response) => {
+          this.snackbarService.success(
+            response.message || 'Trip purpose archived successfully'
+          );
+          this.cancelArchiveConfirm();
+        },
+        error: (error) => {
+          this.snackbarService.error(
+            error.error?.message ||
+              error.message ||
+              'Failed to archive trip purpose'
+          );
+          this.cancelArchiveConfirm();
+        },
+      })
+    );
+  }
+
+  onEditTripPurpose(): void {
     this.closeEditModal();
   }
 
-  closeViewModal() {
+  closeViewModal(): void {
     this.showViewModal = false;
     this.selectedRow = null;
   }
 
-  closeEditModal() {
+  closeEditModal(): void {
     this.showEditModal = false;
     this.selectedRow = null;
   }
 
-  onViewToEdit() {
+  onViewToEdit(): void {
     this.showViewModal = false;
     this.showEditModal = true;
+  }
+
+  private formatTripFor(value: string): string {
+    const key = this.tripForLabels[value];
+    return key ? this.translate.instant(key) : value || '';
   }
 }

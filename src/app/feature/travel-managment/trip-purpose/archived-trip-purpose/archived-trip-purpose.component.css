@@ -1,0 +1,58 @@
+:host ::ng-deep .actions-header,
+:host ::ng-deep .actions-cell {
+  width: 180px;
+  min-width: 180px;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .action-buttons {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+:host ::ng-deep .action-btn,
+:host ::ng-deep .btn-unarchive {
+  flex-shrink: 0;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  padding: 6px !important;
+}
+
+:host ::ng-deep .btn-unarchive {
+  background-color: var(--forth-bg) !important;
+  border: none !important;
+  color: var(--svg-color) !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+:host ::ng-deep .btn-unarchive:hover {
+  background-color: var(--secondary-bg) !important;
+  color: var(--main-text) !important;
+}
+
+:host ::ng-deep .btn-unarchive svg,
+:host ::ng-deep .btn-unarchive .action-icon {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  :host ::ng-deep .actions-header,
+  :host ::ng-deep .actions-cell {
+    width: 160px;
+    min-width: 160px;
+  }
+
+  :host ::ng-deep .action-buttons {
+    gap: 6px;
+  }
+}

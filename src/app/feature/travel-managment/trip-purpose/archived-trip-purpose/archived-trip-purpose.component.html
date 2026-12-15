@@ -19,20 +19,22 @@
   [isVisible]="showEditModal"
   [initialData]="selectedRow"
   (close)="closeEditModal()"
-  (save)="onEditTripPurpose($event)"
+  (save)="onEditTripPurpose()"
 ></app-edit-trip-purpose>
 
-<app-confirm-card
-  [showBackdrop]="!!pendingDeleteRow"
-  [backdropOpacity]="20"
-  icon="fas fa-trash"
-  [title]="'TRIP_PURPOSE_DELETE_CONFIRM_TITLE' | translate"
-  [description]="'TRIP_PURPOSE_DELETE_CONFIRM_DESCRIPTION' | translate"
-  [confirmText]="'DELETE' | translate"
-  [cancelText]="'CANCEL' | translate"
-  confirmClass="btn-danger"
-  cancelClass="btn-secondary"
-  (backdropClick)="cancelDelete()"
-  (confirmClick)="confirmDelete()"
-  (cancelClick)="cancelDelete()"
-></app-confirm-card>
+@if (showDeleteConfirm) {
+  <app-confirm-card
+    [showBackdrop]="true"
+    [backdropOpacity]="20"
+    icon="fas fa-trash"
+    [title]="'PERMANENT_DELETE_TRIP_PURPOSE_TITLE' | translate"
+    [description]="'PERMANENT_DELETE_TRIP_PURPOSE_DESCRIPTION' | translate"
+    [confirmText]="'DELETE' | translate"
+    [cancelText]="'CANCEL' | translate"
+    confirmClass="btn-danger"
+    cancelClass="btn-secondary"
+    (backdropClick)="cancelDeleteConfirm()"
+    (confirmClick)="confirmPermanentDelete()"
+    (cancelClick)="cancelDeleteConfirm()"
+  ></app-confirm-card>
+}
