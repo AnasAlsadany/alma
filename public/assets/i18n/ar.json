@@ -5766,5 +5766,10 @@
   "ARCHIVED": "مؤرشف",
   "CREATED_DATE": "تاريخ الإنشاء",
   "MAKE_TRIP_PURPOSE_MANDATORY": "اجعل غرض الرحلة إجبارياً لجميع الرحلات",
-  "ARCHIVE": "أرشفة"
+  "ARCHIVE": "أرشفة",
+  "ARCHIVE_TRIP_PURPOSE_TITLE": "نقل إلى الأرشيف؟",
+  "ARCHIVE_TRIP_PURPOSE_DESCRIPTION": "سيتم نقل غرض الرحلة إلى تبويب الأرشيف، ويمكنك استعادته لاحقاً.",
+  "PERMANENT_DELETE_TRIP_PURPOSE_TITLE": "حذف نهائي؟",
+  "PERMANENT_DELETE_TRIP_PURPOSE_DESCRIPTION": "لا يمكن التراجع عن هذا الإجراء.",
+  "ENTER_TRIP_PURPOSE": "أدخل غرض الرحلة"
 }

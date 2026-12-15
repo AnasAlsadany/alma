@@ -5780,5 +5780,10 @@
   "ARCHIVED": "Archived",
   "CREATED_DATE": "Created Date",
   "MAKE_TRIP_PURPOSE_MANDATORY": "Make trip purpose mandatory for all trips",
-  "ARCHIVE": "Archive"
+  "ARCHIVE": "Archive",
+  "ARCHIVE_TRIP_PURPOSE_TITLE": "Move to Archived?",
+  "ARCHIVE_TRIP_PURPOSE_DESCRIPTION": "This trip purpose moves to the Archived tab. You can restore it later.",
+  "PERMANENT_DELETE_TRIP_PURPOSE_TITLE": "Permanently delete?",
+  "PERMANENT_DELETE_TRIP_PURPOSE_DESCRIPTION": "This cannot be undone.",
+  "ENTER_TRIP_PURPOSE": "Enter trip purpose"
 }

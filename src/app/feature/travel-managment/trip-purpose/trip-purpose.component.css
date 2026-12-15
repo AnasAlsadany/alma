@@ -88,27 +88,38 @@
   font-size: 12px;
 }
 
+/* pre-existing global rule, kept as it was */
+::ng-deep select {
+  padding: 10px 14px !important;
+}
+
 .create-module {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
   z-index: 1000;
 }
 
 .create-module .modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 760px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
   background: var(--main-bg);
-  border-radius: 12px;
-  padding: 32px;
-  width: 720px;
-  max-width: 90%;
+  border-radius: 16px;
+  padding-block: 40px 32px;
+  padding-inline: 48px;
   box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.3s ease-in-out;
+  text-align: start;
 }
 
 @keyframes fadeIn {
@@ -123,98 +134,196 @@
   }
 }
 
-.create-module .modal-content {
-  display: flex;
-  padding: 32px;
-  flex-direction: column;
-  gap: 24px;
-}
-
 .modal-content .header-content h1 {
   color: var(--secoundary-text);
-  font-size: 24px;
-  font-weight: 600;
-  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 14px;
+  text-align: start;
 }
 
-.modal-content .content h2 {
-  color: var(--secoundary-text);
+.modal-content .header-content p {
+  color: var(--main-text);
   font-size: 18px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.modal-content .header-content p , .content p {
-  color: var(--secoundary-text);
-  font-size: 14px;
   font-weight: 400;
+  line-height: 1.5;
   margin: 0;
+  text-align: start;
 }
 
 .modal-content .inputs {
   display: flex;
   flex-direction: row;
   width: 100%;
-  gap: 20px;
-  align-items: center;
-  justify-content: space-between;
+  gap: 32px;
+  align-items: flex-start;
+  margin-block-start: 36px;
 }
 
-.modal-content .inputs div{
+.modal-content .inputs div {
   width: 100%;
 }
 
-::ng-deep select{
-  padding: 10px 14px !important;
+/* Disabled textarea inside this dialog follows the active theme */
+.create-module ::ng-deep .form-textarea.textarea-disabled {
+  background-color: var(--muted-bg);
+  color: var(--svg-color);
 }
- .content{
+
+.create-module ::ng-deep .input-label,
+.create-module ::ng-deep .select-label,
+.create-module ::ng-deep .textarea-label {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 500;
+  margin-block-end: 10px;
+  text-align: start;
+}
+
+.create-module ::ng-deep .form-input,
+.create-module ::ng-deep .custom-select-display,
+.create-module ::ng-deep .form-textarea {
+  color: var(--main-text);
+  font-size: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding-block: 18px;
+  padding-inline: 20px;
+  text-align: start;
+}
+
+.create-module ::ng-deep .form-input,
+.create-module ::ng-deep .custom-select-display {
+  min-height: 60px;
+}
+
+.create-module ::ng-deep .form-textarea {
+  min-height: 168px;
+}
+
+.create-module ::ng-deep .form-input::placeholder,
+.create-module ::ng-deep .form-textarea::placeholder {
+  color: var(--forth-text);
+  font-size: 18px;
+}
+
+.create-module ::ng-deep .custom-select-value {
+  color: var(--main-text);
+  font-size: 18px;
+}
+
+.create-module ::ng-deep .required-asterisk {
+  color: var(--user-theme-color);
+  margin-inline-start: 4px;
+}
+
+.content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
- }
+  gap: 0;
+  margin-block-start: 40px;
+}
 
- .check-choise{
+.modal-content .content h2 {
+  color: var(--secoundary-text);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  text-align: start;
+}
+
+.modal-content .define p {
+  color: var(--main-text);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  text-align: start;
+}
+
+.check-choise {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  margin-block-start: 24px;
+}
 
-
- }
 .check-choise div {
   display: flex;
   flex-direction: row;
-  gap: 5px;
+  align-items: center;
+  gap: 12px;
 }
-.check-choise div label {
+
+.check-choise input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--main-bg);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.check-choise input[type="radio"]::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--user-theme-color);
+  transform: scale(0);
+  transition: transform 0.15s ease-in-out;
+}
+
+.check-choise input[type="radio"]:checked {
+  border-color: var(--user-theme-color);
+}
+
+.check-choise input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+.check-choise input[type="radio"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.check-choise input[type="radio"]:disabled + label {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.check-choise label {
+  color: var(--secoundary-text);
+  font-size: 18px;
+  font-weight: 400;
   cursor: pointer;
 }
-input[type="radio"]:checked {
-  accent-color: var(--user-theme-color);
-  padding: 5px;
-  border-radius: 5px;
-}
-.check-choise label{
-  color: var(--main-text);
-  font-size: 14px;
-  font-weight: 400;
-}
+
 .trip-purpose-text {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  margin-block-start: 36px;
 }
 
-.trip-purpose-text label {
-  color: var(--main-text);
-  font-size: 16px;
-  font-weight: 400;
+.select-section-create {
+  margin-block-start: 28px;
 }
 
-
-.select-section-create div {
+.select-section-create label {
+  color: var(--secoundary-text);
   display: flex;
   flex-direction: row;
-  gap: 5px;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 400;
 }
 
 .select-section-create input {
@@ -223,39 +332,32 @@ input[type="radio"]:checked {
 
 .select-section-create span {
   display: inline-flex;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #888;
-  border-radius: 5px;
-  vertical-align: middle;
-  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
   align-items: center;
   justify-content: center;
-  margin-right: 8px;
   color: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.select-section-create input:checked+span {
-  background-color: red;
-  border-color: red;
+.select-section-create input:checked + span {
+  background-color: var(--user-theme-color);
+  border-color: var(--user-theme-color);
   color: white;
 }
 
-.select-section-create label {
-  color: var(--main-text);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 400;
-}
-.btn-action{
+.btn-action {
   display: flex;
   flex-direction: row;
   width: 100%;
   justify-content: space-between;
-  gap: 5px;
+  gap: 32px;
+  margin-block-start: 40px;
 }
+
 .btn-action app-custom-btn {
   width: 100%;
 }
@@ -264,9 +366,25 @@ input[type="radio"]:checked {
   width: 100%;
 }
 
-.close-icon{
+.create-module ::ng-deep .btn-action .custom-btn {
+  min-height: 56px;
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.create-module ::ng-deep .btn-action .btn-secondary-theme {
+  background: transparent;
+  color: var(--secoundary-text);
+  border: 1px solid var(--secoundary-text);
+}
+
+.close-icon {
   position: absolute;
-  top: 7px;
-  right: 10px;
+  inset-block-start: 20px;
+  inset-inline-end: 24px;
+  color: var(--svg-color);
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
 }

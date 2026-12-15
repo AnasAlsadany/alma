@@ -5,7 +5,7 @@
       <p>{{ 'VIEW_TRIP_PURPOSE_DESCRIPTION' | translate }}</p>
     </div>
 
-    <div class="view-content">
+    <div class="inputs">
       <div class="field-group">
         <label class="field-label">{{ 'TRIP_FOR' | translate }}</label>
         <div class="field-value">{{ getTripForLabel(tripPurposeData?.trip_for) }}</div>
@@ -15,12 +15,37 @@
         <label class="field-label">{{ 'TRIP_CODE' | translate }}</label>
         <div class="field-value">{{ tripPurposeData?.trip_code || 'N/A' }}</div>
       </div>
+    </div>
 
-      <div class="field-group">
+    <div class="content">
+      <div class="define">
+        <h2>{{ 'DEFINE_TRIP_PURPOSE' | translate }}</h2>
+        <p>{{ 'CHOOSE_PREDEFINED_OPTIONS' | translate }}</p>
+      </div>
+
+      <div class="check-choise">
+        @for (type of tripPurposeTypes; track type.value) {
+          <div class="readonly-option" [class.selected]="tripPurposeData?.trip_purpose_type === type.value">
+            <span class="radio-mark" [class.checked]="tripPurposeData?.trip_purpose_type === type.value"></span>
+            <span class="radio-label">{{ type.label | translate }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="trip-purpose-text">
         <label class="field-label">{{ 'TRIP_PURPOSE' | translate }}</label>
         <div class="field-value description-text">{{ getTripPurposeValue() }}</div>
       </div>
 
+      <div class="readonly-checkbox-row">
+        <span class="readonly-checkbox" [class.checked]="tripPurposeData?.mandatory_for_all_trips">
+          <i class="fas fa-check"></i>
+        </span>
+        <span class="readonly-checkbox-label">{{ 'MAKE_TRIP_PURPOSE_MANDATORY' | translate }}</span>
+      </div>
+    </div>
+
+    <div class="view-meta">
       <div class="field-group">
         <label class="field-label">{{ 'STATUS' | translate }}</label>
         <div class="field-value">
@@ -39,16 +64,12 @@
     </div>
 
     <div class="btn-action">
-      <app-custom-btn
-        [text]="'CLOSE' | translate"
-        [variant]="'secondary'"
-        (click)="onClose()">
-      </app-custom-btn>
-      <app-custom-btn
-        [text]="'EDIT' | translate"
-        [variant]="'primary'"
-        (click)="onEdit()">
-      </app-custom-btn>
+      <app-custom-btn [text]="'CLOSE' | translate" [variant]="'secondary'" (click)="onClose()"
+        [fontSize]="'16px'" [fontWeight]="'700'" [padding]="'17px 24px'"
+        [borderRadius]="'6px'"></app-custom-btn>
+      <app-custom-btn [text]="'EDIT' | translate" [variant]="'primary'" (click)="onEdit()"
+        [fontSize]="'16px'" [fontWeight]="'700'" [padding]="'17px 24px'"
+        [borderRadius]="'6px'"></app-custom-btn>
     </div>
 
     <span class="close-icon" (click)="onClose()">

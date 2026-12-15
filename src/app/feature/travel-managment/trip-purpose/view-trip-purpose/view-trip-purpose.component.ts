@@ -3,7 +3,10 @@ import { DatePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { CustomBtnComponent } from '../../../../shared/components/button/custom-btn/custom-btn.component';
 import { TranslationService } from '../../../../core/services/lang.service';
-import { TripPurpose } from '../model/trip-purpose.model';
+import {
+  TripPurpose,
+  TripPurposeSelectOption,
+} from '../model/trip-purpose.model';
 
 @Component({
   selector: 'app-view-trip-purpose',
@@ -18,6 +21,13 @@ export class ViewTripPurposeComponent {
   @Input() tripPurposeData: TripPurpose | null = null;
   @Output() close = new EventEmitter<void>();
   @Output() edit = new EventEmitter<void>();
+
+  tripPurposeTypes: TripPurposeSelectOption[] = [
+    { value: 'client_meeting', label: 'CLIENT_MEETING' },
+    { value: 'sales_call', label: 'SALES_CALL' },
+    { value: 'relocation_travel', label: 'RELOCATION_TRAVEL' },
+    { value: 'conference', label: 'CONFERENCE' },
+  ];
 
   private readonly tripForLabels: Record<string, string> = {
     business: 'BUSINESS',
