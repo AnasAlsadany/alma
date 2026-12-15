@@ -5762,5 +5762,9 @@
   "TRIP_PURPOSE_UNARCHIVED": "تمت استعادة غرض الرحلة",
   "TRIP_PURPOSE_DELETED": "تم حذف غرض الرحلة",
   "TRIP_PURPOSE_LOAD_ERROR": "تعذر تحميل أغراض الرحلات",
-  "TRIP_PURPOSE_ACTION_ERROR": "حدث خطأ، حاول مرة أخرى."
+  "TRIP_PURPOSE_ACTION_ERROR": "حدث خطأ، حاول مرة أخرى.",
+  "ARCHIVED": "مؤرشف",
+  "CREATED_DATE": "تاريخ الإنشاء",
+  "MAKE_TRIP_PURPOSE_MANDATORY": "اجعل غرض الرحلة إجبارياً لجميع الرحلات",
+  "ARCHIVE": "أرشفة"
 }

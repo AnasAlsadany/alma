@@ -72,18 +72,30 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
     },
     {
       key: 'created_at',
-      label: 'CREATED_AT',
+      label: 'CREATED_DATE',
       sortable: true,
       filterable: true,
+      formatter: (value: string) => this.formatCreatedDate(value),
     },
   ];
 
   actions: TableAction[] = [
-    { label: '', icon: 'edit', action: (row) => this.editRow(row) },
-    { label: '', icon: 'view', action: (row) => this.viewRow(row) },
     {
       label: '',
-      icon: 'delete',
+      icon: 'edit',
+      tooltip: 'EDIT',
+      action: (row) => this.editRow(row),
+    },
+    {
+      label: '',
+      icon: 'view',
+      tooltip: 'VIEW',
+      action: (row) => this.viewRow(row),
+    },
+    {
+      label: '',
+      icon: 'archive',
+      tooltip: 'ARCHIVE',
       skipConfirmation: true,
       action: (row) => this.openArchiveConfirm(row),
     },
@@ -95,6 +107,7 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
     showBulkActions: false,
     showPagination: true,
     showPageSizeSelector: true,
+    showRowSelection: false,
   };
 
   ngOnInit(): void {
@@ -211,6 +224,19 @@ export class ActiveTripPurposeComponent implements OnInit, OnDestroy {
   onViewToEdit(): void {
     this.showViewModal = false;
     this.showEditModal = true;
+  }
+
+  private formatCreatedDate(value: string): string {
+    if (!value) {
+      return '';
+    }
+    const date = new Date(value.replace(' ', 'T'));
+    if (Number.isNaN(date.getTime())) {
+      return value;
+    }
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    return `${day}-${month}-${date.getFullYear()}`;
   }
 
   private formatTripFor(value: string): string {

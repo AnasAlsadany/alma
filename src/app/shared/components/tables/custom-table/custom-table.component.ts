@@ -43,6 +43,7 @@ export interface TableAction {
   action: (row: any) => void;
   condition?: (row: any) => boolean;
   skipConfirmation?: boolean; // Skip built-in confirmation dialog
+  tooltip?: string; // Optional translation key overriding the icon tooltip
 }
 
 // Bulk action option interface
@@ -560,6 +561,9 @@ export class CustomTableComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   getActionTooltip(action: TableAction): string {
+    if (action.tooltip) {
+      return this.translateLabel(action.tooltip);
+    }
     // Return specific tooltips for common action icons
     switch (action.icon) {
       case 'edit':
@@ -572,6 +576,10 @@ export class CustomTableComponent implements OnInit, OnChanges, OnDestroy {
         return this.translate.instant('DELETE');
       case 'accept':
         return this.translate.instant('ACCEPT');
+      case 'archive':
+        return this.translate.instant('ARCHIVE');
+      case 'unarchive':
+        return this.translate.instant('UNARCHIVE');
       case 'reject':
         return this.translate.instant('REJECT');
       default:

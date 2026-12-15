@@ -3,23 +3,21 @@
     <app-page-head [title]="'TRIP_PURPOSE' | translate"
       [description]="'TRIP_PURPOSE_DESCRIPTION' | translate"></app-page-head>
     <div class="actions">
-      <app-custom-btn [text]="'ADD_TRIP_PURPOSE' | translate" [variant]="'primary'" [customClass]="'text-uppercase'"
-        (buttonClick)="showCreateModal = true"></app-custom-btn>
+      <app-custom-btn [text]="'ADD_NEW' | translate" [icon]="'fas fa-plus'" [variant]="'primary'"
+        [customClass]="'text-uppercase'" (buttonClick)="showCreateModal = true"></app-custom-btn>
     </div>
   </div>
 
   <div class="trigger-section">
-    <a routerLink="/corporate/trip-purpose/active" routerLinkActive="active">{{ 'ACTIVE_TRIP_PURPOSES' | translate
-      }}</a>
-    <a routerLink="/corporate/trip-purpose/archived" routerLinkActive="active">{{ 'ARCHIVED_TRIP_PURPOSES' | translate
-      }}</a>
+    <a routerLink="/corporate/trip-purpose/active" routerLinkActive="active">{{ 'ACTIVE' | translate }}</a>
+    <a routerLink="/corporate/trip-purpose/archived" routerLinkActive="active">{{ 'ARCHIVED' | translate }}</a>
   </div>
 
   <div class="select-section">
     <label>
       <input type="checkbox" id="one" />
       <span><i class="fas fa-check"></i></span>
-      {{ 'MANDATORY_FOR_ALL_TRIPS' | translate }}
+      {{ 'MAKE_TRIP_PURPOSE_MANDATORY' | translate }}
     </label>
 
     <label>
@@ -63,18 +61,38 @@
       <div class="inputs">
         <div>
           <app-select-input [label]="'TRIP_FOR' | translate" [options]="tripsFor" formControlName="trip_for"
-            [searchable]="true"></app-select-input>
+            [required]="true" [searchable]="true"></app-select-input>
         </div>
         <div>
           <app-input-text [label]="'TRIP_CODE' | translate" [placeholder]="'ENTER_TRIP_CODE' | translate"
-            [style]="'padding : 8px 16px'" formControlName="trip_code"></app-input-text>
+            [required]="true" [style]="'padding : 8px 16px'" formControlName="trip_code"></app-input-text>
         </div>
       </div>
 
       <div class="content">
+        <div class="define">
+          <h2>{{ 'DEFINE_TRIP_PURPOSE' | translate }}</h2>
+          <p>{{ 'CHOOSE_PREDEFINED_OPTIONS' | translate }}</p>
+        </div>
+        <div class="check-choise">
+          @for (type of tripPurposeTypes; track type.value) {
+            <div>
+              <input type="radio" name="trip_purpose_type" [id]="type.value" [value]="type.value"
+                formControlName="trip_purpose_type" />
+              <label [for]="type.value">{{ type.label | translate }}</label>
+            </div>
+          }
+        </div>
         <div class="trip-purpose-text">
-          <app-input-text [label]="'TRIP_PURPOSE' | translate" [placeholder]="'ENTER_TRIP_PURPOSE' | translate"
-            [style]="'padding : 8px 16px'" formControlName="trip_purpose"></app-input-text>
+          <app-textarea-input [label]="'TRIP_PURPOSE' | translate" [placeholder]="'WRITE_HERE' | translate"
+            [required]="true" formControlName="trip_purpose"></app-textarea-input>
+        </div>
+        <div class="select-section-create">
+          <label>
+            <input type="checkbox" formControlName="mandatory_for_all_trips" />
+            <span><i class="fas fa-check"></i></span>
+            {{ 'MAKE_TRIP_PURPOSE_MANDATORY' | translate }}
+          </label>
         </div>
       </div>
       <div class="btn-action">
