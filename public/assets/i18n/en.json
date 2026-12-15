@@ -5766,5 +5766,15 @@
     "MATRIX": "Permission matrix",
     "MATRIX_HINT": "Choose what this MA employee can do inside the selected companies.",
     "ACTIVE_HINT": "Inactive assignments stay saved but cannot be used."
-  }
+  },
+  "UNARCHIVE": "Unarchive",
+  "TRIP_PURPOSE_ARCHIVE_CONFIRM_TITLE": "Move to Archived?",
+  "TRIP_PURPOSE_ARCHIVE_CONFIRM_DESCRIPTION": "This trip purpose moves to the Archived tab. You can restore it later.",
+  "TRIP_PURPOSE_DELETE_CONFIRM_TITLE": "Permanently delete?",
+  "TRIP_PURPOSE_DELETE_CONFIRM_DESCRIPTION": "This cannot be undone.",
+  "TRIP_PURPOSE_ARCHIVED": "Trip purpose moved to archived",
+  "TRIP_PURPOSE_UNARCHIVED": "Trip purpose restored",
+  "TRIP_PURPOSE_DELETED": "Trip purpose deleted",
+  "TRIP_PURPOSE_LOAD_ERROR": "Failed to load trip purposes",
+  "TRIP_PURPOSE_ACTION_ERROR": "Something went wrong. Please try again."
 }

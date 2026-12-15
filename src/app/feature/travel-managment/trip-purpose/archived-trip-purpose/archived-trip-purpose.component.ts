@@ -5,16 +5,25 @@ import { EditTripPurposeComponent } from '../edit-trip-purpose/edit-trip-purpose
 import { ViewTripPurposeComponent } from '../view-trip-purpose/view-trip-purpose.component';
 import { TripPurposeService } from '../trip-purpose.service';
 import { SnackbarService } from '../../../../shared/components/snackbar';
+import { ConfirmCardComponent } from '../../../../shared/components/cards/confirm-card/confirm-card.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-archived-trip-purpose',
-  imports: [CustomTableComponent, EditTripPurposeComponent, ViewTripPurposeComponent],
+  imports: [
+    CustomTableComponent,
+    EditTripPurposeComponent,
+    ViewTripPurposeComponent,
+    ConfirmCardComponent,
+    TranslateModule,
+  ],
   templateUrl: './archived-trip-purpose.component.html',
   styleUrl: './archived-trip-purpose.component.css',
 })
 export class ArchivedTripPurposeComponent implements OnInit, OnDestroy {
   showEditModal = false;
   showViewModal = false;
+  pendingDeleteRow: any = null;
   selectedRow: any = null;
   archivedTripPurpose: any = [];
   private readonly subscription = new Subscription();
@@ -24,11 +33,15 @@ export class ArchivedTripPurposeComponent implements OnInit, OnDestroy {
 
   constructor(
     private tripPurposeService: TripPurposeService,
-    private snackbarService: SnackbarService
+    private snackbarService: SnackbarService,
+    private translate: TranslateService
   ) {}
 
   ngOnInit(): void {
     this.getAllTripPurposes();
+    this.subscription.add(
+      this.tripPurposeService.changes$.subscribe(() => this.getAllTripPurposes()),
+    );
     this.subscription.add(
       this.searchTerm$
         .pipe(debounceTime(300), distinctUntilChanged())
@@ -63,7 +76,8 @@ export class ArchivedTripPurposeComponent implements OnInit, OnDestroy {
           this.archivedTripPurpose = [];
           this.loading = false;
           this.snackbarService.error(
-            error.message || 'Failed to get archived trip purposes'
+            error?.error?.message ||
+              this.translate.instant('TRIP_PURPOSE_LOAD_ERROR')
           );
         },
       });
@@ -91,6 +105,12 @@ export class ArchivedTripPurposeComponent implements OnInit, OnDestroy {
       filterable: true,
     },
     {
+      key: 'trip_purpose',
+      label: 'TRIP_PURPOSE',
+      sortable: true,
+      filterable: true,
+    },
+    {
       key: 'created_at',
       label: 'CREATED_AT',
       sortable: true,
@@ -101,6 +121,17 @@ export class ArchivedTripPurposeComponent implements OnInit, OnDestroy {
   actions = [
     { label: '', icon: 'edit', action: (row: any) => this.editRow(row) },
     { label: '', icon: 'view', action: (row: any) => this.viewRow(row) },
+    {
+      label: 'UNARCHIVE',
+      icon: '',
+      action: (row: any) => this.unarchiveRow(row),
+    },
+    {
+      label: 'DELETE',
+      icon: 'delete',
+      skipConfirmation: true,
+      action: (row: any) => this.deleteRow(row),
+    },
   ];
 
   config = {
@@ -110,6 +141,50 @@ export class ArchivedTripPurposeComponent implements OnInit, OnDestroy {
     showPagination: true,
     showPageSizeSelector: true,
   };
+
+  unarchiveRow(row: any) {
+    if (!row?.id) return;
+    this.tripPurposeService.unarchiveTripPurpose(row.id).subscribe({
+      next: () => {
+        this.snackbarService.success(
+          this.translate.instant('TRIP_PURPOSE_UNARCHIVED')
+        );
+      },
+      error: (error) => {
+        this.snackbarService.error(
+          error?.error?.message ||
+            this.translate.instant('TRIP_PURPOSE_ACTION_ERROR')
+        );
+      },
+    });
+  }
+
+  deleteRow(row: any) {
+    this.pendingDeleteRow = row;
+  }
+
+  cancelDelete() {
+    this.pendingDeleteRow = null;
+  }
+
+  confirmDelete() {
+    const row = this.pendingDeleteRow;
+    this.pendingDeleteRow = null;
+    if (!row?.id) return;
+    this.tripPurposeService.permanentlyDeleteTripPurpose(row.id).subscribe({
+      next: () => {
+        this.snackbarService.success(
+          this.translate.instant('TRIP_PURPOSE_DELETED')
+        );
+      },
+      error: (error) => {
+        this.snackbarService.error(
+          error?.error?.message ||
+            this.translate.instant('TRIP_PURPOSE_ACTION_ERROR')
+        );
+      },
+    });
+  }
 
   editRow(row: any) {
     this.showEditModal = true;

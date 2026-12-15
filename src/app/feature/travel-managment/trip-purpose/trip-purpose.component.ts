@@ -42,6 +42,7 @@ export class TripPurposeFeatureComponent implements OnInit, OnDestroy {
   loading = false;
   userRole: string = 'user';
   userOptions: { value: any; label: string }[] = [];
+  fieldErrors: Record<string, string> = {};
   private subscription = new Subscription();
 
   tripsFor = [
@@ -71,6 +72,7 @@ export class TripPurposeFeatureComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getAllTripPurposes();
+    this.loadTripForOptions();
 
     const user = this.authService.getCurrentUser();
     if (user && user.role) {
@@ -110,6 +112,47 @@ export class TripPurposeFeatureComponent implements OnInit, OnDestroy {
     this.getUserOptions(value);
   }
 
+  private loadTripForOptions(): void {
+    this.subscription.add(
+      this.tripPurposeService.getTripForOptions().subscribe({
+        next: (options) => {
+          Object.entries(options ?? {}).forEach(([value, label]) => {
+            if (!label) return;
+            const exists = this.tripsFor.some((option) => option.value === value);
+            if (!exists) {
+              this.tripsFor.push({ value, label });
+            }
+          });
+        },
+        error: () => {
+          // Keep the built-in options when the enums endpoint is unavailable.
+        },
+      }),
+    );
+  }
+
+  getFieldError(field: string): string {
+    return this.fieldErrors[field] ?? '';
+  }
+
+  isFieldInvalid(field: string): boolean {
+    return !!this.fieldErrors[field];
+  }
+
+  private extractApiError(error: any, fallback: string): string {
+    const errors = error?.error?.errors;
+    if (errors && typeof errors === 'object') {
+      Object.keys(errors).forEach((key) => {
+        const value = errors[key];
+        const message = Array.isArray(value) ? value[0] : value;
+        if (message) {
+          this.fieldErrors[key] = String(message);
+        }
+      });
+    }
+    return error?.error?.message || fallback;
+  }
+
   getAllTripPurposes(): void {
     this.tripPurposeService.getAllTripPurposes().subscribe({
       error: (error) => {
@@ -135,12 +178,14 @@ export class TripPurposeFeatureComponent implements OnInit, OnDestroy {
     if (this.tripPurposeForm.valid) {
       this.loading = true;
       const formData = this.tripPurposeForm.value;
+      this.fieldErrors = {};
 
       let request: any = {
         trip_for: formData.trip_for,
         trip_code: formData.trip_code,
         trip_purpose_type: formData.trip_purpose_type,
         trip_purpose_description: formData.trip_purpose_description,
+        trip_purpose: formData.trip_purpose_description,
         mandatory_for_all_trips: formData.mandatory_for_all_trips || false,
       };
       if (this.userRole === 'corporate_admin') {
@@ -157,7 +202,7 @@ export class TripPurposeFeatureComponent implements OnInit, OnDestroy {
           },
           error: (error) => {
             this.snackbarService.error(
-              error.message || 'Failed to create trip purpose'
+              this.extractApiError(error, 'Failed to create trip purpose')
             );
             this.loading = false;
           },

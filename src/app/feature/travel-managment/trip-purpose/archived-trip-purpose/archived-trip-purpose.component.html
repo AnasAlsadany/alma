@@ -21,3 +21,18 @@
   (close)="closeEditModal()"
   (save)="onEditTripPurpose($event)"
 ></app-edit-trip-purpose>
+
+<app-confirm-card
+  [showBackdrop]="!!pendingDeleteRow"
+  [backdropOpacity]="20"
+  icon="fas fa-trash"
+  [title]="'TRIP_PURPOSE_DELETE_CONFIRM_TITLE' | translate"
+  [description]="'TRIP_PURPOSE_DELETE_CONFIRM_DESCRIPTION' | translate"
+  [confirmText]="'DELETE' | translate"
+  [cancelText]="'CANCEL' | translate"
+  confirmClass="btn-danger"
+  cancelClass="btn-secondary"
+  (backdropClick)="cancelDelete()"
+  (confirmClick)="confirmDelete()"
+  (cancelClick)="cancelDelete()"
+></app-confirm-card>

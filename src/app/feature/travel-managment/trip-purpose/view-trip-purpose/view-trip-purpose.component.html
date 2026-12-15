@@ -23,7 +23,7 @@
 
       <div class="field-group">
         <label class="field-label">{{ 'TRIP_PURPOSE_DESCRIPTION' | translate }}</label>
-        <div class="field-value description-text">{{ tripPurposeData?.trip_purpose_description || 'N/A' }}</div>
+        <div class="field-value description-text">{{ tripPurposeData?.trip_purpose || tripPurposeData?.trip_purpose_description || 'N/A' }}</div>
       </div>
 
       <div class="field-group">

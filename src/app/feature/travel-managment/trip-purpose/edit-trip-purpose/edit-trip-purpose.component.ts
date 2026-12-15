@@ -50,6 +50,26 @@ export class EditTripPurposeComponent implements OnInit, OnDestroy, OnChanges {
     if (this.initialData) {
       this.populateForm();
     }
+    this.loadTripForOptions();
+  }
+
+  private loadTripForOptions(): void {
+    this.subscription.add(
+      this.tripPurposeService.getTripForOptions().subscribe({
+        next: (options) => {
+          Object.entries(options ?? {}).forEach(([value, label]) => {
+            if (!label) return;
+            const exists = this.tripsFor.some((option) => option.value === value);
+            if (!exists) {
+              this.tripsFor.push({ value, label });
+            }
+          });
+        },
+        error: () => {
+          // Keep the built-in options when the enums endpoint is unavailable.
+        },
+      }),
+    );
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -68,7 +88,9 @@ export class EditTripPurposeComponent implements OnInit, OnDestroy, OnChanges {
         trip_for: this.initialData.trip_for,
         trip_code: this.initialData.trip_code,
         trip_purpose_type: this.initialData.trip_purpose_type,
-        trip_purpose_description: this.initialData.trip_purpose_description,
+        trip_purpose_description:
+          this.initialData.trip_purpose ??
+          this.initialData.trip_purpose_description,
         mandatory_for_all_trips: this.initialData.mandatory_for_all_trips,
         is_active: this.initialData.is_active
       });
@@ -85,7 +107,10 @@ export class EditTripPurposeComponent implements OnInit, OnDestroy, OnChanges {
   onSubmit(): void {
     if (this.tripPurposeForm.valid && this.initialData) {
       this.loading = true;
-      const formData: UpdateTripPurposeRequest = this.tripPurposeForm.value;
+      const formData: UpdateTripPurposeRequest = {
+        ...this.tripPurposeForm.value,
+        trip_purpose: this.tripPurposeForm.value.trip_purpose_description,
+      };
 
       this.subscription.add(
         this.tripPurposeService.updateTripPurpose(this.initialData.id, formData).subscribe({

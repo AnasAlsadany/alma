@@ -63,11 +63,13 @@
       <div class="inputs">
         <div>
           <app-select-input [label]="'TRIP_FOR' | translate" [options]="tripsFor" formControlName="trip_for"
-            [searchable]="true"></app-select-input>
+            [searchable]="true" [errorMessage]="getFieldError('trip_for')"
+            [showError]="isFieldInvalid('trip_for')"></app-select-input>
         </div>
         <div>
           <app-input-text [label]="'TRIP_CODE' | translate" [placeholder]="'ENTER_TRIP_CODE' | translate"
-            [style]="'padding : 8px 16px'" formControlName="trip_code"></app-input-text>
+            [style]="'padding : 8px 16px'" formControlName="trip_code"
+            [errorMessage]="getFieldError('trip_code')" [showError]="isFieldInvalid('trip_code')"></app-input-text>
         </div>
       </div>
 
@@ -109,7 +111,9 @@
         <div class="trip-purpose-text">
           <label for="purpose-text">{{ 'TRIP_PURPOSE_TYPE' | translate }}</label>
           <app-textarea-input [placeholder]="'WRITE_HERE' | translate"
-            formControlName="trip_purpose_description"></app-textarea-input>
+            formControlName="trip_purpose_description"
+            [errorMessage]="getFieldError('trip_purpose_description') || getFieldError('trip_purpose')"
+            [showError]="isFieldInvalid('trip_purpose_description') || isFieldInvalid('trip_purpose')"></app-textarea-input>
         </div>
         <div class="select-section-create">
           <label>
