@@ -182,6 +182,11 @@ export interface MarkupRuleDto {
   city?: string;
   country?: string;
   station?: string;
+  duration?: string;
+  roomCategory?: string;
+  excursionType?: string;
+  category?: string;
+  dataPlan?: string;
   markupType?: string;
   markupUnit?: string;
   amount?: number | string;

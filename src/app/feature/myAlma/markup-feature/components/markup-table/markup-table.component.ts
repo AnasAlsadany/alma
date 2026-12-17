@@ -54,6 +54,9 @@ export class MarkupTableComponent {
 
   cellValue(row: MarkupRow, key: string): string {
     const value = (row as unknown as Record<string, unknown>)[key];
-    return value === undefined || value === null ? '' : String(value);
+    if (value === undefined || value === null || value === '') {
+      return '-';
+    }
+    return String(value);
   }
 }

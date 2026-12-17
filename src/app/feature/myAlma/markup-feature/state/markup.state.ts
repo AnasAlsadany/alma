@@ -1,5 +1,6 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Observable, catchError, map, of } from 'rxjs';
 import { MarkupService } from '../services/markup.service';
 import { toMarkupApiError, markupStatusMessage } from '../utils/markup-api-error.util';
 import { toProfile, toRows } from '../utils/markup-rule.mapper';
@@ -27,14 +28,82 @@ const FALLBACK_SERVICES: MarkupServiceOption[] = SERVICE_TABS.map((tab) => ({
   implemented: true,
 }));
 
-const MARKUP_COLUMNS: MarkupTableColumn[] = [
-  { key: 'tripType', label: 'TRIP_TYPE', sortable: true },
-  { key: 'supplier', label: 'SUPPLIER', sortable: true },
-  { key: 'airlines', label: 'AIRLINES', sortable: true },
-  { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
-  { key: 'sector', label: 'SECTOR', sortable: true },
-  { key: 'markup', label: 'MARK_UP', sortable: true },
-];
+const TABLE_COLUMNS: Record<MarkupTabType, MarkupTableColumn[]> = {
+  FLIGHT: [
+    { key: 'tripType', label: 'TRIP_TYPE', sortable: true },
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'airlines', label: 'AIRLINES', sortable: true },
+    { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  HOTEL: [
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'city', label: 'CITY', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  CAB: [
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'country', label: 'COUNTRY', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  TRAIN: [
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'country', label: 'COUNTRY', sortable: true },
+    { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  CRUISE: [
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'duration', label: 'DURATION', sortable: true },
+    { key: 'roomCategory', label: 'ROOM_CATEGORY', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  HOLIDAYS: [
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'duration', label: 'DURATION', sortable: true },
+    { key: 'roomCategory', label: 'ROOM_CATEGORY', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  INSURANCE: [
+    { key: 'supplier', label: 'INSURANCE_TYPE', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  EXCURSION: [
+    { key: 'city', label: 'CITY', sortable: true },
+    { key: 'excursionType', label: 'EXCURSION_TYPE', sortable: true },
+    { key: 'duration', label: 'DURATION', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  VISA: [
+    { key: 'country', label: 'COUNTRY', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  ESIM: [
+    { key: 'category', label: 'CATEGORY', sortable: true },
+    { key: 'dataPlan', label: 'DATA_PLAN', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+  CORPORATE: [
+    { key: 'supplier', label: 'SUPPLIER', sortable: true },
+    { key: 'sector', label: 'SECTOR', sortable: true },
+    { key: 'markup', label: 'MARK_UP', sortable: true },
+  ],
+};
+
+export interface MarkupWriteResult {
+  ok: boolean;
+  message?: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class MarkupState {
@@ -86,7 +155,9 @@ export class MarkupState {
   readonly markupTypes = computed(() => this._options()?.markupTypes ?? []);
   readonly markupUnits = computed(() => this._options()?.markupUnits ?? []);
 
-  readonly currentColumns = computed<MarkupTableColumn[]>(() => MARKUP_COLUMNS);
+  readonly currentColumns = computed<MarkupTableColumn[]>(
+    () => TABLE_COLUMNS[this._activeTab()] ?? TABLE_COLUMNS.CORPORATE
+  );
 
   readonly rows = computed<MarkupRow[]>(() => toRows(this._rules()));
 
@@ -290,44 +361,46 @@ export class MarkupState {
     }
   }
 
-  deleteProfile(profile: MarkupProfile): void {
-    this.markupService
-      .deleteProfile(profile.id)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: () => {
-          if (this._selectedProfile()?.id === profile.id) {
-            this._selectedProfile.set(null);
-            this._rules.set([]);
-            this._viewStatus.set('idle');
-          }
-          const corporate = this._selectedCorporate();
-          if (corporate) {
-            this.loadProfiles();
-          }
-        },
-        error: (error) => {
-          const apiError = toMarkupApiError(error, 'Failed to delete markup');
-          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
-        },
-      });
+  deleteProfile(profile: MarkupProfile): Observable<MarkupWriteResult> {
+    return this.markupService.deleteProfile(profile.id).pipe(
+      map(() => {
+        if (this._selectedProfile()?.id === profile.id) {
+          this._selectedProfile.set(null);
+          this._rules.set([]);
+          this._viewStatus.set('idle');
+        }
+        const corporate = this._selectedCorporate();
+        if (corporate) {
+          this.loadProfiles();
+        }
+        return { ok: true } as MarkupWriteResult;
+      }),
+      catchError((error) => {
+        const apiError = toMarkupApiError(error, 'Failed to delete markup');
+        const message = markupStatusMessage(apiError.status, apiError.message);
+        this._errorMessage.set(message);
+        return of({ ok: false, message } as MarkupWriteResult);
+      })
+    );
   }
 
-  deleteRule(ruleId: string): void {
+  deleteRule(ruleId: string): Observable<MarkupWriteResult> {
     const profile = this._selectedProfile();
     if (!profile || !ruleId) {
-      return;
+      return of({ ok: false, message: '' } as MarkupWriteResult);
     }
-    this.markupService
-      .deleteRule(profile.id, ruleId)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: () => this.refresh(),
-        error: (error) => {
-          const apiError = toMarkupApiError(error, 'Failed to delete rule');
-          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
-        },
-      });
+    return this.markupService.deleteRule(profile.id, ruleId).pipe(
+      map(() => {
+        this.refresh();
+        return { ok: true } as MarkupWriteResult;
+      }),
+      catchError((error) => {
+        const apiError = toMarkupApiError(error, 'Failed to delete rule');
+        const message = markupStatusMessage(apiError.status, apiError.message);
+        this._errorMessage.set(message);
+        return of({ ok: false, message } as MarkupWriteResult);
+      })
+    );
   }
 
   clearError(): void {

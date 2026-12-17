@@ -5796,5 +5796,6 @@
   "MARKUP_RULE_EDIT_UNAVAILABLE": "تعديل قاعدة موجودة غير متاح حاليًا.",
   "PLEASE_FILL_REQUIRED_FIELDS": "يرجى تعبئة الحقول المطلوبة",
   "MARKUP_NO_CONFIGURATIONS": "لا توجد إعدادات لهذه الشركة.",
-  "SELECT_CORPORATE_CONFIGURATION": "اختر الشركة والإعداد لعرض القواعد."
+  "SELECT_CORPORATE_CONFIGURATION": "اختر الشركة والإعداد لعرض القواعد.",
+  "DATA_PLAN": "خطة البيانات"
 }

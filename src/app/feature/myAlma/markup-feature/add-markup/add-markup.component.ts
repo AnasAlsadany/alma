@@ -118,10 +118,16 @@ export class AddMarkupComponent implements OnInit {
     this.addForm.markAllAsTouched();
     const currentForm = this.getCurrentFormRef();
     if (!currentForm) {
+      this.snackbar.error(this.translate.instant('MARKUP_SAVE_FAILED'));
       return;
     }
     currentForm.form.markAllAsTouched();
-    if (this.addForm.invalid || currentForm.form.invalid) {
+
+    const blocking = this.blockingFieldLabels(currentForm);
+    if (blocking.length) {
+      this.snackbar.error(
+        `${this.translate.instant('PLEASE_FILL_REQUIRED_FIELDS')}: ${blocking.join(', ')}`
+      );
       return;
     }
 
@@ -150,13 +156,85 @@ export class AddMarkupComponent implements OnInit {
           this.loading.set(false);
           const apiError = toMarkupApiError(error, this.translate.instant('MARKUP_SAVE_FAILED'));
           const message = markupStatusMessage(apiError.status, apiError.message);
-          Object.keys(apiError.fieldErrors).forEach((key) => {
-            this.addForm.get(key)?.setErrors({ server: apiError.fieldErrors[key] });
-          });
-          this.addForm.markAllAsTouched();
+          this.applyFieldErrors(apiError.fieldErrors, currentForm);
           this.snackbar.error(message);
         },
       });
+  }
+
+  showFieldError(name: string): boolean {
+    const control = this.addForm.get(name);
+    return !!control && control.invalid && control.touched;
+  }
+
+  fieldErrorMessage(name: string): string {
+    const control = this.addForm.get(name);
+    if (!control || !control.errors) {
+      return '';
+    }
+    const server = control.errors['server'];
+    if (server) {
+      return String(server);
+    }
+    if (control.errors['required']) {
+      return this.translate.instant('FIELD_REQUIRED');
+    }
+    return this.translate.instant('PLEASE_FILL_REQUIRED_FIELDS');
+  }
+
+  private readonly fieldLabelKeys: Record<string, string> = {
+    markupName: 'NAME',
+    corporate: 'CORPORATE',
+    supplier: 'SUPPLIER',
+    provider: 'SUPPLIER',
+    city: 'CITY',
+    country: 'COUNTRY',
+    sector: 'SECTOR',
+    amount: 'AMOUNT',
+    tripType: 'TRIP_TYPE',
+    fairClass: 'FAIR_CLASS',
+    airline: 'AIRLINES',
+    airlines: 'AIRLINES',
+  };
+
+  private blockingFieldLabels(currentForm: { form: { controls: Record<string, unknown>; get: (n: string) => unknown } }): string[] {
+    const labels: string[] = [];
+    const collect = (form: { controls: Record<string, unknown>; get: (n: string) => unknown }) => {
+      Object.keys(form.controls).forEach((name) => {
+        const control = form.get(name) as { invalid?: boolean } | null;
+        if (control && control.invalid) {
+          const key = this.fieldLabelKeys[name];
+          const label = key ? this.translate.instant(key) : name;
+          if (!labels.includes(label)) {
+            labels.push(label);
+          }
+        }
+      });
+    };
+    collect(this.addForm);
+    collect(currentForm.form);
+    return labels;
+  }
+
+  private applyFieldErrors(
+    fieldErrors: Record<string, string>,
+    currentForm: { form: { get: (n: string) => unknown } }
+  ): void {
+    Object.keys(fieldErrors).forEach((key) => {
+      const message = fieldErrors[key];
+      const shortName = key.split('.').pop() ?? key;
+      const targets = [
+        this.addForm.get(shortName) ?? this.addForm.get(key),
+        currentForm.form.get(shortName) as { setErrors?: (e: unknown) => void; errors?: unknown } | null,
+      ];
+      targets.forEach((control) => {
+        const setter = (control as { setErrors?: (e: unknown) => void } | null)?.setErrors;
+        if (setter) {
+          (control as { setErrors: (e: unknown) => void }).setErrors({ server: message });
+        }
+      });
+    });
+    this.addForm.markAllAsTouched();
   }
 
   private getCurrentFormRef():

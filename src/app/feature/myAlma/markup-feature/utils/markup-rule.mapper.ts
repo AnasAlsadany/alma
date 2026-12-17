@@ -23,6 +23,14 @@ function pick<T>(source: Loose, ...keys: string[]): T | undefined {
   return undefined;
 }
 
+function asPresent(value: unknown): string | undefined {
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+  const text = String(value).trim();
+  return text === '' ? undefined : text;
+}
+
 function asString(value: unknown): string {
   return value === undefined || value === null ? '' : String(value);
 }
@@ -66,15 +74,20 @@ export function toRule(dto: unknown): MarkupRuleDto {
   return {
     id: pick<string | number>(source, 'id', 'rule_id', 'ruleId'),
     serviceType: asString(pick(source, 'service_type', 'serviceType')),
-    tripType: asString(pick(source, 'trip_type', 'tripType')),
-    tripTypeLabel: asString(pick(source, 'trip_type_label', 'tripTypeLabel')),
-    supplier: asString(pick(source, 'supplier')),
-    airline: asString(pick(source, 'airline')),
-    fareClass: asString(pick(source, 'fare_class', 'fareClass', 'fair_class')),
-    sector: asString(pick(source, 'sector')),
-    city: asString(pick(source, 'city')),
-    country: asString(pick(source, 'country')),
-    station: asString(pick(source, 'station')),
+    tripType: asPresent(pick(source, 'trip_type', 'tripType')),
+    tripTypeLabel: asPresent(pick(source, 'trip_type_label', 'tripTypeLabel')),
+    supplier: asPresent(pick(source, 'supplier')),
+    airline: asPresent(pick(source, 'airline')),
+    fareClass: asPresent(pick(source, 'fare_class', 'fareClass', 'fair_class')),
+    sector: asPresent(pick(source, 'sector')),
+    city: asPresent(pick(source, 'city')),
+    country: asPresent(pick(source, 'country')),
+    station: asPresent(pick(source, 'station')),
+    duration: asPresent(pick(source, 'duration', 'nights', 'days')),
+    roomCategory: asPresent(pick(source, 'room_category', 'roomCategory', 'room_type')),
+    excursionType: asPresent(pick(source, 'excursion_type', 'excursionType')),
+    category: asPresent(pick(source, 'category', 'esim_category', 'sim_category')),
+    dataPlan: asPresent(pick(source, 'data_plan', 'dataPlan', 'plan', 'package')),
     markupType: asString(pick(source, 'markup_type', 'markupType')),
     markupUnit: asString(pick(source, 'markup_unit', 'markupUnit')),
     amount: pick<number | string>(source, 'amount'),
@@ -202,11 +215,15 @@ export function toRulePayload(input: {
 
 function display(value: unknown): string {
   const text = asString(value).trim();
-  return text === '' ? 'All' : text;
+  return text === '' ? '-' : text;
 }
 
 function formatMarkup(amount: unknown, unit: unknown): string {
-  const value = asNumber(amount);
+  const numeric = asOptionalNumber(amount);
+  if (numeric === undefined) {
+    return '-';
+  }
+  const value = numeric;
   const suffix = asString(unit).toLowerCase() === 'percent' || unit === '%' ? '%' : 'SAR';
   return suffix === '%' ? `${value}%` : `${suffix} ${value}`;
 }
@@ -222,6 +239,12 @@ export function toRows(rules: MarkupRuleDto[]): MarkupRow[] {
     fairClass: display(rule.fareClass),
     sector: display(rule.sector),
     city: display(rule.city),
+    country: display(rule.country),
+    duration: display(rule.duration),
+    roomCategory: display(rule.roomCategory),
+    excursionType: display(rule.excursionType),
+    category: display(rule.category),
+    dataPlan: display(rule.dataPlan),
     markup: rule.markupDisplay || formatMarkup(rule.amount, rule.markupUnit),
   }));
 }

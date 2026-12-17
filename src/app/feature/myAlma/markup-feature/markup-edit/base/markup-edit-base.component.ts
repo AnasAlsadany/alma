@@ -139,6 +139,14 @@ export abstract class MarkupEditBaseComponent {
       },
       error: (error) => {
         const apiError = toMarkupApiError(error, this.translate.instant('MARKUP_SAVE_FAILED'));
+        Object.keys(apiError.fieldErrors).forEach((key) => {
+          const shortName = key.split('.').pop() ?? key;
+          const control = this.form.get(shortName) ?? this.form.get(key);
+          if (control) {
+            control.setErrors({ ...(control.errors ?? {}), server: apiError.fieldErrors[key] });
+          }
+        });
+        this.form.markAllAsTouched();
         this.snackbar.error(markupStatusMessage(apiError.status, apiError.message));
       },
     });

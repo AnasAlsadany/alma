@@ -68,10 +68,6 @@ export class MarkupPageComponent implements OnInit {
   readonly activeTabModel = computed(() => this.state.activeTab() as string);
   readonly selectedProfileId = computed(() => this.state.selectedProfile()?.id ?? null);
 
-  readonly selectedCorporateName = computed(
-    () => this.state.selectedCorporate()?.name ?? this.translate.instant('SELECT_CORPORATE')
-  );
-
   readonly corporateResults = computed(() =>
     this.corporateOpen() ? this.state.corporates() : []
   );
@@ -157,8 +153,15 @@ export class MarkupPageComponent implements OnInit {
     if (!profile) {
       return;
     }
-    this.state.deleteProfile(profile);
-    this.snackbarService.success(this.translate.instant('MARKUP_DELETED'));
+    this.state.deleteProfile(profile).subscribe((result) => {
+      if (result.ok) {
+        this.snackbarService.success(this.translate.instant('MARKUP_DELETED'));
+        return;
+      }
+      this.snackbarService.error(
+        result.message || this.translate.instant('MARKUP_SAVE_FAILED')
+      );
+    });
   }
 
   cancelRuleDelete(): void {
@@ -171,7 +174,14 @@ export class MarkupPageComponent implements OnInit {
     if (!row?.ruleId) {
       return;
     }
-    this.state.deleteRule(row.ruleId);
-    this.snackbarService.success(this.translate.instant('RULE_DELETED'));
+    this.state.deleteRule(row.ruleId).subscribe((result) => {
+      if (result.ok) {
+        this.snackbarService.success(this.translate.instant('RULE_DELETED'));
+        return;
+      }
+      this.snackbarService.error(
+        result.message || this.translate.instant('MARKUP_SAVE_FAILED')
+      );
+    });
   }
 }

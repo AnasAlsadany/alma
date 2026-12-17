@@ -30,6 +30,8 @@
           [required]="true"
           formControlName="markupName"
           [placeholder]="'ENTER_MARKUP_NAME' | translate"
+          [showError]="showFieldError('markupName')"
+          [errorMessage]="fieldErrorMessage('markupName')"
         />
       </div>
       <div class="core-field-block">
@@ -41,6 +43,8 @@
           formControlName="corporate"
           [customStyle]="true"
           [placeholder]="'SELECT' | translate"
+          [showError]="showFieldError('corporate')"
+          [errorMessage]="fieldErrorMessage('corporate')"
         />
       </div>
     </div>
