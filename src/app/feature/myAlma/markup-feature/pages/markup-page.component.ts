@@ -132,9 +132,6 @@ export class MarkupPageComponent implements OnInit {
       return;
     }
     if (action.icon === 'delete') {
-      if (!this.state.isServiceImplemented()) {
-        return;
-      }
       this.pendingRuleDelete.set(row);
     }
   }

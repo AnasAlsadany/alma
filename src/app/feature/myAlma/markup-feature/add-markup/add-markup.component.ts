@@ -131,11 +131,6 @@ export class AddMarkupComponent implements OnInit {
       return;
     }
 
-    if (!this.markupState.serviceImplemented(this.editType())) {
-      this.snackbar.error(this.translate.instant('MARKUP_SERVICE_COMING_SOON'));
-      return;
-    }
-
     const { markupName, corporate } = this.addForm.getRawValue();
     this.loading.set(true);
 
