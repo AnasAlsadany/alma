@@ -16,12 +16,12 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PageHeadComponent } from '../../../../shared/components/page-head/page-head.component';
 import { CustomBtnComponent } from '../../../../shared/components/button/custom-btn/custom-btn.component';
 import { TabsComponent } from '../../../booking-trip/shared/ui/tabs/tabs.component';
-import { MarkupState, MARKUP_TABS } from '../state/markup.state';
+import { MarkupState } from '../state/markup.state';
 import { MarkupFilterComponent } from '../components/markup-filter/markup-filter.component';
 import { MarkupTableComponent } from '../components/markup-table/markup-table.component';
 import type {
-  MarkupConfig,
-  MarkupCorporateOption,
+  MarkupCorporate,
+  MarkupProfile,
   MarkupRow,
   MarkupTabType,
 } from '../models/markup.model';
@@ -59,7 +59,8 @@ export class MarkupPageComponent implements OnInit {
   private corporatePicker?: ElementRef<HTMLElement>;
 
   readonly activeTabModel = signal<MarkupTabType>('FLIGHT');
-  readonly tabs = MARKUP_TABS;
+  readonly tabs = computed(() => this.state.tabs() as string[]);
+  readonly selectedProfileId = computed(() => this.state.selectedProfile()?.id ?? null);
   readonly tableActions: TableAction[] = [
     { icon: 'edit', label: '', action: () => {} },
     { icon: 'delete', label: '', action: () => {}, skipConfirmation: false },
@@ -75,7 +76,7 @@ export class MarkupPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.state.loadConfigs();
+    this.state.loadOptions();
     this.state.loadCorporates();
   }
 
@@ -97,7 +98,7 @@ export class MarkupPageComponent implements OnInit {
     this.state.loadCorporates(term.trim());
   }
 
-  onPickCorporate(corporate: MarkupCorporateOption): void {
+  onPickCorporate(corporate: MarkupCorporate): void {
     this.corporateTerm.set('');
     this.corporateOpen.set(false);
     this.state.setSelectedCorporate(corporate);
@@ -119,8 +120,8 @@ export class MarkupPageComponent implements OnInit {
     this.router.navigate(['/alma/markup/add']);
   }
 
-  onConfigSelect(config: MarkupConfig): void {
-    this.state.setSelectedConfig(config);
+  onConfigSelect(profile: MarkupProfile): void {
+    this.state.selectProfile(profile);
   }
 
   onSearchChange(_value: string): void {}

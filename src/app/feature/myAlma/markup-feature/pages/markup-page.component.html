@@ -61,8 +61,8 @@
       </div>
 
       <app-markup-filter
-        [configs]="state.configs()"
-        [selectedConfigId]="state.selectedConfig()?.id ?? null"
+        [configs]="state.profiles()"
+        [selectedConfigId]="selectedProfileId()"
         [searchTerm]="''"
         [searchPlaceholder]="'SEARCH' | translate"
         [loading]="state.isLoading()"
@@ -77,18 +77,18 @@
           <span>{{ state.errorMessage() }}</span>
         </div>
       } @else {
-        @if (state.selectedConfig(); as config) {
+        @if (state.selectedProfile(); as profile) {
           <div class="markup-page-content">
-            <h2 class="markup-page-content-title">{{ config.name }}</h2>
+            <h2 class="markup-page-content-title">{{ profile.name }}</h2>
             <app-tabs
-              [tabs]="tabs"
+              [tabs]="tabs()"
               [(activeTab)]="activeTabModel"
             />
             <section class="markup-page-section">
               <h3 class="markup-page-section-title">{{ 'DEFAULT' | translate }}</h3>
-              @if (state.isEmpty() && !state.isLoading()) {
+              @if (state.activeTab() === 'CORPORATE' || !state.isServiceImplemented()) {
                 <div class="markup-page-empty">
-                  <p class="text-muted mb-0">No markup data for this configuration.</p>
+                  <p class="text-muted mb-0">{{ 'MARKUP_SERVICE_COMING_SOON' | translate }}</p>
                 </div>
               } @else {
                 <app-markup-table

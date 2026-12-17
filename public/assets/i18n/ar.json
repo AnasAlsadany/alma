@@ -5780,5 +5780,8 @@
   "TRIP_PURPOSE_UNARCHIVED": "تمت استعادة غرض الرحلة",
   "TRIP_PURPOSE_DELETED": "تم حذف غرض الرحلة",
   "TRIP_PURPOSE_LOAD_ERROR": "تعذر تحميل أغراض الرحلات",
-  "TRIP_PURPOSE_ACTION_ERROR": "حدث خطأ، حاول مرة أخرى."
+  "TRIP_PURPOSE_ACTION_ERROR": "حدث خطأ، حاول مرة أخرى.",
+  "MARKUP": "هامش الربح",
+  "MARKUP_SERVICE_COMING_SOON": "هذه الخدمة ستتوفر قريبًا.",
+  "NO_DATA_AVAILABLE": "لا توجد بيانات"
 }

@@ -33,10 +33,6 @@ export interface MarkupConfig {
   name: string;
 }
 
-export interface MarkupCorporateOption {
-  id: string;
-  name: string;
-}
 
 export interface MarkupFormCommon {
   provider: string;
@@ -49,6 +45,8 @@ export interface MarkupFormCommon {
 
 export interface MarkupRow {
   id: string;
+  ruleId?: string;
+  isException?: boolean;
   tripType?: string;
   supplier: string;
   airlines?: string;
@@ -128,3 +126,110 @@ export interface MarkupFilterState {
 }
 
 export type MarkupViewStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error';
+
+export interface MarkupSelectOption {
+  value: string;
+  label: string;
+}
+
+export interface MarkupServiceOption extends MarkupSelectOption {
+  implemented: boolean;
+}
+
+export interface MarkupOptions {
+  services: MarkupServiceOption[];
+  flightTripTypes: MarkupSelectOption[];
+  markupTypes: MarkupSelectOption[];
+  markupUnits: MarkupSelectOption[];
+}
+
+export interface MarkupCorporate {
+  id: string;
+  name: string;
+}
+
+export interface MarkupProfile {
+  id: string;
+  name: string;
+  corporateId: string;
+  corporateName: string;
+  rulesCount: number;
+  isActive: boolean;
+}
+
+export interface MarkupRuleExceptionDto {
+  id?: string | number;
+  exceptionCategory?: string;
+  supplier?: string;
+  airline?: string;
+  fareClass?: string;
+  markupType?: string;
+  markupUnit?: string;
+  amount?: number | string;
+  sector?: string;
+}
+
+export interface MarkupRuleDto {
+  id?: string | number;
+  serviceType?: string;
+  tripType?: string;
+  tripTypeLabel?: string;
+  supplier?: string;
+  airline?: string;
+  fareClass?: string;
+  sector?: string;
+  city?: string;
+  country?: string;
+  station?: string;
+  markupType?: string;
+  markupUnit?: string;
+  amount?: number | string;
+  markupDisplay?: string;
+  rangeMin?: number | string | null;
+  rangeMax?: number | string | null;
+  exceptions?: MarkupRuleExceptionDto[];
+}
+
+export interface MarkupServiceRulesDto {
+  service?: string;
+  implemented?: boolean;
+  rules?: MarkupRuleDto[];
+}
+
+export interface MarkupRuleExceptionPayload {
+  exception_category: string;
+  supplier: string;
+  airline: string;
+  fare_class: string;
+  markup_type: MarkupAmountType;
+  markup_unit: 'sar' | 'percent';
+  amount: number;
+}
+
+export interface MarkupRulePayload {
+  service_type: string;
+  kind: 'default';
+  trip_type?: string;
+  supplier?: string;
+  airline?: string;
+  fare_class?: string;
+  sector?: string;
+  markup_type: MarkupAmountType;
+  markup_unit: 'sar' | 'percent';
+  amount: number;
+  range_min?: number;
+  range_max?: number;
+  exceptions?: MarkupRuleExceptionPayload[];
+}
+
+export interface CreateMarkupProfilePayload {
+  name: string;
+  corporate_id: string | number;
+  rules: MarkupRulePayload[];
+}
+
+export interface UpdateMarkupProfilePayload {
+  name?: string;
+  corporate_id?: string | number;
+  is_active?: boolean;
+}

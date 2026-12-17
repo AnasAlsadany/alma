@@ -6,7 +6,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CustomBtnComponent } from 'shared/components/button/custom-btn/custom-btn.component';
 import { SelectInputComponent } from 'shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from 'shared/components/inputs/input-text/input-text.component';
-import { ClientService } from '../../client/services/client.service';
+import { MarkupService } from '../services/markup.service';
+import { MarkupState } from '../state/markup.state';
 import { FlightFormComponent } from '../markup-edit/forms/flight/flight-form.component';
 import { HotelFormComponent } from '../markup-edit/forms/hotel/hotel-form.component';
 import { CabFormComponent } from '../markup-edit/forms/cab/cab-form.component';
@@ -51,7 +52,8 @@ const BOOKING_TAB_LABELS: string[] = [
 export class AddMarkupComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
-  private readonly clientService = inject(ClientService);
+  private readonly markupService = inject(MarkupService);
+  private readonly markupState = inject(MarkupState);
   private readonly destroyRef = inject(DestroyRef);
 
   @ViewChild(FlightFormComponent) flightFormRef?: FlightFormComponent;
@@ -68,7 +70,13 @@ export class AddMarkupComponent implements OnInit {
   readonly tabLabels = BOOKING_TAB_LABELS;
   readonly activeTab = signal<string>('FLIGHT');
   readonly editType = computed(() => (this.activeTab()?.toLowerCase() ?? 'flight') as MarkupEditType);
-  readonly corporateOptions = signal<{ value: string; label: string }[]>([]);
+  readonly corporateOptions = computed(() => [
+    { value: '', label: 'Select' },
+    ...this.markupState.corporates().map((corporate) => ({
+      value: corporate.id,
+      label: corporate.name,
+    })),
+  ]);
   readonly addForm = this.fb.nonNullable.group({
     markupName: ['', Validators.required],
     corporate: ['', Validators.required],
@@ -82,18 +90,8 @@ export class AddMarkupComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.clientService
-      .getAllCorporates(1, 50)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((res) => {
-        const list = (res?.data ?? []).map((c: { id?: number; name?: string }) => ({
-          value: String(c.id ?? ''),
-          label: c.name ?? '',
-        }));
-        this.corporateOptions.set([{ value: '', label: 'Select' }, ...list]);
-      });
+    this.markupState.loadCorporates();
   }
-
 
   onCancel(): void {
     this.router.navigate(['/alma/markup']);
@@ -104,9 +102,25 @@ export class AddMarkupComponent implements OnInit {
     const currentForm = this.getCurrentFormRef();
     if (!currentForm) return;
     currentForm.form.markAllAsTouched();
-    if (this.addForm.valid && currentForm.form.valid) {
-      currentForm.onUpdate();
-    }
+    if (!this.addForm.valid || currentForm.form.invalid) return;
+
+    const { markupName, corporate } = this.addForm.getRawValue();
+    this.markupService
+      .createProfile({
+        name: markupName.trim(),
+        corporate_id: /^\d+$/.test(corporate) ? Number(corporate) : corporate,
+        rules: [currentForm.buildRulePayload()],
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.markupState.refresh();
+          this.router.navigate(['/alma/markup']);
+        },
+        error: () => {
+          this.router.navigate(['/alma/markup']);
+        },
+      });
   }
 
   private getCurrentFormRef():

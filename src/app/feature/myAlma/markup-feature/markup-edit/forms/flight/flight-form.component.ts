@@ -104,6 +104,10 @@ export class FlightFormComponent extends MarkupEditBaseComponent implements OnIn
     } as unknown as { [K in keyof FlightFormValue]: any });
   }
 
+  protected override resolveTripType(): string {
+    return this.activeTripTab();
+  }
+
   get exceptions(): FormArray {
     return this.form.get('exceptions') as FormArray;
   }
