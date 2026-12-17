@@ -1,7 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable, forkJoin, map, of, switchMap } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 import {
@@ -31,9 +30,41 @@ export class CashbackService {
   }
 
   getSchemes(): Observable<CashbackApiResponse<CashbackScheme[]>> {
-    return this.http.get<CashbackApiResponse<CashbackScheme[]>>(
-      `${this.baseUrl}/schemes`,
+    return this.getSchemesPage(1).pipe(
+      switchMap((first) => {
+        const lastPage = Number(first.meta?.last_page ?? 1);
+        if (!Number.isFinite(lastPage) || lastPage <= 1) {
+          return of(first);
+        }
+        const remaining = Array.from({ length: lastPage - 1 }, (_, index) => index + 2);
+        return forkJoin(remaining.map((page) => this.getSchemesPage(page))).pipe(
+          map((rest) => ({
+            ...first,
+            data: [first.data, ...rest.map((page) => page.data)].flat(),
+          })),
+        );
+      }),
     );
+  }
+
+  private getSchemesPage(page: number): Observable<CashbackApiResponse<CashbackScheme[]>> {
+    const params = new HttpParams().set('per_page', '15').set('page', String(page));
+    return this.http
+      .get<CashbackApiResponse<CashbackScheme[]> | CashbackScheme[]>(
+        `${this.baseUrl}/schemes`,
+        { params },
+      )
+      .pipe(
+        map((body) => {
+          if (Array.isArray(body)) {
+            return { success: true, message: '', data: body };
+          }
+          return {
+            ...body,
+            data: Array.isArray(body?.data) ? body.data : [],
+          };
+        }),
+      );
   }
 
   getScheme(id: number | string): Observable<CashbackApiResponse<CashbackScheme>> {
