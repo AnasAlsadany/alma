@@ -1,7 +1,10 @@
-import { Injectable } from '@angular/core';
-import { Observable, of, delay } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, of, delay, map } from 'rxjs';
+import { environment } from '../../../../../environments/environment';
 import type {
   MarkupConfig,
+  MarkupCorporateOption,
   MarkupRow,
   MarkupApiResponse,
   MarkupListParams,
@@ -10,6 +13,31 @@ import type {
 
 @Injectable({ providedIn: 'root' })
 export class MarkupService {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = `${environment.API_URL}/api/markups`;
+
+  getCorporates(search?: string): Observable<MarkupApiResponse<MarkupCorporateOption[]>> {
+    let params = new HttpParams();
+    const term = search?.trim();
+    if (term) {
+      params = params.set('search', term);
+    }
+    return this.http
+      .get<MarkupApiResponse<MarkupCorporateOption[]> | MarkupCorporateOption[]>(
+        `${this.baseUrl}/corporates`,
+        { params }
+      )
+      .pipe(
+        map((body) => {
+          const rows = Array.isArray(body) ? body : (body?.data ?? []);
+          const corporates = rows.map((item) => ({
+            id: String(item?.id ?? ''),
+            name: String(item?.name ?? ''),
+          }));
+          return { success: true, data: corporates };
+        })
+      );
+  }
 
   getConfigs(): Observable<MarkupApiResponse<MarkupConfig[]>> {
     return of(this.mockConfigs()).pipe(delay(400));

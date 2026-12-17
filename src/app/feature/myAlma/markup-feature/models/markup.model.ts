@@ -33,6 +33,11 @@ export interface MarkupConfig {
   name: string;
 }
 
+export interface MarkupCorporateOption {
+  id: string;
+  name: string;
+}
+
 export interface MarkupFormCommon {
   provider: string;
   country: string;

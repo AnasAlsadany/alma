@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MarkupService } from '../services/markup.service';
 import type {
   MarkupConfig,
+  MarkupCorporateOption,
   MarkupRow,
   MarkupTabType,
   MarkupTableColumn,
@@ -91,6 +92,9 @@ export class MarkupState {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly _configs = signal<MarkupConfig[]>([]);
+  private readonly _corporates = signal<MarkupCorporateOption[]>([]);
+  private readonly _selectedCorporate = signal<MarkupCorporateOption | null>(null);
+  private readonly _corporatesLoading = signal<boolean>(false);
   private readonly _selectedConfig = signal<MarkupConfig | null>(null);
   private readonly _activeTab = signal<MarkupTabType>('FLIGHT');
   private readonly _rows = signal<MarkupRow[]>([]);
@@ -98,6 +102,9 @@ export class MarkupState {
   private readonly _errorMessage = signal<string | null>(null);
 
   readonly configs = this._configs.asReadonly();
+  readonly corporates = this._corporates.asReadonly();
+  readonly selectedCorporate = this._selectedCorporate.asReadonly();
+  readonly corporatesLoading = this._corporatesLoading.asReadonly();
   readonly selectedConfig = this._selectedConfig.asReadonly();
   readonly activeTab = this._activeTab.asReadonly();
   readonly rows = this._rows.asReadonly();
@@ -121,6 +128,31 @@ export class MarkupState {
       this._viewStatus.set('idle');
     }
   });
+
+  loadCorporates(search?: string): void {
+    this._corporatesLoading.set(true);
+    this.markupService
+      .getCorporates(search)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res) => {
+          this._corporates.set(res.data ?? []);
+          this._corporatesLoading.set(false);
+          if (!search?.trim() && !this._selectedCorporate() && (res.data ?? []).length) {
+            this.setSelectedCorporate(res.data![0] ?? null);
+          }
+        },
+        error: () => {
+          this._corporates.set([]);
+          this._corporatesLoading.set(false);
+        },
+      });
+  }
+
+  setSelectedCorporate(corporate: MarkupCorporateOption | null): void {
+    this._selectedCorporate.set(corporate);
+    this.loadConfigs();
+  }
 
   loadConfigs(): void {
     this._viewStatus.set('loading');

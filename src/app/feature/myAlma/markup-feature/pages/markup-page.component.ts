@@ -1,10 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
   effect,
   inject,
   signal,
   OnInit,
+  ViewChild,
+  computed,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -14,7 +19,12 @@ import { TabsComponent } from '../../../booking-trip/shared/ui/tabs/tabs.compone
 import { MarkupState, MARKUP_TABS } from '../state/markup.state';
 import { MarkupFilterComponent } from '../components/markup-filter/markup-filter.component';
 import { MarkupTableComponent } from '../components/markup-table/markup-table.component';
-import type { MarkupConfig, MarkupRow, MarkupTabType } from '../models/markup.model';
+import type {
+  MarkupConfig,
+  MarkupCorporateOption,
+  MarkupRow,
+  MarkupTabType,
+} from '../models/markup.model';
 import type { TableAction } from '../../../../shared/components/tables/custom-table/custom-table.component';
 import { getEditRouteType } from '../utils/get-edit-route-type';
 
@@ -35,7 +45,18 @@ import { getEditRouteType } from '../utils/get-edit-route-type';
 })
 export class MarkupPageComponent implements OnInit {
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   readonly state = inject(MarkupState);
+
+  readonly corporateTerm = signal('');
+  readonly corporateOpen = signal(false);
+  readonly corporateResults = computed(() =>
+    this.corporateOpen() ? this.state.corporates() : []
+  );
+  private corporateOpenedAt = 0;
+
+  @ViewChild('corporatePicker')
+  private corporatePicker?: ElementRef<HTMLElement>;
 
   readonly activeTabModel = signal<MarkupTabType>('FLIGHT');
   readonly tabs = MARKUP_TABS;
@@ -55,6 +76,43 @@ export class MarkupPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.state.loadConfigs();
+    this.state.loadCorporates();
+  }
+
+  openCorporatePicker(event?: Event): void {
+    event?.stopPropagation();
+    if (!this.corporateOpen()) {
+      this.corporateOpenedAt = Date.now();
+      this.corporateOpen.set(true);
+    }
+    if (!this.state.corporates().length) {
+      this.state.loadCorporates(this.corporateTerm().trim());
+    }
+  }
+
+  onCorporateSearchInput(event: Event): void {
+    const term = (event.target as HTMLInputElement)?.value ?? '';
+    this.corporateTerm.set(term);
+    this.openCorporatePicker();
+    this.state.loadCorporates(term.trim());
+  }
+
+  onPickCorporate(corporate: MarkupCorporateOption): void {
+    this.corporateTerm.set('');
+    this.corporateOpen.set(false);
+    this.state.setSelectedCorporate(corporate);
+    this.state.loadCorporates();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.corporateOpen() || Date.now() - this.corporateOpenedAt < 250) {
+      return;
+    }
+    const target = event.target as Node | null;
+    if (target && !this.corporatePicker?.nativeElement.contains(target)) {
+      this.corporateOpen.set(false);
+    }
   }
 
   onAddMarkup(): void {

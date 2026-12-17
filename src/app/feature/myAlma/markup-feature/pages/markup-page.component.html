@@ -16,11 +16,55 @@
   <div class="markup-page-body">
     <aside class="markup-page-sidebar">
       <h2 class="markup-page-sidebar-title">{{ 'CONFIGURATION_NAME' | translate }}</h2>
+
+      <div class="markup-corporate-row">BrightPath Technologies</div>
+
+      <div #corporatePicker class="markup-corporate-picker" (click)="$event.stopPropagation()">
+        <div class="markup-corporate-search">
+          <input
+            type="text"
+            class="form-control markup-corporate-input"
+            [value]="corporateTerm()"
+            (focus)="openCorporatePicker()"
+            (click)="openCorporatePicker($event)"
+            (input)="onCorporateSearchInput($event)"
+            [placeholder]="'SELECT_CORPORATE' | translate"
+            aria-label="Search corporates"
+          />
+          <i class="fas fa-search markup-corporate-icon" aria-hidden="true"></i>
+        </div>
+
+        @if (corporateOpen()) {
+          <div class="markup-corporate-results">
+            @if (corporateResults().length) {
+              @for (corporate of corporateResults(); track corporate.id) {
+                <button
+                  type="button"
+                  class="markup-corporate-result"
+                  [class.markup-corporate-result--selected]="
+                    state.selectedCorporate()?.id === corporate.id
+                  "
+                  (click)="onPickCorporate(corporate)"
+                >
+                  {{ corporate.name }}
+                </button>
+              }
+            } @else if (state.corporatesLoading()) {
+              <div class="markup-corporate-loading">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
       <app-markup-filter
         [configs]="state.configs()"
         [selectedConfigId]="state.selectedConfig()?.id ?? null"
         [searchTerm]="''"
-        [searchPlaceholder]="'SELECT_CORPORATE' | translate"
+        [searchPlaceholder]="'SEARCH' | translate"
         [loading]="state.isLoading()"
         (configSelect)="onConfigSelect($event)"
         (searchChange)="onSearchChange($event)"
