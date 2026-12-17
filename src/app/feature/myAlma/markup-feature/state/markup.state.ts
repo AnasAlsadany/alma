@@ -192,9 +192,6 @@ export class MarkupState {
           }
           this._corporatesLoading.set(false);
           this._corporates.set(corporates);
-          if (!search?.trim() && !this._selectedCorporate() && corporates.length) {
-            this.selectCorporate(corporates[0]);
-          }
         },
         error: (error) => {
           if (token !== this.corporatesToken) {
@@ -363,9 +360,7 @@ export class MarkupState {
   }
 
   refresh(): void {
-    if (this._selectedCorporate()) {
-      this.loadProfiles();
-    }
+    this.loadProfiles();
     if (this.canLoadService()) {
       this.loadServiceRules();
     }
@@ -379,10 +374,7 @@ export class MarkupState {
           this._rules.set([]);
           this._viewStatus.set('idle');
         }
-        const corporate = this._selectedCorporate();
-        if (corporate) {
-          this.loadProfiles();
-        }
+        this.loadProfiles();
         return { ok: true } as MarkupWriteResult;
       }),
       catchError((error) => {

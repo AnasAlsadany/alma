@@ -87,6 +87,7 @@ export class MarkupPageComponent implements OnInit {
   ngOnInit(): void {
     this.state.loadOptions();
     this.state.loadCorporates();
+    this.state.loadProfiles();
   }
 
   onCorporateFieldFocus(): void {
