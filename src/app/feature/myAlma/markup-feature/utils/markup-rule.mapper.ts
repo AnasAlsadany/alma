@@ -51,12 +51,12 @@ export function toCorporate(dto: unknown): MarkupCorporate {
 export function toProfile(dto: unknown): MarkupProfile {
   const source = (dto ?? {}) as Loose;
   return {
-    id: asString(pick(source, 'id', 'markup_id', 'markupId')),
-    name: asString(pick(source, 'name', 'markup_name', 'markupName')),
-    corporateId: asString(pick(source, 'corporate_id', 'corporateId')),
-    corporateName: asString(pick(source, 'corporate_name', 'corporateName')),
-    rulesCount: asNumber(pick(source, 'rules_count', 'rulesCount')),
-    isActive: Boolean(pick(source, 'is_active', 'isActive') ?? true),
+    id: asString(source['id']),
+    name: asString(source['name']),
+    corporateId: asString(source['corporate_id']),
+    corporateName: asString(source['corporate_name']),
+    rulesCount: asNumber(source['rules_count']),
+    isActive: source['is_active'] === true,
   };
 }
 

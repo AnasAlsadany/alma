@@ -30,20 +30,9 @@
           (click)="onSelectConfig(config)"
         >
           <span class="markup-filter-item-name">{{ config.name }}</span>
-          <div class="markup-filter-meta">
-            @if (config.corporateName) {
-              <span class="markup-filter-meta-text">{{ config.corporateName }}</span>
-            }
-            <span class="markup-filter-meta-text">
-              {{ config.rulesCount }} {{ 'RULES' | translate }}
-            </span>
-            <span
-              class="markup-filter-status"
-              [class.markup-filter-status--active]="config.isActive"
-            >
-              {{ (config.isActive ? 'ACTIVE' : 'INACTIVE') | translate }}
-            </span>
-          </div>
+          @if (config.corporateName) {
+            <span class="markup-filter-item-corporate">{{ config.corporateName }}</span>
+          }
           <button
             type="button"
             class="markup-filter-delete"

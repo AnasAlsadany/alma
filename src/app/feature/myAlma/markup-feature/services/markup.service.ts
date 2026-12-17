@@ -39,10 +39,15 @@ export class MarkupService {
   }
 
   getProfiles(corporateId: string): Observable<MarkupProfile[]> {
-    const params = new HttpParams().set('corporate_id', String(corporateId));
-    return this.http
-      .get<unknown>(this.baseUrl, { params })
-      .pipe(map((response) => this.toArray(response).map((item) => toProfile(item))));
+    const params = new HttpParams()
+      .set('corporate_id', String(corporateId))
+      .set('per_page', '50');
+    return this.http.get<{ data?: unknown[] }>(this.baseUrl, { params }).pipe(
+      map((response) => {
+        const rows = Array.isArray(response?.data) ? response.data : [];
+        return rows.map((item) => toProfile(item));
+      })
+    );
   }
 
   getProfile(id: string): Observable<MarkupProfile> {
