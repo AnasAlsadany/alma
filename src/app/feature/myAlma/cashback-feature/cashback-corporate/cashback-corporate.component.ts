@@ -78,6 +78,7 @@ export class CashbackCorporateComponent implements OnInit {
 
   rows: AchievementRow[] = [];
   pageRows: AchievementRow[] = [];
+  private achievements: CashbackAchievement[] = [];
   loading = false;
   currentPage = 1;
   totalPages = 1;
@@ -90,7 +91,12 @@ export class CashbackCorporateComponent implements OnInit {
     { key: 'totalAchievedAmount', label: 'TOTAL_ACHIEVED_AMOUNT', sortable: true },
     { key: 'tierLevel', label: 'TIER_LEVEL', sortable: true },
     { key: 'cashbackEarned', label: 'CASHBACK_EARNED', sortable: true },
-    { key: 'status', label: 'STATUS', sortable: true },
+    {
+      key: 'status',
+      label: 'STATUS',
+      sortable: true,
+      formatter: (value: unknown) => this.statusLabel(value),
+    },
   ];
 
   actions: TableAction[] = [
@@ -148,10 +154,7 @@ export class CashbackCorporateComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.initTranslations();
-        this.rows = this.rows.map((row) => ({
-          ...row,
-          status: this.statusLabel(row.status),
-        }));
+        this.applyRows();
       });
   }
 
@@ -247,19 +250,22 @@ export class CashbackCorporateComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
-          this.rows = (response.data ?? []).map((achievement) =>
-            this.toRow(achievement),
-          );
+          this.achievements = response.data ?? [];
           this.loading = false;
-          this.updatePagination();
+          this.applyRows();
         },
         error: (error) => {
-          this.rows = [];
+          this.achievements = [];
           this.loading = false;
-          this.updatePagination();
+          this.applyRows();
           this.snackbar.error(cashbackErrorMessage(error));
         },
       });
+  }
+
+  private applyRows(): void {
+    this.rows = this.achievements.map((achievement) => this.toRow(achievement));
+    this.updatePagination();
   }
 
   private toRow(achievement: CashbackAchievement): AchievementRow {
@@ -270,12 +276,22 @@ export class CashbackCorporateComponent implements OnInit {
       totalAchievedAmount: formatMoney(achievement.total_achieved_amount),
       tierLevel: achievement.tier_level || '-',
       cashbackEarned: formatMoney(achievement.cashback_earned),
-      status: this.statusLabel(achievement.status),
+      status: achievement.status,
     };
   }
 
-  private statusLabel(status: string): string {
-    return status ? this.translate.instant(status.toUpperCase()) : '-';
+  private statusLabel(status: unknown): string {
+    const value = typeof status === 'string' ? status.trim() : '';
+    if (!value) {
+      return '-';
+    }
+    const key = value.toUpperCase();
+    const translated = this.translate.instant(key);
+    if (translated && translated !== key) {
+      return translated;
+    }
+    const words = value.replace(/[_-]+/g, ' ').trim();
+    return words.charAt(0).toUpperCase() + words.slice(1);
   }
 
   private updatePagination(): void {
