@@ -174,6 +174,7 @@ export interface MarkupRuleDto {
   id?: string | number;
   serviceType?: string;
   tripType?: string;
+  tripTypeLabel?: string;
   supplier?: string;
   airline?: string;
   fareClass?: string;

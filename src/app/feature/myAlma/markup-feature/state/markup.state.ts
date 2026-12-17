@@ -28,8 +28,10 @@ const FALLBACK_SERVICES: MarkupServiceOption[] = SERVICE_TABS.map((tab) => ({
 }));
 
 const MARKUP_COLUMNS: MarkupTableColumn[] = [
+  { key: 'tripType', label: 'TRIP_TYPE', sortable: true },
   { key: 'supplier', label: 'SUPPLIER', sortable: true },
-  { key: 'city', label: 'CITY', sortable: true },
+  { key: 'airlines', label: 'AIRLINES', sortable: true },
+  { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
   { key: 'sector', label: 'SECTOR', sortable: true },
   { key: 'markup', label: 'MARK_UP', sortable: true },
 ];
@@ -168,6 +170,11 @@ export class MarkupState {
           if (current) {
             const refreshed = profiles.find((profile) => profile.id === current.id);
             this._selectedProfile.set(refreshed ?? null);
+            return;
+          }
+          const first = this.profiles()[0];
+          if (first) {
+            this.selectProfile(first);
           }
         },
         error: (error) => {
