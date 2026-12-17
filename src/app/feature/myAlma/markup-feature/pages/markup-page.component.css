@@ -141,6 +141,10 @@
   cursor: pointer;
 }
 
+.markup-corporate-picker {
+  position: relative;
+}
+
 .markup-corporate-search {
   position: relative;
 }
@@ -175,6 +179,9 @@
 }
 
 .markup-corporate-results {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -200,4 +207,9 @@
 
 .markup-corporate-result:hover {
   background: var(--forth-bg);
+}
+
+.markup-corporate-result--selected {
+  background: var(--forth-bg);
+  font-weight: 600;
 }

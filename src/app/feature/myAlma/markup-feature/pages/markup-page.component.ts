@@ -2,7 +2,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
+  HostListener,
   OnInit,
+  ViewChild,
   computed,
   inject,
   signal,
@@ -54,6 +57,10 @@ export class MarkupPageComponent implements OnInit {
   private readonly corporateSearch$ = new Subject<string>();
 
   readonly corporateTerm = signal('');
+  readonly corporateOpen = signal(false);
+
+  @ViewChild('corporatePicker')
+  private corporatePicker?: ElementRef<HTMLElement>;
   readonly pendingProfileDelete = signal<MarkupProfile | null>(null);
   readonly pendingRuleDelete = signal<MarkupRow | null>(null);
 
@@ -66,7 +73,7 @@ export class MarkupPageComponent implements OnInit {
   );
 
   readonly corporateResults = computed(() =>
-    this.corporateTerm().trim() ? this.state.corporates() : []
+    this.corporateOpen() ? this.state.corporates() : []
   );
 
   readonly tableActions: TableAction[] = [
@@ -79,14 +86,34 @@ export class MarkupPageComponent implements OnInit {
     this.state.loadCorporates();
   }
 
+  onCorporateFieldFocus(): void {
+    this.corporateOpen.set(true);
+    if (!this.corporateTerm().trim()) {
+      this.state.loadCorporates();
+    }
+  }
+
   onCorporateSearchInput(event: Event): void {
     const term = (event.target as HTMLInputElement)?.value ?? '';
     this.corporateTerm.set(term);
+    this.corporateOpen.set(true);
     this.corporateSearch$.next(term.trim());
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.corporateOpen()) {
+      return;
+    }
+    const target = event.target as Node | null;
+    if (target && !this.corporatePicker?.nativeElement.contains(target)) {
+      this.corporateOpen.set(false);
+    }
   }
 
   onPickCorporate(corporate: MarkupCorporate): void {
     this.corporateTerm.set('');
+    this.corporateOpen.set(false);
     this.state.selectCorporate(corporate);
     this.state.loadCorporates();
   }

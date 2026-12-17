@@ -19,31 +19,38 @@
 
       <div class="markup-corporate-row">{{ selectedCorporateName() }}</div>
 
-      <div class="markup-corporate-search">
-        <input
-          type="text"
-          class="form-control markup-corporate-input"
-          [value]="corporateTerm()"
-          (input)="onCorporateSearchInput($event)"
-          [placeholder]="'SELECT_CORPORATE' | translate"
-          aria-label="Search corporates"
-        />
-        <i class="fas fa-search markup-corporate-icon" aria-hidden="true"></i>
-      </div>
-
-      @if (corporateResults().length) {
-        <div class="markup-corporate-results">
-          @for (corporate of corporateResults(); track corporate.id) {
-            <button
-              type="button"
-              class="markup-corporate-result"
-              (click)="onPickCorporate(corporate)"
-            >
-              {{ corporate.name }}
-            </button>
-          }
+      <div #corporatePicker class="markup-corporate-picker">
+        <div class="markup-corporate-search">
+          <input
+            type="text"
+            class="form-control markup-corporate-input"
+            [value]="corporateTerm()"
+            (focus)="onCorporateFieldFocus()"
+            (click)="onCorporateFieldFocus()"
+            (input)="onCorporateSearchInput($event)"
+            [placeholder]="'SELECT_CORPORATE' | translate"
+            aria-label="Search corporates"
+          />
+          <i class="fas fa-search markup-corporate-icon" aria-hidden="true"></i>
         </div>
-      }
+
+        @if (corporateResults().length) {
+          <div class="markup-corporate-results">
+            @for (corporate of corporateResults(); track corporate.id) {
+              <button
+                type="button"
+                class="markup-corporate-result"
+                [class.markup-corporate-result--selected]="
+                  state.selectedCorporate()?.id === corporate.id
+                "
+                (click)="onPickCorporate(corporate)"
+              >
+                {{ corporate.name }}
+              </button>
+            }
+          </div>
+        }
+      </div>
 
       <app-markup-filter
         [configs]="state.profiles()"
