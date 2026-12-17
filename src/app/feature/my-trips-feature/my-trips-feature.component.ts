@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -48,6 +48,50 @@ export class MyTripsFeatureComponent implements OnInit {
     { id: 'cancelled', labelKey: 'MY_TRIPS.CANCELLED' },
   ];
 
+  readonly paginationStart = computed(() => {
+    const { page, perPage, total } = this.store.pagination();
+    if (total === 0) {
+      return 0;
+    }
+
+    return (page - 1) * perPage + 1;
+  });
+
+  readonly paginationEnd = computed(() => {
+    const { page, perPage, total } = this.store.pagination();
+    return Math.min(page * perPage, total);
+  });
+
+  readonly pageNumbers = computed(() => {
+    const { page, lastPage } = this.store.pagination();
+    const pages: number[] = [];
+
+    if (lastPage <= 7) {
+      for (let index = 1; index <= lastPage; index += 1) {
+        pages.push(index);
+      }
+      return pages;
+    }
+
+    pages.push(1);
+    if (page > 4) {
+      pages.push(-1);
+    }
+
+    const start = Math.max(2, page - 1);
+    const end = Math.min(lastPage - 1, page + 1);
+    for (let index = start; index <= end; index += 1) {
+      pages.push(index);
+    }
+
+    if (page < lastPage - 3) {
+      pages.push(-1);
+    }
+
+    pages.push(lastPage);
+    return pages;
+  });
+
   ngOnInit(): void {
     this.store.init();
   }
@@ -62,6 +106,22 @@ export class MyTripsFeatureComponent implements OnInit {
 
   onAllServicesChange(value: string | number): void {
     this.store.setServiceType(value);
+  }
+
+  onPageChange(page: number): void {
+    if (page < 1) {
+      return;
+    }
+
+    this.store.setPage(page);
+  }
+
+  onPrevPage(): void {
+    this.store.setPage(this.store.pagination().page - 1);
+  }
+
+  onNextPage(): void {
+    this.store.setPage(this.store.pagination().page + 1);
   }
 
   onCardClick(trip: TripCardModel): void {

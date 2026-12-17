@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 16px;
   z-index: 1000;
 }
 
@@ -14,13 +14,13 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: 760px;
+  width: 560px;
   max-width: 100%;
-  max-height: calc(100vh - 48px);
-  max-height: calc(100dvh - 48px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: hidden;
   background: var(--main-bg);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 0;
   box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.3s ease-in-out;
@@ -41,8 +41,8 @@
 
 .modal-content .header-content {
   flex: 0 0 auto;
-  padding-block: 28px 0;
-  padding-inline: 48px;
+  padding-block: 20px 0;
+  padding-inline: 24px;
 }
 
 .modal-content .modal-body {
@@ -50,22 +50,22 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-inline: 48px;
+  padding-inline: 24px;
   padding-block-end: 4px;
 }
 
 .modal-content .header-content h1 {
   color: var(--secoundary-text);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   text-align: start;
 }
 
 .modal-content .header-content p {
   color: var(--main-text);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.45;
   margin: 0;
@@ -76,9 +76,9 @@
   display: flex;
   flex-direction: row;
   width: 100%;
-  gap: 24px;
+  gap: 16px;
   align-items: stretch;
-  margin-block-start: 24px;
+  margin-block-start: 16px;
 }
 
 .modal-content .inputs div {
@@ -104,10 +104,10 @@
 .modal-overlay ::ng-deep .select-label,
 .modal-overlay ::ng-deep .textarea-label {
   color: var(--secoundary-text);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  margin-block: 0 8px;
+  margin-block: 0 6px;
   text-align: start;
 }
 
@@ -115,7 +115,7 @@
 .modal-overlay ::ng-deep .custom-select-display,
 .modal-overlay ::ng-deep .form-textarea {
   color: var(--main-text);
-  font-size: 16px;
+  font-size: 14px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   box-sizing: border-box;
@@ -124,33 +124,33 @@
 
 .modal-overlay ::ng-deep .form-input,
 .modal-overlay ::ng-deep .custom-select-display {
-  height: 52px;
-  min-height: 52px;
+  height: 44px;
+  min-height: 44px;
   padding-block: 0;
-  padding-inline: 16px;
+  padding-inline: 12px;
 }
 
 .modal-overlay ::ng-deep .custom-select-wrapper,
 .modal-overlay ::ng-deep .select-wrapper,
 .modal-overlay ::ng-deep .input-wrapper {
-  min-height: 52px;
+  min-height: 44px;
 }
 
 .modal-overlay ::ng-deep .form-textarea {
-  min-height: 112px;
-  padding-block: 14px;
-  padding-inline: 16px;
+  min-height: 88px;
+  padding-block: 10px;
+  padding-inline: 12px;
 }
 
 .modal-overlay ::ng-deep .form-input::placeholder,
 .modal-overlay ::ng-deep .form-textarea::placeholder {
   color: var(--forth-text);
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .modal-overlay ::ng-deep .custom-select-value {
   color: var(--main-text);
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .modal-overlay ::ng-deep .required-asterisk {
@@ -168,20 +168,20 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin-block-start: 24px;
+  margin-block-start: 16px;
 }
 
 .modal-content .content h2 {
   color: var(--secoundary-text);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   text-align: start;
 }
 
 .modal-content .define p {
   color: var(--main-text);
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.45;
   margin: 0;
   text-align: start;
@@ -190,8 +190,8 @@
 .check-choise {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-block-start: 16px;
+  gap: 8px;
+  margin-block-start: 12px;
 }
 
 .check-choise div {
@@ -247,7 +247,7 @@
 
 .check-choise label {
   color: var(--secoundary-text);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
   cursor: pointer;
@@ -256,7 +256,7 @@
 .trip-purpose-text {
   display: flex;
   flex-direction: column;
-  margin-block-start: 20px;
+  margin-block-start: 14px;
 }
 
 .select-section-create {
@@ -303,13 +303,13 @@
   flex-direction: row;
   width: 100%;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   margin-block-start: 0;
-  padding-block: 18px 24px;
-  padding-inline: 48px;
+  padding-block: 12px 16px;
+  padding-inline: 24px;
   background: var(--main-bg);
-  border-end-start-radius: 16px;
-  border-end-end-radius: 16px;
+  border-end-start-radius: 12px;
+  border-end-end-radius: 12px;
   box-sizing: border-box;
 }
 
@@ -322,7 +322,7 @@
 }
 
 .modal-overlay ::ng-deep .btn-action .custom-btn {
-  min-height: 52px;
+  min-height: 44px;
   border-radius: 6px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -336,10 +336,10 @@
 
 .close-icon {
   position: absolute;
-  inset-block-start: 18px;
-  inset-inline-end: 24px;
+  inset-block-start: 14px;
+  inset-inline-end: 16px;
   color: var(--svg-color);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   z-index: 1;
@@ -358,7 +358,7 @@
 
 .field-label {
   color: var(--secoundary-text);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
   text-align: start;
@@ -366,19 +366,19 @@
 
 .field-value {
   color: var(--main-text);
-  font-size: 16px;
+  font-size: 14px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding-block: 14px;
-  padding-inline: 16px;
+  padding-block: 10px;
+  padding-inline: 12px;
   background: var(--main-bg);
-  min-height: 52px;
+  min-height: 44px;
   box-sizing: border-box;
   text-align: start;
 }
 
 .description-text {
-  min-height: 112px;
+  min-height: 88px;
   white-space: pre-wrap;
   word-wrap: break-word;
 }
@@ -415,7 +415,7 @@
 
 .radio-label {
   color: var(--secoundary-text);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
   text-align: start;
@@ -425,8 +425,8 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
-  margin-block-start: 18px;
+  gap: 8px;
+  margin-block-start: 12px;
 }
 
 .readonly-checkbox {
@@ -449,7 +449,7 @@
 
 .readonly-checkbox-label {
   color: var(--secoundary-text);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
   text-align: start;
@@ -458,8 +458,15 @@
 .view-meta {
   display: flex;
   flex-direction: row;
-  gap: 24px;
-  margin-block-start: 24px;
+  gap: 16px;
+  margin-block-start: 16px;
+}
+
+@media (max-width: 640px) {
+  .modal-content .inputs,
+  .view-meta {
+    flex-direction: column;
+  }
 }
 
 .view-meta .field-value {

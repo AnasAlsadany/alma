@@ -11,7 +11,7 @@
   ></app-tabs>
 }
 
-  @if (!showBookingsTable()) {
+  @if (showEmptyState()) {
     <div class="cab-ground-service-body-no-data">
       <app-no-data
         [svgComponent]="noDataSvg"

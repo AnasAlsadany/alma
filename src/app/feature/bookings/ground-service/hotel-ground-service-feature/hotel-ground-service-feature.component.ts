@@ -32,7 +32,7 @@ import {
 } from '../../../../shared/components/inputs';
 import { CustomDatePickerComponent } from '../../../../shared/components/inputs/custom-date-picker/custom-date-picker.component';
 import { AllBookingNoDataComponent } from '../../../../shared/svg/all-booking-no-data/all-booking-no-data.component';
-import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
@@ -103,6 +103,7 @@ export class HotelGroundServiceFeatureComponent
   hotelBookingsData = signal<HotelBookingRow[]>([]);
   requestQueueData = signal<HotelRequestQueueItem[]>([]);
   bookingsTotal = signal(0);
+  bookingsLoading = signal(true);
   actions = signal<TableAction[]>([]);
   tableColumns = signal<TableColumn[]>([]);
   selectedBookingType = '';
@@ -171,6 +172,13 @@ export class HotelGroundServiceFeatureComponent
 
   showBookingsTable(): boolean {
     return this.displayData().length > 0 || this.hasActiveFilters();
+  }
+
+  showEmptyState(): boolean {
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS' && this.bookingsLoading()) {
+      return false;
+    }
+    return !this.showBookingsTable();
   }
 
   private updateTranslatedOptions(): void {
@@ -502,9 +510,16 @@ export class HotelGroundServiceFeatureComponent
   }
 
   private loadBookings(): void {
+    this.bookingsLoading.set(true);
     this.groundServicesApi
       .getBookings<HotelBookingRow>('hotel', this.buildQuery())
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => {
+          this.bookingsLoading.set(false);
+          this.cdr.markForCheck();
+        }),
+      )
       .subscribe({
         next: (result) => {
           this.hotelBookingsData.set(result.rows);

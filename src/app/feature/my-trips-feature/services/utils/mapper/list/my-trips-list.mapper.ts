@@ -54,7 +54,7 @@ export function mapBookingToTripCard(dto: BookingDto, index = 0): TripCardModel 
     price: formatPrice(dto.total_amount, dto.currency),
     notice: mapNotice(dto),
     traveler: formatTravelers(dto.travelers),
-    bookedBy: formatBookedBy(dto.booked_by),
+    bookedBy: formatBookedBy(readListBookedBy(dto), dto.travelers?.[0]?.name),
   };
 }
 
@@ -315,20 +315,96 @@ function formatTravelers(
   return `${travelers[0].name} +${travelers.length - 1}`;
 }
 
+function readListBookedBy(dto: BookingDto): unknown {
+  const record = dto as BookingDto & Record<string, unknown>;
+  if (record.booked_by != null) {
+    return record.booked_by;
+  }
+  if (record['bookedBy'] != null) {
+    return record['bookedBy'];
+  }
+
+  const nested = record['booking'];
+  if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+    const booking = nested as Record<string, unknown>;
+    return booking['booked_by'] ?? booking['bookedBy'];
+  }
+
+  return undefined;
+}
+
 function formatBookedBy(
-  bookedBy: BookingDto['booked_by'],
+  bookedBy: unknown,
+  travelerName?: string,
 ): string | undefined {
-  if (!bookedBy) {
+  const bookedByName = resolveListBookedByName(bookedBy);
+  if (!bookedByName) {
     return undefined;
   }
+
+  if (isTmcBooker(bookedBy)) {
+    return bookedByName;
+  }
+
+  if (isEmployeeBooker(bookedBy)) {
+    return undefined;
+  }
+
+  // Some services send booked_by as a string or without type/role.
+  if (!travelerName || !namesMatch(bookedByName, travelerName)) {
+    return bookedByName;
+  }
+
+  return undefined;
+}
+
+function resolveListBookedByName(bookedBy: unknown): string | undefined {
   if (typeof bookedBy === 'string') {
     return bookedBy.trim() || undefined;
   }
-  // Show "On behalf" only when the booking was made by a TMC user.
-  if ((bookedBy.type ?? '').toLowerCase() !== 'tmc') {
+  if (!bookedBy || typeof bookedBy !== 'object' || Array.isArray(bookedBy)) {
     return undefined;
   }
-  return bookedBy.name?.trim() || bookedBy.email?.trim() || undefined;
+
+  const record = bookedBy as Record<string, unknown>;
+  const candidates = [
+    record['name'],
+    record['full_name'],
+    record['display_name'],
+    record['email'],
+  ];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string' && candidate.trim()) {
+      return candidate.trim();
+    }
+  }
+
+  const first = typeof record['first_name'] === 'string' ? record['first_name'].trim() : '';
+  const last = typeof record['last_name'] === 'string' ? record['last_name'].trim() : '';
+  return [first, last].filter(Boolean).join(' ') || undefined;
+}
+
+function isTmcBooker(bookedBy: unknown): boolean {
+  return readBookerKinds(bookedBy).some((kind) => kind.includes('tmc'));
+}
+
+function isEmployeeBooker(bookedBy: unknown): boolean {
+  return readBookerKinds(bookedBy).some((kind) => kind === 'employee');
+}
+
+function readBookerKinds(bookedBy: unknown): string[] {
+  if (!bookedBy || typeof bookedBy !== 'object' || Array.isArray(bookedBy)) {
+    return [];
+  }
+
+  const record = bookedBy as Record<string, unknown>;
+  return [record['type'], record['role'], record['user_type']]
+    .filter((value): value is string => typeof value === 'string' && !!value.trim())
+    .map((value) => value.trim().toLowerCase());
+}
+
+function namesMatch(left: string, right: string): boolean {
+  return left.trim().toLowerCase() === right.trim().toLowerCase();
 }
 
 function formatPrice(amount: number, currency: string): string {

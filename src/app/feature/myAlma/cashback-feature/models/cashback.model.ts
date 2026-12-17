@@ -117,16 +117,8 @@ export interface CashbackRedeemResult {
   issued_at: string;
 }
 
-export interface CashbackApiMeta {
-  current_page?: number;
-  last_page?: number;
-  per_page?: number;
-  total?: number;
-}
-
 export interface CashbackApiResponse<T> {
   success: boolean;
   message: string;
   data: T;
-  meta?: CashbackApiMeta;
 }

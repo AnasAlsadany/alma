@@ -65,3 +65,75 @@
   color: var(--therdy-text, #666);
   margin: 0;
 }
+
+.my-trips-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block-start: 8px;
+}
+
+.my-trips-pagination-info {
+  margin: 0;
+  color: var(--therdy-text, #666);
+  font-size: 14px;
+}
+
+.my-trips-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-trips-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--secondary-border-color, #e0e0e0);
+  border-radius: 6px;
+  background: var(--main-bg, #fff);
+  color: var(--main-text, #333);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.my-trips-page-btn:hover:not(:disabled) {
+  background: var(--secondary-bg, #f5f5f5);
+}
+
+.my-trips-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.my-trips-page-btn-active {
+  background: var(--user-theme-color, #ef4137);
+  border-color: var(--user-theme-color, #ef4137);
+  color: #fff;
+}
+
+.my-trips-page-btn-active:hover:not(:disabled) {
+  background: var(--user-theme-color, #ef4137);
+}
+
+:host-context([dir='rtl']) .my-trips-page-btn svg,
+:host-context(html[dir='rtl']) .my-trips-page-btn svg {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 768px) {
+  .my-trips-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-trips-pagination-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

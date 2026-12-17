@@ -10,7 +10,7 @@
     [(activeTab)]="activeTab"
   />
 }
-  @if (!showBookingsTable()) {
+  @if (showEmptyState()) {
     <div class="train-ground-service-body-no-data">
       <app-no-data
         [svgComponent]="noDataSvg"

@@ -11,8 +11,7 @@ import { CustomBtnComponent } from 'shared/components/button/custom-btn/custom-b
 import { SelectInputComponent } from 'shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from 'shared/components/inputs/input-text/input-text.component';
 import { MarkupEditBaseComponent } from '../../base/markup-edit-base.component';
-import type { MarkupEditType, MarkupRuleDto, MarkupRulePayload } from '@markup-feature/models';
-import { toRulePayload } from '../../../utils/markup-rule.mapper';
+import type { MarkupEditType } from '@markup-feature/models';
 
 type TripTab = 'domestic' | 'international';
 
@@ -109,7 +108,7 @@ export class FlightFormComponent extends MarkupEditBaseComponent implements OnIn
     return this.form.get('exceptions') as FormArray;
   }
 
-  protected createExceptionGroup(): FormGroup {
+  private createExceptionGroup(): FormGroup {
     return this.fb.nonNullable.group({
       category: ['', Validators.required],
       provider: ['', Validators.required],
@@ -121,8 +120,6 @@ export class FlightFormComponent extends MarkupEditBaseComponent implements OnIn
       markupType: ['flat', Validators.required],
       amount: ['0', Validators.required],
       amountUnit: ['SAR'],
-      rangeMin: [''],
-      rangeMax: [''],
     });
   }
 
@@ -158,6 +155,16 @@ export class FlightFormComponent extends MarkupEditBaseComponent implements OnIn
     this.activeTripTab.set(tab);
   }
 
+  override onUpdate(): void {
+    if (this.form.valid) {
+      this.snackbar.success('Markup updated successfully');
+      this.navigateBack();
+    } else {
+      this.form.markAllAsTouched();
+      this.snackbar.error('Please fill required fields');
+    }
+  }
+
   toggleExceptionMarkupType(exceptionIndex: number, type: 'flat' | 'range'): void {
     this.exceptions.at(exceptionIndex).patchValue({ markupType: type });
   }
@@ -169,63 +176,5 @@ export class FlightFormComponent extends MarkupEditBaseComponent implements OnIn
   ngOnInit(): void {
     const id = this.id();
     if (id) {}
-  }
-
-  protected override applyRuleExtras(rule: MarkupRuleDto): void {
-    if (rule.tripType === 'international' || rule.tripType === 'domestic') {
-      this.activeTripTab.set(rule.tripType);
-    }
-    this.form.patchValue({
-      airline: rule.airline ?? '',
-      fairClass: rule.fareClass ?? '',
-      sectors: rule.sector ?? '',
-    });
-    this.exceptions.clear();
-    (rule.exceptions ?? []).forEach((exception) => {
-      const group = this.createExceptionGroup();
-      group.patchValue({
-        category: exception.exceptionCategory ?? '',
-        provider: exception.supplier ?? '',
-        airlineName: exception.airline ?? '',
-        fairClass: exception.fareClass ?? '',
-        markupType: exception.markupType === 'range' ? 'range' : 'flat',
-        amount: String(exception.amount ?? '0'),
-        amountUnit: exception.markupUnit === 'percent' ? '%' : 'SAR',
-      });
-      const list = group.get('sectorsList') as FormArray;
-      (exception.sector ? exception.sector.split(',') : []).forEach((sector) => {
-        const value = sector.trim();
-        if (value) {
-          list.push(this.fb.nonNullable.control(value));
-        }
-      });
-      this.exceptions.push(group);
-    });
-  }
-
-  override buildRulePayload(): MarkupRulePayload {
-    const value = this.form.getRawValue() as Record<string, unknown>;
-    return toRulePayload({
-      serviceType: 'flight',
-      tripType: this.activeTripTab(),
-      supplier: this.readString(value, 'provider'),
-      airline: this.readString(value, 'airline'),
-      fareClass: this.readString(value, 'fairClass'),
-      sector: this.readString(value, 'sectors'),
-      markupType: this.readString(value, 'markupType'),
-      markupUnit: this.readString(value, 'amountUnit'),
-      amount: this.readString(value, 'amount') || '0',
-      rangeMin: this.readString(value, 'rangeMin'),
-      rangeMax: this.readString(value, 'rangeMax'),
-      exceptions: (this.exceptions.getRawValue() as Record<string, unknown>[]).map((exception) => ({
-        category: String(exception['category'] ?? ''),
-        supplier: String(exception['provider'] ?? ''),
-        airlineName: String(exception['airlineName'] ?? ''),
-        fairClass: String(exception['fairClass'] ?? ''),
-        markupType: String(exception['markupType'] ?? 'flat'),
-        amountUnit: String(exception['amountUnit'] ?? 'SAR'),
-        amount: String(exception['amount'] ?? '0'),
-      })),
-    });
   }
 }

@@ -63,6 +63,9 @@ export class CashbackAchievementDetailsComponent implements OnInit {
     const detail = this.achievement();
     return detail ? toAchievementVM(detail) : null;
   });
+  readonly isLoadBalanceDisabled = computed(
+    () => (this.achievement()?.status ?? '').toLowerCase() === 'issued',
+  );
 
   readonly showRedeemDialog = signal(false);
   readonly redeeming = signal(false);
@@ -119,11 +122,15 @@ export class CashbackAchievementDetailsComponent implements OnInit {
   }
 
   onLoadBalance(): void {
+    if (this.isLoadBalanceDisabled()) {
+      return;
+    }
+
     this.openRedeemDialog();
   }
 
   openRedeemDialog(): void {
-    if (this.achievementId() === null) {
+    if (this.achievementId() === null || this.isLoadBalanceDisabled()) {
       return;
     }
 

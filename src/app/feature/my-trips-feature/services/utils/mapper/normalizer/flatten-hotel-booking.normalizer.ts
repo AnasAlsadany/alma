@@ -9,7 +9,7 @@ import { DEFAULT_HOTEL_IMAGE } from '../../shared/mytrips-image.constants';
 import { formatItineraryDate } from '../../shared/mytrips-date.util';
 import { capitalize, formatPaymentMethod } from '../../shared/mytrips-format.util';
 import { resolveRefundPolicyLabel } from '../../shared/mytrips-policy.util';
-import { readInvoiceId } from './normalizer-shared.util';
+import { readInvoiceId, resolveBookedByName } from './normalizer-shared.util';
 
 export function flattenHotelBookingDetails(
   tripId: number | string,
@@ -68,7 +68,8 @@ export function flattenHotelBookingDetails(
       out_of_policy_reasons: outOfPolicyReasons,
     },
     trip_name: hotel?.name ?? booking.booking_id,
-    booked_by: formatHotelTravelerName(leadTraveler),
+    booked_by:
+      resolveBookedByName(booking.booked_by) || formatHotelTravelerName(leadTraveler),
     payment_method: formatPaymentMethod(booking.payment?.method ?? booking.payment_status),
     reason_for_travel: booking.business_info?.reason_for_travel ?? undefined,
     travel_remark: booking.business_info?.travel_remarks ?? booking.special_requests ?? undefined,

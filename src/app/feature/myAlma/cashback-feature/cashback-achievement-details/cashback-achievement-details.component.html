@@ -26,6 +26,7 @@
         [customClass]="'load-balance-btn'"
         [fontWeight]="'700'"
         [borderRadius]="'6px'"
+        [disabled]="isLoadBalanceDisabled()"
         (buttonClick)="onLoadBalance()"
       ></app-custom-btn>
     </div>

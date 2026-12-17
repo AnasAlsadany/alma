@@ -6,8 +6,7 @@ import { CustomBtnComponent } from 'shared/components/button/custom-btn/custom-b
 import { SelectInputComponent } from 'shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from 'shared/components/inputs/input-text/input-text.component';
 import { MarkupEditBaseComponent } from '../../base/markup-edit-base.component';
-import type { MarkupEditType, MarkupRuleDto, MarkupRulePayload } from '@markup-feature/models';
-import { toRulePayload } from '../../../utils/markup-rule.mapper';
+import type { MarkupEditType } from '@markup-feature/models';
 
 @Component({
   selector: 'app-cab-form',
@@ -141,35 +140,18 @@ export class CabFormComponent extends MarkupEditBaseComponent implements OnInit 
     this.exceptions.at(exceptionIndex).patchValue({ amountUnit: unit });
   }
 
+  override onUpdate(): void {
+    if (this.form.valid) {
+      this.snackbar.success('Markup updated successfully');
+      this.navigateBack();
+    } else {
+      this.form.markAllAsTouched();
+      this.snackbar.error('Please fill required fields');
+    }
+  }
+
   ngOnInit(): void {
     const id = this.id();
     if (id) {}
-  }
-
-  protected override applyRuleExtras(rule: MarkupRuleDto): void {
-    this.form.patchValue({ sector: rule.sector ?? '' });
-  }
-
-  override buildRulePayload(): MarkupRulePayload {
-    const value = this.form.getRawValue() as Record<string, unknown>;
-    return toRulePayload({
-      serviceType: 'cab',
-      supplier: this.readString(value, 'provider'),
-      sector: this.readString(value, 'sector'),
-      markupType: this.readString(value, 'markupType'),
-      markupUnit: this.readString(value, 'amountUnit'),
-      amount: this.readString(value, 'amount') || '0',
-      rangeMin: this.readString(value, 'rangeMin'),
-      rangeMax: this.readString(value, 'rangeMax'),
-      exceptions: (this.exceptions.getRawValue() as Record<string, unknown>[]).map((exception) => ({
-        category: String(exception['category'] ?? ''),
-        supplier: String(exception['provider'] ?? ''),
-        airlineName: String(exception['airlineName'] ?? ''),
-        fairClass: String(exception['fairClass'] ?? ''),
-        markupType: String(exception['markupType'] ?? 'flat'),
-        amountUnit: String(exception['amountUnit'] ?? 'SAR'),
-        amount: String(exception['amount'] ?? '0'),
-      })),
-    });
   }
 }

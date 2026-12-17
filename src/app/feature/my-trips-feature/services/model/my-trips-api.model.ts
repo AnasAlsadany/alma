@@ -20,9 +20,12 @@ export interface BookingPolicyDto {
 export interface BookingBookedByDto {
   id?: number;
   name?: string | null;
+  full_name?: string | null;
+  display_name?: string | null;
   email?: string | null;
   role?: string | null;
   type?: string | null;
+  user_type?: string | null;
   booked_on?: string | null;
 }
 

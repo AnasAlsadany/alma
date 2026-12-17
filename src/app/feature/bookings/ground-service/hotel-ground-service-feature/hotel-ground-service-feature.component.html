@@ -10,7 +10,7 @@
     [(activeTab)]="activeTab"
   ></app-tabs>
 }
-  @if (!showBookingsTable()) {
+  @if (showEmptyState()) {
     <div class="hotel-ground-service-body-no-data">
       <app-no-data
         [svgComponent]="noDataSvg"

@@ -172,16 +172,19 @@ export function normalizeBookingDetailsResponse(raw: unknown): BookingDetailsApi
     const normalizer = resolveNestedNormalizer(serviceType);
 
     if (normalizer) {
+      const booking = withWrapperBookedBy(data);
       const normalized = normalizer(
         data.trip_id,
         data.service_type,
         data.service_subtype,
-        data.booking,
+        booking,
       );
       const bookingUpcoming = (data.booking as { is_upcoming?: boolean } | undefined)?.is_upcoming;
 
       return {
         ...normalized,
+        ...readDelegatedAccess(data),
+        ...readDelegatedAccess(data.booking),
         is_upcoming: normalized.is_upcoming ?? bookingUpcoming ?? data.is_upcoming ?? false,
         cancellation:
           readCancellation(data.booking) ??
@@ -194,6 +197,54 @@ export function normalizeBookingDetailsResponse(raw: unknown): BookingDetailsApi
   }
 
   return data as BookingDetailsApiResponse;
+}
+
+function withWrapperBookedBy(data: BookingDetailsDataWrapper): unknown {
+  const booking = data.booking;
+  if (!booking || typeof booking !== 'object') {
+    return booking;
+  }
+
+  const bookingRecord = booking as Record<string, unknown>;
+  if (bookingRecord['booked_by'] != null) {
+    return booking;
+  }
+
+  const wrapperBookedBy = (data as unknown as Record<string, unknown>)['booked_by'];
+  if (wrapperBookedBy == null) {
+    return booking;
+  }
+
+  return { ...bookingRecord, booked_by: wrapperBookedBy };
+}
+
+function readDelegatedAccess(
+  source: unknown,
+): Pick<
+  BookingDetailsApiResponse,
+  'via_delegated_access' | 'acted_by_user_name' | 'acted_for_user_name'
+> {
+  if (!source || typeof source !== 'object') {
+    return {};
+  }
+
+  const record = source as Record<string, unknown>;
+  const delegated: Pick<
+    BookingDetailsApiResponse,
+    'via_delegated_access' | 'acted_by_user_name' | 'acted_for_user_name'
+  > = {};
+
+  if (record['via_delegated_access'] === true) {
+    delegated.via_delegated_access = true;
+  }
+  if (typeof record['acted_by_user_name'] === 'string') {
+    delegated.acted_by_user_name = record['acted_by_user_name'];
+  }
+  if (typeof record['acted_for_user_name'] === 'string') {
+    delegated.acted_for_user_name = record['acted_for_user_name'];
+  }
+
+  return delegated;
 }
 
 function readCancellation(booking: unknown): BookingDetailsCancellationDto | undefined {

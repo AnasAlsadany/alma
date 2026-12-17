@@ -65,55 +65,83 @@
   flex-direction: column;
 }
 
+.currency-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 0.5rem;
+  color: var(--secoundary-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: start;
+}
+
+.required-asterisk {
+  color: var(--user-theme-color);
+  font-weight: bold;
+}
+
 .form-field-currency {
-  position: relative;
+  --cashback-input-height: 40px;
   display: flex;
   flex-direction: row;
-  align-items: flex-end;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.form-field-currency app-input-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
 }
 
 .form-field-currency ::ng-deep .input-container {
-  flex: 1;
+  width: 100%;
   margin-bottom: 0;
 }
 
-.form-field-currency ::ng-deep .input-container input {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  border-right: none;
+.form-field-currency ::ng-deep .input-container .form-input {
+  height: var(--cashback-input-height);
+  box-sizing: border-box;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-inline-end-width: 0;
 }
 
 .form-field-currency ::ng-deep .input-wrapper {
   flex: 1;
+  min-width: 0;
 }
 
-.currency-btn {
-  height: 40px;
-  min-width: 70px;
-  padding: 0 16px;
-  border: 1px solid var(--secondary-border-color, #e0e0e0);
-  border-left: none;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-  background-color: var(--card-bg);
-  color: black;
+.currency-addon {
+  flex: 0 0 auto;
+  height: var(--cashback-input-height);
+  min-width: 64px;
+  padding: 0 14px;
+  border: 2px solid var(--secondary-border-color, #e0e0e0);
+  border-inline-start-width: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  background-color: #f5f5f5;
+  color: var(--secoundary-text, #333);
   font-size: 14px;
   font-weight: 400;
-  cursor: default;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
-app-input-text{
+
+.form-field-currency:has(.input-error) .currency-addon {
+  border-color: var(--third-bg, var(--user-theme-color));
+}
+
+app-input-text {
   width: 100%;
-}
-.currency-btn:disabled {
-  opacity: 1;
-  cursor: default;
-  background-color: #f5f5f5;
 }
 
 @media (max-width: 1200px) {
@@ -148,5 +176,15 @@ app-input-text{
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .form-field-currency {
+    --cashback-input-height: 44px;
+  }
+
+  .currency-addon {
+    min-width: 64px;
+    padding: 0 12px;
+    font-size: 14px;
   }
 }

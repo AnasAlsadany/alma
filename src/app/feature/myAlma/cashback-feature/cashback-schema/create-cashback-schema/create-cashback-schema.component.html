@@ -75,9 +75,12 @@
 
       <div class="form-row">
         <div class="form-field">
+          <label class="currency-label">
+            {{ 'MINIMUM_AMOUNT' | translate }}
+            <span class="required-asterisk">*</span>
+          </label>
           <div class="form-field-currency">
             <app-input-text
-              [label]="'MINIMUM_AMOUNT' | translate"
               [type]="'number'"
               [placeholder]="'0'"
               [required]="true"
@@ -85,16 +88,17 @@
               [showError]="isFieldInvalid('minimumAmount')"
               formControlName="minimumAmount"
             ></app-input-text>
-            <button type="button" class="currency-btn" disabled>
-              {{ 'SAR' | translate }}
-            </button>
+            <span class="currency-addon">{{ 'SAR' | translate }}</span>
           </div>
         </div>
 
         <div class="form-field">
+          <label class="currency-label">
+            {{ 'MAXIMUM_AMOUNT' | translate }}
+            <span class="required-asterisk">*</span>
+          </label>
           <div class="form-field-currency">
             <app-input-text
-              [label]="'MAXIMUM_AMOUNT' | translate"
               [type]="'number'"
               [placeholder]="'0'"
               [required]="true"
@@ -102,9 +106,7 @@
               [showError]="isFieldInvalid('maximumAmount')"
               formControlName="maximumAmount"
             ></app-input-text>
-            <button type="button" class="currency-btn" disabled>
-              {{ 'SAR' | translate }}
-            </button>
+            <span class="currency-addon">{{ 'SAR' | translate }}</span>
           </div>
         </div>
 
@@ -160,9 +162,12 @@
         <div class="form-row">
           @if (showApplicableAmount) {
             <div class="form-field">
+              <label class="currency-label">
+                {{ applicableAmountLabel }}
+                <span class="required-asterisk">*</span>
+              </label>
               <div class="form-field-currency">
                 <app-input-text
-                  [label]="applicableAmountLabel"
                   [type]="'number'"
                   [placeholder]="'0'"
                   [required]="true"
@@ -170,18 +175,19 @@
                   [showError]="isFieldInvalid('applicableAmount')"
                   formControlName="applicableAmount"
                 ></app-input-text>
-                <button type="button" class="currency-btn" disabled>
-                  {{ 'SAR' | translate }}
-                </button>
+                <span class="currency-addon">{{ 'SAR' | translate }}</span>
               </div>
             </div>
           }
 
           @if (showExclusionAmount) {
             <div class="form-field">
+              <label class="currency-label">
+                {{ exclusionAmountLabel }}
+                <span class="required-asterisk">*</span>
+              </label>
               <div class="form-field-currency">
                 <app-input-text
-                  [label]="exclusionAmountLabel"
                   [type]="'number'"
                   [placeholder]="'0'"
                   [required]="true"
@@ -189,9 +195,7 @@
                   [showError]="isFieldInvalid('exclusionAmount')"
                   formControlName="exclusionAmount"
                 ></app-input-text>
-                <button type="button" class="currency-btn" disabled>
-                  {{ 'SAR' | translate }}
-                </button>
+                <span class="currency-addon">{{ 'SAR' | translate }}</span>
               </div>
             </div>
           }

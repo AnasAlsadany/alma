@@ -58,5 +58,68 @@
         <p class="my-trips-empty">{{ 'MY_TRIPS.NO_TRIPS_FOUND' | translate }}</p>
       }
     </div>
+
+    @if (store.pagination().total > 0) {
+      <nav class="my-trips-pagination" [attr.aria-label]="'MY_TRIPS.PAGINATION' | translate">
+        <p class="my-trips-pagination-info">
+          {{ 'MY_TRIPS.SHOWING' | translate }}
+          {{ paginationStart() }}
+          {{ 'MY_TRIPS.TO' | translate }}
+          {{ paginationEnd() }}
+          {{ 'MY_TRIPS.OF' | translate }}
+          {{ store.pagination().total }}
+          {{ 'MY_TRIPS.ENTRIES' | translate }}
+        </p>
+        <div class="my-trips-pagination-controls">
+          <button
+            type="button"
+            class="my-trips-page-btn"
+            [disabled]="store.pagination().page === 1"
+            [attr.aria-label]="'MY_TRIPS.PREVIOUS_PAGE' | translate"
+            (click)="onPrevPage()"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polyline
+                points="15,18 9,12 15,6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          @for (page of pageNumbers(); track $index) {
+            <button
+              type="button"
+              class="my-trips-page-btn"
+              [class.my-trips-page-btn-active]="page === store.pagination().page"
+              [disabled]="page === -1"
+              [attr.aria-current]="page === store.pagination().page ? 'page' : null"
+              [attr.aria-label]="page === -1 ? null : (('MY_TRIPS.PAGE' | translate) + ' ' + page)"
+              (click)="onPageChange(page)"
+            >
+              {{ page === -1 ? '...' : page }}
+            </button>
+          }
+          <button
+            type="button"
+            class="my-trips-page-btn"
+            [disabled]="store.pagination().page === store.pagination().lastPage"
+            [attr.aria-label]="'MY_TRIPS.NEXT_PAGE' | translate"
+            (click)="onNextPage()"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polyline
+                points="9,18 15,12 9,6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    }
   }
 </div>

@@ -237,6 +237,14 @@ export interface TrainBookingPayloadDto {
     price?: number;
   }>;
   created_at?: string;
+  /** User who placed the booking (may differ from the lead traveler). */
+  booked_by?: {
+    id?: number;
+    name?: string | null;
+    email?: string | null;
+    role?: string | null;
+    type?: string | null;
+  } | string | null;
   is_upcoming?: boolean;
 }
 
@@ -391,6 +399,13 @@ export interface HotelBookingPayloadDto {
   special_requests?: string | null;
   created_at?: string;
   confirmed_at?: string;
+  /** User who placed the booking (may differ from the lead traveler). */
+  booked_by?: {
+    id?: number;
+    name?: string | null;
+    email?: string | null;
+    type?: string | null;
+  } | string | null;
   is_upcoming?: boolean;
 }
 
@@ -740,6 +755,14 @@ export interface CabBookingPayloadDto {
   travel_remarks?: string | null;
   created_at?: string;
   updated_at?: string;
+  /** User who placed the booking (may differ from the lead traveler). */
+  booked_by?: {
+    id?: number;
+    name?: string | null;
+    email?: string | null;
+    role?: string | null;
+    type?: string | null;
+  } | string | null;
   is_upcoming?: boolean;
 }
 
@@ -854,6 +877,13 @@ export interface VisaBookingPayloadDto {
   confirmed_at?: string | null;
   approved_at?: string | null;
   created_at?: string;
+  /** User who placed the booking (may differ from the lead traveler). */
+  booked_by?: {
+    id?: number;
+    name?: string | null;
+    email?: string | null;
+    type?: string | null;
+  } | string | null;
   is_upcoming?: boolean;
   invoice_id?: number | string | null;
 }
@@ -978,6 +1008,13 @@ export interface InsuranceBookingPayloadDto {
   created_at?: string | null;
   confirmed_at?: string | null;
   approved_at?: string | null;
+  /** User who placed the booking (may differ from the lead traveler). */
+  booked_by?: {
+    id?: number;
+    name?: string | null;
+    email?: string | null;
+    type?: string | null;
+  } | string | null;
   is_upcoming?: boolean;
   invoice_id?: number | string | null;
 }

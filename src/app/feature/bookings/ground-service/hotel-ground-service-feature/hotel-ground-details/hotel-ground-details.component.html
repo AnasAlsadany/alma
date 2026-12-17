@@ -132,7 +132,7 @@
       (dismiss)="onCancelPopupDismiss()"
     />
   </div>
-} @else {
+} @else if (!detailsLoading()) {
   <div class="no-data">
     <p>{{ notFoundMessage() || ('GROUND_SERVICE.NO_DETAILS' | translate) }}</p>
     <app-custom-btn

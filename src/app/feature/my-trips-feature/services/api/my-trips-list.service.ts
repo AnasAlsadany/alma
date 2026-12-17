@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 
 import { environment } from 'src/environments/environment';
 import type {
+  BookingDto,
   BookingsFiltersResponse,
   BookingsListParams,
   BookingsListResponse,
@@ -59,12 +60,35 @@ export class MyTripsListService {
       : (response as BookingsListResponse);
 
     return {
-      data: payload.data ?? [],
+      data: (payload.data ?? []).map((item) => this.normalizeListItem(item)),
       current_page: payload.current_page ?? 1,
       last_page: payload.last_page ?? 1,
       per_page: payload.per_page ?? 15,
       total: payload.total ?? payload.data?.length ?? 0,
     };
+  }
+
+  private normalizeListItem(item: BookingDto): BookingDto {
+    const record = item as BookingDto & Record<string, unknown>;
+    if (record.booked_by != null) {
+      return item;
+    }
+
+    const nestedBooking =
+      record['booking'] && typeof record['booking'] === 'object' && !Array.isArray(record['booking'])
+        ? (record['booking'] as Record<string, unknown>)
+        : null;
+    const bookedBy =
+      record['bookedBy'] ??
+      nestedBooking?.['booked_by'] ??
+      nestedBooking?.['bookedBy'] ??
+      null;
+
+    if (bookedBy == null) {
+      return item;
+    }
+
+    return { ...item, booked_by: bookedBy as BookingDto['booked_by'] };
   }
 
   private normalizeFiltersResponse(

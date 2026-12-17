@@ -1,181 +1,98 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, forkJoin, map, of, shareReplay, switchMap } from 'rxjs';
-import { environment } from '../../../../../environments/environment';
+import { Injectable } from '@angular/core';
+import { Observable, of, delay } from 'rxjs';
 import type {
-  CreateMarkupProfilePayload,
-  MarkupCorporate,
-  MarkupOptions,
-  MarkupProfile,
-  MarkupRuleDto,
-  MarkupRulePayload,
-  MarkupServiceRulesDto,
-  UpdateMarkupProfilePayload,
+  MarkupConfig,
+  MarkupRow,
+  MarkupApiResponse,
+  MarkupListParams,
+  MarkupTabType,
 } from '../models/markup.model';
-import {
-  toCorporate,
-  toOptions,
-  toProfile,
-  toRule,
-} from '../utils/markup-rule.mapper';
-
-type Loose = Record<string, unknown>;
 
 @Injectable({ providedIn: 'root' })
 export class MarkupService {
-  private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.API_URL}/api/markups`;
-  private optionsCache$?: Observable<MarkupOptions>;
 
-  searchCorporates(search?: string): Observable<MarkupCorporate[]> {
-    let params = new HttpParams();
-    const term = search?.trim();
-    if (term) {
-      params = params.set('search', term);
-    }
-    return this.http
-      .get<unknown>(`${this.baseUrl}/corporates`, { params })
-      .pipe(map((response) => this.toArray(response).map((item) => toCorporate(item))));
+  getConfigs(): Observable<MarkupApiResponse<MarkupConfig[]>> {
+    return of(this.mockConfigs()).pipe(delay(400));
   }
 
-  getProfilesPage(page: number): Observable<{ profiles: MarkupProfile[]; lastPage: number }> {
-    const params = new HttpParams().set('per_page', '50').set('page', String(page));
-    return this.http
-      .get<{ data?: unknown[]; meta?: { last_page?: number | string } }>(this.baseUrl, { params })
-      .pipe(
-        map((response) => {
-          const rows = Array.isArray(response?.data) ? response.data : [];
-          const lastPage = Number(response?.meta?.last_page ?? 1);
-          return {
-            profiles: rows.map((item) => toProfile(item)),
-            lastPage: Number.isFinite(lastPage) && lastPage > 0 ? lastPage : 1,
-          };
-        })
-      );
+  getMarkupList(params: MarkupListParams): Observable<MarkupApiResponse<MarkupRow[]>> {
+    const type = params.type ?? 'FLIGHT';
+    return of(this.mockRowsByType(type)).pipe(delay(300));
   }
 
-  getProfiles(): Observable<MarkupProfile[]> {
-    return this.getProfilesPage(1).pipe(
-      switchMap((first) => {
-        if (first.lastPage <= 1) {
-          return of(first.profiles);
-        }
-        const remaining = Array.from({ length: first.lastPage - 1 }, (_, index) => index + 2);
-        return forkJoin(remaining.map((page) => this.getProfilesPage(page))).pipe(
-          map((rest) => [...first.profiles, ...rest.flatMap((result) => result.profiles)])
-        );
-      })
-    );
+  private mockConfigs(): MarkupApiResponse<MarkupConfig[]> {
+    return {
+      success: true,
+      data: [
+        { id: '1', name: 'Default Markup' },
+        { id: '2', name: 'All-Service Pricing Markup' },
+        { id: '3', name: 'Platform-Wide Markup' },
+        { id: '4', name: 'Combined Booking Markup' },
+        { id: '5', name: 'BlueOrbit Travel Solutions' },
+      ],
+    };
   }
 
-  getProfile(id: string): Observable<MarkupProfile> {
-    return this.http
-      .get<unknown>(`${this.baseUrl}/${id}`)
-      .pipe(map((response) => toProfile(this.unwrap(response))));
-  }
-
-  getServiceRules(id: string, service: string): Observable<MarkupServiceRulesDto> {
-    return this.http
-      .get<unknown>(`${this.baseUrl}/${id}/services/${service}`)
-      .pipe(
-        map((response) => {
-          const payload = this.unwrap(response) as Loose | unknown[];
-          if (Array.isArray(payload)) {
-            return { service, implemented: true, rules: payload.map((rule) => toRule(rule)) };
-          }
-          const source = (payload ?? {}) as Loose;
-          const rules = source['rules'] ?? source['data'] ?? [];
-          return {
-            service,
-            implemented: source['implemented'] === undefined ? true : Boolean(source['implemented']),
-            rules: Array.isArray(rules) ? rules.map((rule) => toRule(rule)) : [],
-          };
-        })
-      );
-  }
-
-  createProfile(payload: CreateMarkupProfilePayload): Observable<MarkupProfile | null> {
-    return this.http
-      .post<unknown>(this.baseUrl, payload)
-      .pipe(map((response) => this.toOptionalProfile(response)));
-  }
-
-  updateProfile(id: string, payload: UpdateMarkupProfilePayload): Observable<MarkupProfile | null> {
-    return this.http
-      .put<unknown>(`${this.baseUrl}/${id}`, payload)
-      .pipe(map((response) => this.toOptionalProfile(response)));
-  }
-
-  deleteProfile(id: string): Observable<unknown> {
-    return this.http.delete<unknown>(`${this.baseUrl}/${id}`);
-  }
-
-  createRule(profileId: string, payload: MarkupRulePayload): Observable<MarkupRuleDto | null> {
-    return this.http
-      .post<unknown>(`${this.baseUrl}/${profileId}/rules`, payload)
-      .pipe(map((response) => this.toOptionalRule(response)));
-  }
-
-  updateRule(profileId: string, ruleId: string, payload: MarkupRulePayload): Observable<MarkupRuleDto | null> {
-    return this.http
-      .put<unknown>(`${this.baseUrl}/${profileId}/rules/${ruleId}`, payload)
-      .pipe(map((response) => this.toOptionalRule(response)));
-  }
-
-  deleteRule(profileId: string, ruleId: string): Observable<unknown> {
-    return this.http.delete<unknown>(`${this.baseUrl}/${profileId}/rules/${ruleId}`);
-  }
-
-  getOptions(): Observable<MarkupOptions> {
-    if (!this.optionsCache$) {
-      this.optionsCache$ = this.http
-        .get<unknown>(`${this.baseUrl}/options`)
-        .pipe(
-          map((response) => toOptions(this.unwrap(response))),
-          shareReplay(1)
-        );
-    }
-    return this.optionsCache$;
-  }
-
-  private unwrap(response: unknown): unknown {
-    if (response && typeof response === 'object' && !Array.isArray(response)) {
-      const source = response as Loose;
-      if ('data' in source) {
-        return source['data'];
+  private mockRowsByType(type: MarkupTabType): MarkupApiResponse<MarkupRow[]> {
+    const rows: MarkupRow[] = (() => {
+      switch (type) {
+        case 'FLIGHT':
+          return [
+            { id: '1', tripType: 'Domestic', supplier: 'All', airlines: 'Kuwait Airways', fairClass: 'All', sector: 'JED-DEL', markup: 'SAR 0' },
+            { id: '2', tripType: 'International', supplier: 'Amadeus', airlines: 'All', fairClass: 'Economy', sector: 'All', markup: 'SAR 20' },
+          ];
+        case 'HOTEL':
+          return [
+            { id: '1', supplier: 'ALL', city: 'Riyadh', sector: 'JED-DEL', markup: 'SAR 0' },
+            { id: '2', supplier: 'Amadeus', city: 'All', sector: 'All', markup: 'SAR 20' },
+          ];
+        case 'CAB':
+          return [
+            { id: '1', supplier: 'Amadeus', country: 'UK', sector: 'JED-DEL', markup: 'SAR 0' },
+            { id: '2', supplier: 'Sabre', country: 'Saudi Arabia', sector: 'All', markup: 'SAR 20' },
+          ];
+        case 'TRAIN':
+          return [
+            { id: '1', supplier: 'Rail Europe', country: 'UK', fairClass: 'All', sector: 'All', markup: 'SAR 0' },
+            { id: '2', supplier: 'SAR', country: 'Saudi Arabia', fairClass: 'Economy', sector: 'All', markup: 'SAR 20' },
+          ];
+        case 'CRUISE':
+          return [
+            { id: '1', supplier: 'Cellular At Sea', duration: '2 Days', roomCategory: 'Interior', sector: 'All', markup: 'SAR 0' },
+            { id: '2', supplier: 'Cruise Ports', duration: '4 Days', roomCategory: 'All', sector: 'Miami-Bahamas', markup: 'SAR 20' },
+          ];
+        case 'HOLIDAYS':
+          return [
+            { id: '1', supplier: 'Cellular At Sea', duration: '2 Days', roomCategory: 'Interior', sector: 'All', markup: 'SAR 0' },
+            { id: '2', supplier: 'Cruise Ports', duration: '4 Days', roomCategory: 'All', sector: 'Miami-Bahamas', markup: 'SAR 20' },
+          ];
+        case 'INSURANCE':
+          return [
+            { id: '1', supplier: 'Individual', sector: 'All', markup: 'SAR 0' },
+            { id: '2', supplier: 'Family', sector: 'JED-DEL', markup: 'SAR 20' },
+          ];
+        case 'EXCURSION':
+          return [
+            { id: '1', city: 'Riyadh', excursionType: 'All Service', duration: '2 Days', sector: 'All', supplier: 'All', markup: 'SAR 20' },
+            { id: '2', city: 'All', excursionType: 'Movie', duration: '5 Days', sector: 'JED-DEL', supplier: 'All', markup: 'SAR 20' },
+          ];
+        case 'VISA':
+          return [
+            { id: '1', country: 'UK', sector: 'All', supplier: 'All', markup: 'SAR 0' },
+            { id: '2', country: 'Saudi Arabia', sector: 'All', supplier: 'All', markup: 'SAR 20' },
+          ];
+        case 'ESIM':
+          return [
+            { id: '1', category: 'Local', dataPlan: 'Data + Call Only', sector: 'All', supplier: 'All', markup: 'SAR 20' },
+            { id: '2', category: 'Regional', dataPlan: 'Data Only', sector: 'JED-DEL', supplier: 'All', markup: 'SAR 20' },
+          ];
+        case 'CORPORATE':
+        default:
+          return [
+            { id: '1', supplier: 'All', sector: 'All', markup: 'SAR 0' },
+          ];
       }
-    }
-    return response;
-  }
-
-  private toArray(response: unknown): unknown[] {
-    const payload = this.unwrap(response);
-    if (Array.isArray(payload)) {
-      return payload;
-    }
-    if (payload && typeof payload === 'object') {
-      const source = payload as Loose;
-      const list = source['items'] ?? source['profiles'] ?? source['corporates'] ?? source['results'];
-      if (Array.isArray(list)) {
-        return list;
-      }
-    }
-    return [];
-  }
-
-  private toOptionalProfile(response: unknown): MarkupProfile | null {
-    const payload = this.unwrap(response);
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-      return null;
-    }
-    return toProfile(payload);
-  }
-
-  private toOptionalRule(response: unknown): MarkupRuleDto | null {
-    const payload = this.unwrap(response);
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-      return null;
-    }
-    return toRule(payload);
+    })();
+    return { success: true, data: rows };
   }
 }

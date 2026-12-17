@@ -8,7 +8,7 @@ import type { BookingTravelerDto } from '../../../model/my-trips-api.model';
 import { DEFAULT_CAB_IMAGE } from '../../shared/mytrips-image.constants';
 import { formatItineraryDate } from '../../shared/mytrips-date.util';
 import { capitalize, parseAmount } from '../../shared/mytrips-format.util';
-import { readInvoiceId } from './normalizer-shared.util';
+import { readInvoiceId, resolveBookedByName } from './normalizer-shared.util';
 
 export function flattenCabBookingDetails(
   tripId: number | string,
@@ -64,7 +64,7 @@ export function flattenCabBookingDetails(
       out_of_policy_reasons: outOfPolicyReasons,
     },
     trip_name: vehicle?.name ?? booking.booking_id ?? 'Cab Transfer',
-    booked_by: booking.traveler_name,
+    booked_by: resolveBookedByName(booking.booked_by) || booking.traveler_name,
     payment_method: capitalize(booking.payment_status ?? 'pending'),
     reason_for_travel: booking.business_info?.reason_for_travel ?? undefined,
     travel_remark: booking.travel_remarks ?? undefined,

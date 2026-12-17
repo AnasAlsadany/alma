@@ -60,6 +60,7 @@ export class CabGroundDetailsComponent implements OnInit, OnDestroy {
 
   data = signal<CabGroundDetails | null>(null);
   notFoundMessage = signal('');
+  detailsLoading = signal(true);
 
   get primaryTraveller(): { name: string; role: string; avatarUrl?: string } {
     const traveller = this.data()?.travellerDetails?.[0];
@@ -147,32 +148,39 @@ export class CabGroundDetailsComponent implements OnInit, OnDestroy {
     this.detailsSub?.unsubscribe();
     this.data.set(null);
     this.notFoundMessage.set('');
+    this.detailsLoading.set(true);
     if (!id) {
       this.notFoundMessage.set('Booking not found');
+      this.detailsLoading.set(false);
       return;
     }
     if (this.isRequestQueue) {
       const payload = getCabRequestQueueDetails(id);
       if (!payload) {
         this.notFoundMessage.set('Booking not found');
+        this.detailsLoading.set(false);
         return;
       }
       this.data.set(payload);
+      this.detailsLoading.set(false);
       return;
     }
     this.detailsSub = this.groundServicesApi.getCabBookingDetails(id).subscribe({
       next: (payload) => {
         if (!payload) {
           this.notFoundMessage.set('Booking not found');
+          this.detailsLoading.set(false);
           return;
         }
         this.data.set(payload);
+        this.detailsLoading.set(false);
       },
       error: (error: unknown) => {
         this.data.set(null);
         this.notFoundMessage.set(
           groundServiceErrorMessage(error, 'No details found for this booking.'),
         );
+        this.detailsLoading.set(false);
       },
     });
   }

@@ -7,7 +7,7 @@ import type {
 import type { BookingTravelerDto } from '../../../model/my-trips-api.model';
 import { formatItineraryDate, formatTrainTime } from '../../shared/mytrips-date.util';
 import { capitalize, formatPaymentMethod } from '../../shared/mytrips-format.util';
-import { readInvoiceId } from './normalizer-shared.util';
+import { readInvoiceId, resolveBookedByName } from './normalizer-shared.util';
 
 export function flattenTrainBookingDetails(
   tripId: number | string,
@@ -61,7 +61,8 @@ export function flattenTrainBookingDetails(
       out_of_policy_reasons: [],
     },
     trip_name: booking.trip_name ?? undefined,
-    booked_by: formatTrainTravelerName(leadTraveler),
+    booked_by:
+      resolveBookedByName(booking.booked_by) || formatTrainTravelerName(leadTraveler),
     payment_method: formatPaymentMethod(booking.payment_method ?? booking.payment_status),
     reason_for_travel: booking.reason_for_travel ?? undefined,
     bill_to_client: booking.bill_to_client ? 'Yes' : 'No',

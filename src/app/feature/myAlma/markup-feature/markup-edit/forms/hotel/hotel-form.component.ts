@@ -65,9 +65,17 @@ export class HotelFormComponent extends MarkupEditBaseComponent implements OnIni
       markupType: ['flat', Validators.required],
       amount: ['0', Validators.required],
       amountUnit: ['SAR'],
-      rangeMin: [''],
-      rangeMax: [''],
     } as unknown as { [K in keyof HotelFormValue]: any });
+  }
+
+  override onUpdate(): void {
+    if (this.form.valid) {
+      this.snackbar.success('Markup updated successfully');
+      this.navigateBack();
+    } else {
+      this.form.markAllAsTouched();
+      this.snackbar.error('Please fill required fields');
+    }
   }
 
   addException(): void {}

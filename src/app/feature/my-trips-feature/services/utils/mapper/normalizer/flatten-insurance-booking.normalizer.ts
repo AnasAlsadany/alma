@@ -11,7 +11,7 @@ import {
   resolvePolicyStatusLabel,
   resolveRefundPolicyLabel,
 } from '../../shared/mytrips-policy.util';
-import { readInvoiceId } from './normalizer-shared.util';
+import { readInvoiceId, resolveBookedByName } from './normalizer-shared.util';
 
 export function flattenInsuranceBookingDetails(
   tripId: number | string,
@@ -96,7 +96,8 @@ export function flattenInsuranceBookingDetails(
       out_of_policy_reasons: booking.policy?.out_of_policy_reasons ?? [],
     },
     trip_name: booking.trip_name ?? providerName,
-    booked_by: formatInsuranceTravelerName(leadTraveler),
+    booked_by:
+      resolveBookedByName(booking.booked_by) || formatInsuranceTravelerName(leadTraveler),
     payment_method: formatPaymentMethod(booking.payment_method ?? booking.payment_status),
     billing_entity: billingEntity,
     cost_center: costCenterLabel,

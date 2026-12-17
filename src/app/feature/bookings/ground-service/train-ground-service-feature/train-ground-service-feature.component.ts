@@ -31,7 +31,7 @@ import {
   SelectOption,
 } from '../../../../shared/components/inputs';
 import { AllBookingNoDataComponent } from '../../../../shared/svg/all-booking-no-data/all-booking-no-data.component';
-import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
@@ -102,6 +102,7 @@ export class TrainGroundServiceFeatureComponent
   trainBookingsData = signal<TrainBookingRow[]>([]);
   requestQueueData = signal<TrainRequestQueueItem[]>([]);
   bookingsTotal = signal(0);
+  bookingsLoading = signal(true);
   actions = signal<TableAction[]>([]);
   tableColumns = signal<TableColumn[]>([]);
   selectedBookingType = '';
@@ -165,6 +166,13 @@ export class TrainGroundServiceFeatureComponent
 
   showBookingsTable(): boolean {
     return this.displayData().length > 0 || this.hasActiveFilters();
+  }
+
+  showEmptyState(): boolean {
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS' && this.bookingsLoading()) {
+      return false;
+    }
+    return !this.showBookingsTable();
   }
 
   constructor() {
@@ -441,9 +449,16 @@ export class TrainGroundServiceFeatureComponent
   }
 
   private loadBookings(): void {
+    this.bookingsLoading.set(true);
     this.groundServicesApi
       .getBookings<TrainBookingRow>('train', this.buildQuery())
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => {
+          this.bookingsLoading.set(false);
+          this.cdr.markForCheck();
+        }),
+      )
       .subscribe({
         next: (result) => {
           this.trainBookingsData.set(result.rows);
