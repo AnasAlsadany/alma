@@ -26,7 +26,7 @@
             class="form-control markup-corporate-input"
             [value]="corporateTerm()"
             (focus)="onCorporateFieldFocus()"
-            (click)="onCorporateFieldFocus()"
+            (click)="onCorporateFieldClick($event)"
             (input)="onCorporateSearchInput($event)"
             [placeholder]="'SELECT_CORPORATE' | translate"
             aria-label="Search corporates"
@@ -34,8 +34,15 @@
           <i class="fas fa-search markup-corporate-icon" aria-hidden="true"></i>
         </div>
 
-        @if (corporateResults().length) {
+        @if (corporatePanelVisible()) {
           <div class="markup-corporate-results">
+            @if (corporatePanelLoading()) {
+              <div class="markup-corporate-loading">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            }
             @for (corporate of corporateResults(); track corporate.id) {
               <button
                 type="button"
@@ -43,9 +50,13 @@
                 [class.markup-corporate-result--selected]="
                   state.selectedCorporate()?.id === corporate.id
                 "
+                [attr.aria-pressed]="state.selectedCorporate()?.id === corporate.id"
                 (click)="onPickCorporate(corporate)"
               >
-                {{ corporate.name }}
+                <span class="markup-corporate-result-name">{{ corporate.name }}</span>
+                @if (state.selectedCorporate()?.id === corporate.id) {
+                  <i class="fas fa-check markup-corporate-result-check" aria-hidden="true"></i>
+                }
               </button>
             }
           </div>

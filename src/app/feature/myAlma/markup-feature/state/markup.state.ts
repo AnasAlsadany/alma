@@ -115,6 +115,7 @@ export class MarkupState {
   private readonly _allProfiles = signal<MarkupProfile[]>([]);
   private readonly _selectedProfile = signal<MarkupProfile | null>(null);
   private readonly _options = signal<MarkupOptions | null>(null);
+  private readonly _corporatesLoading = signal<boolean>(false);
   private readonly _activeTab = signal<MarkupTabType>('FLIGHT');
   private readonly _rules = signal<MarkupRuleDto[]>([]);
   private readonly _serviceImplemented = signal<boolean>(true);
@@ -126,8 +127,13 @@ export class MarkupState {
   private rulesToken = 0;
 
   readonly corporates = this._corporates.asReadonly();
+  readonly corporatesLoading = this._corporatesLoading.asReadonly();
   readonly selectedCorporate = this._selectedCorporate.asReadonly();
-  readonly profiles = computed<MarkupProfile[]>(() => this._allProfiles());
+  readonly profiles = computed<MarkupProfile[]>(() => {
+    const corporate = this._selectedCorporate();
+    const all = this._allProfiles();
+    return corporate ? all.filter((profile) => profile.corporateId === corporate.id) : all;
+  });
   readonly selectedProfile = this._selectedProfile.asReadonly();
   readonly activeTab = this._activeTab.asReadonly();
   readonly options = this._options.asReadonly();
@@ -175,6 +181,7 @@ export class MarkupState {
 
   loadCorporates(search?: string): void {
     const token = ++this.corporatesToken;
+    this._corporatesLoading.set(true);
     this.markupService
       .searchCorporates(search)
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -183,6 +190,7 @@ export class MarkupState {
           if (token !== this.corporatesToken) {
             return;
           }
+          this._corporatesLoading.set(false);
           this._corporates.set(corporates);
           if (!search?.trim() && !this._selectedCorporate() && corporates.length) {
             this.selectCorporate(corporates[0]);
@@ -192,6 +200,7 @@ export class MarkupState {
           if (token !== this.corporatesToken) {
             return;
           }
+          this._corporatesLoading.set(false);
           this._corporates.set([]);
           const apiError = toMarkupApiError(error, 'Failed to load corporates');
           this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
@@ -210,6 +219,11 @@ export class MarkupState {
         next: (options) => this._options.set(options),
         error: () => this._options.set(null),
       });
+  }
+
+  clearCorporate(): void {
+    this._selectedCorporate.set(null);
+    this._errorMessage.set(null);
   }
 
   selectCorporate(corporate: MarkupCorporate | null): void {

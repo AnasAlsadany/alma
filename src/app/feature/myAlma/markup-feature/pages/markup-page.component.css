@@ -193,7 +193,18 @@
   overflow-y: auto;
 }
 
+.markup-corporate-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
 .markup-corporate-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   text-align: start;
   padding: 10px 12px;
@@ -212,4 +223,16 @@
 .markup-corporate-result--selected {
   background: var(--forth-bg);
   font-weight: 600;
+}
+
+.markup-corporate-result-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.markup-corporate-result-check {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--main-text);
 }

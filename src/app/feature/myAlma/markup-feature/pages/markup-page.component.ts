@@ -72,6 +72,13 @@ export class MarkupPageComponent implements OnInit {
     this.corporateOpen() ? this.state.corporates() : []
   );
 
+  readonly corporatePanelVisible = computed(() => this.corporateOpen());
+  readonly corporatePanelLoading = computed(
+    () => this.state.corporatesLoading() && this.corporateResults().length === 0
+  );
+
+  private openedAt = 0;
+
   readonly tableActions: TableAction[] = [
     { label: '', icon: 'edit', action: () => {} },
     { label: '', icon: 'delete', skipConfirmation: true, action: () => {} },
@@ -83,8 +90,18 @@ export class MarkupPageComponent implements OnInit {
   }
 
   onCorporateFieldFocus(): void {
+    this.openCorporatePanel();
+  }
+
+  onCorporateFieldClick(event: Event): void {
+    event.stopPropagation();
+    this.openCorporatePanel();
+  }
+
+  private openCorporatePanel(): void {
+    this.openedAt = Date.now();
     this.corporateOpen.set(true);
-    if (!this.corporateTerm().trim()) {
+    if (!this.corporateTerm().trim() && !this.state.corporates().length) {
       this.state.loadCorporates();
     }
   }
@@ -92,6 +109,7 @@ export class MarkupPageComponent implements OnInit {
   onCorporateSearchInput(event: Event): void {
     const term = (event.target as HTMLInputElement)?.value ?? '';
     this.corporateTerm.set(term);
+    this.openedAt = Date.now();
     this.corporateOpen.set(true);
     this.corporateSearch$.next(term.trim());
   }
@@ -101,6 +119,9 @@ export class MarkupPageComponent implements OnInit {
     if (!this.corporateOpen()) {
       return;
     }
+    if (Date.now() - this.openedAt < 250) {
+      return;
+    }
     const target = event.target as Node | null;
     if (target && !this.corporatePicker?.nativeElement.contains(target)) {
       this.corporateOpen.set(false);
@@ -108,9 +129,14 @@ export class MarkupPageComponent implements OnInit {
   }
 
   onPickCorporate(corporate: MarkupCorporate): void {
+    const alreadySelected = this.state.selectedCorporate()?.id === corporate.id;
     this.corporateTerm.set('');
     this.corporateOpen.set(false);
-    this.state.selectCorporate(corporate);
+    if (alreadySelected) {
+      this.state.clearCorporate();
+    } else {
+      this.state.selectCorporate(corporate);
+    }
     this.state.loadCorporates();
   }
 
