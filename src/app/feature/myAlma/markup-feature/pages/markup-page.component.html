@@ -15,22 +15,30 @@
 
   <div class="markup-page-body">
     <aside class="markup-page-sidebar">
-      <h2 class="markup-page-sidebar-title">{{ 'CORPORATE' | translate }}</h2>
-      <app-select-input
-        [options]="corporateOptions()"
-        [formControl]="corporateControl"
-        [searchable]="true"
-        [customStyle]="true"
-        [placeholder]="'SELECT_CORPORATE' | translate"
-        (searchChange)="onCorporateSearch($event)"
-      />
-
       <h2 class="markup-page-sidebar-title">{{ 'CONFIGURATION_NAME' | translate }}</h2>
+
+      <button type="button" class="markup-corporate-row" (click)="toggleCorporatePicker()">
+        {{ selectedCorporateName() }}
+      </button>
+
+      @if (corporatePickerOpen()) {
+        <div class="markup-corporate-options">
+          @for (corporate of state.corporates(); track corporate.id) {
+            <button
+              type="button"
+              class="markup-corporate-option"
+              (click)="onPickCorporate(corporate)"
+            >
+              {{ corporate.name }}
+            </button>
+          }
+        </div>
+      }
       <app-markup-filter
         [configs]="filteredProfiles()"
         [selectedConfigId]="selectedProfileId()"
         [searchTerm]="''"
-        [searchPlaceholder]="'SEARCH' | translate"
+        [searchPlaceholder]="'SELECT_CORPORATE' | translate"
         [loading]="state.isLoading()"
         (configSelect)="onConfigSelect($event)"
         (configDelete)="onProfileDeleteRequest($event)"
@@ -57,10 +65,6 @@
               @if (state.activeTab() === 'CORPORATE' || !state.isServiceImplemented()) {
                 <div class="markup-page-empty">
                   <p class="text-muted mb-0">{{ 'MARKUP_SERVICE_COMING_SOON' | translate }}</p>
-                </div>
-              } @else if (state.isEmpty() && !state.isLoading()) {
-                <div class="markup-page-empty">
-                  <p class="text-muted mb-0">{{ 'NO_DATA_AVAILABLE' | translate }}</p>
                 </div>
               } @else {
                 <app-markup-table

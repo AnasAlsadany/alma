@@ -30,9 +30,6 @@
           (click)="onSelectConfig(config)"
         >
           <span class="markup-filter-item-name">{{ config.name }}</span>
-          @if (config.corporateName) {
-            <span class="markup-filter-item-corporate">{{ config.corporateName }}</span>
-          }
           <button
             type="button"
             class="markup-filter-delete"

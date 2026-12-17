@@ -7,21 +7,23 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { PageHeadComponent } from '../../../../shared/components/page-head/page-head.component';
 import { CustomBtnComponent } from '../../../../shared/components/button/custom-btn/custom-btn.component';
-import { SelectInputComponent } from '../../../../shared/components/inputs/select-input/select-input.component';
 import { ConfirmCardComponent } from '../../../../shared/components/cards/confirm-card/confirm-card.component';
 import { SnackbarService } from '../../../../shared/components/snackbar';
 import { TabsComponent } from '../../../booking-trip/shared/ui/tabs/tabs.component';
 import { MarkupState } from '../state/markup.state';
 import { MarkupFilterComponent } from '../components/markup-filter/markup-filter.component';
 import { MarkupTableComponent } from '../components/markup-table/markup-table.component';
-import type { MarkupProfile, MarkupRow, MarkupTabType } from '../models/markup.model';
+import type {
+  MarkupCorporate,
+  MarkupProfile,
+  MarkupRow,
+  MarkupTabType,
+} from '../models/markup.model';
 import type { TableAction } from '../../../../shared/components/tables/custom-table/custom-table.component';
 import { getEditRouteType } from '../utils/get-edit-route-type';
 
@@ -29,11 +31,9 @@ import { getEditRouteType } from '../utils/get-edit-route-type';
   selector: 'app-markup-page',
   standalone: true,
   imports: [
-    ReactiveFormsModule,
     TranslateModule,
     PageHeadComponent,
     CustomBtnComponent,
-    SelectInputComponent,
     ConfirmCardComponent,
     TabsComponent,
     MarkupFilterComponent,
@@ -50,10 +50,9 @@ export class MarkupPageComponent implements OnInit {
   private readonly translate = inject(TranslateService);
   readonly state = inject(MarkupState);
 
-  private readonly corporateSearch$ = new Subject<string>();
   private readonly configSearchTerm = signal('');
 
-  readonly corporateControl = new FormControl<string>('', { nonNullable: true });
+  readonly corporatePickerOpen = signal(false);
   readonly pendingProfileDelete = signal<MarkupProfile | null>(null);
   readonly pendingRuleDelete = signal<MarkupRow | null>(null);
 
@@ -61,11 +60,8 @@ export class MarkupPageComponent implements OnInit {
   readonly activeTabModel = computed(() => this.state.activeTab() as string);
   readonly selectedProfileId = computed(() => this.state.selectedProfile()?.id ?? null);
 
-  readonly corporateOptions = computed(() =>
-    this.state.corporates().map((corporate) => ({
-      value: corporate.id,
-      label: corporate.name,
-    }))
+  readonly selectedCorporateName = computed(
+    () => this.state.selectedCorporate()?.name ?? this.translate.instant('SELECT_CORPORATE')
   );
 
   readonly filteredProfiles = computed(() => {
@@ -82,26 +78,18 @@ export class MarkupPageComponent implements OnInit {
     { label: '', icon: 'delete', skipConfirmation: true, action: () => {} },
   ];
 
-  constructor() {
-    this.corporateControl.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((corporateId) => {
-        const corporate = this.state.corporates().find((item) => item.id === corporateId) ?? null;
-        this.state.selectCorporate(corporate);
-      });
-
-    this.corporateSearch$
-      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
-      .subscribe((term) => this.state.loadCorporates(term));
-  }
-
   ngOnInit(): void {
     this.state.loadOptions();
     this.state.loadCorporates();
   }
 
-  onCorporateSearch(term: string): void {
-    this.corporateSearch$.next(term ?? '');
+  toggleCorporatePicker(): void {
+    this.corporatePickerOpen.update((open) => !open);
+  }
+
+  onPickCorporate(corporate: MarkupCorporate): void {
+    this.corporatePickerOpen.set(false);
+    this.state.selectCorporate(corporate);
   }
 
   onConfigSearch(term: string): void {
