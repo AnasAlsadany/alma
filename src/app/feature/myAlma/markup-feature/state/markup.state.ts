@@ -27,77 +27,14 @@ const FALLBACK_SERVICES: MarkupServiceOption[] = SERVICE_TABS.map((tab) => ({
   implemented: true,
 }));
 
-const TABLE_COLUMNS: Record<MarkupTabType, MarkupTableColumn[]> = {
-  FLIGHT: [
-    { key: 'tripType', label: 'TRIP_TYPE', sortable: true },
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'airlines', label: 'AIRLINES', sortable: true },
-    { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  HOTEL: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'city', label: 'CITY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  CAB: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'country', label: 'COUNTRY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  TRAIN: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'country', label: 'COUNTRY', sortable: true },
-    { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  CRUISE: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'duration', label: 'DURATION', sortable: true },
-    { key: 'roomCategory', label: 'ROOM_CATEGORY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  HOLIDAYS: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'duration', label: 'DURATION', sortable: true },
-    { key: 'roomCategory', label: 'ROOM_CATEGORY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  INSURANCE: [
-    { key: 'supplier', label: 'INSURANCE_TYPE', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  EXCURSION: [
-    { key: 'city', label: 'CITY', sortable: true },
-    { key: 'excursionType', label: 'EXCURSION_TYPE', sortable: true },
-    { key: 'duration', label: 'DURATION', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  VISA: [
-    { key: 'country', label: 'COUNTRY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  ESIM: [
-    { key: 'category', label: 'CATEGORY', sortable: true },
-    { key: 'dataPlan', label: 'DATA_PLAN', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  CORPORATE: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-};
+const MARKUP_COLUMNS: MarkupTableColumn[] = [
+  { key: 'tripType', label: 'TRIP_TYPE', sortable: true },
+  { key: 'supplier', label: 'SUPPLIER', sortable: true },
+  { key: 'airlines', label: 'AIRLINES', sortable: true },
+  { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
+  { key: 'sector', label: 'SECTOR', sortable: true },
+  { key: 'markup', label: 'MARK_UP', sortable: true },
+];
 
 @Injectable({ providedIn: 'root' })
 export class MarkupState {
@@ -105,7 +42,6 @@ export class MarkupState {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly _corporates = signal<MarkupCorporate[]>([]);
-  private readonly _corporatesLoading = signal<boolean>(false);
   private readonly _selectedCorporate = signal<MarkupCorporate | null>(null);
   private readonly _allProfiles = signal<MarkupProfile[]>([]);
   private readonly _selectedProfile = signal<MarkupProfile | null>(null);
@@ -121,7 +57,6 @@ export class MarkupState {
   private rulesToken = 0;
 
   readonly corporates = this._corporates.asReadonly();
-  readonly corporatesLoading = this._corporatesLoading.asReadonly();
   readonly selectedCorporate = this._selectedCorporate.asReadonly();
   readonly profiles = computed<MarkupProfile[]>(() => {
     const corporate = this._selectedCorporate();
@@ -151,9 +86,7 @@ export class MarkupState {
   readonly markupTypes = computed(() => this._options()?.markupTypes ?? []);
   readonly markupUnits = computed(() => this._options()?.markupUnits ?? []);
 
-  readonly currentColumns = computed<MarkupTableColumn[]>(
-    () => TABLE_COLUMNS[this._activeTab()] ?? TABLE_COLUMNS.CORPORATE
-  );
+  readonly currentColumns = computed<MarkupTableColumn[]>(() => MARKUP_COLUMNS);
 
   readonly rows = computed<MarkupRow[]>(() => toRows(this._rules()));
 
@@ -175,7 +108,6 @@ export class MarkupState {
 
   loadCorporates(search?: string): void {
     const token = ++this.corporatesToken;
-    this._corporatesLoading.set(true);
     this.markupService
       .searchCorporates(search)
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -185,7 +117,6 @@ export class MarkupState {
             return;
           }
           this._corporates.set(corporates);
-          this._corporatesLoading.set(false);
           if (!search?.trim() && !this._selectedCorporate() && corporates.length) {
             this.selectCorporate(corporates[0]);
           }
@@ -195,7 +126,6 @@ export class MarkupState {
             return;
           }
           this._corporates.set([]);
-          this._corporatesLoading.set(false);
           const apiError = toMarkupApiError(error, 'Failed to load corporates');
           this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
         },
@@ -213,10 +143,6 @@ export class MarkupState {
         next: (options) => this._options.set(options),
         error: () => this._options.set(null),
       });
-  }
-
-  setSelectedCorporate(corporate: MarkupCorporate | null): void {
-    this.selectCorporate(corporate);
   }
 
   selectCorporate(corporate: MarkupCorporate | null): void {

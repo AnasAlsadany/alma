@@ -15,3 +15,17 @@
   width: 2.5rem;
   height: 2.5rem;
 }
+
+.markup-cell--exception {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline-start: 16px;
+  color: var(--svg-color);
+  font-size: 13px;
+}
+
+.markup-cell-icon {
+  transform: rotate(90deg);
+  font-size: 11px;
+}

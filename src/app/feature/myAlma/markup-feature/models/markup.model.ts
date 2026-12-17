@@ -33,7 +33,6 @@ export interface MarkupConfig {
   name: string;
 }
 
-
 export interface MarkupFormCommon {
   provider: string;
   country: string;
@@ -126,6 +125,8 @@ export interface MarkupFilterState {
 }
 
 export type MarkupViewStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error';
+
+/* ---------- API contracts ---------- */
 
 export interface MarkupSelectOption {
   value: string;

@@ -17,16 +17,16 @@
     <aside class="markup-page-sidebar">
       <h2 class="markup-page-sidebar-title">{{ 'CONFIGURATION_NAME' | translate }}</h2>
 
-      <div class="markup-corporate-row">BrightPath Technologies</div>
+      <div class="markup-corporate-row">{{ selectedCorporateName() }}</div>
 
-      <div #corporatePicker class="markup-corporate-picker" (click)="$event.stopPropagation()">
+      <div #corporatePicker class="markup-corporate-picker">
         <div class="markup-corporate-search">
           <input
             type="text"
             class="form-control markup-corporate-input"
             [value]="corporateTerm()"
-            (focus)="openCorporatePicker()"
-            (click)="openCorporatePicker($event)"
+            (focus)="onCorporateFieldFocus()"
+            (click)="onCorporateFieldFocus()"
             (input)="onCorporateSearchInput($event)"
             [placeholder]="'SELECT_CORPORATE' | translate"
             aria-label="Search corporates"
@@ -34,27 +34,19 @@
           <i class="fas fa-search markup-corporate-icon" aria-hidden="true"></i>
         </div>
 
-        @if (corporateOpen()) {
+        @if (corporateResults().length) {
           <div class="markup-corporate-results">
-            @if (corporateResults().length) {
-              @for (corporate of corporateResults(); track corporate.id) {
-                <button
-                  type="button"
-                  class="markup-corporate-result"
-                  [class.markup-corporate-result--selected]="
-                    state.selectedCorporate()?.id === corporate.id
-                  "
-                  (click)="onPickCorporate(corporate)"
-                >
-                  {{ corporate.name }}
-                </button>
-              }
-            } @else if (state.corporatesLoading()) {
-              <div class="markup-corporate-loading">
-                <div class="spinner-border spinner-border-sm text-primary" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
-              </div>
+            @for (corporate of corporateResults(); track corporate.id) {
+              <button
+                type="button"
+                class="markup-corporate-result"
+                [class.markup-corporate-result--selected]="
+                  state.selectedCorporate()?.id === corporate.id
+                "
+                (click)="onPickCorporate(corporate)"
+              >
+                {{ corporate.name }}
+              </button>
             }
           </div>
         }
@@ -63,11 +55,9 @@
       <app-markup-filter
         [configs]="state.profiles()"
         [selectedConfigId]="selectedProfileId()"
-        [searchTerm]="''"
-        [searchPlaceholder]="'SEARCH' | translate"
         [loading]="state.isLoading()"
         (configSelect)="onConfigSelect($event)"
-        (searchChange)="onSearchChange($event)"
+        (configDelete)="onProfileDeleteRequest($event)"
       />
     </aside>
 
@@ -82,7 +72,8 @@
             <h2 class="markup-page-content-title">{{ profile.name }}</h2>
             <app-tabs
               [tabs]="tabs()"
-              [(activeTab)]="activeTabModel"
+              [activeTab]="activeTabModel()"
+              (activeTabChange)="onTabChange($event)"
             />
             <section class="markup-page-section">
               <h3 class="markup-page-section-title">{{ 'DEFAULT' | translate }}</h3>
@@ -104,10 +95,44 @@
           </div>
         } @else {
           <div class="markup-page-empty markup-page-empty--center">
-            <p class="text-muted mb-0">Select a configuration from the sidebar.</p>
+            <p class="text-muted mb-0">{{ 'SELECT_CORPORATE_CONFIGURATION' | translate }}</p>
           </div>
         }
       }
     </main>
   </div>
 </div>
+
+@if (pendingProfileDelete()) {
+  <app-confirm-card
+    [showBackdrop]="true"
+    [backdropOpacity]="20"
+    icon="fas fa-trash"
+    [title]="'DELETE_MARKUP_TITLE' | translate"
+    [description]="'DELETE_MARKUP_DESCRIPTION' | translate"
+    [confirmText]="'DELETE' | translate"
+    [cancelText]="'CANCEL' | translate"
+    confirmClass="btn-danger"
+    cancelClass="btn-secondary"
+    (backdropClick)="cancelProfileDelete()"
+    (confirmClick)="confirmProfileDelete()"
+    (cancelClick)="cancelProfileDelete()"
+  ></app-confirm-card>
+}
+
+@if (pendingRuleDelete()) {
+  <app-confirm-card
+    [showBackdrop]="true"
+    [backdropOpacity]="20"
+    icon="fas fa-trash"
+    [title]="'DELETE_RULE_TITLE' | translate"
+    [description]="'DELETE_RULE_DESCRIPTION' | translate"
+    [confirmText]="'DELETE' | translate"
+    [cancelText]="'CANCEL' | translate"
+    confirmClass="btn-danger"
+    cancelClass="btn-secondary"
+    (backdropClick)="cancelRuleDelete()"
+    (confirmClick)="confirmRuleDelete()"
+    (cancelClick)="cancelRuleDelete()"
+  ></app-confirm-card>
+}

@@ -5783,5 +5783,18 @@
   "TRIP_PURPOSE_ACTION_ERROR": "حدث خطأ، حاول مرة أخرى.",
   "MARKUP": "هامش الربح",
   "MARKUP_SERVICE_COMING_SOON": "هذه الخدمة ستتوفر قريبًا.",
-  "NO_DATA_AVAILABLE": "لا توجد بيانات"
+  "NO_DATA_AVAILABLE": "لا توجد بيانات",
+  "DELETE_MARKUP_TITLE": "حذف هذا الماركب؟",
+  "DELETE_MARKUP_DESCRIPTION": "لا يمكن التراجع عن هذا الإجراء.",
+  "DELETE_RULE_TITLE": "حذف هذه القاعدة؟",
+  "DELETE_RULE_DESCRIPTION": "لا يمكن التراجع عن هذا الإجراء.",
+  "MARKUP_DELETED": "تم حذف الماركب",
+  "RULE_DELETED": "تم حذف القاعدة",
+  "MARKUP_UPDATED_SUCCESSFULLY": "تم الحفظ بنجاح",
+  "MARKUP_SAVE_FAILED": "تعذر حفظ الماركب",
+  "MARKUP_NOT_SELECTED": "اختر الماركب أولاً",
+  "MARKUP_RULE_EDIT_UNAVAILABLE": "تعديل قاعدة موجودة غير متاح حاليًا.",
+  "PLEASE_FILL_REQUIRED_FIELDS": "يرجى تعبئة الحقول المطلوبة",
+  "MARKUP_NO_CONFIGURATIONS": "لا توجد إعدادات لهذه الشركة.",
+  "SELECT_CORPORATE_CONFIGURATION": "اختر الشركة والإعداد لعرض القواعد."
 }

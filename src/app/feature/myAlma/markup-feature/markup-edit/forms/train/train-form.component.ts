@@ -33,6 +33,8 @@ export class TrainFormComponent extends MarkupEditBaseComponent implements OnIni
     markupType: ['flat', Validators.required],
     amount: ['0', Validators.required],
     amountUnit: ['SAR'],
+      rangeMin: [''],
+      rangeMax: [''],
   });
   readonly configName = 'Combined Booking Markup';
 
@@ -62,16 +64,6 @@ export class TrainFormComponent extends MarkupEditBaseComponent implements OnIni
 
   override getEditType(): MarkupEditType {
     return 'train';
-  }
-
-  override onUpdate(): void {
-    if (this.form.valid) {
-      this.snackbar.success('Markup updated successfully');
-      this.navigateBack();
-    } else {
-      this.form.markAllAsTouched();
-      this.snackbar.error('Please fill required fields');
-    }
   }
 
   ngOnInit(): void {

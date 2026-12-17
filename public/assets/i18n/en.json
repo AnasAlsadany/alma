@@ -5797,5 +5797,18 @@
   "TRIP_PURPOSE_ACTION_ERROR": "Something went wrong. Please try again.",
   "MARKUP": "Markup",
   "MARKUP_SERVICE_COMING_SOON": "This service is coming soon.",
-  "NO_DATA_AVAILABLE": "No data available"
+  "NO_DATA_AVAILABLE": "No data available",
+  "DELETE_MARKUP_TITLE": "Delete this markup?",
+  "DELETE_MARKUP_DESCRIPTION": "This cannot be undone.",
+  "DELETE_RULE_TITLE": "Delete this rule?",
+  "DELETE_RULE_DESCRIPTION": "This cannot be undone.",
+  "MARKUP_DELETED": "Markup deleted",
+  "RULE_DELETED": "Rule deleted",
+  "MARKUP_UPDATED_SUCCESSFULLY": "Saved successfully",
+  "MARKUP_SAVE_FAILED": "Failed to save the markup",
+  "MARKUP_NOT_SELECTED": "Select a markup first",
+  "MARKUP_RULE_EDIT_UNAVAILABLE": "Editing an existing rule is not available yet.",
+  "PLEASE_FILL_REQUIRED_FIELDS": "Please fill the required fields",
+  "MARKUP_NO_CONFIGURATIONS": "No configurations for this corporate.",
+  "SELECT_CORPORATE_CONFIGURATION": "Select a corporate and a configuration to see its rules."
 }

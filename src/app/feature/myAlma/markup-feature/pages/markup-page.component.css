@@ -35,9 +35,9 @@
 }
 
 .markup-page-sidebar-title {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: var(--secoundary-text);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--main-text);
   margin: 0;
   flex-shrink: 0;
 }
@@ -132,11 +132,13 @@
   width: 100%;
   text-align: start;
   padding: 12px;
+  border: 0;
   border-radius: 8px;
   background: var(--main-bg);
   color: var(--main-text);
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .markup-corporate-picker {
@@ -210,10 +212,4 @@
 .markup-corporate-result--selected {
   background: var(--forth-bg);
   font-weight: 600;
-}
-
-.markup-corporate-loading {
-  display: flex;
-  justify-content: center;
-  padding: 12px;
 }

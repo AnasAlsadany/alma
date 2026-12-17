@@ -1,13 +1,23 @@
-import { Component, OnInit, signal, computed, ViewChild, inject, DestroyRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+  ViewChild,
+  DestroyRef,
+} from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CustomBtnComponent } from 'shared/components/button/custom-btn/custom-btn.component';
 import { SelectInputComponent } from 'shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from 'shared/components/inputs/input-text/input-text.component';
+import { SnackbarService } from 'shared/components/snackbar';
 import { MarkupService } from '../services/markup.service';
 import { MarkupState } from '../state/markup.state';
+import { toMarkupApiError, markupStatusMessage } from '../utils/markup-api-error.util';
 import { FlightFormComponent } from '../markup-edit/forms/flight/flight-form.component';
 import { HotelFormComponent } from '../markup-edit/forms/hotel/hotel-form.component';
 import { CabFormComponent } from '../markup-edit/forms/cab/cab-form.component';
@@ -20,10 +30,6 @@ import { VisaFormComponent } from '../markup-edit/forms/visa/visa-form.component
 import { EsimFormComponent } from '../markup-edit/forms/esim/esim-form.component';
 import { TabsComponent } from '../../../booking-trip/shared/ui/tabs/tabs.component';
 import type { MarkupEditType } from '@markup-feature/models';
-
-const BOOKING_TAB_LABELS: string[] = [
-  'FLIGHT', 'HOTEL', 'CAB', 'TRAIN', 'CRUISE', 'HOLIDAYS', 'VISA', 'INSURANCE', 'ESIM', 'EXCURSION',
-];
 
 @Component({
   selector: 'app-add-markup',
@@ -52,9 +58,11 @@ const BOOKING_TAB_LABELS: string[] = [
 export class AddMarkupComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly markupService = inject(MarkupService);
   private readonly markupState = inject(MarkupState);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly translate = inject(TranslateService);
+  private readonly snackbar = inject(SnackbarService);
 
   @ViewChild(FlightFormComponent) flightFormRef?: FlightFormComponent;
   @ViewChild(HotelFormComponent) hotelFormRef?: HotelFormComponent;
@@ -67,16 +75,24 @@ export class AddMarkupComponent implements OnInit {
   @ViewChild(VisaFormComponent) visaFormRef?: VisaFormComponent;
   @ViewChild(EsimFormComponent) esimFormRef?: EsimFormComponent;
 
-  readonly tabLabels = BOOKING_TAB_LABELS;
   readonly activeTab = signal<string>('FLIGHT');
-  readonly editType = computed(() => (this.activeTab()?.toLowerCase() ?? 'flight') as MarkupEditType);
-  readonly corporateOptions = computed(() => [
-    { value: '', label: 'Select' },
-    ...this.markupState.corporates().map((corporate) => ({
+  readonly loading = signal(false);
+  readonly editType = computed(
+    () => (this.activeTab()?.toLowerCase() ?? 'flight') as MarkupEditType
+  );
+  readonly tabLabels = computed(() => {
+    const services = this.markupState.services();
+    return services.length
+      ? services.map((service) => service.label.toUpperCase())
+      : ['FLIGHT'];
+  });
+  readonly corporateOptions = computed(() =>
+    this.markupState.corporates().map((corporate) => ({
       value: corporate.id,
       label: corporate.name,
-    })),
-  ]);
+    }))
+  );
+
   readonly addForm = this.fb.nonNullable.group({
     markupName: ['', Validators.required],
     corporate: ['', Validators.required],
@@ -90,6 +106,7 @@ export class AddMarkupComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.markupState.loadOptions();
     this.markupState.loadCorporates();
   }
 
@@ -100,25 +117,44 @@ export class AddMarkupComponent implements OnInit {
   onSave(): void {
     this.addForm.markAllAsTouched();
     const currentForm = this.getCurrentFormRef();
-    if (!currentForm) return;
+    if (!currentForm) {
+      return;
+    }
     currentForm.form.markAllAsTouched();
-    if (!this.addForm.valid || currentForm.form.invalid) return;
+    if (this.addForm.invalid || currentForm.form.invalid) {
+      return;
+    }
+
+    if (!this.markupState.serviceImplemented(this.editType())) {
+      this.snackbar.error(this.translate.instant('MARKUP_SERVICE_COMING_SOON'));
+      return;
+    }
 
     const { markupName, corporate } = this.addForm.getRawValue();
+    this.loading.set(true);
+
     this.markupService
       .createProfile({
         name: markupName.trim(),
-        corporate_id: /^\d+$/.test(corporate) ? Number(corporate) : corporate,
+        corporate_id: corporate,
         rules: [currentForm.buildRulePayload()],
       })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+          this.loading.set(false);
           this.markupState.refresh();
           this.router.navigate(['/alma/markup']);
         },
-        error: () => {
-          this.router.navigate(['/alma/markup']);
+        error: (error) => {
+          this.loading.set(false);
+          const apiError = toMarkupApiError(error, this.translate.instant('MARKUP_SAVE_FAILED'));
+          const message = markupStatusMessage(apiError.status, apiError.message);
+          Object.keys(apiError.fieldErrors).forEach((key) => {
+            this.addForm.get(key)?.setErrors({ server: apiError.fieldErrors[key] });
+          });
+          this.addForm.markAllAsTouched();
+          this.snackbar.error(message);
         },
       });
   }

@@ -166,19 +166,30 @@ export function toRulePayload(input: {
     airline: input.airline,
     fare_class: input.fareClass,
     sector: input.sector,
-    // Only the values the Postman collection approves go out: flat and sar.
-    markup_type: 'flat',
-    markup_unit: 'sar',
+    markup_type: input.markupType === 'range' ? 'range' : 'flat',
+    markup_unit: input.markupUnit === '%' || input.markupUnit === 'percent' ? 'percent' : 'sar',
     amount: asNumber(input.amount),
   };
+
+  if (payload.markup_type === 'range') {
+    const min = asOptionalNumber(input.rangeMin);
+    const max = asOptionalNumber(input.rangeMax);
+    if (min !== undefined) {
+      payload.range_min = min;
+    }
+    if (max !== undefined) {
+      payload.range_max = max;
+    }
+  }
 
   const exceptions = (input.exceptions ?? []).map<MarkupRuleExceptionPayload>((exception) => ({
     exception_category: exception.category,
     supplier: exception.supplier,
     airline: exception.airlineName,
     fare_class: exception.fairClass,
-    markup_type: 'flat',
-    markup_unit: 'sar',
+    markup_type: exception.markupType === 'range' ? 'range' : 'flat',
+    markup_unit:
+      exception.amountUnit === '%' || exception.amountUnit === 'percent' ? 'percent' : 'sar',
     amount: asNumber(exception.amount),
   }));
 

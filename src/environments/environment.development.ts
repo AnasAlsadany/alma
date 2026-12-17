@@ -3,7 +3,7 @@ export const environment = {
   stadiaMapsApiKey: '',
   API_URL: 'https://staging.codetech-sa-dev.com',
   /** Bump when public/assets/i18n/*.json change so deployed clients skip stale caches. */
-  i18nVersion: '20261217d',
+  i18nVersion: '20261217e',
 
   pusher: {
     key: '171890f95b66b5903fe0',
