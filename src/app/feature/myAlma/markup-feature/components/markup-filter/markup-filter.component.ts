@@ -1,23 +1,24 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { MarkupConfig } from '../../models/markup.model';
-import { SelectableCardComponent } from 'shared/components/selectable-card/selectable-card.component';
+import { TranslateModule } from '@ngx-translate/core';
+import type { MarkupProfile } from '../../models/markup.model';
 
 @Component({
   selector: 'app-markup-filter',
   standalone: true,
-  imports: [FormsModule, SelectableCardComponent],
+  imports: [FormsModule, TranslateModule],
   templateUrl: './markup-filter.component.html',
   styleUrl: './markup-filter.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MarkupFilterComponent {
-  readonly configs = input.required<MarkupConfig[]>();
+  readonly configs = input.required<MarkupProfile[]>();
   readonly selectedConfigId = input<string | null>(null);
   readonly searchTerm = input<string>('');
   readonly searchPlaceholder = input<string>('Search configuration...');
   readonly loading = input<boolean>(false);
-  readonly configSelect = output<MarkupConfig>();
+  readonly configSelect = output<MarkupProfile>();
+  readonly configDelete = output<MarkupProfile>();
   readonly searchChange = output<string>();
 
   onSearchInput(event: Event): void {
@@ -25,11 +26,16 @@ export class MarkupFilterComponent {
     this.searchChange.emit(value);
   }
 
-  onSelectConfig(config: MarkupConfig): void {
+  onSelectConfig(config: MarkupProfile): void {
     this.configSelect.emit(config);
   }
 
-  trackByConfig(_index: number, config: MarkupConfig): string {
+  onDeleteConfig(config: MarkupProfile, event: Event): void {
+    event.stopPropagation();
+    this.configDelete.emit(config);
+  }
+
+  trackByConfig(_index: number, config: MarkupProfile): string {
     return config.id;
   }
 }

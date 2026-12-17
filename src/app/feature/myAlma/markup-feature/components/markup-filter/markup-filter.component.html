@@ -12,18 +12,47 @@
   </div>
 
   <div class="markup-filter-list">
-
-    @if (configs().length === 0) {
+    @if (loading()) {
+      <div class="markup-filter-loading">
+        <div class="spinner-border spinner-border-sm text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    } @else if (configs().length === 0) {
       <div class="markup-filter-empty text-muted small">
-        No configurations found.
+        {{ 'MARKUP_NO_CONFIGURATIONS' | translate }}
       </div>
     } @else {
       @for (config of configs(); track trackByConfig($index, config)) {
-        <app-selectable-card
-          [label]="config.name"
-          [selected]="selectedConfigId() === config.id"
-          (selectedChange)="onSelectConfig(config)"
-        />
+        <div
+          class="markup-filter-item"
+          [class.markup-filter-item--selected]="selectedConfigId() === config.id"
+          (click)="onSelectConfig(config)"
+        >
+          <span class="markup-filter-item-name">{{ config.name }}</span>
+          <div class="markup-filter-meta">
+            @if (config.corporateName) {
+              <span class="markup-filter-meta-text">{{ config.corporateName }}</span>
+            }
+            <span class="markup-filter-meta-text">
+              {{ config.rulesCount }} {{ 'RULES' | translate }}
+            </span>
+            <span
+              class="markup-filter-status"
+              [class.markup-filter-status--active]="config.isActive"
+            >
+              {{ (config.isActive ? 'ACTIVE' : 'INACTIVE') | translate }}
+            </span>
+          </div>
+          <button
+            type="button"
+            class="markup-filter-delete"
+            (click)="onDeleteConfig(config, $event)"
+            [attr.aria-label]="'DELETE' | translate"
+          >
+            <i class="fas fa-trash" aria-hidden="true"></i>
+          </button>
+        </div>
       }
     }
   </div>

@@ -1,178 +1,325 @@
-import { DestroyRef, Injectable, inject, signal, computed, effect } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MarkupService } from '../services/markup.service';
+import { toMarkupApiError, markupStatusMessage } from '../utils/markup-api-error.util';
+import { toProfile, toRows } from '../utils/markup-rule.mapper';
 import type {
-  MarkupConfig,
+  MarkupCorporate,
+  MarkupOptions,
+  MarkupProfile,
   MarkupRow,
+  MarkupRuleDto,
+  MarkupServiceOption,
   MarkupTabType,
   MarkupTableColumn,
   MarkupViewStatus,
 } from '../models/markup.model';
 
-export const MARKUP_TABS: MarkupTabType[] = [
-  'FLIGHT', 'HOTEL', 'CAB', 'TRAIN', 'CRUISE', 'HOLIDAYS', 'VISA', 'INSURANCE', 'ESIM', 'EXCURSION', 'CORPORATE',
+export const SERVICE_TABS: MarkupTabType[] = [
+  'FLIGHT', 'HOTEL', 'CAB', 'TRAIN', 'CRUISE', 'HOLIDAYS', 'VISA', 'INSURANCE', 'ESIM', 'EXCURSION',
 ];
 
-const TABLE_COLUMNS: Record<MarkupTabType, MarkupTableColumn[]> = {
-  FLIGHT: [
-    { key: 'tripType', label: 'TRIP_TYPE', sortable: true },
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'airlines', label: 'AIRLINES', sortable: true },
-    { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  HOTEL: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'city', label: 'CITY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  CAB: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'country', label: 'COUNTRY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  TRAIN: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'country', label: 'COUNTRY', sortable: true },
-    { key: 'fairClass', label: 'FAIR_CLASS', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  CRUISE: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'duration', label: 'DURATION', sortable: true },
-    { key: 'roomCategory', label: 'ROOM_CATEGORY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  HOLIDAYS: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'duration', label: 'DURATION', sortable: true },
-    { key: 'roomCategory', label: 'ROOM_CATEGORY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  INSURANCE: [
-    { key: 'supplier', label: 'INSURANCE_TYPE', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  EXCURSION: [
-    { key: 'city', label: 'CITY', sortable: true },
-    { key: 'excursionType', label: 'EXCURSION_TYPE', sortable: true },
-    { key: 'duration', label: 'DURATION', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  VISA: [
-    { key: 'country', label: 'COUNTRY', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  ESIM: [
-    { key: 'category', label: 'CATEGORY', sortable: true },
-    { key: 'dataPlan', label: 'DATA_PLAN', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-  CORPORATE: [
-    { key: 'supplier', label: 'SUPPLIER', sortable: true },
-    { key: 'sector', label: 'SECTOR', sortable: true },
-    { key: 'markup', label: 'MARK_UP', sortable: true },
-  ],
-};
+export const MARKUP_TABS: MarkupTabType[] = [...SERVICE_TABS, 'CORPORATE'];
+
+const FALLBACK_SERVICES: MarkupServiceOption[] = SERVICE_TABS.map((tab) => ({
+  value: tab.toLowerCase(),
+  label: tab,
+  implemented: true,
+}));
+
+const MARKUP_COLUMNS: MarkupTableColumn[] = [
+  { key: 'supplier', label: 'SUPPLIER', sortable: true },
+  { key: 'city', label: 'CITY', sortable: true },
+  { key: 'sector', label: 'SECTOR', sortable: true },
+  { key: 'markup', label: 'MARK_UP', sortable: true },
+];
 
 @Injectable({ providedIn: 'root' })
 export class MarkupState {
   private readonly markupService = inject(MarkupService);
   private readonly destroyRef = inject(DestroyRef);
 
-  private readonly _configs = signal<MarkupConfig[]>([]);
-  private readonly _selectedConfig = signal<MarkupConfig | null>(null);
+  private readonly _corporates = signal<MarkupCorporate[]>([]);
+  private readonly _selectedCorporate = signal<MarkupCorporate | null>(null);
+  private readonly _profiles = signal<MarkupProfile[]>([]);
+  private readonly _selectedProfile = signal<MarkupProfile | null>(null);
+  private readonly _options = signal<MarkupOptions | null>(null);
   private readonly _activeTab = signal<MarkupTabType>('FLIGHT');
-  private readonly _rows = signal<MarkupRow[]>([]);
+  private readonly _rules = signal<MarkupRuleDto[]>([]);
+  private readonly _serviceImplemented = signal<boolean>(true);
   private readonly _viewStatus = signal<MarkupViewStatus>('idle');
   private readonly _errorMessage = signal<string | null>(null);
 
-  readonly configs = this._configs.asReadonly();
-  readonly selectedConfig = this._selectedConfig.asReadonly();
-  readonly activeTab = this._activeTab.asReadonly();
-  readonly rows = this._rows.asReadonly();
-  readonly errorMessage = this._errorMessage.asReadonly();
+  private corporatesToken = 0;
+  private profilesToken = 0;
+  private rulesToken = 0;
 
-  readonly currentColumns = computed<MarkupTableColumn[]>(() => {
-    return TABLE_COLUMNS[this._activeTab()] ?? TABLE_COLUMNS.CORPORATE;
+  readonly corporates = this._corporates.asReadonly();
+  readonly selectedCorporate = this._selectedCorporate.asReadonly();
+  readonly profiles = this._profiles.asReadonly();
+  readonly selectedProfile = this._selectedProfile.asReadonly();
+  readonly activeTab = this._activeTab.asReadonly();
+  readonly options = this._options.asReadonly();
+  readonly errorMessage = this._errorMessage.asReadonly();
+  readonly rules = this._rules.asReadonly();
+
+  readonly services = computed<MarkupServiceOption[]>(() => {
+    const fromApi = this._options()?.services ?? [];
+    const list = fromApi.length ? fromApi : FALLBACK_SERVICES;
+    return list.filter((service) => service.value.toLowerCase() !== 'corporate');
   });
+
+  readonly tabs = computed<MarkupTabType[]>(() => {
+    const serviceTabs = this.services().map(
+      (service) => service.value.toUpperCase() as MarkupTabType
+    );
+    return serviceTabs.length ? [...serviceTabs, 'CORPORATE'] : MARKUP_TABS;
+  });
+
+  readonly flightTripTypes = computed(() => this._options()?.flightTripTypes ?? []);
+  readonly markupTypes = computed(() => this._options()?.markupTypes ?? []);
+  readonly markupUnits = computed(() => this._options()?.markupUnits ?? []);
+
+  readonly currentColumns = computed<MarkupTableColumn[]>(() => MARKUP_COLUMNS);
+
+  readonly rows = computed<MarkupRow[]>(() => toRows(this._rules()));
 
   readonly isLoading = computed(() => this._viewStatus() === 'loading');
-  readonly isEmpty = computed(() => this._viewStatus() === 'empty' || (this._viewStatus() === 'success' && this._rows().length === 0));
+  readonly isEmpty = computed(
+    () => this._viewStatus() === 'empty' || (this._viewStatus() === 'success' && this.rows().length === 0)
+  );
   readonly isError = computed(() => this._viewStatus() === 'error');
+  readonly isServiceImplemented = computed(() => this._serviceImplemented());
 
-  private readonly loadRowsOnConfigOrTabChange = effect(() => {
-    const config = this._selectedConfig();
-    this._activeTab();
-    if (config) {
-      this.loadRows();
-    } else {
-      this._rows.set([]);
-      this._viewStatus.set('idle');
-    }
-  });
+  readonly canLoadService = computed(
+    () => !!this._selectedProfile() && this._activeTab() !== 'CORPORATE'
+  );
 
-  loadConfigs(): void {
-    this._viewStatus.set('loading');
-    this.markupService.getConfigs().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        if (res.success && res.data) {
-          this._configs.set(res.data);
-          this._viewStatus.set('success');
-          if (res.data.length > 0 && !this._selectedConfig()) {
-            this._selectedConfig.set(res.data[0] ?? null);
-          }
-        } else {
-          this._viewStatus.set('error');
-          this._errorMessage.set(res.message ?? 'Failed to load configs');
-        }
-      },
-      error: (err) => {
-        this._viewStatus.set('error');
-        this._errorMessage.set(err?.message ?? 'Network error');
-      },
-    });
+  serviceImplemented(slug: string): boolean {
+    const service = this.services().find((item) => item.value.toLowerCase() === slug.toLowerCase());
+    return service ? service.implemented !== false : true;
   }
 
-  loadRows(): void {
-    const config = this._selectedConfig();
-    if (!config) {
-      this._rows.set([]);
+  loadCorporates(search?: string): void {
+    const token = ++this.corporatesToken;
+    this.markupService
+      .searchCorporates(search)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (corporates) => {
+          if (token !== this.corporatesToken) {
+            return;
+          }
+          this._corporates.set(corporates);
+        },
+        error: (error) => {
+          if (token !== this.corporatesToken) {
+            return;
+          }
+          this._corporates.set([]);
+          const apiError = toMarkupApiError(error, 'Failed to load corporates');
+          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
+        },
+      });
+  }
+
+  loadOptions(): void {
+    if (this._options()) {
       return;
     }
-    this._viewStatus.set('loading');
-    this.markupService.getMarkupList({ configId: config.id, type: this._activeTab() }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (res) => {
-        if (res.success && res.data) {
-          this._rows.set(res.data);
-          this._viewStatus.set(res.data.length === 0 ? 'empty' : 'success');
-        } else {
-          this._viewStatus.set('error');
-          this._errorMessage.set(res.message ?? 'Failed to load rows');
-        }
-      },
-      error: (err) => {
-        this._viewStatus.set('error');
-        this._errorMessage.set(err?.message ?? 'Network error');
-      },
-    });
+    this.markupService
+      .getOptions()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (options) => this._options.set(options),
+        error: () => this._options.set(null),
+      });
   }
 
-  setSelectedConfig(config: MarkupConfig | null): void {
-    this._selectedConfig.set(config);
+  selectCorporate(corporate: MarkupCorporate | null): void {
+    this._selectedCorporate.set(corporate);
+    this._selectedProfile.set(null);
+    this._rules.set([]);
+    this._viewStatus.set('idle');
+    if (corporate) {
+      this.loadProfiles(corporate.id);
+    } else {
+      this._profiles.set([]);
+    }
+  }
+
+  loadProfiles(corporateId: string): void {
+    const token = ++this.profilesToken;
+    this.markupService
+      .getProfiles(corporateId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (profiles) => {
+          if (token !== this.profilesToken) {
+            return;
+          }
+          this._profiles.set(profiles);
+          const current = this._selectedProfile();
+          if (current) {
+            const refreshed = profiles.find((profile) => profile.id === current.id);
+            this._selectedProfile.set(refreshed ?? null);
+          }
+        },
+        error: (error) => {
+          if (token !== this.profilesToken) {
+            return;
+          }
+          this._profiles.set([]);
+          const apiError = toMarkupApiError(error, 'Failed to load markups');
+          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
+        },
+      });
+  }
+
+  selectProfile(profile: MarkupProfile | null): void {
+    this._selectedProfile.set(profile);
+    this._errorMessage.set(null);
+    if (profile) {
+      this.loadServiceRules();
+    } else {
+      this._rules.set([]);
+      this._viewStatus.set('idle');
+    }
   }
 
   setActiveTab(tab: MarkupTabType): void {
+    if (this._activeTab() === tab) {
+      return;
+    }
     this._activeTab.set(tab);
+    this._rules.set([]);
+    if (tab === 'CORPORATE') {
+      this._serviceImplemented.set(false);
+      this._viewStatus.set('idle');
+      return;
+    }
+    this._serviceImplemented.set(true);
+    if (this._selectedProfile()) {
+      this.loadServiceRules();
+    }
+  }
+
+  findRule(ruleId: string): MarkupRuleDto | undefined {
+    return this._rules().find((rule) => String(rule.id) === ruleId);
+  }
+
+  loadProfileById(profileId: string, service: string): void {
+    this._viewStatus.set('loading');
+    this.markupService
+      .getProfile(profileId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (dto) => {
+          const profile = toProfile(dto);
+          if (!profile.id) {
+            profile.id = profileId;
+          }
+          this._selectedProfile.set(profile);
+          this._activeTab.set(service.toUpperCase() as MarkupTabType);
+          this.loadServiceRules();
+        },
+        error: (error) => {
+          this._viewStatus.set('error');
+          const apiError = toMarkupApiError(error, 'Failed to load the markup');
+          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
+        },
+      });
+  }
+
+  loadServiceRules(): void {
+    const profile = this._selectedProfile();
+    const service = this._activeTab().toLowerCase();
+    if (!profile || this._activeTab() === 'CORPORATE') {
+      this._rules.set([]);
+      this._viewStatus.set('idle');
+      return;
+    }
+
+    const token = ++this.rulesToken;
+    this._viewStatus.set('loading');
+    this._errorMessage.set(null);
+
+    this.markupService
+      .getServiceRules(profile.id, service)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (result) => {
+          if (token !== this.rulesToken) {
+            return;
+          }
+          this._serviceImplemented.set(result.implemented !== false);
+          const rules = result.rules ?? [];
+          this._rules.set(rules);
+          this._viewStatus.set(rules.length ? 'success' : 'empty');
+        },
+        error: (error) => {
+          if (token !== this.rulesToken) {
+            return;
+          }
+          this._rules.set([]);
+          this._viewStatus.set('error');
+          const apiError = toMarkupApiError(error, 'Failed to load rules');
+          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
+        },
+      });
+  }
+
+  refresh(): void {
+    const corporate = this._selectedCorporate();
+    if (corporate) {
+      this.loadProfiles(corporate.id);
+    }
+    if (this.canLoadService()) {
+      this.loadServiceRules();
+    }
+  }
+
+  deleteProfile(profile: MarkupProfile): void {
+    this.markupService
+      .deleteProfile(profile.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          if (this._selectedProfile()?.id === profile.id) {
+            this._selectedProfile.set(null);
+            this._rules.set([]);
+            this._viewStatus.set('idle');
+          }
+          const corporate = this._selectedCorporate();
+          if (corporate) {
+            this.loadProfiles(corporate.id);
+          }
+        },
+        error: (error) => {
+          const apiError = toMarkupApiError(error, 'Failed to delete markup');
+          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
+        },
+      });
+  }
+
+  deleteRule(ruleId: string): void {
+    const profile = this._selectedProfile();
+    if (!profile || !ruleId) {
+      return;
+    }
+    this.markupService
+      .deleteRule(profile.id, ruleId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => this.refresh(),
+        error: (error) => {
+          const apiError = toMarkupApiError(error, 'Failed to delete rule');
+          this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
+        },
+      });
+  }
+
+  clearError(): void {
+    this._errorMessage.set(null);
   }
 }

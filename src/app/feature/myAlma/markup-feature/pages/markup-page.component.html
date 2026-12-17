@@ -15,15 +15,26 @@
 
   <div class="markup-page-body">
     <aside class="markup-page-sidebar">
+      <h2 class="markup-page-sidebar-title">{{ 'CORPORATE' | translate }}</h2>
+      <app-select-input
+        [options]="corporateOptions()"
+        [formControl]="corporateControl"
+        [searchable]="true"
+        [customStyle]="true"
+        [placeholder]="'SELECT_CORPORATE' | translate"
+        (searchChange)="onCorporateSearch($event)"
+      />
+
       <h2 class="markup-page-sidebar-title">{{ 'CONFIGURATION_NAME' | translate }}</h2>
       <app-markup-filter
-        [configs]="state.configs()"
-        [selectedConfigId]="state.selectedConfig()?.id ?? null"
+        [configs]="filteredProfiles()"
+        [selectedConfigId]="selectedProfileId()"
         [searchTerm]="''"
-        [searchPlaceholder]="'SELECT_CORPORATE' | translate"
+        [searchPlaceholder]="'SEARCH' | translate"
         [loading]="state.isLoading()"
         (configSelect)="onConfigSelect($event)"
-        (searchChange)="onSearchChange($event)"
+        (configDelete)="onProfileDeleteRequest($event)"
+        (searchChange)="onConfigSearch($event)"
       />
     </aside>
 
@@ -33,18 +44,23 @@
           <span>{{ state.errorMessage() }}</span>
         </div>
       } @else {
-        @if (state.selectedConfig(); as config) {
+        @if (state.selectedProfile(); as profile) {
           <div class="markup-page-content">
-            <h2 class="markup-page-content-title">{{ config.name }}</h2>
+            <h2 class="markup-page-content-title">{{ profile.name }}</h2>
             <app-tabs
-              [tabs]="tabs"
-              [(activeTab)]="activeTabModel"
+              [tabs]="tabs()"
+              [activeTab]="activeTabModel()"
+              (activeTabChange)="onTabChange($event)"
             />
             <section class="markup-page-section">
               <h3 class="markup-page-section-title">{{ 'DEFAULT' | translate }}</h3>
-              @if (state.isEmpty() && !state.isLoading()) {
+              @if (state.activeTab() === 'CORPORATE' || !state.isServiceImplemented()) {
                 <div class="markup-page-empty">
-                  <p class="text-muted mb-0">No markup data for this configuration.</p>
+                  <p class="text-muted mb-0">{{ 'MARKUP_SERVICE_COMING_SOON' | translate }}</p>
+                </div>
+              } @else if (state.isEmpty() && !state.isLoading()) {
+                <div class="markup-page-empty">
+                  <p class="text-muted mb-0">{{ 'NO_DATA_AVAILABLE' | translate }}</p>
                 </div>
               } @else {
                 <app-markup-table
@@ -60,10 +76,44 @@
           </div>
         } @else {
           <div class="markup-page-empty markup-page-empty--center">
-            <p class="text-muted mb-0">Select a configuration from the sidebar.</p>
+            <p class="text-muted mb-0">{{ 'SELECT_CORPORATE_CONFIGURATION' | translate }}</p>
           </div>
         }
       }
     </main>
   </div>
 </div>
+
+@if (pendingProfileDelete()) {
+  <app-confirm-card
+    [showBackdrop]="true"
+    [backdropOpacity]="20"
+    icon="fas fa-trash"
+    [title]="'DELETE_MARKUP_TITLE' | translate"
+    [description]="'DELETE_MARKUP_DESCRIPTION' | translate"
+    [confirmText]="'DELETE' | translate"
+    [cancelText]="'CANCEL' | translate"
+    confirmClass="btn-danger"
+    cancelClass="btn-secondary"
+    (backdropClick)="cancelProfileDelete()"
+    (confirmClick)="confirmProfileDelete()"
+    (cancelClick)="cancelProfileDelete()"
+  ></app-confirm-card>
+}
+
+@if (pendingRuleDelete()) {
+  <app-confirm-card
+    [showBackdrop]="true"
+    [backdropOpacity]="20"
+    icon="fas fa-trash"
+    [title]="'DELETE_RULE_TITLE' | translate"
+    [description]="'DELETE_RULE_DESCRIPTION' | translate"
+    [confirmText]="'DELETE' | translate"
+    [cancelText]="'CANCEL' | translate"
+    confirmClass="btn-danger"
+    cancelClass="btn-secondary"
+    (backdropClick)="cancelRuleDelete()"
+    (confirmClick)="confirmRuleDelete()"
+    (cancelClick)="cancelRuleDelete()"
+  ></app-confirm-card>
+}

@@ -2366,7 +2366,7 @@
   "CASHBACK_PERCENTAGE_RANGE": "Percentage must be greater than 0 and at most 100",
   "CASHBACK_RECEIPT_INVALID_TYPE": "Receipt must be a jpg, jpeg, png or webp image",
   "CASHBACK_RECEIPT_TOO_LARGE": "Receipt must be 5 MB or smaller",
-  "CASHBACK_RECEIPT_HINT": "jpg, jpeg, png, webp \u00b7 max 5 MB",
+  "CASHBACK_RECEIPT_HINT": "jpg, jpeg, png, webp · max 5 MB",
   "BASIC_INFORMATION": "Basic Information",
   "BREAKDOWN_OF_EARNINGS": "Breakdown of Earnings",
   "LOAD_BALANCE": "LOAD BALANCE",
@@ -5769,5 +5769,22 @@
     "MATRIX": "Permission matrix",
     "MATRIX_HINT": "Choose what this MA employee can do inside the selected companies.",
     "ACTIVE_HINT": "Inactive assignments stay saved but cannot be used."
-  }
+  },
+  "MARKUP_DELETED": "Markup deleted",
+  "RULE_DELETED": "Rule deleted",
+  "MARKUP_SERVICE_UNAVAILABLE": "This service is not available yet.",
+  "SELECT_CORPORATE_CONFIGURATION": "Select a corporate and a configuration to see its rules.",
+  "DELETE_MARKUP_TITLE": "Delete this markup?",
+  "DELETE_MARKUP_DESCRIPTION": "This cannot be undone.",
+  "DELETE_RULE_TITLE": "Delete this rule?",
+  "DELETE_RULE_DESCRIPTION": "This cannot be undone.",
+  "RULES": "rules",
+  "PLEASE_FILL_REQUIRED_FIELDS": "Please fill the required fields",
+  "MARKUP_NOT_SELECTED": "Select a markup first",
+  "MARKUP_UPDATED_SUCCESSFULLY": "Saved successfully",
+  "MARKUP_SAVE_FAILED": "Failed to save the markup",
+  "NO_DATA_AVAILABLE": "No data available",
+  "MARKUP_SERVICE_COMING_SOON": "This service is coming soon.",
+  "MARKUP_NO_CONFIGURATIONS": "No configurations for this corporate.",
+  "MARKUP_RULE_EDIT_UNAVAILABLE": "Editing an existing rule is not available yet."
 }

@@ -55,3 +55,66 @@
   text-align: center;
   color: var(--forth-text);
 }
+
+.markup-filter-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--secondary-border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--main-bg);
+}
+
+.markup-filter-item--selected {
+  border-color: var(--user-theme-color);
+}
+
+.markup-filter-item-name {
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.markup-filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.markup-filter-meta-text {
+  color: var(--svg-color);
+  font-size: 12px;
+}
+
+.markup-filter-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--muted-bg);
+  color: var(--svg-color);
+}
+
+.markup-filter-status--active {
+  background: var(--user-theme-color);
+  color: #fff;
+}
+
+.markup-filter-delete {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  border: none;
+  background: transparent;
+  color: var(--svg-color);
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.markup-filter-delete:hover {
+  color: var(--user-theme-color);
+}

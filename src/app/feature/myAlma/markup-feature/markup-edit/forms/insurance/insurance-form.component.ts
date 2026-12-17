@@ -31,6 +31,8 @@ export class InsuranceFormComponent extends MarkupEditBaseComponent implements O
     markupType: ['flat', Validators.required],
     amount: ['0', Validators.required],
     amountUnit: ['SAR'],
+      rangeMin: [''],
+      rangeMax: [''],
   });
   readonly configName = 'Combined Booking Markup';
 
@@ -47,16 +49,6 @@ export class InsuranceFormComponent extends MarkupEditBaseComponent implements O
 
   override getEditType(): MarkupEditType {
     return 'insurance';
-  }
-
-  override onUpdate(): void {
-    if (this.form.valid) {
-      this.snackbar.success('Markup updated successfully');
-      this.navigateBack();
-    } else {
-      this.form.markAllAsTouched();
-      this.snackbar.error('Please fill required fields');
-    }
   }
 
   ngOnInit(): void {

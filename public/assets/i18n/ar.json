@@ -2314,7 +2314,7 @@
   "CASHBACK_PERCENTAGE_RANGE": "النسبة يجب أن تكون أكبر من صفر وحتى 100",
   "CASHBACK_RECEIPT_INVALID_TYPE": "الإيصال يجب أن يكون صورة jpg أو jpeg أو png أو webp",
   "CASHBACK_RECEIPT_TOO_LARGE": "حجم الإيصال يجب أن يكون 5 ميجابايت أو أقل",
-  "CASHBACK_RECEIPT_HINT": "jpg, jpeg, png, webp \u00b7 الحد الأقصى 5 ميجابايت",
+  "CASHBACK_RECEIPT_HINT": "jpg, jpeg, png, webp · الحد الأقصى 5 ميجابايت",
   "BASIC_INFORMATION": "المعلومات الأساسية",
   "BREAKDOWN_OF_EARNINGS": "تفاصيل الأرباح",
   "LOAD_BALANCE": "تحميل الرصيد",
@@ -5755,5 +5755,22 @@
     "MATRIX": "مصفوفة الصلاحيات",
     "MATRIX_HINT": "حدد ما يمكن لموظف الما عمله داخل الشركات المختارة.",
     "ACTIVE_HINT": "التعيين غير النشط يظل محفوظاً ولا يمكن استخدامه."
-  }
+  },
+  "MARKUP_DELETED": "تم حذف الماركب",
+  "RULE_DELETED": "تم حذف القاعدة",
+  "MARKUP_SERVICE_UNAVAILABLE": "هذه الخدمة غير متاحة بعد.",
+  "SELECT_CORPORATE_CONFIGURATION": "اختر الشركة والإعداد لعرض القواعد.",
+  "DELETE_MARKUP_TITLE": "حذف هذا الماركب؟",
+  "DELETE_MARKUP_DESCRIPTION": "لا يمكن التراجع عن هذا الإجراء.",
+  "DELETE_RULE_TITLE": "حذف هذه القاعدة؟",
+  "DELETE_RULE_DESCRIPTION": "لا يمكن التراجع عن هذا الإجراء.",
+  "RULES": "قاعدة",
+  "PLEASE_FILL_REQUIRED_FIELDS": "يرجى تعبئة الحقول المطلوبة",
+  "MARKUP_NOT_SELECTED": "اختر الماركب أولاً",
+  "MARKUP_UPDATED_SUCCESSFULLY": "تم الحفظ بنجاح",
+  "MARKUP_SAVE_FAILED": "تعذر حفظ الماركب",
+  "NO_DATA_AVAILABLE": "لا توجد بيانات",
+  "MARKUP_SERVICE_COMING_SOON": "هذه الخدمة ستتوفر قريبًا.",
+  "MARKUP_NO_CONFIGURATIONS": "لا توجد إعدادات لهذه الشركة.",
+  "MARKUP_RULE_EDIT_UNAVAILABLE": "تعديل قاعدة موجودة غير متاح حاليًا."
 }
