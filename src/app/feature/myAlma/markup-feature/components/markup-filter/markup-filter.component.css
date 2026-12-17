@@ -6,36 +6,6 @@
   min-height: 0;
 }
 
-.markup-filter-search {
-  position: relative;
-  flex-shrink: 0;
-}
-
-.markup-filter-input {
-  width: 100%;
-  padding: 0.5rem 2rem 0.5rem 0.75rem;
-  border: 1px solid var(--secondary-border-color);
-  border-radius: 6px;
-  font-size: 0.875rem;
-  background: var(--secondary-bg);
-  color: var(--secoundary-text);
-}
-
-.markup-filter-input:focus {
-  border-color: var(--user-theme-color);
-  outline: 0;
-}
-
-.markup-filter-icon {
-  position: absolute;
-  right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--svg-color);
-  font-size: 0.875rem;
-  pointer-events: none;
-}
-
 .markup-filter-list {
   flex: 1;
   overflow-y: auto;
@@ -59,62 +29,24 @@
 .markup-filter-item {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  border: 1px solid var(--secondary-border-color);
+  align-items: center;
+  padding: 12px;
+  border: 0;
   border-radius: 8px;
   cursor: pointer;
-  background: var(--main-bg);
+  background: transparent;
 }
 
 .markup-filter-item--selected {
-  border-color: var(--user-theme-color);
+  background: var(--main-bg);
 }
 
 .markup-filter-item-name {
-  color: var(--main-text);
+  color: var(--secoundary-text);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.markup-filter-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.markup-filter-meta-text {
-  color: var(--svg-color);
-  font-size: 12px;
-}
-
-.markup-filter-status {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: var(--muted-bg);
-  color: var(--svg-color);
-}
-
-.markup-filter-status--active {
-  background: var(--user-theme-color);
-  color: #fff;
-}
-
-.markup-filter-delete {
-  position: absolute;
-  inset-block-start: 8px;
-  inset-inline-end: 8px;
-  border: none;
-  background: transparent;
-  color: var(--svg-color);
-  cursor: pointer;
-  padding: 2px 4px;
-  line-height: 1;
-}
-
-.markup-filter-delete:hover {
-  color: var(--user-theme-color);
+.markup-filter-item--selected .markup-filter-item-name {
+  color: var(--main-text);
 }

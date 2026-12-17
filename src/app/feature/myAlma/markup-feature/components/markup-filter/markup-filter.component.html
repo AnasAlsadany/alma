@@ -1,16 +1,4 @@
 <div class="markup-filter">
-  <div class="markup-filter-search">
-    <input
-      type="text"
-      class="form-control markup-filter-input"
-      [value]="searchTerm()"
-      (input)="onSearchInput($event)"
-      [placeholder]="searchPlaceholder()"
-      aria-label="Search configurations"
-    />
-    <i class="fas fa-search markup-filter-icon" aria-hidden="true"></i>
-  </div>
-
   <div class="markup-filter-list">
     @if (loading()) {
       <div class="markup-filter-loading">
@@ -30,14 +18,6 @@
           (click)="onSelectConfig(config)"
         >
           <span class="markup-filter-item-name">{{ config.name }}</span>
-          <button
-            type="button"
-            class="markup-filter-delete"
-            (click)="onDeleteConfig(config, $event)"
-            [attr.aria-label]="'DELETE' | translate"
-          >
-            <i class="fas fa-trash" aria-hidden="true"></i>
-          </button>
         </div>
       }
     }

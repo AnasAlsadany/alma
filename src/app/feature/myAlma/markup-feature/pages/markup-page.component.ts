@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PageHeadComponent } from '../../../../shared/components/page-head/page-head.component';
 import { CustomBtnComponent } from '../../../../shared/components/button/custom-btn/custom-btn.component';
@@ -50,9 +51,9 @@ export class MarkupPageComponent implements OnInit {
   private readonly translate = inject(TranslateService);
   readonly state = inject(MarkupState);
 
-  private readonly configSearchTerm = signal('');
+  private readonly corporateSearch$ = new Subject<string>();
 
-  readonly corporatePickerOpen = signal(false);
+  readonly corporateTerm = signal('');
   readonly pendingProfileDelete = signal<MarkupProfile | null>(null);
   readonly pendingRuleDelete = signal<MarkupRow | null>(null);
 
@@ -64,14 +65,9 @@ export class MarkupPageComponent implements OnInit {
     () => this.state.selectedCorporate()?.name ?? this.translate.instant('SELECT_CORPORATE')
   );
 
-  readonly filteredProfiles = computed(() => {
-    const term = this.configSearchTerm().trim().toLowerCase();
-    const profiles = this.state.profiles();
-    if (!term) {
-      return profiles;
-    }
-    return profiles.filter((profile) => profile.name.toLowerCase().includes(term));
-  });
+  readonly corporateResults = computed(() =>
+    this.corporateTerm().trim() ? this.state.corporates() : []
+  );
 
   readonly tableActions: TableAction[] = [
     { label: '', icon: 'edit', action: () => {} },
@@ -83,17 +79,16 @@ export class MarkupPageComponent implements OnInit {
     this.state.loadCorporates();
   }
 
-  toggleCorporatePicker(): void {
-    this.corporatePickerOpen.update((open) => !open);
+  onCorporateSearchInput(event: Event): void {
+    const term = (event.target as HTMLInputElement)?.value ?? '';
+    this.corporateTerm.set(term);
+    this.corporateSearch$.next(term.trim());
   }
 
   onPickCorporate(corporate: MarkupCorporate): void {
-    this.corporatePickerOpen.set(false);
+    this.corporateTerm.set('');
     this.state.selectCorporate(corporate);
-  }
-
-  onConfigSearch(term: string): void {
-    this.configSearchTerm.set(term ?? '');
+    this.state.loadCorporates();
   }
 
   onConfigSelect(profile: MarkupProfile): void {

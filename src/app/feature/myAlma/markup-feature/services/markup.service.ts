@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map, shareReplay } from 'rxjs';
+import { Observable, forkJoin, map, of, shareReplay, switchMap } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import type {
   CreateMarkupProfilePayload,
@@ -38,14 +38,32 @@ export class MarkupService {
       .pipe(map((response) => this.toArray(response).map((item) => toCorporate(item))));
   }
 
-  getProfiles(corporateId: string): Observable<MarkupProfile[]> {
-    const params = new HttpParams()
-      .set('corporate_id', String(corporateId))
-      .set('per_page', '50');
-    return this.http.get<{ data?: unknown[] }>(this.baseUrl, { params }).pipe(
-      map((response) => {
-        const rows = Array.isArray(response?.data) ? response.data : [];
-        return rows.map((item) => toProfile(item));
+  getProfilesPage(page: number): Observable<{ profiles: MarkupProfile[]; lastPage: number }> {
+    const params = new HttpParams().set('per_page', '50').set('page', String(page));
+    return this.http
+      .get<{ data?: unknown[]; meta?: { last_page?: number | string } }>(this.baseUrl, { params })
+      .pipe(
+        map((response) => {
+          const rows = Array.isArray(response?.data) ? response.data : [];
+          const lastPage = Number(response?.meta?.last_page ?? 1);
+          return {
+            profiles: rows.map((item) => toProfile(item)),
+            lastPage: Number.isFinite(lastPage) && lastPage > 0 ? lastPage : 1,
+          };
+        })
+      );
+  }
+
+  getProfiles(): Observable<MarkupProfile[]> {
+    return this.getProfilesPage(1).pipe(
+      switchMap((first) => {
+        if (first.lastPage <= 1) {
+          return of(first.profiles);
+        }
+        const remaining = Array.from({ length: first.lastPage - 1 }, (_, index) => index + 2);
+        return forkJoin(remaining.map((page) => this.getProfilesPage(page))).pipe(
+          map((rest) => [...first.profiles, ...rest.flatMap((result) => result.profiles)])
+        );
       })
     );
   }

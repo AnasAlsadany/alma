@@ -17,16 +17,26 @@
     <aside class="markup-page-sidebar">
       <h2 class="markup-page-sidebar-title">{{ 'CONFIGURATION_NAME' | translate }}</h2>
 
-      <button type="button" class="markup-corporate-row" (click)="toggleCorporatePicker()">
-        {{ selectedCorporateName() }}
-      </button>
+      <div class="markup-corporate-row">{{ selectedCorporateName() }}</div>
 
-      @if (corporatePickerOpen()) {
-        <div class="markup-corporate-options">
-          @for (corporate of state.corporates(); track corporate.id) {
+      <div class="markup-corporate-search">
+        <input
+          type="text"
+          class="form-control markup-corporate-input"
+          [value]="corporateTerm()"
+          (input)="onCorporateSearchInput($event)"
+          [placeholder]="'SELECT_CORPORATE' | translate"
+          aria-label="Search corporates"
+        />
+        <i class="fas fa-search markup-corporate-icon" aria-hidden="true"></i>
+      </div>
+
+      @if (corporateResults().length) {
+        <div class="markup-corporate-results">
+          @for (corporate of corporateResults(); track corporate.id) {
             <button
               type="button"
-              class="markup-corporate-option"
+              class="markup-corporate-result"
               (click)="onPickCorporate(corporate)"
             >
               {{ corporate.name }}
@@ -34,15 +44,13 @@
           }
         </div>
       }
+
       <app-markup-filter
-        [configs]="filteredProfiles()"
+        [configs]="state.profiles()"
         [selectedConfigId]="selectedProfileId()"
-        [searchTerm]="''"
-        [searchPlaceholder]="'SELECT_CORPORATE' | translate"
         [loading]="state.isLoading()"
         (configSelect)="onConfigSelect($event)"
         (configDelete)="onProfileDeleteRequest($event)"
-        (searchChange)="onConfigSearch($event)"
       />
     </aside>
 

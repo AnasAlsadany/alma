@@ -41,7 +41,7 @@ export class MarkupState {
 
   private readonly _corporates = signal<MarkupCorporate[]>([]);
   private readonly _selectedCorporate = signal<MarkupCorporate | null>(null);
-  private readonly _profiles = signal<MarkupProfile[]>([]);
+  private readonly _allProfiles = signal<MarkupProfile[]>([]);
   private readonly _selectedProfile = signal<MarkupProfile | null>(null);
   private readonly _options = signal<MarkupOptions | null>(null);
   private readonly _activeTab = signal<MarkupTabType>('FLIGHT');
@@ -56,7 +56,11 @@ export class MarkupState {
 
   readonly corporates = this._corporates.asReadonly();
   readonly selectedCorporate = this._selectedCorporate.asReadonly();
-  readonly profiles = this._profiles.asReadonly();
+  readonly profiles = computed<MarkupProfile[]>(() => {
+    const corporate = this._selectedCorporate();
+    const all = this._allProfiles();
+    return corporate ? all.filter((profile) => profile.corporateId === corporate.id) : all;
+  });
   readonly selectedProfile = this._selectedProfile.asReadonly();
   readonly activeTab = this._activeTab.asReadonly();
   readonly options = this._options.asReadonly();
@@ -111,6 +115,9 @@ export class MarkupState {
             return;
           }
           this._corporates.set(corporates);
+          if (!search?.trim() && !this._selectedCorporate() && corporates.length) {
+            this.selectCorporate(corporates[0]);
+          }
         },
         error: (error) => {
           if (token !== this.corporatesToken) {
@@ -142,23 +149,21 @@ export class MarkupState {
     this._rules.set([]);
     this._viewStatus.set('idle');
     if (corporate) {
-      this.loadProfiles(corporate.id);
-    } else {
-      this._profiles.set([]);
+      this.loadProfiles();
     }
   }
 
-  loadProfiles(corporateId: string): void {
+  loadProfiles(): void {
     const token = ++this.profilesToken;
     this.markupService
-      .getProfiles(corporateId)
+      .getProfiles()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (profiles) => {
           if (token !== this.profilesToken) {
             return;
           }
-          this._profiles.set(profiles);
+          this._allProfiles.set(profiles);
           const current = this._selectedProfile();
           if (current) {
             const refreshed = profiles.find((profile) => profile.id === current.id);
@@ -169,7 +174,7 @@ export class MarkupState {
           if (token !== this.profilesToken) {
             return;
           }
-          this._profiles.set([]);
+          this._allProfiles.set([]);
           const apiError = toMarkupApiError(error, 'Failed to load markups');
           this._errorMessage.set(markupStatusMessage(apiError.status, apiError.message));
         },
@@ -270,9 +275,8 @@ export class MarkupState {
   }
 
   refresh(): void {
-    const corporate = this._selectedCorporate();
-    if (corporate) {
-      this.loadProfiles(corporate.id);
+    if (this._selectedCorporate()) {
+      this.loadProfiles();
     }
     if (this.canLoadService()) {
       this.loadServiceRules();
@@ -292,7 +296,7 @@ export class MarkupState {
           }
           const corporate = this._selectedCorporate();
           if (corporate) {
-            this.loadProfiles(corporate.id);
+            this.loadProfiles();
           }
         },
         error: (error) => {
