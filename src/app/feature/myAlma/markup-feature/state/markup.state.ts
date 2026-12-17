@@ -127,11 +127,7 @@ export class MarkupState {
 
   readonly corporates = this._corporates.asReadonly();
   readonly selectedCorporate = this._selectedCorporate.asReadonly();
-  readonly profiles = computed<MarkupProfile[]>(() => {
-    const corporate = this._selectedCorporate();
-    const all = this._allProfiles();
-    return corporate ? all.filter((profile) => profile.corporateId === corporate.id) : all;
-  });
+  readonly profiles = computed<MarkupProfile[]>(() => this._allProfiles());
   readonly selectedProfile = this._selectedProfile.asReadonly();
   readonly activeTab = this._activeTab.asReadonly();
   readonly options = this._options.asReadonly();
