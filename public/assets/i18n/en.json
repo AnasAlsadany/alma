@@ -4430,7 +4430,10 @@
     "CURRENCY_SAR": "SAR",
     "RECOMMENDED_PLAN_HINT": "A better-value eSIM plan is available for this destination.",
     "PROVIDER": "Provider",
-    "PLAN": "Plan"
+    "PLAN": "Plan",
+    "ORDER_ID": "Order ID",
+    "ORDER_QR_PENDING": "Your eSIM is being prepared. The QR code and activation details will arrive by email shortly.",
+    "ORDER_LOAD_ERROR": "We could not load this order. Please try again."
   },
   "VISA_BOOKING": {
     "COMPLETE_YOUR_VISA_APPLICATION": "Complete your visa application",
@@ -5781,5 +5784,15 @@
     "MATRIX": "Permission matrix",
     "MATRIX_HINT": "Choose what this MA employee can do inside the selected companies.",
     "ACTIVE_HINT": "Inactive assignments stay saved but cannot be used."
-  }
+  },
+  "QR_CODE": "QR code",
+  "TRIP_PURPOSE_ARCHIVE_CONFIRM_TITLE": "Move to Archived?",
+  "TRIP_PURPOSE_ARCHIVE_CONFIRM_DESCRIPTION": "This trip purpose moves to the Archived tab. You can restore it later.",
+  "TRIP_PURPOSE_DELETE_CONFIRM_TITLE": "Permanently delete?",
+  "TRIP_PURPOSE_DELETE_CONFIRM_DESCRIPTION": "This cannot be undone.",
+  "TRIP_PURPOSE_ARCHIVED": "Trip purpose moved to archived",
+  "TRIP_PURPOSE_UNARCHIVED": "Trip purpose restored",
+  "TRIP_PURPOSE_DELETED": "Trip purpose deleted",
+  "TRIP_PURPOSE_LOAD_ERROR": "Failed to load trip purposes",
+  "TRIP_PURPOSE_ACTION_ERROR": "Something went wrong. Please try again."
 }

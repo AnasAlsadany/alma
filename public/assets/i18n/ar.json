@@ -4385,7 +4385,10 @@
     "CURRENCY_SAR": "ر.س",
     "RECOMMENDED_PLAN_HINT": "تتوفر باقة eSIM أفضل قيمة لهذه الوجهة.",
     "PROVIDER": "مزود الخدمة",
-    "PLAN": "الباقة"
+    "PLAN": "الباقة",
+    "ORDER_ID": "رقم الطلب",
+    "ORDER_QR_PENDING": "جارٍ تجهيز شريحة eSIM. سيصلك رمز QR وتفاصيل التفعيل عبر البريد الإلكتروني قريبًا.",
+    "ORDER_LOAD_ERROR": "تعذر تحميل هذا الطلب. يرجى المحاولة مرة أخرى."
   },
   "VISA_BOOKING": {
     "COMPLETE_YOUR_VISA_APPLICATION": "أكمل طلب التأشيرة",
@@ -5767,5 +5770,15 @@
     "MATRIX": "مصفوفة الصلاحيات",
     "MATRIX_HINT": "حدد ما يمكن لموظف الما عمله داخل الشركات المختارة.",
     "ACTIVE_HINT": "التعيين غير النشط يظل محفوظاً ولا يمكن استخدامه."
-  }
+  },
+  "QR_CODE": "رمز QR",
+  "TRIP_PURPOSE_ARCHIVE_CONFIRM_TITLE": "نقل إلى الأرشيف؟",
+  "TRIP_PURPOSE_ARCHIVE_CONFIRM_DESCRIPTION": "سيتم نقل غرض الرحلة إلى تبويب الأرشيف، ويمكنك استعادته لاحقاً.",
+  "TRIP_PURPOSE_DELETE_CONFIRM_TITLE": "حذف نهائي؟",
+  "TRIP_PURPOSE_DELETE_CONFIRM_DESCRIPTION": "لا يمكن التراجع عن هذا الإجراء.",
+  "TRIP_PURPOSE_ARCHIVED": "تم نقل غرض الرحلة إلى الأرشيف",
+  "TRIP_PURPOSE_UNARCHIVED": "تمت استعادة غرض الرحلة",
+  "TRIP_PURPOSE_DELETED": "تم حذف غرض الرحلة",
+  "TRIP_PURPOSE_LOAD_ERROR": "تعذر تحميل أغراض الرحلات",
+  "TRIP_PURPOSE_ACTION_ERROR": "حدث خطأ، حاول مرة أخرى."
 }
