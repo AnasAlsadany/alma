@@ -278,9 +278,6 @@ export const CAB_BOOKING_DETAILS_MOCK: CabBookingDetails[] = [
   },
 ];
 
-/**
- * Get cab booking details by trip_id (id from route).
- */
 export function getCabBookingDetailsById(id: string): CabBookingDetails | null {
   return CAB_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? CAB_BOOKING_DETAILS_MOCK[0];
 }
@@ -308,6 +305,13 @@ export function getCabRequestQueueDetails(id: string): CabGroundDetails | null {
     travellerDetails: mock.travellerDetails,
     bookingDetails: mock.bookingDetails,
     companyBillingDetails: mock.companyBillingDetails,
+    company_billing_details: {
+      billing_entity: mock.companyBillingDetails.billingEntity,
+      cost_center: mock.companyBillingDetails.costCenter,
+      reason_for_travel: mock.companyBillingDetails.reasonForTravel,
+      bill_to_client: mock.companyBillingDetails.billToClient,
+      travel_remark: mock.companyBillingDetails.travelRemark,
+    },
     remarks: mock.remarks,
     additionalInformation: mock.additionalInformation,
     fareSummary: mock.fareSummary,

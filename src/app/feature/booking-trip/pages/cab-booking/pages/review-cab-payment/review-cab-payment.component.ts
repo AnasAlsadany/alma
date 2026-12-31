@@ -392,7 +392,7 @@ export class ReviewCabPaymentComponent implements OnInit {
 
     const body: Record<string, unknown> = {
       vehicle_id,
-      booking_for: 'personal',
+      booking_for: this.cabSearchFacade.resolveBookingFor(),
       ...(Number.isFinite(travelerIdNum) && travelerIdNum > 0
         ? { traveler_id: travelerIdNum }
         : {}),

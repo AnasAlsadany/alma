@@ -31,7 +31,7 @@ import {
   SelectOption,
 } from '../../../../shared/components/inputs';
 import { AllBookingNoDataComponent } from '../../../../shared/svg/all-booking-no-data/all-booking-no-data.component';
-import { Subject, debounceTime, distinctUntilChanged, finalize, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize, map, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
@@ -42,13 +42,13 @@ import {
 } from './mock/train-request-queue.mock';
 import {
   GroundServicesApiService,
+  SEARCH_DEBOUNCE_MS,
   clampPerPage,
   groundServiceErrorMessage,
   normalizeFilterValue,
 } from '../services/ground-services-api.service';
 import type { GroundServiceFilters, GroundServiceListQuery } from '../services/model';
 import type { TrainGroundBooking } from '../services/model/train-ground-booking.model';
-import { navigateToHotelBooking } from '../services/ground-service-hotel-booking.util';
 import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
 import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
 import { requestQueueDetailsQuery } from '../utils/ground-service-request-queue.util';
@@ -90,6 +90,7 @@ export class TrainGroundServiceFeatureComponent
   private readonly toastr = inject(ToastrService);
   private readonly destroy$ = new Subject<void>();
   private readonly search$ = new Subject<string>();
+  private readonly cancelBookingsLoad$ = new Subject<void>();
   private cachedFilters: GroundServiceFilters | null = null;
 
   tabLabels = ['GROUND_SERVICE.BOOKINGS', 'GROUND_SERVICE.REQUEST_QUEUE'];
@@ -245,7 +246,12 @@ export class TrainGroundServiceFeatureComponent
       });
 
     this.search$
-      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
+      .pipe(
+        debounceTime(SEARCH_DEBOUNCE_MS),
+        map((term) => term.trim()),
+        distinctUntilChanged(),
+        takeUntil(this.destroy$),
+      )
       .subscribe(() => {
         if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
           this.currentPage = 1;
@@ -273,17 +279,12 @@ export class TrainGroundServiceFeatureComponent
   private buildColumns(): void {
     const isBookings = this.activeTab() === 'GROUND_SERVICE.BOOKINGS';
     const isSuperAdmin = this.userRole() === 'super_admin';
-    const isCorporateAdmin = this.userRole() === 'corporate_admin';
-
     if (isBookings) {
       const cols: TableColumn[] = [
         { key: 'trip_id', label: 'TRIP_ID', sortable: true },
         { key: 'booking_type', label: 'BOOKING_TYPE', sortable: true },
         ...(isSuperAdmin
           ? [{ key: 'corporate_name', label: 'CORPORATE_NAME', sortable: true }]
-          : []),
-        ...(isCorporateAdmin
-          ? [{ key: 'cost_center_name', label: 'GROUND_SERVICE.COST_CENTER', sortable: true }]
           : []),
         { key: 'train_name', label: 'GROUND_SERVICE.TRAIN_NAME', sortable: true },
         { key: 'from', label: 'FROM', sortable: true },
@@ -396,10 +397,6 @@ export class TrainGroundServiceFeatureComponent
     this.cdr.markForCheck();
   }
 
-  goToHotelBooking(): void {
-    navigateToHotelBooking(this.router);
-  }
-
   viewRow(row: unknown): void {
     const r = row as { trip_id?: string };
     const base = this.userRole() === 'super_admin' ? 'alma' : 'corporate';
@@ -449,11 +446,13 @@ export class TrainGroundServiceFeatureComponent
   }
 
   private loadBookings(): void {
+    this.cancelBookingsLoad$.next();
     this.bookingsLoading.set(true);
     this.groundServicesApi
       .getBookings<TrainBookingRow>('train', this.buildQuery())
       .pipe(
         takeUntil(this.destroy$),
+        takeUntil(this.cancelBookingsLoad$),
         finalize(() => {
           this.bookingsLoading.set(false);
           this.cdr.markForCheck();

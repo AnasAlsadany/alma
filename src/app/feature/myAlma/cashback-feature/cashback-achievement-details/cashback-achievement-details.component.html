@@ -21,7 +21,7 @@
     </div>
     <div class="header-actions">
       <app-custom-btn
-        [text]="'LOAD_BALANCE' | translate"
+        [text]="(isLoadBalanceDisabled() ? 'ISSUED' : 'LOAD_BALANCE') | translate"
         [variant]="'primary'"
         [customClass]="'load-balance-btn'"
         [fontWeight]="'700'"

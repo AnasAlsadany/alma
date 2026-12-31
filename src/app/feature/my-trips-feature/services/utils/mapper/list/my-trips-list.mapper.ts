@@ -76,21 +76,11 @@ export function getTripCardActions(
 
 export function getTripCardDownloadLabel(
   status: string | undefined,
-  serviceType: string,
-  serviceSubtype?: string | null,
 ): string | undefined {
   const statusKey = getStatusKey(status);
-  const normalizedServiceType = serviceType.toLowerCase();
 
   if (statusKey !== 'completed' && statusKey !== 'cancelled') {
     return undefined;
-  }
-
-  if (
-    normalizedServiceType === 'flight' ||
-    (normalizedServiceType === 'cabs' && serviceSubtype === 'transfer')
-  ) {
-    return statusKey === 'completed' ? 'Download Ticket' : 'Download Invoice';
   }
 
   return 'Download Invoice';
@@ -167,7 +157,8 @@ function mapSubtitle(dto: BookingDto): string | undefined {
 }
 
 function mapFields(dto: BookingDto): TripField[] {
-  const bookedOn = { label: 'Booked On', value: formatDateTime(dto.created_at) };
+  const bookedOnValue = formatDateTime(dto.booked_on ?? dto.created_at);
+  const bookedOn = { label: 'Booked On', value: bookedOnValue };
   const serviceType = dto.service_type.toLowerCase();
   const segments = dto.segments ?? [];
 
@@ -186,7 +177,7 @@ function mapFields(dto: BookingDto): TripField[] {
 
     case 'hotels':
       return [
-        { label: 'Booked on', value: formatDateTime(dto.created_at) },
+        { label: 'Booked on', value: bookedOnValue },
         {
           label: 'Check in-Checkout date',
           value: formatDateRange(dto.start_date, dto.end_date),
@@ -242,7 +233,7 @@ function mapFields(dto: BookingDto): TripField[] {
     case 'visas':
     case 'evisa':
       return [
-        { label: 'Applied on', value: formatDateTime(dto.created_at) },
+        { label: 'Applied on', value: bookedOnValue },
         {
           label: 'Visa Type',
           value:

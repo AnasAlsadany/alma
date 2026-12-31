@@ -316,7 +316,7 @@ tripName = signal<any>(null);
 
     const body: Record<string, unknown> = {
       vehicle_id,
-      booking_for: 'personal',
+      booking_for: this.cabSearchFacade.resolveBookingFor(),
       booking_status: 'hold',
       use_wallet: true,
       ...(Number.isFinite(travelerIdNum) && travelerIdNum > 0

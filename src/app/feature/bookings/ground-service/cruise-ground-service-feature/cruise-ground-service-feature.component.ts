@@ -32,7 +32,7 @@ import {
 } from '../../../../shared/components/inputs';
 import { CustomDatePickerComponent } from '../../../../shared/components/inputs/custom-date-picker/custom-date-picker.component';
 import { AllBookingNoDataComponent } from '../../../../shared/svg/all-booking-no-data/all-booking-no-data.component';
-import { Subject, debounceTime, distinctUntilChanged, finalize, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize, map, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
@@ -43,6 +43,7 @@ import {
 } from './mock/cruise-request-queue.mock';
 import {
   GroundServicesApiService,
+  SEARCH_DEBOUNCE_MS,
   clampPerPage,
   groundServiceErrorMessage,
   normalizeFilterValue,
@@ -50,7 +51,6 @@ import {
 } from '../services/ground-services-api.service';
 import type { GroundServiceFilters, GroundServiceListQuery } from '../services/model';
 import type { CruiseGroundBooking } from '../services/model/cruise-ground-booking.model';
-import { navigateToHotelBooking } from '../services/ground-service-hotel-booking.util';
 import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
 import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
 import { requestQueueDetailsQuery } from '../utils/ground-service-request-queue.util';
@@ -86,6 +86,7 @@ export class CruiseGroundServiceFeatureComponent
 
   private destroy$ = new Subject<void>();
   private readonly search$ = new Subject<string>();
+  private readonly cancelBookingsLoad$ = new Subject<void>();
   private readonly groundServicesApi = inject(GroundServicesApiService);
   private readonly toastr = inject(ToastrService);
   private cachedFilters: GroundServiceFilters | null = null;
@@ -265,7 +266,12 @@ export class CruiseGroundServiceFeatureComponent
       });
 
     this.search$
-      .pipe(debounceTime(300), distinctUntilChanged(), takeUntil(this.destroy$))
+      .pipe(
+        debounceTime(SEARCH_DEBOUNCE_MS),
+        map((term) => term.trim()),
+        distinctUntilChanged(),
+        takeUntil(this.destroy$),
+      )
       .subscribe(() => {
         if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
           this.currentPage = 1;
@@ -293,8 +299,6 @@ export class CruiseGroundServiceFeatureComponent
   private buildColumns(): void {
     const isBookings = this.activeTab() === 'GROUND_SERVICE.BOOKINGS';
     const isSuperAdmin = this.userRole() === 'super_admin';
-    const isCorporateAdmin = this.userRole() === 'corporate_admin';
-
     if (isBookings) {
       const cols: TableColumn[] = [
         { key: 'trip_id', label: 'TRIP_ID', sortable: true },
@@ -311,9 +315,6 @@ export class CruiseGroundServiceFeatureComponent
         { key: 'booking_type', label: 'BOOKING_TYPE', sortable: true },
         ...(isSuperAdmin
           ? [{ key: 'supplier_code', label: 'GROUND_SERVICE.SUPPLIER_CODE', sortable: true }]
-          : []),
-        ...(isCorporateAdmin
-          ? [{ key: 'cost_center_name', label: 'GROUND_SERVICE.COST_CENTER', sortable: true }]
           : []),
         { key: 'traveler_name', label: 'TRAVELER_NAME', sortable: true },
         ...(isSuperAdmin ? [{ key: 'start_date', label: 'START_DATE', sortable: true }] : []),
@@ -465,10 +466,6 @@ export class CruiseGroundServiceFeatureComponent
     this.cdr.markForCheck();
   }
 
-  goToHotelBooking(): void {
-    navigateToHotelBooking(this.router);
-  }
-
   viewRow(row: unknown): void {
     const r = row as { trip_id?: string };
     const base = this.userRole() === 'super_admin' ? 'alma' : 'corporate';
@@ -518,11 +515,13 @@ export class CruiseGroundServiceFeatureComponent
   }
 
   private loadBookings(): void {
+    this.cancelBookingsLoad$.next();
     this.bookingsLoading.set(true);
     this.groundServicesApi
       .getBookings<CruiseBookingRow>('cruise', this.buildQuery())
       .pipe(
         takeUntil(this.destroy$),
+        takeUntil(this.cancelBookingsLoad$),
         finalize(() => {
           this.bookingsLoading.set(false);
           this.cdr.markForCheck();

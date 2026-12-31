@@ -1,75 +1,89 @@
-import { Component, Input, Output, EventEmitter, OnInit, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormArray } from '@angular/forms';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
-import { SelectInputComponent, SelectOption } from '../../../../../shared/components/inputs/select-input/select-input.component';
+import {
+  SelectInputComponent,
+  SelectOption,
+} from '../../../../../shared/components/inputs/select-input/select-input.component';
 import { InputTextComponent } from '../../../../../shared/components/inputs/input-text/input-text.component';
 
-export interface FrequentFlyerData {
-  frequentFlyers: {
-    airline: string;
-    frequentFlyerNumber: string;
-  }[];
+export interface FrequentFlyerItem {
+  airline: string;
+  frequentFlyerNumber: string;
 }
+
+export interface FrequentFlyerData {
+  frequentFlyers: FrequentFlyerItem[];
+}
+
+const EMPTY_FLYER: FrequentFlyerItem = {
+  airline: '',
+  frequentFlyerNumber: '',
+};
 
 @Component({
   selector: 'app-frequent-flyer',
   standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    TranslateModule,
-    SelectInputComponent,
-    InputTextComponent
-  ],
+  imports: [ReactiveFormsModule, TranslateModule, SelectInputComponent, InputTextComponent],
   templateUrl: './frequent-flyer.component.html',
-  styleUrls: ['./frequent-flyer.component.css' , '../../add-employee-corporate.component.css'  ],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./frequent-flyer.component.css', '../../add-employee-corporate.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FrequentFlyerComponent implements OnInit, OnDestroy {
-  private destroy$ = new Subject<void>();
+export class FrequentFlyerComponent implements OnInit, OnChanges, OnDestroy {
+  private readonly destroy$ = new Subject<void>();
+
   @Input() initialData: FrequentFlyerData | null = null;
-  @Input() isEditMode: boolean = false;
+  @Input() isEditMode = false;
+  @Input() airlineOptions: SelectOption[] = [];
   @Output() dataChange = new EventEmitter<FrequentFlyerData>();
   @Output() validityChange = new EventEmitter<boolean>();
 
   frequentFlyerForm: FormGroup;
 
-  
-  airlineOptions: SelectOption[] = [
-    { label: 'Saudi Airlines', value: 'saudi_airlines' },
-    { label: 'Emirates', value: 'emirates' },
-    { label: 'Qatar Airways', value: 'qatar_airways' },
-    { label: 'Etihad Airways', value: 'etihad_airways' },
-    { label: 'Kuwait Airways', value: 'kuwait_airways' },
-    { label: 'Gulf Air', value: 'gulf_air' },
-    { label: 'Oman Air', value: 'oman_air' },
-    { label: 'Turkish Airlines', value: 'turkish_airlines' },
-    { label: 'Lufthansa', value: 'lufthansa' },
-    { label: 'British Airways', value: 'british_airways' }
-  ];
-
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly cdr: ChangeDetectorRef,
+  ) {
     this.frequentFlyerForm = this.createForm();
   }
 
   ngOnInit(): void {
-    if (this.initialData && this.initialData.frequentFlyers) {
-      
-      const frequentFlyersArray = this.frequentFlyerForm.get('frequentFlyers') as FormArray;
-      frequentFlyersArray.clear();
-
-      
-      this.initialData.frequentFlyers.forEach(flyer => {
-        frequentFlyersArray.push(this.createFrequentFlyerFormGroup(flyer));
-      });
+    if (this.initialData?.frequentFlyers?.length) {
+      this.patchFormWithData(this.initialData);
     }
 
-    this.frequentFlyerForm.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(value => {
-        this.dataChange.emit(value);
-        this.validityChange.emit(this.frequentFlyerForm.valid);
-      });
+    this.frequentFlyerForm.valueChanges.pipe(takeUntil(this.destroy$)).subscribe((value) => {
+      this.dataChange.emit(value);
+      this.validityChange.emit(this.frequentFlyerForm.valid);
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['initialData'] || !this.initialData || !this.frequentFlyerForm) {
+      return;
+    }
+    if (this.isSameFrequentFlyerData(this.initialData, this.getFormData())) {
+      return;
+    }
+    this.patchFormWithData(this.initialData);
   }
 
   ngOnDestroy(): void {
@@ -77,45 +91,113 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  private createForm(): FormGroup {
-    return this.fb.group({
-      frequentFlyers: this.fb.array([this.createFrequentFlyerFormGroup()])
-    });
-  }
-
-  private createFrequentFlyerFormGroup(data?: any): FormGroup {
-    return this.fb.group({
-      airline: [data?.airline || ''],
-      frequentFlyerNumber: [data?.frequentFlyerNumber || '']
-    });
-  }
-
   get frequentFlyersArray(): FormArray {
     return this.frequentFlyerForm.get('frequentFlyers') as FormArray;
   }
 
   getFormData(): FrequentFlyerData {
-    return this.frequentFlyerForm.value;
+    return this.frequentFlyerForm.getRawValue();
   }
 
   isFormValid(): boolean {
     return this.frequentFlyerForm.valid;
   }
 
-  
-  public markAllFieldsAsTouched(): void {
+  markAllFieldsAsTouched(): void {
     this.frequentFlyerForm.markAllAsTouched();
   }
 
-  onAddFlyer(): void {
-    const frequentFlyersArray = this.frequentFlyerForm.get('frequentFlyers') as FormArray;
-    frequentFlyersArray.push(this.createFrequentFlyerFormGroup());
+  patchFormWithData(data: FrequentFlyerData): void {
+    const flyers = data.frequentFlyers?.length ? data.frequentFlyers : [EMPTY_FLYER];
+    while (this.frequentFlyersArray.length > flyers.length) {
+      this.frequentFlyersArray.removeAt(this.frequentFlyersArray.length - 1, { emitEvent: false });
+    }
+    flyers.forEach((flyer, index) => {
+      const existingGroup = this.frequentFlyersArray.at(index) as FormGroup | undefined;
+      if (existingGroup) {
+        existingGroup.patchValue(
+          {
+            airline: flyer.airline ?? '',
+            frequentFlyerNumber: flyer.frequentFlyerNumber ?? '',
+          },
+          { emitEvent: false },
+        );
+        this.updateNumberValidators(existingGroup, flyer.airline);
+        return;
+      }
+      this.frequentFlyersArray.push(this.createFrequentFlyerFormGroup(flyer), { emitEvent: false });
+    });
+    this.cdr.markForCheck();
   }
 
-  removeFrequentFlyer(index: number): void {
-    const frequentFlyersArray = this.frequentFlyerForm.get('frequentFlyers') as FormArray;
-    if (frequentFlyersArray.length > 1) {
-      frequentFlyersArray.removeAt(index);
+  onAddFlyer(): void {
+    this.frequentFlyersArray.push(this.createFrequentFlyerFormGroup());
+  }
+
+  airlineOptionsFor(index: number): SelectOption[] {
+    const selected = this.frequentFlyersArray.controls
+      .map((control, controlIndex) =>
+        controlIndex === index ? '' : String(control.get('airline')?.value ?? ''),
+      )
+      .filter((value) => value !== '');
+    return this.airlineOptions.filter((option) => !selected.includes(String(option.value)));
+  }
+
+  private isSameFrequentFlyerData(left: FrequentFlyerData, right: FrequentFlyerData): boolean {
+    const leftFlyers = left.frequentFlyers ?? [];
+    const rightFlyers = right.frequentFlyers ?? [];
+    if (leftFlyers.length !== rightFlyers.length) {
+      return false;
     }
+    return leftFlyers.every((flyer, index) => {
+      const other = rightFlyers[index];
+      return (
+        String(flyer.airline ?? '') === String(other?.airline ?? '') &&
+        String(flyer.frequentFlyerNumber ?? '') === String(other?.frequentFlyerNumber ?? '')
+      );
+    });
+  }
+
+  private createForm(): FormGroup {
+    return this.fb.group({
+      frequentFlyers: this.fb.array([this.createFrequentFlyerFormGroup()]),
+    });
+  }
+
+  private createFrequentFlyerFormGroup(data?: FrequentFlyerItem): FormGroup {
+    const group = this.fb.group({
+      airline: [data?.airline ?? ''],
+      frequentFlyerNumber: [
+        data?.frequentFlyerNumber ?? '',
+        this.hasAirline(data?.airline) ? [Validators.required] : [],
+      ],
+    });
+
+    group.get('airline')?.valueChanges.pipe(takeUntil(this.destroy$)).subscribe((airline) => {
+      this.updateNumberValidators(group, airline);
+      this.cdr.markForCheck();
+    });
+
+    return group;
+  }
+
+  private updateNumberValidators(group: FormGroup, airline: unknown): void {
+    const numberControl = group.get('frequentFlyerNumber');
+    if (!numberControl) {
+      return;
+    }
+    if (this.hasAirline(airline)) {
+      numberControl.setValidators([Validators.required]);
+      if (!String(numberControl.value ?? '').trim()) {
+        numberControl.markAsTouched();
+      }
+    } else {
+      numberControl.clearValidators();
+    }
+    numberControl.updateValueAndValidity({ emitEvent: false });
+  }
+
+  private hasAirline(airline: unknown): boolean {
+    return String(airline ?? '').trim() !== '';
   }
 }

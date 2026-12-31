@@ -425,6 +425,17 @@
 .search-field .sub-text {
   font-size: 12px;
   color: var(--svg-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+::ng-deep .search-field app-select-input .compact-value {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .search-field.no-border-field {

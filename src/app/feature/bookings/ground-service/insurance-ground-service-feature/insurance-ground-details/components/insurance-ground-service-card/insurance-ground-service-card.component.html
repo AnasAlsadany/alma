@@ -12,7 +12,6 @@
           />
         }
         <div class="px-2 flex-grow-1">
-          <!-- Top row: Provider name (left) | Policy statuses (right) -->
           <div class="d-flex justify-content-between align-items-center w-100">
             <h4 class="m-0 head-theme">{{ insuranceData().providerName | groundServiceDash }}</h4>
               <div class="d-flex align-items-center gap-1  flex-column">
@@ -27,7 +26,6 @@
               </div>
           </div>
 
-          <!-- Dates with calendar icons -->
           <div [class]="{'mt-2': cancellationRequest()}" class="d-flex align-items-center gap-2 flex-wrap ">
             <div class="d-flex align-items-center gap-1">
               <i class="fa-regular fa-calendar text-muted-theme" style="font-size: 14px;"></i>
@@ -40,13 +38,9 @@
             </div>
           </div>
 
-          <!-- View Details link -->
-          @if (cancellationRequest()) {}@else{
-          @if (viewDetailsLink(); as link) {
-            <a [routerLink]="link" class="view-details-link">{{ 'VIEW_DETAILS' | translate }}</a>
-          } @else {
-            <a href="#" class="view-details-link">{{ 'VIEW_DETAILS' | translate }}</a>
-          }}
+          @if (!cancellationRequest()) {
+            <span class="view-details-link">{{ 'VIEW_DETAILS' | translate }}</span>
+          }
         </div>
       </div>
     </div>

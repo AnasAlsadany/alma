@@ -16,10 +16,7 @@
         [svgComponent]="noDataSvg"
         [title]="'NO_BOOKINGS_YET' | translate"
         [desc]="'NO_BOOKINGS_YET_DESCRIPTION' | translate"
-        [isBtn]="true"
-        [btnText]="'BOOK_A_TRIP' | translate"
-        [btnVariant]="'primary'"
-        (buttonClick)="goToHotelBooking()"
+        [isBtn]="false"
       ></app-no-data>
     </div>
   }
@@ -94,7 +91,6 @@
   }
 </div>
 
-<!-- Status Badge Template (Bookings: Booked, In Progress, Cancelled, Draft) -->
 <ng-template #statusBadgeTemplate let-row="$implicit">
   @if (row) {
     <span [class]="'status-badge ' + getStatusClass(row.status)">

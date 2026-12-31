@@ -229,7 +229,7 @@ const COMPLETED_TRIPS: TripCardModel[] = [
       { label: 'Cancellation Reason', value: 'Schedule conflict' },
       { label: 'Refund amount', value: 'SAR 600', valueColor: '#2e7d32' },
     ],
-    downloadLabel: 'Download Ticket',
+    downloadLabel: 'Download Invoice',
     traveler: 'Ahmed Raisi +2',
   },
   {
@@ -359,7 +359,7 @@ const CANCELLED_TRIPS: TripCardModel[] = [
       { label: 'Cancellation Reason', value: 'Schedule conflict' },
       { label: 'Refund amount', value: 'SAR 600', valueColor: '#2e7d32' },
     ],
-    downloadLabel: 'Download Ticket',
+    downloadLabel: 'Download Invoice',
     traveler: 'Ahmed Raisi +2',
     cancelledRefund: {
       cancelledOn: 'Sat, 22 Jun 2025',

@@ -3,15 +3,12 @@
   [header]="headerTitle() | translate"
   [width]="'730px'">
   <div class="cancellation-drawer-body">
-    <!-- Subtitle -->
     <p class="subtitle theme-text-main mb-3">{{ headerSubtitle() | translate }}</p>
 
-    <!-- Service Summary Card (projected - each service provides its own card: booking-summary-card, cab-compleate-card, etc.) -->
     <div class="section mb-3">
       <ng-content select="[cardContent]" />
     </div>
 
-    <!-- Select Passenger(s) -->
     <div class="section mb-3">
       <h6 class="section-title head-theme mb-2">{{ 'GROUND_SERVICE.SELECT_PASSENGERS' | translate }}</h6>
       @for (p of $any(data())?.travellerDetails ?? []; track $index) {
@@ -29,7 +26,6 @@
       }
     </div>
 
-    <!-- Refund Sector -->
     <div class="section mb-3">
       <h6 class="section-title head-theme mb-2">{{ 'GROUND_SERVICE.REFUND_SECTOR' | translate }}</h6>
       @for (s of $any(data())?.refundSectors ?? []; track s.id) {
@@ -50,7 +46,6 @@
       }
     </div>
 
-    <!-- Remark -->
     <form [formGroup]="form" class="cancellation-form">
       <div class="section mb-3">
         <app-textarea-input
@@ -61,7 +56,6 @@
         />
       </div>
 
-      <!-- Cancellation Date / Charge Table -->
       <div class="section mb-3 cancellation-table-card">
         <table class="cancellation-table">
           <thead>
@@ -87,7 +81,7 @@
         </table>
       </div>
 
-      <!-- Cancellation Charges Card -->
+      @if (canSetCancellationFees()) {
       <div class="section mb-3 card-section">
         <div class="charges-header d-flex justify-content-between align-items-center mb-2">
           <div>
@@ -132,8 +126,8 @@
           </div>
         </div>
       </div>
+      }
 
-      <!-- Important -->
       <div class="section mb-3">
         <h6 class="section-title head-theme mb-2">{{ 'GROUND_SERVICE.IMPORTANT' | translate }}</h6>
         <p class="subtitle mb-2">{{ 'GROUND_SERVICE.IMPORTANT_QUESTION' | translate }}</p>
@@ -144,7 +138,6 @@
         />
       </div>
 
-      <!-- TMC Remarks -->
       <div class="section mb-3">
         <app-textarea-input
           formControlName="tmcRemarks"
@@ -155,7 +148,6 @@
         />
       </div>
 
-      <!-- Footer Buttons -->
       <div class="drawer-footer d-flex justify-content-start gap-2 pt-3 mb-3">
         <app-custom-btn
           [text]="'CANCEL' | translate"

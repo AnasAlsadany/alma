@@ -198,6 +198,20 @@ export class EmployeeDetailsFeatureComponent implements OnChanges, OnInit, OnDes
     return this.detailedEmployeeData() || this.employeeData || null;
   }
 
+  getFrequentFlyerAirlinesDisplay(): string {
+    const flyers = this.getCurrentEmployeeData()?.frequent_flyers ?? [];
+    const names = flyers
+      .map((flyer) => flyer.airline?.name || flyer.airline?.code || '')
+      .filter((name) => name);
+    return names.length ? names.join(', ') : 'N/A';
+  }
+
+  getFrequentFlyerNumbersDisplay(): string {
+    const flyers = this.getCurrentEmployeeData()?.frequent_flyers ?? [];
+    const numbers = flyers.map((flyer) => flyer.number).filter((number) => number);
+    return numbers.length ? numbers.join(', ') : 'N/A';
+  }
+
   getCostCenterDisplay(
     costCenter: Employee['cost_center']
   ): string {

@@ -1,5 +1,14 @@
-import type { InsuranceBooking } from './insurance-bookings.mock';
-import { INSURANCE_BOOKINGS_MOCK } from './insurance-bookings.mock';
+import { INSURANCE_REQUEST_QUEUE_MOCK } from './insurance-request-queue.mock';
+
+export interface InsuranceBooking {
+  trip_id: string;
+  traveler_name: string;
+  insurance_name: string;
+  start_date: string;
+  end_date: string;
+  price: string;
+  status: string;
+}
 
 export interface InsuranceBookingDetails extends InsuranceBooking {
   tripDetails: {
@@ -75,7 +84,13 @@ export interface InsuranceBookingDetails extends InsuranceBooking {
 
 export const INSURANCE_BOOKING_DETAILS_MOCK: InsuranceBookingDetails[] = [
   {
-    ...INSURANCE_BOOKINGS_MOCK[0],
+    trip_id: '101664',
+    traveler_name: 'Ahmed Saadi',
+    insurance_name: 'Schengen Area Coverage',
+    start_date: '15-07-2025',
+    end_date: '30-07-2025',
+    price: 'SAR 250',
+    status: 'Booked',
     tripDetails: {
       bookingOnBehalf: 'Badael',
       tripDate: '31 Jul 2025',
@@ -141,7 +156,13 @@ export const INSURANCE_BOOKING_DETAILS_MOCK: InsuranceBookingDetails[] = [
     cancellationChargesAmount: '100',
   },
   {
-    ...INSURANCE_BOOKINGS_MOCK[1],
+    trip_id: '101797',
+    traveler_name: 'Tariq Dossary',
+    insurance_name: 'Hotel Stay Protection Plan',
+    start_date: '01-08-2025',
+    end_date: '15-08-2025',
+    price: 'SAR 145',
+    status: 'In Progress',
     tripDetails: {
       bookingOnBehalf: 'Avanta',
       tripDate: '15 Jul 2025',
@@ -204,7 +225,13 @@ export const INSURANCE_BOOKING_DETAILS_MOCK: InsuranceBookingDetails[] = [
     cancellationChargesAmount: '50',
   },
   {
-    ...INSURANCE_BOOKINGS_MOCK[2],
+    trip_id: '101790',
+    traveler_name: 'Reem Qahtani',
+    insurance_name: 'International Travel Insurance',
+    start_date: '18-06-2025',
+    end_date: '02-07-2025',
+    price: 'SAR 120',
+    status: 'Cancelled',
     tripDetails: {
       bookingOnBehalf: 'Badael',
       tripDate: '25 Jun 2025',
@@ -271,4 +298,54 @@ export const INSURANCE_BOOKING_DETAILS_MOCK: InsuranceBookingDetails[] = [
 export function getInsuranceBookingDetailsById(id: string): InsuranceBookingDetails | null {
   const found = INSURANCE_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id);
   return found ?? INSURANCE_BOOKING_DETAILS_MOCK[0];
+}
+
+export function getInsuranceRequestQueueDetails(id: string): import('../../services/model/insurance-ground-details.model').InsuranceGroundDetails | null {
+  const mock =
+    getInsuranceBookingDetailsById(id) ?? INSURANCE_BOOKING_DETAILS_MOCK[0] ?? null;
+  if (!mock) {
+    return null;
+  }
+  const queueItem = INSURANCE_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: '',
+    tripDetails: mock.tripDetails,
+    insuranceSummary: {
+      planName: queueItem?.insurance_name ?? mock.insurance_name,
+      provider: mock.insuranceSummary.providerName,
+      destination: '',
+      familyType: '',
+      coverageStart: mock.insuranceSummary.startDate,
+      coverageEnd: mock.insuranceSummary.endDate,
+      travellers: '',
+      refundPolicy: mock.insuranceSummary.refundPolicy,
+      policyStatus: mock.insuranceSummary.policyStatus,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    company_billing_details: {
+      billing_entity: mock.companyBillingDetails.billingEntity,
+      cost_center: mock.companyBillingDetails.costCenter,
+      reason_for_travel: mock.companyBillingDetails.reasonForTravel,
+      bill_to_client: mock.companyBillingDetails.billToClient,
+      travel_remark: mock.companyBillingDetails.travelRemark,
+    },
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

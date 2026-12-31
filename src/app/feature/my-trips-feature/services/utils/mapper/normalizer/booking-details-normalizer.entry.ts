@@ -26,6 +26,10 @@ import {
   flattenTrainBookingDetails,
   flattenVisaBookingDetails,
 } from './booking-details-normalizer.impl';
+import {
+  applyCompanyBillingDetails,
+  resolveBookedOn,
+} from './normalizer-shared.util';
 
 type NestedNormalizer = (
   tripId: number | string,
@@ -159,7 +163,7 @@ export function normalizeBookingDetailsResponse(raw: unknown): BookingDetailsApi
   const envelope = raw as BookingDetailsEnvelope | BookingDetailsApiResponse;
 
   if (!isEnvelope(envelope)) {
-    return envelope as BookingDetailsApiResponse;
+    return applyDetailsResponseFields(envelope as BookingDetailsApiResponse, envelope);
   }
 
   const data = envelope.data;
@@ -181,22 +185,47 @@ export function normalizeBookingDetailsResponse(raw: unknown): BookingDetailsApi
       );
       const bookingUpcoming = (data.booking as { is_upcoming?: boolean } | undefined)?.is_upcoming;
 
-      return {
-        ...normalized,
-        ...readDelegatedAccess(data),
-        ...readDelegatedAccess(data.booking),
-        is_upcoming: normalized.is_upcoming ?? bookingUpcoming ?? data.is_upcoming ?? false,
-        cancellation:
-          readCancellation(data.booking) ??
-          readCancellation(data) ??
-          normalized.cancellation,
-      };
+      return applyDetailsResponseFields(
+        {
+          ...normalized,
+          ...readDelegatedAccess(data),
+          ...readDelegatedAccess(data.booking),
+          is_upcoming: normalized.is_upcoming ?? bookingUpcoming ?? data.is_upcoming ?? false,
+          cancellation:
+            readCancellation(data.booking) ??
+            readCancellation(data) ??
+            normalized.cancellation,
+        },
+        booking,
+        data,
+      );
     }
 
-    return flattenGenericNestedBooking(data);
+    return applyDetailsResponseFields(
+      flattenGenericNestedBooking(data),
+      data.booking,
+      data,
+    );
   }
 
-  return data as BookingDetailsApiResponse;
+  return applyDetailsResponseFields(data as BookingDetailsApiResponse, data);
+}
+
+function applyDetailsResponseFields(
+  normalized: BookingDetailsApiResponse,
+  ...sources: unknown[]
+): BookingDetailsApiResponse {
+  const bookedOn = sources
+    .map((source) => resolveBookedOn(source))
+    .find((value) => value.length > 0);
+
+  return applyCompanyBillingDetails(
+    {
+      ...normalized,
+      created_at: bookedOn || normalized.created_at,
+    },
+    ...sources,
+  );
 }
 
 function withWrapperBookedBy(data: BookingDetailsDataWrapper): unknown {

@@ -14,6 +14,7 @@ export interface FlightDetails extends Flight {
     insurance?: Insurance;
     upgrade_options?: UpgradeOption[];
     preference_options?: PreferenceOptions;
+    traveler_preferences?: TravelerPreference[];
     seat_map?: SeatMap;
 }
 export interface BaggagePolicies {
@@ -189,6 +190,22 @@ export interface PreferenceOptions {
     };
     seat_preferences: string[];
     meal_preferences: string[];
+}
+export interface TravelerPreferenceFlyer {
+    airline_id: number;
+    number: string;
+    airline?: {
+        id: number;
+        name: string;
+        code: string;
+    } | null;
+}
+export interface TravelerPreference {
+    traveler_id: number;
+    name?: string;
+    seat_preference?: string | null;
+    meal_preference?: string | null;
+    frequent_flyers?: TravelerPreferenceFlyer[];
 }
 export interface SeatMap {
     layout: {

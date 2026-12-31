@@ -1,5 +1,15 @@
-import type { HolidayBooking } from './holiday-bookings.mock';
-import { HOLIDAY_BOOKINGS_MOCK } from './holiday-bookings.mock';
+import { HOLIDAY_REQUEST_QUEUE_MOCK } from './holiday-request-queue.mock';
+
+export interface HolidayBooking {
+  trip_id: string;
+  package_name: string;
+  booking_type: string;
+  corporate_name: string;
+  traveler_name: string;
+  start_date: string;
+  end_date: string;
+  status: string;
+}
 
 export interface HolidayBookingDetails extends HolidayBooking {
   tripDetails: {
@@ -74,7 +84,14 @@ export interface HolidayBookingDetails extends HolidayBooking {
 
 export const HOLIDAY_BOOKING_DETAILS_MOCK: HolidayBookingDetails[] = [
   {
-    ...HOLIDAY_BOOKINGS_MOCK[0],
+    trip_id: '101664',
+    package_name: 'Red Sea Diving Adventure',
+    booking_type: 'Personal',
+    corporate_name: 'Avanta Energy Services',
+    traveler_name: 'Ahmed Saadi',
+    start_date: '15-07-2025',
+    end_date: '30-07-2025',
+    status: 'Booked',
     tripDetails: {
       bookingOnBehalf: 'Badael',
       tripDate: '31 Jul 2025',
@@ -140,7 +157,14 @@ export const HOLIDAY_BOOKING_DETAILS_MOCK: HolidayBookingDetails[] = [
     ],
   },
   {
-    ...HOLIDAY_BOOKINGS_MOCK[1],
+    trip_id: '101797',
+    package_name: 'Riyadh City Discovery',
+    booking_type: 'Personal',
+    corporate_name: 'Axton Global Solutions',
+    traveler_name: 'Tariq Dossary',
+    start_date: '01-08-2025',
+    end_date: '15-08-2025',
+    status: 'In Progress',
     tripDetails: {
       bookingOnBehalf: 'Avanta',
       tripDate: '15 Jul 2025',
@@ -203,7 +227,14 @@ export const HOLIDAY_BOOKING_DETAILS_MOCK: HolidayBookingDetails[] = [
     ],
   },
   {
-    ...HOLIDAY_BOOKINGS_MOCK[2],
+    trip_id: '101790',
+    package_name: 'Cultural Heritage Tour',
+    booking_type: 'Guest',
+    corporate_name: 'BrightPath Technologies',
+    traveler_name: 'Reem Qahtani',
+    start_date: '18-06-2025',
+    end_date: '02-07-2025',
+    status: 'Cancelled',
     tripDetails: {
       bookingOnBehalf: 'Aurex Consulting Group',
       tripDate: '10 Jun 2025',
@@ -269,4 +300,46 @@ export const HOLIDAY_BOOKING_DETAILS_MOCK: HolidayBookingDetails[] = [
 
 export function getHolidayBookingDetailsById(id: string): HolidayBookingDetails | null {
   return HOLIDAY_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? HOLIDAY_BOOKING_DETAILS_MOCK[0];
+}
+
+export function getHolidayRequestQueueDetails(id: string): import('../../services/model/holiday-ground-details.model').HolidayGroundDetails | null {
+  const mock =
+    getHolidayBookingDetailsById(id) ?? HOLIDAY_BOOKING_DETAILS_MOCK[0] ?? null;
+  if (!mock) {
+    return null;
+  }
+  const queueItem = HOLIDAY_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: queueItem?.booking_type ?? mock.booking_type,
+    tripDetails: mock.tripDetails,
+    holidayPackageSummary: {
+      title: queueItem?.package_name ?? mock.packageSummary.title,
+      location: queueItem?.holiday_location ?? mock.packageSummary.location,
+      packageType: '',
+      duration: mock.packageSummary.duration,
+      departure: mock.packageSummary.checkIn,
+      return: mock.packageSummary.checkOut,
+      guests: String(mock.bookingDetails.numberOfRoom ?? ''),
+      refundPolicy: mock.packageSummary.refundPolicy,
+      policyStatus: mock.packageSummary.policyStatus,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+  };
 }

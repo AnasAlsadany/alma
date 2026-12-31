@@ -23,6 +23,8 @@ export const EXCLUSION_AMOUNT_RULE_KEY = 'below_amount';
 
 export const CASHBACK_PERIOD = 'yearly';
 
+export const MAX_AMOUNT_DIGITS = 12;
+
 export function atLeastOneSelected(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const value = control.value;
@@ -52,6 +54,38 @@ export function percentageInRange(): ValidatorFn {
   };
 }
 
+export function maxDigitCount(maxDigits: number): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    if (control.value === null || control.value === undefined || control.value === '') {
+      return null;
+    }
+
+    return exceedsMaxDigits(control.value, maxDigits) ? { maxDigits: true } : null;
+  };
+}
+
+function exceedsMaxDigits(value: unknown, maxDigits: number): boolean {
+  const raw = String(value).trim();
+  if (!raw) {
+    return false;
+  }
+
+  if (/[eE]/.test(raw)) {
+    const numeric = Number(raw);
+    if (!Number.isFinite(numeric)) {
+      return true;
+    }
+
+    const expanded = Math.abs(numeric).toLocaleString('en-US', {
+      useGrouping: false,
+      maximumFractionDigits: 20,
+    });
+    return expanded.replace(/\D/g, '').length > maxDigits;
+  }
+
+  return raw.replace(/\D/g, '').length > maxDigits;
+}
+
 export function maxGreaterThanMin(): ValidatorFn {
   return (group: AbstractControl): ValidationErrors | null => {
     const min = group.get('minimumAmount')?.value;
@@ -69,8 +103,14 @@ export function buildCashbackSchemaForm(fb: FormBuilder): FormGroup {
     services: [[] as string[], [atLeastOneSelected()]],
     period: [CASHBACK_PERIOD, [Validators.required]],
     startDate: [null as Date | string | null, [Validators.required]],
-    minimumAmount: [null as number | null, [Validators.required, Validators.min(0)]],
-    maximumAmount: [null as number | null, [Validators.required, Validators.min(0)]],
+    minimumAmount: [
+      null as number | null,
+      [Validators.required, Validators.min(0), maxDigitCount(MAX_AMOUNT_DIGITS)],
+    ],
+    maximumAmount: [
+      null as number | null,
+      [Validators.required, Validators.min(0), maxDigitCount(MAX_AMOUNT_DIGITS)],
+    ],
     percentage: [
       null as number | null,
       [Validators.required, Validators.min(0), Validators.max(100), percentageInRange()],

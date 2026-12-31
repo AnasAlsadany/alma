@@ -562,6 +562,13 @@ export function transformApiResponseToEmployee(apiResponse: any): Employee {
     ),
     approvers: employeeApprovers,
     employee_approvers: employeeApprovers,
+    seat_preference:
+      apiResponse.staff_profile?.seat_preference ?? apiResponse.seat_preference ?? null,
+    meal_preference:
+      apiResponse.staff_profile?.meal_preference ?? apiResponse.meal_preference ?? null,
+    frequent_flyers: Array.isArray(apiResponse.frequent_flyers)
+      ? apiResponse.frequent_flyers
+      : [],
     status: apiResponse.is_active ? 'active' : 'inactive',
   };
 }

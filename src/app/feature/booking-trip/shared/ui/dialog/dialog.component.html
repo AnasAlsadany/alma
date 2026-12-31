@@ -1,7 +1,7 @@
 <div
   class="dialog-overlay"
   [class.dialog-overlay--visible]="open()"
-  [attr.aria-hidden]="!open()"
+  [attr.inert]="open() ? null : ''"
   (click)="closeDialog()">
 
   <div

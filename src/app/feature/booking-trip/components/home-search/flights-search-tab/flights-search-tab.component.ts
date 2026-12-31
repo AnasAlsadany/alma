@@ -250,7 +250,17 @@ export class FlightsSearchTabComponent implements OnInit {
 
   getBookingForSecondaryDetail(): string {
     const bookingForValue = this.flightSearchForm.get('booking_for')?.value;
-    return this.optionsFacade.getBookingForSecondaryDetail(bookingForValue ?? null);
+    const ids = Array.isArray(bookingForValue)
+      ? bookingForValue
+      : bookingForValue != null && bookingForValue !== ''
+        ? [bookingForValue]
+        : [];
+    const firstId = ids[0];
+    if (firstId == null || firstId === '') {
+      return '';
+    }
+    const traveler = this.optionsFacade.getTravelerById(firstId);
+    return traveler?.email?.trim() || traveler?.name?.trim() || '';
   }
 
   @ViewChild('fromSelect') fromSelect!: SelectInputComponent;

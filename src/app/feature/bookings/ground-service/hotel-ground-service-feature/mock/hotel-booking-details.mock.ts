@@ -310,10 +310,6 @@ export const HOTEL_BOOKING_DETAILS_MOCK: HotelBookingDetails[] = [
   },
 ];
 
-/**
- * Get hotel booking details by trip_id (id from route).
- * Mimics API: GET /hotels/:id
- */
 export function getHotelBookingDetailsById(id: string): HotelBookingDetails | null {
   return HOTEL_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? null;
 }
@@ -338,6 +334,13 @@ export function getHotelRequestQueueDetails(id: string): HotelGroundDetails | nu
     travellerDetails: mock.travellerDetails,
     bookingDetails: mock.bookingDetails,
     companyBillingDetails: mock.companyBillingDetails,
+    company_billing_details: {
+      billing_entity: mock.companyBillingDetails.billingEntity,
+      cost_center: mock.companyBillingDetails.costCenter,
+      reason_for_travel: mock.companyBillingDetails.reasonForTravel,
+      bill_to_client: mock.companyBillingDetails.billToClient,
+      travel_remark: mock.companyBillingDetails.travelRemark,
+    },
     remarks: mock.remarks,
     additionalInformation: mock.additionalInformation,
     fareSummary: mock.fareSummary,

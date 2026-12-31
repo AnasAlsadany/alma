@@ -169,7 +169,7 @@ export class CabSearchFacade implements OnDestroy {
       });
   }
 
-  private resolveBookingFor(): string {
+  resolveBookingFor(): 'business' | 'personal' | 'lta' {
     return mapTripBookingTypeToServiceBookingFor(
       this.bookingState.bookingType() || TripBookingType.Business,
     );

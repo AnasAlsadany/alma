@@ -116,8 +116,16 @@
   font-size: 16px;
 }
 
+.price-flag.flag-red {
+  color: #dc2626;
+}
+
 :host-context(.dark) .price-flag {
   color: #4ade80;
+}
+
+:host-context(.dark) .price-flag.flag-red {
+  color: #f87171;
 }
 
 .price-text {

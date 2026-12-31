@@ -54,7 +54,6 @@
   font-weight: 400;
 }
 
-/* Status Badge Styling */
 :host ::ng-deep .status-badge {
   display: inline-block;
   padding: 4px 12px;

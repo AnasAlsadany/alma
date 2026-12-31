@@ -66,8 +66,8 @@ export interface TravelerMealLine {
 export interface TravelerPreferences {
     frequent_flyer_airline_id?: number;
     frequent_flyer_number?: string;
-    seat_preference?: string;
-    meal_preference?: string;
+    seat_preference?: string | null;
+    meal_preference?: string | null;
 }
 export interface BaggageSelection {
     baggage_pricing_id: number;

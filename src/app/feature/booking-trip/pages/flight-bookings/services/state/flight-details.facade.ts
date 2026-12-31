@@ -2,9 +2,11 @@ import { Injectable, inject, computed } from '@angular/core';
 import { catchError, forkJoin, of } from 'rxjs';
 import { FlightDetailsService } from '../api/flight-details.service';
 import { FlightDetailsState } from './flight-details.state';
-import { FlightDetails } from '../models/flight-details.model';
+import { FlightDetails, TravelerPreference } from '../models/flight-details.model';
+import { EmployeePreferencesPayload } from '../../../../../corporate/models/employee-preferences.model';
 import { FlightsSearchFacade } from './flights-search.facade';
-import { FlightSearchRequest } from '../models/flight-search.model';
+import { BookingStateService } from './booking.state';
+import { FlightSearchRequest, FlightSearchTraveler } from '../models/flight-search.model';
 import { resolveFlightRequiresApproval } from '../../utils/helpers/flight-policy.util';
 import { normalizeFlightDetailsFromApi } from '../../utils/mappers/flight-search-normalize.mapper';
 
@@ -14,7 +16,10 @@ import { normalizeFlightDetailsFromApi } from '../../utils/mappers/flight-search
 export class FlightDetailsFacade {
     private readonly detailsService = inject(FlightDetailsService);
     private readonly searchFacade = inject(FlightsSearchFacade);
+    private readonly bookingState = inject(BookingStateService);
     private readonly state = inject(FlightDetailsState);
+    private lastDetailsTravelersKey = '';
+    private detailsTravelersOverride: FlightSearchTraveler[] | null = null;
     readonly isLoading = this.state.isLoading.asReadonly();
     readonly error = this.state.error.asReadonly();
     readonly flightDetails = this.state.flightDetails.asReadonly();
@@ -42,8 +47,12 @@ export class FlightDetailsFacade {
         return details?.seat_map || null;
     });
     readonly preferenceOptions = computed(() => {
-        const details = this.selectedFlightDetails();
-        return details?.preference_options || null;
+        const details = this.flightDetails() ?? this.selectedFlightDetails();
+        return details?.preference_options || this.selectedFlightDetails()?.preference_options || null;
+    });
+    readonly travelerPreferences = computed(() => {
+        const details = this.flightDetails() ?? this.selectedFlightDetails();
+        return details?.traveler_preferences ?? [];
     });
     readonly insurance = computed(() => {
         const details = this.selectedFlightDetails();
@@ -147,7 +156,38 @@ export class FlightDetailsFacade {
     }
 
     private resolveSearchPayload(): FlightSearchRequest | null {
-        return this.searchFacade.buildSearchRequestPayload(false);
+        const payload = this.searchFacade.buildSearchRequestPayload(false);
+        if (!payload) {
+            return null;
+        }
+        const travelers = this.resolveDetailsTravelers();
+        if (!travelers.length) {
+            return payload;
+        }
+        const bookingForStillSelected = travelers.some((traveler) => traveler.traveler_id === payload.booking_for);
+        return {
+            ...payload,
+            travelers,
+            booking_for: bookingForStillSelected ? payload.booking_for : travelers[0].traveler_id,
+        };
+    }
+    private resolveDetailsTravelers(): FlightSearchTraveler[] {
+        if (this.detailsTravelersOverride?.length) {
+            return this.detailsTravelersOverride;
+        }
+        const bookingTravelers = this.bookingState.travelers()
+            .filter((traveler) => (traveler.traveler_id ?? 0) > 0)
+            .map((traveler) => ({
+                traveler_id: traveler.traveler_id as number,
+                traveler_type: traveler.traveler_type ?? 'user',
+            }));
+        if (bookingTravelers.length) {
+            return bookingTravelers;
+        }
+        return this.searchFacade.buildSearchRequestPayload(false)?.travelers ?? [];
+    }
+    private detailsTravelersKey(payload: FlightSearchRequest | null): string {
+        return JSON.stringify(payload?.travelers ?? []);
     }
 
     private failMissingSearchPayload(): void {
@@ -161,10 +201,17 @@ export class FlightDetailsFacade {
     }
 
     loadFlightDetails(flightId: number, options?: { refresh?: boolean }): void {
-        if (!options?.refresh) {
+        const payload = this.resolveSearchPayload();
+        const travelersKey = this.detailsTravelersKey(payload);
+        const travelersChanged = this.lastDetailsTravelersKey !== '' && travelersKey !== this.lastDetailsTravelersKey;
+        if (travelersChanged) {
+            this.state.clearCache();
+        }
+        if (!options?.refresh && !travelersChanged) {
             const cached = this.state.getFromCache(flightId);
             if (cached) {
                 const details = this.normalizeDetails(cached);
+                this.lastDetailsTravelersKey = travelersKey;
                 this.state.setFlightDetails(details);
                 this.state.setSelectedFlightId(flightId);
                 this.state.setLoading(false);
@@ -181,12 +228,12 @@ export class FlightDetailsFacade {
             }
         }
 
-        const payload = this.resolveSearchPayload();
         if (!payload) {
             this.failMissingSearchPayload();
             return;
         }
 
+        this.lastDetailsTravelersKey = travelersKey;
         this.state.addLoadingFlightId(flightId);
         this.state.setLoading(true);
         this.state.setError(null);
@@ -220,6 +267,12 @@ export class FlightDetailsFacade {
                 this.state.setLoading(false);
             }
         });
+    }
+    reloadFlightDetailsForTravelers(flightId: number, travelers: FlightSearchTraveler[]): void {
+        this.detailsTravelersOverride = travelers;
+        this.state.clearCache();
+        this.lastDetailsTravelersKey = '';
+        this.loadFlightDetails(flightId, { refresh: true });
     }
     preloadFlightDetails(flightIds: number[]): void {
         const uncachedIds = flightIds.filter(id => !this.state.getFromCache(id) && !this.state.isLoadingFlightId(id));
@@ -268,7 +321,26 @@ export class FlightDetailsFacade {
     getFlightDetails(flightId: number): FlightDetails | null {
         return this.state.getFromCache(flightId);
     }
+    updateUserPreferences(userId: number, payload: EmployeePreferencesPayload) {
+        return this.detailsService.updateUserPreferences(userId, payload);
+    }
+    applySavedTravelerPreference(preference: TravelerPreference): void {
+        const details = this.state.flightDetails();
+        if (!details) {
+            return;
+        }
+        const current = details.traveler_preferences ?? [];
+        const next = current.some((item) => item.traveler_id === preference.traveler_id)
+            ? current.map((item) => item.traveler_id === preference.traveler_id ? preference : item)
+            : [...current, preference];
+        this.state.setFlightDetails({
+            ...details,
+            traveler_preferences: next,
+        });
+    }
     reset(): void {
+        this.lastDetailsTravelersKey = '';
+        this.detailsTravelersOverride = null;
         this.state.reset();
     }
 }

@@ -145,16 +145,6 @@ export class MyTripsFeatureComponent implements OnInit {
   }
 
   onDownload(trip: TripCardModel): void {
-    const label = this.getDownloadLabel(trip)?.toLowerCase() ?? '';
-    if (label.includes('ticket')) {
-      this.bookingDetailsStore.setNavigationContext(trip.id, trip.serviceType, false);
-      this.router.navigate(['details'], {
-        relativeTo: this.route,
-        queryParams: { trip_id: trip.id },
-      });
-      return;
-    }
-
     this.bookingInvoiceDownload
       .download({
         tripId: trip.id,
@@ -168,6 +158,6 @@ export class MyTripsFeatureComponent implements OnInit {
   }
 
   getDownloadLabel(trip: TripCardModel): string | undefined {
-    return getTripCardDownloadLabel(trip.status, trip.serviceType, trip.serviceSubtype);
+    return getTripCardDownloadLabel(trip.status);
   }
 }

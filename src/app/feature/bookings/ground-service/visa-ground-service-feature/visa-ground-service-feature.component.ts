@@ -11,6 +11,7 @@ import {
   computed,
   model,
   effect,
+  inject,
 } from '@angular/core';
 import { PageHeadComponent } from '../../../../shared/components/page-head/page-head.component';
 import { TabsComponent } from '../../../booking-trip/shared/ui/tabs/tabs.component';
@@ -22,6 +23,7 @@ import {
   TableConfig,
   TableColumn,
   TableAction,
+  PaginationInfo,
 } from '../../../../shared/components/tables/custom-table/custom-table.component';
 import {
   SelectInputComponent,
@@ -29,20 +31,27 @@ import {
   SelectOption,
 } from '../../../../shared/components/inputs';
 import { AllBookingNoDataComponent } from '../../../../shared/svg/all-booking-no-data/all-booking-no-data.component';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize, map, takeUntil } from 'rxjs';
 import { AuthService } from '../../../Auth/auth.service';
 import { ProfileService } from '../../../profile/profile.service';
 import { Router } from '@angular/router';
-import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
-import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
-import {
-  VISA_BOOKINGS_MOCK,
-  VisaBooking,
-} from './mock/visa-bookings.mock';
+import { ToastrService } from 'ngx-toastr';
 import {
   VISA_REQUEST_QUEUE_MOCK,
   VisaRequestQueueItem,
 } from './mock/visa-request-queue.mock';
+import {
+  GroundServicesApiService,
+  SEARCH_DEBOUNCE_MS,
+  clampPerPage,
+  groundServiceErrorMessage,
+  normalizeFilterValue,
+} from '../services/ground-services-api.service';
+import type { GroundServiceFilters, GroundServiceListQuery } from '../services/model';
+import type { VisaGroundBooking } from '../services/model/visa-ground-booking.model';
+import { withGroundServiceEmptyDash } from '../utils/ground-service-display.util';
+import { GroundServiceDashPipe } from '../utils/ground-service-dash.pipe';
+import { requestQueueDetailsQuery } from '../utils/ground-service-request-queue.util';
 
 @Component({
   selector: 'app-visa-ground-service-feature',
@@ -69,6 +78,11 @@ export class VisaGroundServiceFeatureComponent
   statusTemplate!: TemplateRef<unknown>;
 
   private destroy$ = new Subject<void>();
+  private readonly search$ = new Subject<string>();
+  private readonly cancelBookingsLoad$ = new Subject<void>();
+  private readonly groundServicesApi = inject(GroundServicesApiService);
+  private readonly toastr = inject(ToastrService);
+  private cachedFilters: GroundServiceFilters | null = null;
 
   tabLabels = ['GROUND_SERVICE.BOOKINGS', 'GROUND_SERVICE.REQUEST_QUEUE'];
   activeTab = model<string>('GROUND_SERVICE.BOOKINGS');
@@ -77,10 +91,15 @@ export class VisaGroundServiceFeatureComponent
   dateRangeValue: Date | null = null;
 
   userRole = signal<string>('');
-  visaBookingsData = signal<VisaBooking[]>([]);
+  visaBookingsData = signal<VisaGroundBooking[]>([]);
   requestQueueData = signal<VisaRequestQueueItem[]>([]);
+  bookingsTotal = signal(0);
+  bookingsLoading = signal(true);
   actions = signal<TableAction[]>([]);
   tableColumns = signal<TableColumn[]>([]);
+  selectedBookingType = '';
+  selectedStatus = '';
+  currentPage = 1;
 
   tableConfig = signal<TableConfig>({
     title: '',
@@ -90,6 +109,7 @@ export class VisaGroundServiceFeatureComponent
     showPageSizeSelector: false,
     pageSize: 10,
     pageSizeOptions: [5, 10, 15],
+    serverSidePagination: true,
   });
 
   noDataSvg = AllBookingNoDataComponent;
@@ -124,6 +144,28 @@ export class VisaGroundServiceFeatureComponent
       : this.requestQueueData();
   });
 
+  hasActiveFilters(): boolean {
+    if (this.activeTab() !== 'GROUND_SERVICE.BOOKINGS') {
+      return false;
+    }
+    return (
+      this.searchTerm.trim().length > 0 ||
+      !!this.selectedBookingType ||
+      !!this.selectedStatus
+    );
+  }
+
+  showBookingsTable(): boolean {
+    return this.displayData().length > 0 || this.hasActiveFilters();
+  }
+
+  showEmptyState(): boolean {
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS' && this.bookingsLoading()) {
+      return false;
+    }
+    return !this.showBookingsTable();
+  }
+
   private updateTranslatedOptions(): void {
     this.bookingTypeOptions.set(
       this.bookingTypeOptionsData.map((option) => ({
@@ -132,22 +174,24 @@ export class VisaGroundServiceFeatureComponent
           option.id === 'all'
             ? this.translate.instant(option.name)
             : this.translate.instant(option.name) || option.name,
-      }))
+      })),
     );
 
     this.tripStatusOptions.set(
       this.tripStatusOptionsData.map((option) => ({
         value: option.id,
         label: this.translate.instant(option.name),
-      }))
+      })),
     );
 
     this.showOptions.set(
       this.showOptionsData.map((option) => ({
         value: option.id,
         label: String(option.id),
-      }))
+      })),
     );
+
+    this.applyApiFilters();
   }
 
   constructor(
@@ -155,10 +199,14 @@ export class VisaGroundServiceFeatureComponent
     private translate: TranslateService,
     private authService: AuthService,
     private profileService: ProfileService,
-    private router: Router
+    private router: Router,
   ) {
     effect(() => {
-      void this.activeTab();
+      const tab = this.activeTab();
+      this.tableConfig.update((config) => ({
+        ...config,
+        serverSidePagination: tab === 'GROUND_SERVICE.BOOKINGS',
+      }));
       if (this.statusTemplate) {
         this.buildColumns();
         this.cdr.markForCheck();
@@ -171,6 +219,8 @@ export class VisaGroundServiceFeatureComponent
       this.profileService.getProfile().subscribe({
         next: (res: { role?: string; user?: { role?: string } }) => {
           this.userRole.set(res?.role ?? res?.user?.role ?? '');
+          this.buildColumns();
+          this.cdr.markForCheck();
         },
       });
     }
@@ -183,15 +233,28 @@ export class VisaGroundServiceFeatureComponent
   ngOnInit(): void {
     this.updateTranslatedOptions();
 
-    this.translate.onLangChange
-      .pipe(takeUntil(this.destroy$))
+    this.translate.onLangChange.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.updateTranslatedOptions();
+      this.cdr.markForCheck();
+    });
+
+    this.search$
+      .pipe(
+        debounceTime(SEARCH_DEBOUNCE_MS),
+        map((term) => term.trim()),
+        distinctUntilChanged(),
+        takeUntil(this.destroy$),
+      )
       .subscribe(() => {
-        this.updateTranslatedOptions();
-        this.cdr.markForCheck();
+        if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+          this.currentPage = 1;
+          this.loadBookings();
+        }
       });
 
-    this.visaBookingsData.set([...VISA_BOOKINGS_MOCK]);
     this.requestQueueData.set([...VISA_REQUEST_QUEUE_MOCK]);
+    this.loadFilters();
+    this.loadBookings();
   }
 
   ngAfterViewInit(): void {
@@ -213,10 +276,10 @@ export class VisaGroundServiceFeatureComponent
     if (isBookings) {
       const cols: TableColumn[] = [
         { key: 'trip_id', label: 'TRIP_ID', sortable: true },
-        { key: 'country', label: 'COUNTRY', sortable: true },
+        { key: 'location', label: 'COUNTRY', sortable: true },
         { key: 'traveler_name', label: 'TRAVELER_NAME', sortable: true },
-        { key: 'departure_date', label: 'GROUND_SERVICE.DEPARTURE_DATE', sortable: true },
-        { key: 'return_date', label: 'GROUND_SERVICE.RETURN_DATE', sortable: true },
+        { key: 'start_date', label: 'GROUND_SERVICE.DEPARTURE_DATE', sortable: true },
+        { key: 'end_date', label: 'GROUND_SERVICE.RETURN_DATE', sortable: true },
         { key: 'visa_type', label: 'VISA_TYPE', sortable: true },
         { key: 'price', label: 'PRICE', sortable: true },
         {
@@ -276,24 +339,46 @@ export class VisaGroundServiceFeatureComponent
     this.selectedShowEntries.set(pageSize);
     this.tableConfig.update((config) => ({
       ...config,
-      pageSize,
+      pageSize: clampPerPage(pageSize),
     }));
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+      this.currentPage = 1;
+      this.loadBookings();
+    }
     this.cdr.markForCheck();
   }
 
-  onPageChange(_paginationInfo?: unknown): void {
+  onPageChange(paginationInfo?: PaginationInfo | unknown): void {
+    const info = paginationInfo as PaginationInfo | undefined;
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS' && info?.currentPage) {
+      if (info.currentPage !== this.currentPage) {
+        this.currentPage = info.currentPage;
+        this.loadBookings();
+      }
+    }
     this.cdr.markForCheck();
   }
 
   onSearchChange(): void {
+    this.search$.next(this.searchTerm);
     this.cdr.markForCheck();
   }
 
-  onBookingTypeChange(_event?: string | number | (string | number)[]): void {
+  onBookingTypeChange(event?: string | number | (string | number)[]): void {
+    this.selectedBookingType = normalizeFilterValue(event);
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+      this.currentPage = 1;
+      this.loadBookings();
+    }
     this.cdr.markForCheck();
   }
 
-  onTripStatusChange(_event?: string | number | (string | number)[]): void {
+  onTripStatusChange(event?: string | number | (string | number)[]): void {
+    this.selectedStatus = normalizeFilterValue(event);
+    if (this.activeTab() === 'GROUND_SERVICE.BOOKINGS') {
+      this.currentPage = 1;
+      this.loadBookings();
+    }
     this.cdr.markForCheck();
   }
 
@@ -304,6 +389,94 @@ export class VisaGroundServiceFeatureComponent
   viewRow(row: unknown): void {
     const r = row as { trip_id?: string };
     const base = this.userRole() === 'super_admin' ? 'alma' : 'corporate';
-    this.router.navigate([base, 'ground-service', 'visa', 'details', r?.trip_id ?? '']);
+    const isRequestQueue = this.activeTab() === 'GROUND_SERVICE.REQUEST_QUEUE';
+    this.router.navigate(
+      [base, 'ground-service', 'visa', 'details', r?.trip_id ?? ''],
+      isRequestQueue ? { queryParams: requestQueueDetailsQuery() } : {},
+    );
+  }
+
+  private loadFilters(): void {
+    this.groundServicesApi
+      .getFilters()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (filters) => {
+          this.cachedFilters = filters;
+          this.applyApiFilters();
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  private applyApiFilters(): void {
+    const filters = this.cachedFilters;
+    if (!filters) {
+      return;
+    }
+    if (filters.booking_types?.length) {
+      this.bookingTypeOptions.set([
+        { value: 'all', label: this.translate.instant('ALL_BOOKING_TYPE') },
+        ...filters.booking_types.map((option) => ({
+          value: option.value,
+          label: option.label,
+        })),
+      ]);
+    }
+    if (filters.statuses?.length) {
+      this.tripStatusOptions.set([
+        { value: 'all', label: this.translate.instant('ALL_TRIP_STATUS') },
+        ...filters.statuses.map((option) => ({
+          value: option.value,
+          label: option.label,
+        })),
+      ]);
+    }
+  }
+
+  private loadBookings(): void {
+    this.cancelBookingsLoad$.next();
+    this.bookingsLoading.set(true);
+    this.groundServicesApi
+      .getBookings<VisaGroundBooking>('visa', this.buildQuery())
+      .pipe(
+        takeUntil(this.destroy$),
+        takeUntil(this.cancelBookingsLoad$),
+        finalize(() => {
+          this.bookingsLoading.set(false);
+          this.cdr.markForCheck();
+        }),
+      )
+      .subscribe({
+        next: (result) => {
+          this.visaBookingsData.set(result.rows);
+          this.bookingsTotal.set(result.meta.total ?? result.rows.length);
+          this.cdr.markForCheck();
+        },
+        error: (error: unknown) => {
+          this.visaBookingsData.set([]);
+          this.bookingsTotal.set(0);
+          this.toastr.error(groundServiceErrorMessage(error, 'Unable to load bookings'));
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  private buildQuery(): GroundServiceListQuery {
+    const query: GroundServiceListQuery = {
+      page: this.currentPage,
+      per_page: clampPerPage(Number(this.selectedShowEntries()) || 10),
+    };
+    const search = this.searchTerm.trim();
+    if (search) {
+      query.search = search;
+    }
+    if (this.selectedBookingType) {
+      query.booking_type = this.selectedBookingType;
+    }
+    if (this.selectedStatus) {
+      query.status = this.selectedStatus;
+    }
+    return query;
   }
 }

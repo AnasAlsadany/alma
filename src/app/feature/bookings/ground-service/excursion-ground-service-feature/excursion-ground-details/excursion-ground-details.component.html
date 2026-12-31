@@ -15,25 +15,18 @@
           [status]="data.status"
         />
 
-        <app-booking-summary-card
-          [title]="'CAB_BOOKING.SUMMARY'"
-          [hotelData]="data.excursionSummary"
-          [editIcon]="false"
-          [viewDetails]="true"
-
-        />
-
-
-
-
+        @if (excursionCardData(); as cardData) {
+          <app-booking-summary-card
+            [title]="'CAB_BOOKING.SUMMARY'"
+            [hotelData]="cardData"
+            [editIcon]="false"
+            [viewDetails]="true"
+          />
+        }
 
           <app-ground-service-details-card
           [title]="'GROUND_SERVICE.TRAVELLER_DETAILS' | translate"
-          [primaryTraveller]="{
-            name: data.travellerDetails[0].name,
-            role: data.travellerDetails[0].role,
-            avatarUrl: data.travellerDetails[0].avatarUrl
-          }"
+          [primaryTraveller]="primaryTraveller"
           [items]="additionalTravellerItems"
         />
 
@@ -45,7 +38,7 @@
             { label: 'GROUND_SERVICE.APPROVAL_FROM', value: data.bookingDetails.approvalFrom },
             { label: 'GROUND_SERVICE.CONFIRMATION_NUMBER', value: data.bookingDetails.confirmationNumber },
             { label: 'GROUND_SERVICE.REFERENCE_NUMBER', value: data.bookingDetails.referenceNumber },
-            { label: 'GROUND_SERVICE.NUMBER_OF_PERSONS', value: data.bookingDetails.numberOfPersons },
+            { label: 'GROUND_SERVICE.NUMBER_OF_PERSONS', value: data.excursionSummary.guests },
             { label: 'GROUND_SERVICE.PAYMENT_METHOD', value: data.bookingDetails.paymentMethod }
           ]"
         />
@@ -90,12 +83,13 @@
             [discounts]="{ percentage: data.fareSummary.discount.percentage, amount: data.fareSummary.discount.amount < 0 ? -data.fareSummary.discount.amount : data.fareSummary.discount.amount }"
             [totalCost]="data.fareSummary.totalFare"
             [currency]="data.fareSummary.currency"
-            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || data.actions.canCancelRequest)"
+            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || (!data.actions.readOnly && data.actions.canCancelRequest))"
+            [showSecondaryButton]="data.actions.canDownloadInvoice && !data.actions.readOnly && data.actions.canCancelRequest"
             [showBookingButton]="data.status === 'Cancelled'"
             [bookingButtonType]="data.status"
-            [primaryButtonKey]="'GROUND_SERVICE.DOWNLOAD_INVOICE'"
+            [primaryButtonKey]="data.actions.canDownloadInvoice ? 'GROUND_SERVICE.DOWNLOAD_INVOICE' : 'GROUND_SERVICE.CANCEL_REQUEST'"
             [secondaryButtonKey]="'GROUND_SERVICE.CANCEL_REQUEST'"
-            (acceptClick)="onDownloadInvoice()"
+            (acceptClick)="data.actions.canDownloadInvoice ? onDownloadInvoice() : onCancelRequest()"
             (rejectClick)="onCancelRequest()"
             (bookClick)="onDownloadInvoice()"
             (viewRequestClick)="onViewRequest()"
@@ -111,12 +105,14 @@
       (sendRequestClick)="onCancellationSendRequest($event)"
     >
       <div cardContent>
-        <app-booking-summary-card
-          [title]="'CAB_BOOKING.SUMMARY'"
-          [hotelData]="data.excursionSummary"
-          [groundService]="true"
-          (editClick)="onBookingSummaryEditClick()"
-        />
+        @if (excursionCardData(); as cardData) {
+          <app-booking-summary-card
+            [title]="'CAB_BOOKING.SUMMARY'"
+            [hotelData]="cardData"
+            [groundService]="true"
+            (editClick)="onBookingSummaryEditClick()"
+          />
+        }
       </div>
     </app-cancellation-request-ground>
 
@@ -126,8 +122,8 @@
       (dismiss)="onCancelPopupDismiss()"
     />
   </div>
-} @else {
+} @else if (!detailsLoading()) {
   <div class="no-data">
-    <p>{{ 'GROUND_SERVICE.NO_DETAILS' | translate }}</p>
+    <p>{{ notFoundMessage() || ('GROUND_SERVICE.NO_DETAILS' | translate) }}</p>
   </div>
 }

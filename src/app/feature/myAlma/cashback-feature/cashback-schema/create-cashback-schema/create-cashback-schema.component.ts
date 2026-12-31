@@ -197,11 +197,18 @@ export class CreateCashbackSchemaComponent implements OnInit {
   }
 
   getFieldError(fieldName: string): string {
+    const control = this.cashbackSchemaForm.get(fieldName);
+    if (fieldName === 'minimumAmount' && control?.errors?.['maxDigits']) {
+      return this.translate.instant('CASHBACK_MIN_AMOUNT_DIGITS');
+    }
+    if (fieldName === 'maximumAmount' && control?.errors?.['maxDigits']) {
+      return this.translate.instant('CASHBACK_MAX_AMOUNT_DIGITS');
+    }
+
     if (fieldName === 'maximumAmount' && this.cashbackSchemaForm.hasError('maxAmountLessThanMin')) {
       return this.translate.instant('CASHBACK_MAX_ABOVE_MIN');
     }
 
-    const control = this.cashbackSchemaForm.get(fieldName);
     if (!control || !control.errors) {
       return '';
     }
@@ -217,6 +224,11 @@ export class CreateCashbackSchemaComponent implements OnInit {
     }
     if (control.errors['percentageRange']) {
       return this.translate.instant('CASHBACK_PERCENTAGE_RANGE');
+    }
+    if (control.errors['maxDigits']) {
+      return fieldName === 'minimumAmount'
+        ? this.translate.instant('CASHBACK_MIN_AMOUNT_DIGITS')
+        : this.translate.instant('CASHBACK_MAX_AMOUNT_DIGITS');
     }
     if (control.errors['min'] || control.errors['max']) {
       return this.translate.instant('INVALID_AMOUNT');

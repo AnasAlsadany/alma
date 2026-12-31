@@ -61,6 +61,8 @@
       #preferencesComponent
       [initialData]="formData.preferences"
       [isEditMode]="isEditMode"
+      [seatOptions]="seatPreferenceOptions()"
+      [mealOptions]="mealPreferenceOptions()"
       (dataChange)="onPreferencesChange($event)"
       (validityChange)="onSectionValidityChange('preferences', $event)"
     ></app-preferences>
@@ -72,6 +74,7 @@
       #frequentFlyerComponent
       [initialData]="formData.frequentFlyer"
       [isEditMode]="isEditMode"
+      [airlineOptions]="airlinePreferenceOptions()"
       (dataChange)="onFrequentFlyerChange($event)"
       (validityChange)="onSectionValidityChange('frequentFlyer', $event)"
     ></app-frequent-flyer>

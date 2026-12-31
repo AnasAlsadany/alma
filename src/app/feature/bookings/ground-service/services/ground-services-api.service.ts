@@ -16,6 +16,11 @@ import type { CabGroundDetails } from './model/cab-ground-details.model';
 import type { HotelGroundDetails } from './model/hotel-ground-details.model';
 import type { TrainGroundDetails } from './model/train-ground-details.model';
 import type { CruiseGroundDetails } from './model/cruise-ground-details.model';
+import type { EsimGroundDetails } from './model/esim-ground-details.model';
+import type { ExcursionGroundDetails } from './model/excursion-ground-details.model';
+import type { InsuranceGroundDetails } from './model/insurance-ground-details.model';
+import type { HolidayGroundDetails } from './model/holiday-ground-details.model';
+import type { VisaGroundDetails } from './model/visa-ground-details.model';
 
 const JSON_HEADERS = new HttpHeaders({ Accept: 'application/json' });
 
@@ -82,6 +87,26 @@ export class GroundServicesApiService {
 
   getCruiseBookingDetails(tripId: string): Observable<CruiseGroundDetails | null> {
     return this.getBookingDetails<CruiseGroundDetails>('cruise', tripId);
+  }
+
+  getEsimBookingDetails(tripId: string): Observable<EsimGroundDetails | null> {
+    return this.getBookingDetails<EsimGroundDetails>('esim', tripId);
+  }
+
+  getExcursionBookingDetails(tripId: string): Observable<ExcursionGroundDetails | null> {
+    return this.getBookingDetails<ExcursionGroundDetails>('excursion', tripId);
+  }
+
+  getInsuranceBookingDetails(tripId: string): Observable<InsuranceGroundDetails | null> {
+    return this.getBookingDetails<InsuranceGroundDetails>('insurance', tripId);
+  }
+
+  getHolidayBookingDetails(tripId: string): Observable<HolidayGroundDetails | null> {
+    return this.getBookingDetails<HolidayGroundDetails>('holiday_packages', tripId);
+  }
+
+  getVisaBookingDetails(tripId: string): Observable<VisaGroundDetails | null> {
+    return this.getBookingDetails<VisaGroundDetails>('visa', tripId);
   }
 
   private getBookingDetails<T>(service: GroundServiceName, tripId: string): Observable<T | null> {
@@ -230,6 +255,8 @@ export function normalizeFilterValue(
   const value = String(event);
   return value === 'all' ? '' : value;
 }
+
+export const SEARCH_DEBOUNCE_MS = 500;
 
 export function clampPerPage(value: number): number {
   if (!Number.isFinite(value)) {

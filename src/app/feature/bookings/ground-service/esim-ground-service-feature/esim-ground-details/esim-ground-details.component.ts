@@ -7,8 +7,9 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { combineLatest, Subscription } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
 
 import { BookingPageHeadComponent } from 'src/app/shared/components/booking-page-head/booking-page-head.component';
 import { GroundServiceDetailsCardComponent } from 'src/app/shared/components/cards/ground-service-details-card/ground-service-details-card.component';
@@ -18,8 +19,16 @@ import { CancellationRequestGroundPopupComponent } from 'src/app/feature/booking
 import { EsimSummaryCardComponent } from 'src/app/feature/booking-trip/pages/esim-booking/shared/components/esim-summary-card/esim-summary-card.component';
 import type { EsimPlan } from 'src/app/feature/booking-trip/pages/esim-booking/shared/models/esim-plan.model';
 
-import type { EsimBookingDetails } from '../mock/esim-booking-details.mock';
-import { getEsimBookingDetailsById } from '../mock/esim-booking-details.mock';
+import type { EsimGroundDetails } from '../../services/model/esim-ground-details.model';
+import {
+  GroundServicesApiService,
+  groundServiceErrorMessage,
+} from '../../services/ground-services-api.service';
+import {
+  GROUND_SERVICE_REQUEST_QUEUE_QUERY,
+  isGroundServiceRequestQueue,
+} from '../../utils/ground-service-request-queue.util';
+import { getEsimRequestQueueDetails } from '../mock/esim-booking-details.mock';
 
 @Component({
   selector: 'app-esim-ground-details',
@@ -39,42 +48,66 @@ import { getEsimBookingDetailsById } from '../mock/esim-booking-details.mock';
 export class EsimGroundDetailsComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly groundServicesApi = inject(GroundServicesApiService);
+  private readonly toastr = inject(ToastrService);
   private paramSub: Subscription | null = null;
+  private detailsSub: Subscription | null = null;
+  private isRequestQueue = false;
 
-  data = signal<EsimBookingDetails | null>(null);
+  data = signal<EsimGroundDetails | null>(null);
+  notFoundMessage = signal('');
+  detailsLoading = signal(true);
 
-  /** Map booking details to EsimPlan for the shared esim-summary-card. */
   esimPlan(): EsimPlan | null {
     const d = this.data();
-    if (!d?.esimSummary) return null;
+    if (!d?.esimSummary) {
+      return null;
+    }
     const s = d.esimSummary;
-    const type = (d.esim_plan?.toLowerCase() === 'global' ? 'Global' : d.esim_plan?.toLowerCase() === 'regional' ? 'Regional' : 'Local') as 'Local' | 'Regional' | 'Global';
+    const planType = (s.planType ?? '').toLowerCase();
+    const type = (planType === 'global' ? 'Global' : planType === 'regional' ? 'Regional' : 'Local') as
+      | 'Local'
+      | 'Regional'
+      | 'Global';
+    const refundPolicy = (s.refundPolicy ?? '').toLowerCase();
+    const policyStatus = (s.policyStatus ?? '').toLowerCase();
     return {
       id: d.trip_id,
       country: {
         code: '',
-        name: s.destinationCountry,
-        image: s.image,
+        name: s.location,
+        image: 'assets/FakeImage/esim.svg',
         minPrice: d.fareSummary?.totalFare ?? 0,
         region: type,
       },
-      provider: d.provider_name ?? s.planName,
-      coverage: s.coverage ?? '',
+      provider: s.provider || s.planName,
+      coverage: s.coverageType ?? '',
       data: s.dataAllowance,
       validity: s.validity,
       price: d.fareSummary?.totalFare ?? 0,
       currency: d.fareSummary?.currency ?? 'SAR',
       isRecommended: false,
-      isInPolicy: s.inPolicy,
-      isRefundable: s.refundable,
+      isInPolicy: policyStatus.includes('in policy') && !policyStatus.includes('not'),
+      isRefundable: refundPolicy.includes('refundable') && !refundPolicy.includes('non'),
       type,
       callsIncluded: false,
     };
   }
 
+  get primaryTraveller(): { name: string; role: string; avatarUrl?: string } {
+    const traveller = this.data()?.travellerDetails?.[0];
+    return {
+      name: traveller?.name ?? '',
+      role: traveller?.role ?? '',
+      avatarUrl: traveller?.avatarUrl,
+    };
+  }
+
   get additionalTravellerItems(): { label: string; value: string }[] {
     const d = this.data();
-    if (!d?.travellerDetails?.length) return [];
+    if (!d?.travellerDetails?.length) {
+      return [];
+    }
     return d.travellerDetails.slice(1).map((t, i) => ({
       label: `GROUND_SERVICE.TRAVELLER_${i + 2}`,
       value: t.name,
@@ -98,22 +131,33 @@ export class EsimGroundDetailsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.data.set(getEsimBookingDetailsById(id));
-    this.paramSub = this.route.paramMap.subscribe((params) => {
-      const nextId = params.get('id') ?? '';
-      this.data.set(getEsimBookingDetailsById(nextId));
+    this.paramSub = combineLatest([
+      this.route.paramMap,
+      this.route.queryParamMap,
+    ]).subscribe(([params, query]) => {
+      this.isRequestQueue = isGroundServiceRequestQueue(
+        query.get(GROUND_SERVICE_REQUEST_QUEUE_QUERY),
+      );
+      this.loadDetails(params.get('id') ?? '');
     });
   }
 
   ngOnDestroy(): void {
     this.paramSub?.unsubscribe();
+    this.detailsSub?.unsubscribe();
   }
 
   onDownloadInvoice(): void {
     const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.router.navigate(['/alma/ground-service/esim/invoice', id], {
-      relativeTo: this.route,
+    if (this.isRequestQueue) {
+      const base = this.router.url.startsWith('/corporate') ? 'corporate' : 'alma';
+      this.router.navigate([base, 'ground-service', 'esim', 'invoice', id]);
+      return;
+    }
+    this.groundServicesApi.downloadInvoice(this.data()?.invoice).subscribe({
+      error: (error: unknown) => {
+        this.toastr.error(groundServiceErrorMessage(error, 'Invoice not found'));
+      },
     });
   }
 
@@ -127,5 +171,46 @@ export class EsimGroundDetailsComponent implements OnInit, OnDestroy {
 
   onCancellationSendRequest(payload: Record<string, unknown>): void {
     console.log('Cancellation request payload:', payload);
+  }
+
+  private loadDetails(id: string): void {
+    this.detailsSub?.unsubscribe();
+    this.data.set(null);
+    this.notFoundMessage.set('');
+    this.detailsLoading.set(true);
+    if (!id) {
+      this.notFoundMessage.set('Booking not found');
+      this.detailsLoading.set(false);
+      return;
+    }
+    if (this.isRequestQueue) {
+      const payload = getEsimRequestQueueDetails(id);
+      if (!payload) {
+        this.notFoundMessage.set('Booking not found');
+        this.detailsLoading.set(false);
+        return;
+      }
+      this.data.set(payload);
+      this.detailsLoading.set(false);
+      return;
+    }
+    this.detailsSub = this.groundServicesApi.getEsimBookingDetails(id).subscribe({
+      next: (payload) => {
+        if (!payload) {
+          this.notFoundMessage.set('Booking not found');
+          this.detailsLoading.set(false);
+          return;
+        }
+        this.data.set(payload);
+        this.detailsLoading.set(false);
+      },
+      error: (error: unknown) => {
+        this.data.set(null);
+        this.notFoundMessage.set(
+          groundServiceErrorMessage(error, 'No details found for this booking.'),
+        );
+        this.detailsLoading.set(false);
+      },
+    });
   }
 }

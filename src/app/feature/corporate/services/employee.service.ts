@@ -9,6 +9,11 @@ import type {
   EmployeeListResponse,
   EmployeeSelectOption,
 } from '../models/employee.model';
+import type {
+  EmployeeAirlineOption,
+  EmployeePreferenceOption,
+  EmployeePreferencesOptions,
+} from '../models/employee-preferences.model';
 import {
   extractApiList,
   findUserInRelationList,
@@ -68,6 +73,8 @@ export class EmployeeService {
   private readonly API_BASE_URL_SEARCH = `${environment.API_URL}/api/users/search?r=employee&per_page=10&order_by=name&order_direction=asc`;
 
   private readonly API_BASE_URL_EMPLOYEE_APPROVERS = `${environment.API_URL}/api/employee-approvers`;
+
+  private readonly API_BASE_URL_EMPLOYEE_PREFERENCES = `${environment.API_URL}/api/users/employee-preferences`;
 
   constructor(private http: HttpClient) {}
 
@@ -221,6 +228,12 @@ export class EmployeeService {
 
   getApproverEmployeesForSelect(perPage = 100): Observable<EmployeeSelectOption[]> {
     return this.getEmployeesForSelect(perPage, { canBeApprover: true });
+  }
+
+  getEmployeePreferencesOptions(): Observable<EmployeePreferencesOptions> {
+    return this.http
+      .get<unknown>(this.API_BASE_URL_EMPLOYEE_PREFERENCES)
+      .pipe(map((response) => normalizeEmployeePreferencesOptions(response)));
   }
 
   getEmployeeDetails(userId: number): Observable<Employee> {
@@ -403,4 +416,66 @@ export class EmployeeService {
       return response.data;
     }));
   }
+}
+
+function normalizeEmployeePreferencesOptions(response: unknown): EmployeePreferencesOptions {
+  const root = asRecord(response);
+  const nested = asRecord(root?.['data']);
+  const payload =
+    nested && (nested['airlines'] || nested['seat_preferences'] || nested['meal_preferences'])
+      ? nested
+      : asRecord(nested?.['data']) ?? root ?? {};
+
+  return {
+    seat_preferences: toPreferenceOptions(payload['seat_preferences']),
+    meal_preferences: toPreferenceOptions(payload['meal_preferences']),
+    airlines: toAirlineOptions(payload['airlines']),
+  };
+}
+
+function toPreferenceOptions(value: unknown): EmployeePreferenceOption[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value
+    .map((item) => {
+      if (typeof item === 'string') {
+        return { value: item, label: item };
+      }
+      const option = asRecord(item);
+      const optionValue = option?.['value'] ?? option?.['id'];
+      if (optionValue == null || optionValue === '') {
+        return null;
+      }
+      return {
+        value: String(optionValue),
+        label: String(option?.['label'] ?? optionValue),
+      };
+    })
+    .filter((item): item is EmployeePreferenceOption => item != null);
+}
+
+function toAirlineOptions(value: unknown): EmployeeAirlineOption[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value
+    .map((item) => {
+      const airline = asRecord(item);
+      const nested = asRecord(airline?.['airline']);
+      const id = Number(airline?.['id'] ?? airline?.['airline_id'] ?? nested?.['id']);
+      const name = String(airline?.['name'] ?? nested?.['name'] ?? '').trim();
+      const code = String(airline?.['code'] ?? nested?.['code'] ?? '').trim();
+      if (!Number.isFinite(id) || id <= 0 || !name) {
+        return null;
+      }
+      return { id, name, code };
+    })
+    .filter((item): item is EmployeeAirlineOption => item != null);
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value != null && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
 }

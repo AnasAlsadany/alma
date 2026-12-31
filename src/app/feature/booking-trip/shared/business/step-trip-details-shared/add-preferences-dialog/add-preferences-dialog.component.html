@@ -1,5 +1,5 @@
 <div class>
-  <h5 class="mb-3 text-mid head-theme">{{ 'FLIGHT_BOOKING.ADD_PREFERENCES' |
+  <h5 class="mb-3 text-mid head-theme">{{ (isEditMode() ? 'FLIGHT_BOOKING.EDIT_PREFERENCES' : 'FLIGHT_BOOKING.ADD_PREFERENCES') |
     translate }}</h5>
 
   <p class="theme-text-main mb-4 small-text">
@@ -14,11 +14,10 @@
         [label]="'SEAT_PREFERENCES' | translate"
         [placeholder]="'FLIGHT_BOOKING.SELECT_SEAT_PREFERENCE' | translate"
         [options]="seatPreferenceOptions()"
-        [errorMessage]="'FIELD_REQUIRED' | translate"
-        [showError]="preferencesForm.get('seatPreference')?.invalid && preferencesForm.get('seatPreference')?.touched || false"
         formControlName="seatPreference"
         [searchable]="true"
-        [required]="true"
+        [clearable]="true"
+        [required]="false"
         class="mb-2"></app-select-input>
 
       <!-- Meal Preference Select -->
@@ -27,14 +26,15 @@
     [label]="'FLIGHT_BOOKING.MEAL' | translate"
     [placeholder]="'FLIGHT_BOOKING.SELECT_MEAL_PREFERENCE' | translate"
     [options]="mealPreferenceOptions()"
-    [errorMessage]="'FIELD_REQUIRED' | translate"
-    [showError]="preferencesForm.get('mealPreference')?.invalid && preferencesForm.get('mealPreference')?.touched || false"
     formControlName="mealPreference"
-    [required]="true"
-
+    [required]="false"
+    [clearable]="true"
     [searchable]="true"></app-select-input>
 
    </div>
+    @if (showAtLeastOneError()) {
+      <p class="preference-error mb-0 mt-2">{{ 'FLIGHT_BOOKING.SELECT_AT_LEAST_ONE_PREFERENCE' | translate }}</p>
+    }
     </div>
 
     <div class="d-flex gap-2 justify-content-center">
@@ -52,8 +52,7 @@
           [text]="'FLIGHT_BOOKING.SAVE' | translate"
           [variant]="'primary'"
           [customClass]="'w-100'"
-          (buttonClick)="onSavePreferences()"
-          [disabled]="preferencesForm.invalid"></app-custom-btn>
+          (buttonClick)="onSavePreferences()"></app-custom-btn>
       </div>
     </div>
   </form>

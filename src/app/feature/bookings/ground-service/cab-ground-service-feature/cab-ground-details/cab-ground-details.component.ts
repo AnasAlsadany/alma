@@ -71,7 +71,6 @@ export class CabGroundDetailsComponent implements OnInit, OnDestroy {
     };
   }
 
-  /** Additional traveller items (2nd, 3rd, …); only present when traveller exists. */
   get additionalTravellerItems(): { label: string; value: string }[] {
     const d = this.data();
     if (!d?.travellerDetails?.length) return [];

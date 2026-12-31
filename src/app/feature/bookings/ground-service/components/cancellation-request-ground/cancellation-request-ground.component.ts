@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   input,
   model,
   output,
@@ -15,6 +16,7 @@ import { TextareaInputComponent } from 'src/app/shared/components/inputs/textare
 import { SelectInputComponent } from 'src/app/shared/components/inputs/select-input/select-input.component';
 import { CheckboxInputComponent } from 'src/app/shared/components/inputs/checkbox-input/checkbox-input.component';
 import { CustomBtnComponent } from 'src/app/shared/components/button/custom-btn/custom-btn.component';
+import type { GroundServiceActions } from '../../services/model/ground-service-details.model';
 
 @Component({
   selector: 'app-cancellation-request-ground',
@@ -48,10 +50,13 @@ export class CancellationRequestGroundComponent {
   readonly closeRequested = output<void>();
   readonly sendRequestClick = output<Record<string, unknown>>();
 
+  readonly canSetCancellationFees = computed(
+    () => (this.data() as { actions?: Partial<GroundServiceActions> } | null)?.actions?.canSetCancellationFees === true,
+  );
+
   readonly selectedPassengerIds = signal<Set<string | number>>(new Set());
   readonly selectedSectorIds = signal<Set<string>>(new Set());
 
-  /** Rows for cancellation date/charge table (from data or default). */
   get cancellationTableRows(): { date: string; charge: string }[] {
     const d = this.data() as { cancellationSchedule?: { date: string; charge: string }[] } | undefined;
     return d?.cancellationSchedule?.length

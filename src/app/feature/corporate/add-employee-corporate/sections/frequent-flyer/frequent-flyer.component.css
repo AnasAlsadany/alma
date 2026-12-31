@@ -6,28 +6,29 @@ form{
 .frequent-flyer-item{
   margin-bottom: 12px;
 }
-.form-grid {
-  align-items: end;
+.frequent-flyer-section .form-grid {
+  display: grid;
+  grid-template-columns: 2.1fr 2.1fr repeat(4, 1fr);
+  align-items: start;
 }
 
-.remove-btn {
-  background: red;
-  border: none;
-  color: white;
-  cursor: pointer;
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: 400;
-  width: fit-content;
-  transition: all 0.3s ease;
+.frequent-flyer-section .form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
+@media (max-width: 768px) {
+  .frequent-flyer-section .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 .field-error {
-  color: #dc2626;
+  color: var(--user-theme-color);
   font-size: 12px;
   margin-top: 4px;
-  font-weight: 500;
+  font-weight: 400;
   display: flex;
   align-items: center;
   gap: 4px;

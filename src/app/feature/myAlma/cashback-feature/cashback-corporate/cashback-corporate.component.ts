@@ -28,7 +28,7 @@ import {
 import { CashbackFiltersState } from '../state/cashback-filters.state';
 import { cashbackErrorMessage } from '../utils/cashback-error.util';
 import {
-  formatDateTime,
+  formatDate,
   formatMoney,
   toApiDate,
 } from '../utils/cashback-format.util';
@@ -272,7 +272,7 @@ export class CashbackCorporateComponent implements OnInit {
     return {
       id: achievement.id,
       corporateName: achievement.corporate_name || '-',
-      achievedAt: formatDateTime(achievement.achieved_at),
+      achievedAt: formatDate(achievement.achieved_at),
       totalAchievedAmount: formatMoney(achievement.total_achieved_amount),
       tierLevel: achievement.tier_level || '-',
       cashbackEarned: formatMoney(achievement.cashback_earned),

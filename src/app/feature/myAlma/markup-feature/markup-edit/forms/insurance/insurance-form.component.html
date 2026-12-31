@@ -63,45 +63,32 @@
           <span class="radio-label">{{ 'RANGE' | translate }}</span>
         </label>
       </div>
-      @if (form.get('markupType')?.value === 'range') {
-        <div class="form-field-currency col-lg-3">
-          <app-input-text [label]="'FROM' | translate" [type]="'text'" [required]="true" formControlName="rangeMin" />
-          <div class="currency-toggle">
-            <button type="button" class="currency-btn" [class.active]="form.get('amountUnit')?.value === 'SAR'" (click)="toggleAmountUnit('SAR')">SAR</button>
-            <button type="button" class="currency-btn" [class.active]="form.get('amountUnit')?.value === '%'" (click)="toggleAmountUnit('%')">%</button>
-          </div>
+      <div class="form-field-currency col-lg-3">
+        <app-input-text
+          [label]="'AMOUNT' | translate"
+          [type]="'text'"
+          [required]="true"
+          formControlName="amount"
+        />
+        <div class="currency-toggle">
+          <button
+            type="button"
+            class="currency-btn"
+            [class.active]="form.get('amountUnit')?.value === 'SAR'"
+            (click)="toggleAmountUnit('SAR')"
+          >
+            SAR
+          </button>
+          <button
+            type="button"
+            class="currency-btn"
+            [class.active]="form.get('amountUnit')?.value === '%'"
+            (click)="toggleAmountUnit('%')"
+          >
+            %
+          </button>
         </div>
-        <div class="form-field-currency col-lg-3">
-          <app-input-text [label]="'TO' | translate" [type]="'text'" [required]="true" formControlName="rangeMax" />
-        </div>
-      } @else {
-        <div class="form-field-currency col-lg-3">
-          <app-input-text
-            [label]="'AMOUNT' | translate"
-            [type]="'text'"
-            [required]="true"
-            formControlName="amount"
-          />
-          <div class="currency-toggle">
-            <button
-              type="button"
-              class="currency-btn"
-              [class.active]="form.get('amountUnit')?.value === 'SAR'"
-              (click)="toggleAmountUnit('SAR')"
-            >
-              SAR
-            </button>
-            <button
-              type="button"
-              class="currency-btn"
-              [class.active]="form.get('amountUnit')?.value === '%'"
-              (click)="toggleAmountUnit('%')"
-            >
-              %
-            </button>
-          </div>
-        </div>
-      }
+      </div>
     </div>
 
     <div class="add-exception-link bottom">

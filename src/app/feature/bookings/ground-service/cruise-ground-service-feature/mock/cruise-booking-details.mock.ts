@@ -309,6 +309,13 @@ export function getCruiseRequestQueueDetails(id: string): CruiseGroundDetails | 
     travellerDetails: mock.travellerDetails,
     bookingDetails: mock.bookingDetails,
     companyBillingDetails: mock.companyBillingDetails,
+    company_billing_details: {
+      billing_entity: mock.companyBillingDetails.billingEntity,
+      cost_center: mock.companyBillingDetails.costCenter,
+      reason_for_travel: mock.companyBillingDetails.reasonForTravel,
+      bill_to_client: mock.companyBillingDetails.billToClient,
+      travel_remark: mock.companyBillingDetails.travelRemark,
+    },
     remarks: mock.remarks,
     additionalInformation: mock.additionalInformation,
     fareSummary: mock.fareSummary,

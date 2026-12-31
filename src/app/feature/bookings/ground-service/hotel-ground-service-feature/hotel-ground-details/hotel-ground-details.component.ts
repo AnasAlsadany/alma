@@ -116,7 +116,6 @@ export class HotelGroundDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  /** Preserves previous BookingSummaryCard internal edit navigation */
   onBookingSummaryEditClick(): void {
     this.router.navigate(['/alma/booking-trip/hotels/list']);
   }

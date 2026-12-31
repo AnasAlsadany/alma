@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { RouterModule } from '@angular/router';
 import { GroundServiceDashPipe } from '../../../../utils/ground-service-dash.pipe';
 
 export interface InsuranceGroundServiceCardData {
@@ -16,13 +15,12 @@ export interface InsuranceGroundServiceCardData {
 @Component({
   selector: 'app-insurance-ground-service-card',
   standalone: true,
-  imports: [TranslateModule, RouterModule, GroundServiceDashPipe],
+  imports: [TranslateModule, GroundServiceDashPipe],
   templateUrl: './insurance-ground-service-card.component.html',
   styleUrl: './insurance-ground-service-card.component.css',
 })
 export class InsuranceGroundServiceCardComponent {
   title = input<string>('GROUND_SERVICE.INSURANCE_SUMMARY');
   insuranceData = input.required<InsuranceGroundServiceCardData>();
-  viewDetailsLink = input<string | null>(null);
   cancellationRequest = input<boolean>(false);
 }

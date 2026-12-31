@@ -33,8 +33,6 @@ export class CruiseFormComponent extends MarkupEditBaseComponent implements OnIn
     markupType: ['flat', Validators.required],
     amount: ['0', Validators.required],
     amountUnit: ['SAR'],
-      rangeMin: [''],
-      rangeMax: [''],
   });
   readonly configName = 'Combined Booking Markup';
 
@@ -64,6 +62,16 @@ export class CruiseFormComponent extends MarkupEditBaseComponent implements OnIn
 
   override getEditType(): MarkupEditType {
     return 'cruise';
+  }
+
+  override onUpdate(): void {
+    if (this.form.valid) {
+      this.snackbar.success('Markup updated successfully');
+      this.navigateBack();
+    } else {
+      this.form.markAllAsTouched();
+      this.snackbar.error('Please fill required fields');
+    }
   }
 
   ngOnInit(): void {

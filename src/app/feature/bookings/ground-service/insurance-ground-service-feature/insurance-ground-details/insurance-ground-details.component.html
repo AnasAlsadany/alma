@@ -15,18 +15,16 @@
           [status]="data.status"
         />
 
-        <app-insurance-ground-service-card
-          [title]="'GROUND_SERVICE.INSURANCE_SUMMARY'"
-          [insuranceData]="data.insuranceSummary"
-        />
+        @if (insuranceCardData(); as cardData) {
+          <app-insurance-ground-service-card
+            [title]="'GROUND_SERVICE.INSURANCE_SUMMARY'"
+            [insuranceData]="cardData"
+          />
+        }
 
         <app-ground-service-details-card
           title="GROUND_SERVICE.TRAVELLER_DETAILS"
-          [primaryTraveller]="{
-            name: data.travellerDetails[0].name,
-            role: data.travellerDetails[0].role,
-            avatarUrl: data.travellerDetails[0].avatarUrl
-          }"
+          [primaryTraveller]="primaryTraveller"
           [items]="additionalTravellerItems"
         />
 
@@ -38,7 +36,7 @@
             { label: 'GROUND_SERVICE.APPROVAL_FROM', value: data.bookingDetails.approvalFrom },
             { label: 'GROUND_SERVICE.CONFIRMATION_NUMBER', value: data.bookingDetails.confirmationNumber },
             { label: 'GROUND_SERVICE.REFERENCE_NUMBER', value: data.bookingDetails.referenceNumber },
-            { label: 'GROUND_SERVICE.NUMBER_OF_ROOM', value: data.bookingDetails.numberOfRoom.toString() },
+            { label: 'GROUND_SERVICE.NUMBER_OF_ROOM', value: data.insuranceSummary.travellers },
             { label: 'GROUND_SERVICE.PAYMENT_METHOD', value: data.bookingDetails.paymentMethod }
           ]"
         />
@@ -46,11 +44,11 @@
         <app-ground-service-details-card
           title="GROUND_SERVICE.COMPANY_BILLING_DETAILS"
           [items]="[
-            { label: 'GROUND_SERVICE.BILLING_ENTITY', value: data.companyBillingDetails.billingEntity },
-            { label: 'GROUND_SERVICE.COST_CENTER', value: data.companyBillingDetails.costCenter },
-            { label: 'GROUND_SERVICE.REASON_FOR_TRAVEL', value: data.companyBillingDetails.reasonForTravel },
-            { label: 'GROUND_SERVICE.BILL_TO_CLIENT', value: data.companyBillingDetails.billToClient },
-            { label: 'GROUND_SERVICE.TRAVEL_REMARK', value: data.companyBillingDetails.travelRemark }
+            { label: 'GROUND_SERVICE.BILLING_ENTITY', value: data.company_billing_details.billing_entity },
+            { label: 'GROUND_SERVICE.COST_CENTER', value: data.company_billing_details.cost_center },
+            { label: 'GROUND_SERVICE.REASON_FOR_TRAVEL', value: data.company_billing_details.reason_for_travel },
+            { label: 'GROUND_SERVICE.BILL_TO_CLIENT', value: data.company_billing_details.bill_to_client },
+            { label: 'GROUND_SERVICE.TRAVEL_REMARK', value: data.company_billing_details.travel_remark }
           ]"
         />
 
@@ -82,12 +80,13 @@
             [discounts]="data.fareSummary.discount.amount !== 0 ? { percentage: data.fareSummary.discount.percentage, amount: data.fareSummary.discount.amount < 0 ? -data.fareSummary.discount.amount : data.fareSummary.discount.amount } : undefined"
             [totalCost]="data.fareSummary.totalFare"
             [currency]="data.fareSummary.currency"
-            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || data.actions.canCancelRequest)"
+            [showActionButtons]="data.status !== 'Cancelled' && (data.actions.canDownloadInvoice || (!data.actions.readOnly && data.actions.canCancelRequest))"
+            [showSecondaryButton]="data.actions.canDownloadInvoice && !data.actions.readOnly && data.actions.canCancelRequest"
             [showBookingButton]="data.status === 'Cancelled'"
             [bookingButtonType]="data.status"
-            [primaryButtonKey]="'GROUND_SERVICE.DOWNLOAD_INVOICE'"
+            [primaryButtonKey]="data.actions.canDownloadInvoice ? 'GROUND_SERVICE.DOWNLOAD_INVOICE' : 'GROUND_SERVICE.CANCEL_REQUEST'"
             [secondaryButtonKey]="'GROUND_SERVICE.CANCEL_REQUEST'"
-            (acceptClick)="onDownloadInvoice()"
+            (acceptClick)="data.actions.canDownloadInvoice ? onDownloadInvoice() : onCancelRequest()"
             (rejectClick)="onCancelRequest()"
             (bookClick)="onDownloadInvoice()"
             (viewRequestClick)="onViewRequest()"
@@ -103,11 +102,13 @@
       (sendRequestClick)="onCancellationSendRequest($event)"
     >
       <div cardContent>
-        <app-insurance-ground-service-card
-          [title]="'GROUND_SERVICE.INSURANCE_SUMMARY'"
-          [insuranceData]="data.insuranceSummary"
-          [cancellationRequest]="true"
-        />
+        @if (insuranceCardData(); as cardData) {
+          <app-insurance-ground-service-card
+            [title]="'GROUND_SERVICE.INSURANCE_SUMMARY'"
+            [insuranceData]="cardData"
+            [cancellationRequest]="true"
+          />
+        }
       </div>
     </app-cancellation-request-ground>
 
@@ -117,8 +118,8 @@
       (dismiss)="onCancelPopupDismiss()"
     />
   </div>
-} @else {
+} @else if (!detailsLoading()) {
   <div class="no-data">
-    <p>{{ 'GROUND_SERVICE.NO_DETAILS' | translate }}</p>
+    <p>{{ notFoundMessage() || ('GROUND_SERVICE.NO_DETAILS' | translate) }}</p>
   </div>
 }

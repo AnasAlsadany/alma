@@ -55,7 +55,6 @@
   color: var(--user-theme-color);
 }
 
-/* Cancellation date/charge table card */
 .cancellation-table-card {
   padding: 0;
   background-color: var(--main-bg);

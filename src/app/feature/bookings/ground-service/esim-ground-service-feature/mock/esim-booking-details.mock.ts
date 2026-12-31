@@ -1,5 +1,14 @@
-import type { EsimBooking } from './esim-bookings.mock';
-import { ESIM_BOOKINGS_MOCK } from './esim-bookings.mock';
+import { ESIM_REQUEST_QUEUE_MOCK } from './esim-request-queue.mock';
+
+export interface EsimBooking {
+  trip_id: string;
+  provider_name: string;
+  esim_plan: string;
+  traveler_name: string;
+  start_date: string;
+  end_date: string;
+  status: string;
+}
 
 export interface EsimBookingDetails extends EsimBooking {
   tripDetails: {
@@ -75,7 +84,13 @@ export interface EsimBookingDetails extends EsimBooking {
 
 export const ESIM_BOOKING_DETAILS_MOCK: EsimBookingDetails[] = [
   {
-    ...ESIM_BOOKINGS_MOCK[0],
+    trip_id: '101664',
+    provider_name: 'Airalo',
+    esim_plan: 'Global',
+    traveler_name: 'Ahmed Saadi',
+    start_date: '15-07-2025',
+    end_date: '30-07-2025',
+    status: 'Booked',
     tripDetails: {
       bookingOnBehalf: 'Badael',
       tripDate: '31 Jul 2025',
@@ -138,7 +153,13 @@ export const ESIM_BOOKING_DETAILS_MOCK: EsimBookingDetails[] = [
     cancellationChargesAmount: '18',
   },
   {
-    ...ESIM_BOOKINGS_MOCK[1],
+    trip_id: '101797',
+    provider_name: 'Nomad',
+    esim_plan: 'Regional',
+    traveler_name: 'Tariq Dossary',
+    start_date: '01-08-2025',
+    end_date: '15-08-2025',
+    status: 'In Progress',
     tripDetails: {
       bookingOnBehalf: 'Avanta',
       tripDate: '01 Aug 2025',
@@ -201,7 +222,13 @@ export const ESIM_BOOKING_DETAILS_MOCK: EsimBookingDetails[] = [
     cancellationChargesAmount: '15',
   },
   {
-    ...ESIM_BOOKINGS_MOCK[2],
+    trip_id: '101790',
+    provider_name: 'Holafly',
+    esim_plan: 'Local',
+    traveler_name: 'Reem Qahtani',
+    start_date: '22-06-2025',
+    end_date: '02-07-2025',
+    status: 'Cancelled',
     tripDetails: {
       bookingOnBehalf: 'Holafly Partners',
       tripDate: '22 Jun 2025',
@@ -267,9 +294,50 @@ export const ESIM_BOOKING_DETAILS_MOCK: EsimBookingDetails[] = [
 
 ];
 
-/**
- * Get eSIM booking details by trip_id (id from route).
- */
 export function getEsimBookingDetailsById(id: string): EsimBookingDetails | null {
   return ESIM_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? ESIM_BOOKING_DETAILS_MOCK[0];
+}
+
+export function getEsimRequestQueueDetails(id: string): import('../../services/model/esim-ground-details.model').EsimGroundDetails | null {
+  const mock =
+    getEsimBookingDetailsById(id) ?? ESIM_BOOKING_DETAILS_MOCK[0] ?? null;
+  if (!mock) {
+    return null;
+  }
+  const queueItem = ESIM_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: '',
+    tripDetails: mock.tripDetails,
+    esimSummary: {
+      planName: queueItem?.esim_plan ?? mock.esimSummary.planName,
+      provider: queueItem?.provider_name ?? mock.provider_name,
+      location: mock.esimSummary.destinationCountry,
+      coverageType: mock.esimSummary.coverage ?? '',
+      planType: queueItem?.esim_plan ?? mock.esim_plan,
+      dataAllowance: mock.esimSummary.dataAllowance,
+      validity: mock.esimSummary.validity,
+      tripDate: mock.tripDetails.tripDate,
+      refundPolicy: mock.esimSummary.refundable ? 'Refundable' : 'Non-Refundable',
+      policyStatus: mock.esimSummary.inPolicy ? 'In Policy' : 'Out of Policy',
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

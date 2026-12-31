@@ -1,5 +1,5 @@
 import { BookingService, OtherService } from 'flight-booking/services/booking.service';
-import { Component, inject, signal, computed, OnInit, effect, DestroyRef } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, effect, DestroyRef, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule, DatePipe, Location } from '@angular/common';
 import { Router, ActivatedRoute, NavigationStart } from '@angular/router';
@@ -15,7 +15,10 @@ import { FlightsSearchFacade } from '../../services/state/flights-search.facade'
 import { FlightsOptionsFacade } from '../../services/state/flights-options.facade';
 import { RoutingUtil } from '../../../../utils/routing.util';
 import { toSeatMapLayout, toSeatStatusMap } from '../../utils/helpers/flight-seat-map.util';
+import { matchMealByPreference, pickAvailableSeatByPreference } from '../../utils/helpers/flight-preference-selection.util';
 import { toFlightStepDetailsVm } from '../../utils/mappers/flight-details-step-ui.mapper';
+import { MealOption, Seat, TravelerPreference } from '../../services/models/flight-details.model';
+import { TravelerData } from '../../services/models/booking.model';
 @Component({
     selector: 'app-step-seat-map',
     standalone: true,
@@ -36,8 +39,10 @@ export class StepSeatMapComponent implements OnInit {
     private readonly datePipe = new DatePipe('en-US');
     private readonly destroyRef = inject(DestroyRef);
     private lastFareSummaryUpdate: string = '';
+    private readonly preferenceAppliedSegmentIds = new Set<number>();
     constructor() {
         this.initializeFareSummaryEffect();
+        this.initializePreferenceSelectionEffect();
         this.router.events
             .pipe(
                 filter((e): e is NavigationStart => e instanceof NavigationStart),
@@ -154,41 +159,27 @@ export class StepSeatMapComponent implements OnInit {
         return this.selectedMeals().get(selectedId) || [];
     });
     readonly travelerLine = computed(() => {
+        const root = this.bookingFacade.travelers();
+        const bookingNames = root
+            .map((traveler) => this.resolveTravelerDisplayName(traveler))
+            .filter(Boolean);
+        if (bookingNames.length) {
+            return this.formatTravelerLine(bookingNames);
+        }
         const c = this.flightsSearchFacade.criteria();
         const idsFromCriteria =
             c?.travelers?.length
                 ? c.travelers.map((t) => t.traveler_id).filter((id) => id > 0)
                 : c?.booking_for != null && c.booking_for !== undefined
                     ? [c.booking_for]
-                    : null;
-        const fromCriteria = idsFromCriteria?.length
-            ? this.flightsOptionsFacade.getBookingForSecondaryDetail(idsFromCriteria)
-            : '';
-        if (fromCriteria.trim()) {
-            return fromCriteria;
-        }
-        const root = this.bookingFacade.travelers();
-        const idsFromBooking = root
-            .map((t) => t.traveler_id)
-            .filter((id): id is number => id != null && id > 0);
-        if (idsFromBooking.length) {
-            const fromApi = this.flightsOptionsFacade.getBookingForSecondaryDetail(idsFromBooking);
-            if (fromApi.trim()) {
-                return fromApi;
-            }
-        }
-        const nameLine = root
-            .map((t) => [t.firstName, t.lastName].filter(Boolean).join(' ').trim())
-            .filter(Boolean)
-            .join(', ');
-        if (nameLine) {
-            return nameLine;
-        }
-        const emails = root.map((t) => t.email?.trim()).filter((e): e is string => !!e);
-        if (emails.length) {
-            return emails.join(', ');
-        }
-        return '';
+                    : [];
+        const namesFromCriteria = idsFromCriteria
+            .map((id) => {
+                const traveler = this.flightsOptionsFacade.getTravelerById(id);
+                return traveler?.name?.trim() || traveler?.email?.trim() || '';
+            })
+            .filter(Boolean);
+        return this.formatTravelerLine(namesFromCriteria);
     });
     readonly transformedSeatData = computed(() => {
         const selectedId = this.selectedFlightId();
@@ -588,6 +579,90 @@ export class StepSeatMapComponent implements OnInit {
             });
         }
         return services;
+    }
+    private formatTravelerLine(names: string[]): string {
+        const travelerNames = names.map((name) => name.trim()).filter(Boolean);
+        if (travelerNames.length <= 1) {
+            return travelerNames[0] ?? '';
+        }
+        return `${travelerNames[0]} +${travelerNames.length - 1}`;
+    }
+    private resolveTravelerDisplayName(traveler: TravelerData): string {
+        const apiTraveler = traveler.traveler_id
+            ? this.flightsOptionsFacade.getTravelerById(traveler.traveler_id)
+            : null;
+        return apiTraveler?.name?.trim()
+            || [traveler.firstName, traveler.lastName].filter(Boolean).join(' ').trim()
+            || apiTraveler?.email?.trim()
+            || traveler.email?.trim()
+            || '';
+    }
+    private initializePreferenceSelectionEffect(): void {
+        effect(() => {
+            const segments = this.bookingFacade.segments();
+            const travelers = this.bookingFacade.travelers();
+            const cache = this.flightDetailsCache();
+            const savedPreferences = this.flightDetailsFacade.travelerPreferences();
+            const mainDetails = this.flightDetails();
+            if (!segments.length || !travelers.length || !mainDetails) {
+                return;
+            }
+            untracked(() => {
+                segments.forEach((segment, segmentIndex) => {
+                    if (this.preferenceAppliedSegmentIds.has(segment.flightTripId)) {
+                        return;
+                    }
+                    const details = cache.get(segment.flightTripId);
+                    if (!details) {
+                        return;
+                    }
+                    const seats = details.seat_map?.seats ?? [];
+                    const meals = details.meal_options ?? [];
+                    if (!seats.length && !meals.length) {
+                        return;
+                    }
+                    this.applyTravelerPreferenceSelections(segmentIndex, seats, meals, travelers, savedPreferences);
+                    this.preferenceAppliedSegmentIds.add(segment.flightTripId);
+                });
+            });
+        });
+    }
+    private applyTravelerPreferenceSelections(
+        segmentIndex: number,
+        seats: Seat[],
+        meals: MealOption[],
+        travelers: TravelerData[],
+        savedPreferences: TravelerPreference[],
+    ): void {
+        const segment = this.bookingFacade.segments()[segmentIndex];
+        if (!segment) {
+            return;
+        }
+        const takenSeatIds = new Set(
+            segment.travelers
+                .map((traveler) => traveler.seatId)
+                .filter((seatId): seatId is number => seatId != null),
+        );
+        segment.travelers.forEach((segmentTraveler, travelerIndex) => {
+            const rootTraveler = travelers[travelerIndex];
+            const saved = savedPreferences.find((item) => item.traveler_id === rootTraveler?.traveler_id);
+            if (!segmentTraveler.seatId && seats.length) {
+                const seatPreference = rootTraveler?.preferences?.seat_preference || saved?.seat_preference;
+                const seat = pickAvailableSeatByPreference(seats, seatPreference, takenSeatIds);
+                if (seat) {
+                    takenSeatIds.add(seat.id);
+                    this.bookingFacade.updateTravelerSeat(segmentIndex, travelerIndex, seat.id);
+                }
+            }
+            const hasMeals = (segmentTraveler.meals ?? []).some((meal) => meal.units > 0);
+            if (!hasMeals && meals.length) {
+                const mealPreference = rootTraveler?.preferences?.meal_preference || saved?.meal_preference;
+                const meal = matchMealByPreference(meals, mealPreference);
+                if (meal) {
+                    this.bookingFacade.selectMealUnits(segmentIndex, travelerIndex, meal.id, 1);
+                }
+            }
+        });
     }
     private initializeFareSummaryEffect(): void {
         effect(() => {

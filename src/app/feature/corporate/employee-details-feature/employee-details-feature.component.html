@@ -277,25 +277,25 @@
         <div class="section-item">
           <div class="section-item-label">{{ 'SEAT_PREFERENCES' | translate }}</div>
           <div class="section-item-value">
-            {{ getCurrentEmployeeData()?.seat_preferences || "Free" }}
+            {{ getCurrentEmployeeData()?.seat_preference || getCurrentEmployeeData()?.staff_profile?.seat_preference || "N/A" }}
           </div>
         </div>
         <div class="section-item">
           <div class="section-item-label">{{ 'MEAL_PREFERENCES' | translate }}</div>
           <div class="section-item-value">
-            {{ getCurrentEmployeeData()?.meal_preferences || "Breakfast" }}
+            {{ getCurrentEmployeeData()?.meal_preference || getCurrentEmployeeData()?.staff_profile?.meal_preference || "N/A" }}
           </div>
         </div>
         <div class="section-item">
           <div class="section-item-label">{{ 'FREQUENT_FLYER_AIRLINES' | translate }}</div>
           <div class="section-item-value">
-            {{ getCurrentEmployeeData()?.frequent_flyer_airlines || "N/A" }}
+            {{ getFrequentFlyerAirlinesDisplay() }}
           </div>
         </div>
         <div class="section-item">
           <div class="section-item-label">{{ 'FREQUENT_FLYER_NUMBER' | translate }}</div>
           <div class="section-item-value">
-            {{ getCurrentEmployeeData()?.frequent_flyer_number || "N/A" }}
+            {{ getFrequentFlyerNumbersDisplay() }}
           </div>
         </div>
       </div>

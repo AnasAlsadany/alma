@@ -55,6 +55,9 @@ export class FlightDetailsState {
     getFromCache(flightId: number): FlightDetails | null {
         return this.flightDetailsCache().get(flightId) || null;
     }
+    clearCache(): void {
+        this.flightDetailsCache.set(new Map());
+    }
     setSelectedFlightId(flightId: number | null): void {
         this.selectedFlightId.set(flightId);
     }

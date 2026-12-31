@@ -51,6 +51,7 @@ export interface BookingDto {
   total_amount: number;
   currency: string;
   created_at: string;
+  booked_on?: string | null;
   booked_by?: BookingBookedByDto | string | null;
   policy: BookingPolicyDto | null;
 }

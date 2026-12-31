@@ -157,7 +157,7 @@ export function mapPlanCardToListItem(plan: InsurancePlanCard): InsurancePlanLis
     price: plan.total_amount,
     currency: plan.currency || 'SAR',
     planType: plan.plan_type,
-    isInPolicy: plan.is_in_policy ?? plan.policy?.is_in_policy,
+    isInPolicy: plan.is_in_policy ?? plan.policy?.is_in_policy ?? plan.policy?.in_policy,
     requiresApproval: plan.requires_approval ?? plan.policy?.requires_approval,
     isRefundable: plan.is_refundable,
     refundableLabel: plan.refundable_label,

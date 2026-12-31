@@ -33,6 +33,11 @@ export function resolveBookedByName(bookedBy: unknown, fallback = ''): string {
 }
 
 export function resolveCreatedAt(booking: Record<string, unknown>): string {
+  const bookedOn = resolveBookedOn(booking);
+  if (bookedOn) {
+    return bookedOn;
+  }
+
   const bookingDate = booking['booking_date'];
   const createdAt = booking['created_at'];
   const confirmedAt = booking['confirmed_at'];
@@ -48,6 +53,72 @@ export function resolveCreatedAt(booking: Record<string, unknown>): string {
   return '';
 }
 
+export function resolveBookedOn(source: unknown): string {
+  if (!source || typeof source !== 'object') {
+    return '';
+  }
+
+  const record = source as Record<string, unknown>;
+  const bookedOn = stringOrEmpty(record['booked_on']);
+  if (bookedOn) {
+    return bookedOn;
+  }
+
+  const bookedBy = record['booked_by'];
+  if (bookedBy && typeof bookedBy === 'object' && !Array.isArray(bookedBy)) {
+    return stringOrEmpty((bookedBy as Record<string, unknown>)['booked_on']);
+  }
+
+  return '';
+}
+
+export function applyCompanyBillingDetails(
+  normalized: BookingDetailsApiResponse,
+  ...sources: unknown[]
+): BookingDetailsApiResponse {
+  for (const source of sources) {
+    const billing = readCompanyBillingDetails(source);
+    if (!billing) {
+      continue;
+    }
+
+    return {
+      ...normalized,
+      billing_entity: stringOrEmpty(billing['billing_entity']),
+      cost_center: formatCostCenter(billing['cost_center'], billing['cost_centre']),
+      reason_for_travel: stringOrEmpty(billing['reason_for_travel']),
+      bill_to_client: formatBillToClient(billing['bill_to_client']),
+      travel_remark: stringOrEmpty(
+        billing['travel_remark'] ?? billing['travel_remarks'],
+      ),
+    };
+  }
+
+  return normalized;
+}
+
+function readCompanyBillingDetails(
+  source: unknown,
+): Record<string, unknown> | null {
+  if (!source || typeof source !== 'object') {
+    return null;
+  }
+
+  const nested = (source as Record<string, unknown>)['company_billing_details'];
+  if (!nested || typeof nested !== 'object' || Array.isArray(nested)) {
+    return null;
+  }
+
+  return nested as Record<string, unknown>;
+}
+
+function formatBillToClient(value: unknown): string {
+  if (typeof value === 'boolean') {
+    return value ? 'Yes' : 'No';
+  }
+  return stringOrEmpty(value);
+}
+
 export function resolveNestedBillingFields(booking: Record<string, unknown>): {
   corporateName: string;
   costCenter: string;
@@ -55,6 +126,27 @@ export function resolveNestedBillingFields(booking: Record<string, unknown>): {
   travelRemark: string;
   billToClient: boolean | undefined;
 } {
+  const companyBilling = readCompanyBillingDetails(booking);
+  if (companyBilling) {
+    return {
+      corporateName: stringOrEmpty(companyBilling['billing_entity']),
+      costCenter: formatCostCenter(
+        companyBilling['cost_center'],
+        companyBilling['cost_centre'],
+      ),
+      reasonForTravel: stringOrEmpty(companyBilling['reason_for_travel']),
+      travelRemark: stringOrEmpty(
+        companyBilling['travel_remark'] ?? companyBilling['travel_remarks'],
+      ),
+      billToClient:
+        typeof companyBilling['bill_to_client'] === 'boolean'
+          ? companyBilling['bill_to_client']
+          : typeof companyBilling['bill_to_client'] === 'string'
+            ? companyBilling['bill_to_client'].trim().toLowerCase() === 'yes'
+            : undefined,
+    };
+  }
+
   const billing = booking['billing_entity'];
   const businessInfo =
     booking['business_info'] && typeof booking['business_info'] === 'object'

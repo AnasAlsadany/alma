@@ -1,11 +1,11 @@
 import { Component, inject, OnInit, signal, computed, effect, untracked } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormArray, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DatePipe, CommonModule } from '@angular/common';
 import { BookingPageHeadComponent, BookingDetail } from '../../../../../../shared/components/booking-page-head/booking-page-head.component';
 import { TabsComponent } from "src/app/feature/booking-trip/shared/ui/tabs/tabs.component";
-import { SelectInputComponent, SelectOption } from 'src/app/shared/components/inputs/select-input/select-input.component';
+import { SelectInputComponent, SelectOption, SelectValue } from 'src/app/shared/components/inputs/select-input/select-input.component';
 import { BookingService, OtherService } from 'flight-booking/services/booking.service';
 import { DialogComponent } from "src/app/feature/booking-trip/shared/ui/dialog/dialog.component";
 import { InputTextComponent } from "shared/components/inputs";
@@ -25,7 +25,8 @@ import { FlightDetailsFacade } from '../../services/state/flight-details.facade'
 import { BookingFacade } from '../../services/state/booking.facade';
 import { FlightsSearchFacade } from '../../services/state/flights-search.facade';
 import { FlightsOptionsFacade } from '../../services/state/flights-options.facade';
-import { FlightDetails } from '../../services/models/flight-details.model';
+import { FlightDetails, TravelerPreference, TravelerPreferenceFlyer } from '../../services/models/flight-details.model';
+import { SnackbarService } from '../../../../../../shared/components/snackbar';
 import { SessionExpiredDialogComponent } from '../../components/session-expired-dialog/session-expired-dialog.component';
 import { TravelerFormItem } from '../../../hotel-booking/services/models/hotel-travelers-details.model';
 import { Traveler } from '../../../hotel-booking/services/models/hotel-search.models';
@@ -40,6 +41,7 @@ export type ITripDetails = 'FLIGHT_BOOKING.TABS.OVERVIEW' | 'FLIGHT_BOOKING.TABS
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         ReactiveFormsModule,
         TranslateModule,
         BookingPageHeadComponent,
@@ -73,6 +75,7 @@ export class StepTripDetailsComponent implements OnInit {
     private readonly fb = inject(FormBuilder);
     private readonly datePipe = new DatePipe('en-US');
     readonly bookingService = inject(BookingService);
+    private readonly snackbarService = inject(SnackbarService);
     bookingFor = signal<'Personal' | 'Business' | 'Guest' | 'LTA' | 'Direct'>('Business');
     flightType = signal<'One Way' | 'Round Trip' | 'Multi City'>('One Way');
     multiService = signal<boolean>(false);
@@ -105,61 +108,259 @@ export class StepTripDetailsComponent implements OnInit {
         this.openFrequentFlyerDialog.set(true);
     }
     onPreferencesSaved(data: {
-        seatPreference: string;
-        mealPreference: string;
+        seatPreference: string | null;
+        mealPreference: string | null;
     }): void {
         const travelerIndex = this.currentTravelerIndexForPreferences();
-        const travelersBefore = this.bookingFacade.travelers();
         this.bookingFacade.updateTravelerPreferences(travelerIndex, {
             seat_preference: data.seatPreference,
             meal_preference: data.mealPreference
         });
-        setTimeout(() => {
-            const travelersAfter = this.bookingFacade.travelers();
-            const updatedPreferences = travelersAfter[travelerIndex]?.preferences;
-        }, 0);
-        this.openPreferencesDialog.set(false);
+        this.saveTravelerPreferences(travelerIndex, {
+            seat_preference: data.seatPreference,
+            meal_preference: data.mealPreference,
+            frequent_flyers: this.currentFrequentFlyersPayload(travelerIndex),
+        }, () => this.openPreferencesDialog.set(false));
     }
     onFrequentFlyerSaved(data: {
         airline: string;
         flyerNumber: string;
     }): void {
         const travelerIndex = this.currentTravelerIndexForFrequentFlyer();
-        const airlines = this.frequentFlyerAirlines();
-        const airline = airlines.find(a => a.code === data.airline ||
-            a.id.toString() === data.airline ||
-            a.name.toLowerCase() === data.airline.toLowerCase());
-        let airlineId: number | undefined;
-        if (airline?.id) {
-            airlineId = airline.id;
+        const airlineId = this.resolveFrequentFlyerAirlineId(data.airline);
+        if (!airlineId) {
+            return;
         }
-        else {
-            const parsedId = Number(data.airline);
-            if (!isNaN(parsedId) && parsedId > 0) {
-                airlineId = parsedId;
-            }
-            else {
-            }
-        }
-        if (airlineId) {
-            const travelersBefore = this.bookingFacade.travelers();
-            this.bookingFacade.updateTravelerPreferences(travelerIndex, {
-                frequent_flyer_airline_id: airlineId,
-                frequent_flyer_number: data.flyerNumber
-            });
-            setTimeout(() => {
-                const travelersAfter = this.bookingFacade.travelers();
-                const updatedPreferences = travelersAfter[travelerIndex]?.preferences;
-            }, 0);
-        }
-        else {
-        }
-        this.openFrequentFlyerDialog.set(false);
+        this.bookingFacade.updateTravelerPreferences(travelerIndex, {
+            frequent_flyer_airline_id: airlineId,
+            frequent_flyer_number: data.flyerNumber
+        });
+        this.saveTravelerPreferences(travelerIndex, {
+            seat_preference: this.currentPreferencesSeatFor(travelerIndex),
+            meal_preference: this.currentPreferencesMealFor(travelerIndex),
+            frequent_flyers: this.mergeFrequentFlyerPayload(travelerIndex, airlineId, data.flyerNumber),
+        }, () => this.openFrequentFlyerDialog.set(false));
     }
     getTravelerPreferences(travelerIndex: number) {
         const travelers = this.bookingFacade.travelers();
         const traveler = travelers[travelerIndex];
         return traveler?.preferences || {};
+    }
+    getSavedTravelerPreference(travelerIndex: number): TravelerPreference | null {
+        const travelerId = this.bookingFacade.travelers()[travelerIndex]?.traveler_id;
+        if (!travelerId) {
+            return null;
+        }
+        return this.travelerPreferences().find((item) => item.traveler_id === travelerId) ?? null;
+    }
+    getFrequentFlyerSelectOptions(travelerIndex: number): SelectOption[] {
+        return (this.getSavedTravelerPreference(travelerIndex)?.frequent_flyers ?? [])
+            .filter((flyer) => !!(flyer.airline_id || flyer.airline?.id) && !!flyer.number)
+            .map((flyer) => {
+                const airlineId = flyer.airline_id || flyer.airline?.id || 0;
+                const airline =
+                    flyer.airline ??
+                    this.frequentFlyerAirlines().find((item) => item.id === airlineId);
+                const name = airline?.name ?? '';
+                const code = airline?.code ?? '';
+                const airlineLabel = name && code ? `${name} (${code})` : name || code;
+                return {
+                    value: String(airlineId),
+                    label: airlineLabel ? `${airlineLabel} · ${flyer.number}` : flyer.number,
+                };
+            });
+    }
+    getFrequentFlyerSelectValue(travelerIndex: number): string {
+        const currentId = this.getTravelerPreferences(travelerIndex).frequent_flyer_airline_id;
+        if (currentId) {
+            return String(currentId);
+        }
+        const saved = this.pickSavedFrequentFlyer(travelerIndex);
+        const savedId = saved?.airline_id || saved?.airline?.id;
+        return savedId ? String(savedId) : '';
+    }
+    onFrequentFlyerOptionChange(travelerIndex: number, value: SelectValue): void {
+        const airlineId = Number(Array.isArray(value) ? value[0] : value);
+        if (!Number.isFinite(airlineId) || airlineId <= 0) {
+            return;
+        }
+        const flyer = (this.getSavedTravelerPreference(travelerIndex)?.frequent_flyers ?? []).find(
+            (item) => (item.airline_id || item.airline?.id) === airlineId,
+        );
+        if (!flyer?.number) {
+            return;
+        }
+        this.bookingFacade.updateTravelerPreferences(travelerIndex, {
+            frequent_flyer_airline_id: airlineId,
+            frequent_flyer_number: flyer.number,
+        });
+    }
+    getFrequentFlyerDisplay(travelerIndex: number): string {
+        const saved = this.pickSavedFrequentFlyer(travelerIndex);
+        const current = this.getTravelerPreferences(travelerIndex);
+        const number = current.frequent_flyer_number || saved?.number || '';
+        if (!number) {
+            return '';
+        }
+        const airline =
+            saved?.airline ??
+            this.frequentFlyerAirlines().find(
+                (item) => item.id === (current.frequent_flyer_airline_id || saved?.airline_id),
+            );
+        if (airline?.name && airline?.code) {
+            return `${airline.name} (${airline.code}) · ${number}`;
+        }
+        return airline?.name ? `${airline.name} · ${number}` : number;
+    }
+    getPreferenceDisplay(travelerIndex: number): string {
+        const current = this.getTravelerPreferences(travelerIndex);
+        const saved = this.getSavedTravelerPreference(travelerIndex);
+        const seat = current.seat_preference || saved?.seat_preference || '';
+        const meal = current.meal_preference || saved?.meal_preference || '';
+        return [seat, meal]
+            .filter((value) => !!value)
+            .map((value) => this.formatPreferenceLabel(value))
+            .join(' · ');
+    }
+    hasFrequentFlyer(travelerIndex: number): boolean {
+        return !!this.getFrequentFlyerDisplay(travelerIndex);
+    }
+    hasPreferences(travelerIndex: number): boolean {
+        return !!this.getPreferenceDisplay(travelerIndex);
+    }
+    currentPreferencesSeat(): string | null {
+        const index = this.currentTravelerIndexForPreferences();
+        return (
+            this.getTravelerPreferences(index).seat_preference ||
+            this.getSavedTravelerPreference(index)?.seat_preference ||
+            null
+        );
+    }
+    currentPreferencesMeal(): string | null {
+        const index = this.currentTravelerIndexForPreferences();
+        return (
+            this.getTravelerPreferences(index).meal_preference ||
+            this.getSavedTravelerPreference(index)?.meal_preference ||
+            null
+        );
+    }
+    currentFrequentFlyerAirline(): string | null {
+        const index = this.currentTravelerIndexForFrequentFlyer();
+        const currentId = this.getTravelerPreferences(index).frequent_flyer_airline_id;
+        if (currentId) {
+            return String(currentId);
+        }
+        const saved = this.pickSavedFrequentFlyer(index);
+        return saved?.airline_id ? String(saved.airline_id) : saved?.airline?.id ? String(saved.airline.id) : null;
+    }
+    currentFrequentFlyerNumber(): string | null {
+        const index = this.currentTravelerIndexForFrequentFlyer();
+        return (
+            this.getTravelerPreferences(index).frequent_flyer_number ||
+            this.pickSavedFrequentFlyer(index)?.number ||
+            null
+        );
+    }
+    private currentPreferencesSeatFor(travelerIndex: number): string | null {
+        return (
+            this.getTravelerPreferences(travelerIndex).seat_preference ||
+            this.getSavedTravelerPreference(travelerIndex)?.seat_preference ||
+            null
+        );
+    }
+    private currentPreferencesMealFor(travelerIndex: number): string | null {
+        return (
+            this.getTravelerPreferences(travelerIndex).meal_preference ||
+            this.getSavedTravelerPreference(travelerIndex)?.meal_preference ||
+            null
+        );
+    }
+    private currentFrequentFlyersPayload(travelerIndex: number): Array<{ airline_id: number; number: string }> {
+        return (this.getSavedTravelerPreference(travelerIndex)?.frequent_flyers ?? [])
+            .map((flyer) => ({
+                airline_id: flyer.airline_id || flyer.airline?.id || 0,
+                number: String(flyer.number ?? '').trim(),
+            }))
+            .filter((flyer) => flyer.airline_id > 0 && !!flyer.number);
+    }
+    private mergeFrequentFlyerPayload(
+        travelerIndex: number,
+        airlineId: number,
+        number: string,
+    ): Array<{ airline_id: number; number: string }> {
+        const current = this.currentFrequentFlyersPayload(travelerIndex).filter(
+            (flyer) => flyer.airline_id !== airlineId,
+        );
+        return [...current, { airline_id: airlineId, number: number.trim() }];
+    }
+    private resolveFrequentFlyerAirlineId(rawAirline: string): number | null {
+        const airline = this.frequentFlyerAirlines().find(
+            (item) =>
+                item.id.toString() === rawAirline ||
+                item.code === rawAirline ||
+                item.name.toLowerCase() === rawAirline.toLowerCase(),
+        );
+        if (airline?.id) {
+            return airline.id;
+        }
+        const parsedId = Number(rawAirline);
+        return Number.isFinite(parsedId) && parsedId > 0 ? parsedId : null;
+    }
+    private saveTravelerPreferences(
+        travelerIndex: number,
+        payload: {
+            seat_preference: string | null;
+            meal_preference: string | null;
+            frequent_flyers: Array<{ airline_id: number; number: string }>;
+        },
+        onSuccess: () => void,
+    ): void {
+        const traveler = this.bookingFacade.travelers()[travelerIndex];
+        const userId = traveler?.traveler_id;
+        if (!userId || traveler?.traveler_type === 'family_member') {
+            onSuccess();
+            return;
+        }
+        this.flightDetailsFacade.updateUserPreferences(userId, payload).subscribe({
+            next: (response) => {
+                const saved = response.data;
+                const sourceFlyers: TravelerPreferenceFlyer[] = saved?.frequent_flyers?.length
+                    ? saved.frequent_flyers
+                    : payload.frequent_flyers;
+                const frequentFlyers: TravelerPreferenceFlyer[] = sourceFlyers.map((flyer) => {
+                    const optionAirline = this.frequentFlyerAirlines().find(
+                        (item) => item.id === flyer.airline_id,
+                    );
+                    return {
+                        airline_id: flyer.airline_id,
+                        number: flyer.number,
+                        airline: flyer.airline ?? optionAirline ?? null,
+                    };
+                });
+                this.flightDetailsFacade.applySavedTravelerPreference({
+                    traveler_id: saved?.traveler_id ?? saved?.user_id ?? userId,
+                    name: saved?.name,
+                    seat_preference: saved?.seat_preference ?? payload.seat_preference,
+                    meal_preference: saved?.meal_preference ?? payload.meal_preference,
+                    frequent_flyers: frequentFlyers,
+                });
+                onSuccess();
+            },
+            error: (error) => {
+                this.snackbarService.error(error?.error?.message || 'Failed to update preferences');
+            },
+        });
+    }
+    private pickSavedFrequentFlyer(travelerIndex: number) {
+        const flyers = this.getSavedTravelerPreference(travelerIndex)?.frequent_flyers ?? [];
+        const flightAirlineId = this.flightDetails()?.airline?.id ?? this.selectedFlightDetails()?.airline?.id;
+        return flyers.find((flyer) => flyer.airline_id === flightAirlineId) ?? flyers[0] ?? null;
+    }
+    private formatPreferenceLabel(value: string): string {
+        return value
+            .split(/[_-]/)
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+            .join(' ');
     }
     openFlightDetailsDrawer() {
         this.showFlightDetailsDrawer.set(true);
@@ -173,9 +374,20 @@ export class StepTripDetailsComponent implements OnInit {
     readonly baggageOptions = this.flightDetailsFacade.baggageOptions;
     readonly mealOptions = this.flightDetailsFacade.mealOptions;
     readonly preferenceOptions = this.flightDetailsFacade.preferenceOptions;
+    readonly travelerPreferences = this.flightDetailsFacade.travelerPreferences;
     readonly frequentFlyerAirlines = computed(() => {
-        const options = this.preferenceOptions();
-        return options?.frequent_flyer?.airlines || [];
+        const options = this.preferenceOptions()?.frequent_flyer?.airlines ?? [];
+        const savedAirlines = this.travelerPreferences()
+            .flatMap((item) => item.frequent_flyers ?? [])
+            .map((flyer) => flyer.airline)
+            .filter((airline): airline is { id: number; name: string; code: string } => !!airline?.id);
+        const merged = [...options];
+        savedAirlines.forEach((airline) => {
+            if (!merged.some((item) => item.id === airline.id)) {
+                merged.push(airline);
+            }
+        });
+        return merged;
     });
     readonly seatPreferences = computed(() => {
         const options = this.preferenceOptions();
@@ -395,7 +607,39 @@ export class StepTripDetailsComponent implements OnInit {
     );
 
     onFlightTravelersDetailsChange(items: TravelerFormItem[]): void {
+        const previousTravelersKey = this.currentDetailsTravelersKey();
         this.bookingFacade.applyTripDetailsTravelerFormItems(items);
+        const nextTravelers = this.detailsTravelersFromFormItems(items);
+        const nextTravelersKey = nextTravelers
+            .map((traveler) => `${traveler.traveler_type}:${traveler.traveler_id}`)
+            .join('|');
+        if (previousTravelersKey === nextTravelersKey || !nextTravelers.length) {
+            return;
+        }
+        const flightId = this.selectedFlightId() ?? this.flightDetails()?.id ?? null;
+        if (!flightId) {
+            return;
+        }
+        this.flightDetailsFacade.reloadFlightDetailsForTravelers(flightId, nextTravelers);
+    }
+    private detailsTravelersFromFormItems(items: TravelerFormItem[]): Array<{ traveler_id: number; traveler_type: string }> {
+        return items
+            .filter((item) => item.id > 0)
+            .map((item) => ({
+                traveler_id: item.id,
+                traveler_type: item.type ?? 'user',
+            }));
+    }
+    private currentDetailsTravelersKey(items?: TravelerFormItem[]): string {
+        if (items) {
+            return this.detailsTravelersFromFormItems(items)
+                .map((traveler) => `${traveler.traveler_type}:${traveler.traveler_id}`)
+                .join('|');
+        }
+        return this.bookingFacade.travelers()
+            .filter((traveler) => (traveler.traveler_id ?? 0) > 0)
+            .map((traveler) => `${traveler.traveler_type ?? 'user'}:${traveler.traveler_id}`)
+            .join('|');
     }
 
     constructor() {
@@ -406,6 +650,44 @@ export class StepTripDetailsComponent implements OnInit {
                     this.bookingFacade.initializeSegmentsFromFlightDetails(details);
                 });
             }
+        });
+        effect(() => {
+            const savedPreferences = this.travelerPreferences();
+            const travelers = this.bookingFacade.travelers();
+            if (!savedPreferences.length || !travelers.length) {
+                return;
+            }
+            untracked(() => {
+                travelers.forEach((traveler, index) => {
+                    if (traveler.traveler_type === 'family_member' || !traveler.traveler_id) {
+                        return;
+                    }
+                    const saved = savedPreferences.find((item) => item.traveler_id === traveler.traveler_id);
+                    if (!saved) {
+                        return;
+                    }
+                    const current = traveler.preferences ?? {};
+                    const flyer =
+                        saved.frequent_flyers?.find(
+                            (item) => item.airline_id === this.selectedFlightDetails()?.airline?.id,
+                        ) ?? saved.frequent_flyers?.[0];
+                    const next = {
+                        seat_preference: current.seat_preference || saved.seat_preference || undefined,
+                        meal_preference: current.meal_preference || saved.meal_preference || undefined,
+                        frequent_flyer_airline_id:
+                            current.frequent_flyer_airline_id || flyer?.airline_id || undefined,
+                        frequent_flyer_number: current.frequent_flyer_number || flyer?.number || undefined,
+                    };
+                    if (
+                        next.seat_preference !== current.seat_preference ||
+                        next.meal_preference !== current.meal_preference ||
+                        next.frequent_flyer_airline_id !== current.frequent_flyer_airline_id ||
+                        next.frequent_flyer_number !== current.frequent_flyer_number
+                    ) {
+                        this.bookingFacade.updateTravelerPreferences(index, next);
+                    }
+                });
+            });
         });
         effect(() => {
             const tab = this.currentTab();

@@ -391,52 +391,80 @@
           </div>
 
 
-          <div
-            class="d-flex align-items-center flex-wrap justify-content-center col-md-7">
+          <div class="pref-groups d-flex align-items-center col-md-7">
 
             <div
-              class="d-flex align-items-center justify-content-between px-3 py-3">
-              <div class="d-flex align-items-center justify-content-between gap-3">
+              class="pref-group d-flex align-items-center justify-content-between px-3 py-3">
+              <div class="d-flex align-items-center gap-3 min-w-0">
                 <img src="/assets/icons/ic_plane_olor.svg" alt="plane"
                   class="me-2">
-                <div>
-                  <p class="mb-0 fw-medium head-theme small">
-                    @if (getTravelerPreferences($index).frequent_flyer_number) {
-                      {{ getTravelerPreferences($index).frequent_flyer_number }}
-                    } @else {
-                      {{ 'FLIGHT_BOOKING.ADD_FREQUENT_FLYER' | translate }}
-                    }
-                  </p>
-                  <p class="mb-0 theme-text-main small">
-                    {{ 'FLIGHT_BOOKING.ADD_FREQUENT_FLYER' | translate }}
-                  </p>
+                <div class="frequent-flyer-select">
+                  <app-select-input
+                    [options]="getFrequentFlyerSelectOptions($index)"
+                    placeholder="FLIGHT_BOOKING.ADD_FREQUENT_FLYER"
+                    [searchable]="true"
+                    [ngModel]="getFrequentFlyerSelectValue($index)"
+                    (ngModelChange)="onFrequentFlyerOptionChange($index, $event)"
+                  ></app-select-input>
                 </div>
               </div>
-              <i (click)="openFrequentFlyer($index)"
-                class="pref-item fa-solid fa-plus text-muted-theme small cursor-pointer"></i>
+              @if (hasFrequentFlyer($index)) {
+                <button type="button" class="pref-item pref-edit-btn"
+                  (click)="openFrequentFlyer($index)"
+                  [attr.aria-label]="'FLIGHT_BOOKING.EDIT_FREQUENT_FLYER' | translate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+                      fill="#818181" />
+                    <path
+                      d="M20.202 20.7516H13.4363C12.9971 20.7516 12.6406 20.3951 12.6406 19.9559C12.6406 19.5166 12.9971 19.1602 13.4363 19.1602H20.202C20.6412 19.1602 20.9977 19.5166 20.9977 19.9559C20.9977 20.3951 20.6412 20.7516 20.202 20.7516Z"
+                      fill="#818181" />
+                  </svg>
+                </button>
+              } @else {
+                <i (click)="openFrequentFlyer($index)"
+                  class="pref-item fa-solid fa-plus text-muted-theme small cursor-pointer"></i>
+              }
             </div>
 
 
             <div
-              class="d-flex align-items-center justify-content-between px-3 py-3">
+              class="pref-group d-flex align-items-center justify-content-between px-3 py-3">
               <div
                 class="d-flex align-items-center gap-3 border-inline-start">
                 <img src="/assets/icons/ic_window.svg" alt="preferences">
                 <div>
                   <p class="mb-0 fw-medium small head-theme">
-                    @if (getTravelerPreferences($index).seat_preference || getTravelerPreferences($index).meal_preference) {
-                      {{ getTravelerPreferences($index).seat_preference || '' }} {{ getTravelerPreferences($index).meal_preference || '' }}
+                    @if (hasPreferences($index)) {
+                      {{ getPreferenceDisplay($index) }}
                     } @else {
                       {{ 'FLIGHT_BOOKING.PREFERENCES' | translate }}
                     }
                   </p>
                   <p class="mb-0 text-muted-theme small">
-                    {{ 'FLIGHT_BOOKING.ADD_PREFERENCE_DETAILS' | translate }}
+                    {{ (hasPreferences($index) ? 'FLIGHT_BOOKING.EDIT_PREFERENCES' : 'FLIGHT_BOOKING.ADD_PREFERENCE_DETAILS') | translate }}
                   </p>
                 </div>
               </div>
-              <i (click)="openPreferences($index)"
-                class="pref-item fa-solid fa-plus text-muted-theme small cursor-pointer"></i>
+              @if (hasPreferences($index)) {
+                <button type="button" class="pref-item pref-edit-btn"
+                  (click)="openPreferences($index)"
+                  [attr.aria-label]="'FLIGHT_BOOKING.EDIT_PREFERENCES' | translate">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M16.3052 11.1425L17.6072 9.40803C18.2523 8.54866 18.5239 7.48983 18.3722 6.4257C18.2205 5.36157 17.6645 4.42157 16.8052 3.77652C15.0323 2.44609 12.5051 2.80363 11.1737 4.5786L4.01013 14.1218C1.8755 16.9683 3.77459 20.3591 3.85629 20.5023C3.96663 20.6944 4.15229 20.8312 4.36873 20.8811C4.43026 20.8959 5.02439 21.0275 5.85299 21.0275C7.19297 21.0275 9.14299 20.6848 10.4437 18.9512L16.1395 11.3633C16.1726 11.3322 16.2035 11.2978 16.2317 11.2602C16.26 11.2225 16.2846 11.1832 16.3052 11.1425ZM5.07956 19.3862C5.90816 19.487 7.99823 19.5581 9.17057 17.9953L14.4712 10.9338L10.5831 8.01472L5.2822 15.0766C4.08651 16.6723 4.7443 18.6255 5.07956 19.3862ZM11.5382 6.7425L15.4268 9.6608L16.3341 8.45211C17.1394 7.38056 16.9219 5.85385 15.8503 5.0486C14.7777 4.24546 13.2499 4.46295 12.4457 5.53345L11.5382 6.7425Z"
+                      fill="#818181" />
+                    <path
+                      d="M20.202 20.7516H13.4363C12.9971 20.7516 12.6406 20.3951 12.6406 19.9559C12.6406 19.5166 12.9971 19.1602 13.4363 19.1602H20.202C20.6412 19.1602 20.9977 19.5166 20.9977 19.9559C20.9977 20.3951 20.6412 20.7516 20.202 20.7516Z"
+                      fill="#818181" />
+                  </svg>
+                </button>
+              } @else {
+                <i (click)="openPreferences($index)"
+                  class="pref-item fa-solid fa-plus text-muted-theme small cursor-pointer"></i>
+              }
             </div>
           </div>
         </div>
@@ -445,10 +473,14 @@
       <app-dialog
         [open]="openFrequentFlyerDialog()"
         (close)="openFrequentFlyerDialog.set(false)">
-        <app-add-frequent-dialog-form
-          [frequentFlyerAirlines]="frequentFlyerAirlines()"
-          (closeDialog)="openFrequentFlyerDialog.set(false)"
-          (frequentFlyerSaved)="onFrequentFlyerSaved($event)"></app-add-frequent-dialog-form>
+        @if (openFrequentFlyerDialog()) {
+          <app-add-frequent-dialog-form
+            [frequentFlyerAirlines]="frequentFlyerAirlines()"
+            [initialAirline]="currentFrequentFlyerAirline()"
+            [initialFlyerNumber]="currentFrequentFlyerNumber()"
+            (closeDialog)="openFrequentFlyerDialog.set(false)"
+            (frequentFlyerSaved)="onFrequentFlyerSaved($event)"></app-add-frequent-dialog-form>
+        }
       </app-dialog>
     </div>
   </section>
@@ -458,11 +490,15 @@
     [open]="openPreferencesDialog()"
     (close)="openPreferencesDialog.set(false)">
 
-    <app-add-preferences-dialog
-      [seatPreferences]="seatPreferences()"
-      [mealPreferences]="mealPreferences()"
-      (closeDialog)="openPreferencesDialog.set(false)"
-      (preferencesSaved)="onPreferencesSaved($event)"></app-add-preferences-dialog>
+    @if (openPreferencesDialog()) {
+      <app-add-preferences-dialog
+        [seatPreferences]="seatPreferences()"
+        [mealPreferences]="mealPreferences()"
+        [initialSeatPreference]="currentPreferencesSeat()"
+        [initialMealPreference]="currentPreferencesMeal()"
+        (closeDialog)="openPreferencesDialog.set(false)"
+        (preferencesSaved)="onPreferencesSaved($event)"></app-add-preferences-dialog>
+    }
 
   </app-dialog>
 

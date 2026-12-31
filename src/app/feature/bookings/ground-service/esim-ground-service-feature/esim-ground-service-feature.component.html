@@ -10,17 +10,17 @@
     [(activeTab)]="activeTab"
   ></app-tabs>
 }
-  @if (displayData().length === 0) {
+  @if (showEmptyState()) {
     <div class="esim-ground-service-body-no-data">
       <app-no-data
         [svgComponent]="noDataSvg"
         [title]="'NO_BOOKINGS_YET' | translate"
         [desc]="'NO_BOOKINGS_YET_DESCRIPTION' | translate"
-        [isBtn]="true"
-        [btnText]="'BOOK_A_TRIP' | translate"
+        [isBtn]="false"
       ></app-no-data>
     </div>
-  } @else {
+  }
+  @if (showBookingsTable()) {
     <div class="esim-ground-service-body-data">
       <div class="filter-container">
         <div class="filter-group">
@@ -61,6 +61,8 @@
         [config]="tableConfig()"
         [columns]="tableColumns()"
         [actions]="actions()"
+        [emptyMessage]="'NO_DATA_FOUND' | translate"
+        [totalItemCount]="activeTab() === 'GROUND_SERVICE.BOOKINGS' ? bookingsTotal() : undefined"
         (pageChange)="onPageChange($event)"
       ></app-custom-table>
     </div>

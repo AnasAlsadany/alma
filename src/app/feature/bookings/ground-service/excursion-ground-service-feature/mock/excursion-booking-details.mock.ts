@@ -1,5 +1,17 @@
-import type { ExcursionBooking } from './excursion-bookings.mock';
-import { EXCURSION_BOOKINGS_MOCK } from './excursion-bookings.mock';
+import { EXCURSION_REQUEST_QUEUE_MOCK } from './excursion-request-queue.mock';
+
+export interface ExcursionBooking {
+  trip_id: string;
+  excursion_name: string;
+  excursion_type: string;
+  corporate_name: string;
+  booking_type: string;
+  supplier_code: string;
+  traveler_name: string;
+  start_date: string;
+  duration: string;
+  status: string;
+}
 
 export interface ExcursionBookingDetails extends ExcursionBooking {
   tripDetails: {
@@ -11,14 +23,14 @@ export interface ExcursionBookingDetails extends ExcursionBooking {
   };
 
   excursionSummary: {
-    name: string; // was excursionName
+    name: string;
     excursionType?: string;
     location: string;
     image: string;
-    checkIn: string; // was startDate
+    checkIn: string;
     checkOut?: string;
     duration: string;
-    policy: string; // was refundPolicy
+    policy: string;
     policyStatus: string;
     price?: string;
   };
@@ -87,7 +99,16 @@ export interface ExcursionBookingDetails extends ExcursionBooking {
 
 export const EXCURSION_BOOKING_DETAILS_MOCK: ExcursionBookingDetails[] = [
   {
-    ...EXCURSION_BOOKINGS_MOCK[0],
+    trip_id: '101664',
+    excursion_name: 'Sky Lounge Dinner',
+    excursion_type: 'Dining',
+    corporate_name: 'Avanta Energy Services',
+    booking_type: 'Personal',
+    supplier_code: '101664',
+    traveler_name: 'Ahmed Saadi',
+    start_date: '15-07-2025',
+    duration: '2 hrs',
+    status: 'Booked',
 
     tripDetails: {
       bookingOnBehalf: 'Aurex',
@@ -162,7 +183,16 @@ export const EXCURSION_BOOKING_DETAILS_MOCK: ExcursionBookingDetails[] = [
     cancellationChargesAmount: '120',
   },
   {
-    ...EXCURSION_BOOKINGS_MOCK[1],
+    trip_id: '101797',
+    excursion_name: 'City Sightseeing Bus Tour',
+    excursion_type: 'All Activity',
+    corporate_name: 'Axton Global Solutions',
+    booking_type: 'Personal',
+    supplier_code: '101797',
+    traveler_name: 'Tariq Dossary',
+    start_date: '01-08-2025',
+    duration: '4 hrs',
+    status: 'In Progress',
 
     tripDetails: {
       bookingOnBehalf: 'Avanta',
@@ -240,7 +270,16 @@ export const EXCURSION_BOOKING_DETAILS_MOCK: ExcursionBookingDetails[] = [
     cancellationChargesAmount: '0',
   },
   {
-    ...EXCURSION_BOOKINGS_MOCK[2],
+    trip_id: '101790',
+    excursion_name: 'Gold Class Movie Experience',
+    excursion_type: 'Movie',
+    corporate_name: 'BrightPath Technologies',
+    booking_type: 'Guest',
+    supplier_code: '101790',
+    traveler_name: 'Reem Qahtani',
+    start_date: '22-06-2025',
+    duration: '2.5 hrs',
+    status: 'Cancelled',
 
     tripDetails: {
       bookingOnBehalf: 'Aurex',
@@ -316,10 +355,49 @@ export const EXCURSION_BOOKING_DETAILS_MOCK: ExcursionBookingDetails[] = [
   },
 ];
 
-/**
- * Get excursion booking details by trip_id (id from route).
- * Mimics API: GET /excursions/:id
- */
 export function getExcursionBookingDetailsById(id: string): ExcursionBookingDetails | null {
   return EXCURSION_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id) ?? null;
+}
+
+export function getExcursionRequestQueueDetails(id: string): import('../../services/model/excursion-ground-details.model').ExcursionGroundDetails | null {
+  const mock =
+    getExcursionBookingDetailsById(id) ?? EXCURSION_BOOKING_DETAILS_MOCK[0] ?? null;
+  if (!mock) {
+    return null;
+  }
+  const queueItem = EXCURSION_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: queueItem?.booking_type ?? mock.booking_type,
+    tripDetails: mock.tripDetails,
+    excursionSummary: {
+      title: queueItem?.excursion_name ?? mock.excursionSummary.name,
+      location: mock.excursionSummary.location,
+      excursionType: queueItem?.excursion_type ?? mock.excursionSummary.excursionType ?? mock.excursion_type,
+      duration: queueItem?.duration ?? mock.excursionSummary.duration,
+      activityDate: mock.excursionSummary.checkIn,
+      startTime: '',
+      guests: String(mock.bookingDetails.numberOfPersons ?? ''),
+      refundPolicy: mock.excursionSummary.policy,
+      policyStatus: mock.excursionSummary.policyStatus,
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

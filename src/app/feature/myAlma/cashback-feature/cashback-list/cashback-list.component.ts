@@ -1,4 +1,3 @@
-import { UpperCasePipe } from '@angular/common';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -24,7 +23,6 @@ type CashbackTab = 'corporate' | 'cashback';
   selector: 'app-cashback-list',
   imports: [
     PageHeadComponent,
-    UpperCasePipe,
     RouterLink,
     RouterLinkActive,
     RouterOutlet,

@@ -16,4 +16,11 @@ export interface HotelGroundDetails extends GroundServiceDetailsShared {
   bookingDetails: GroundServiceDetailsShared['bookingDetails'] & {
     numberOfRoom: number | string;
   };
+  company_billing_details: {
+    billing_entity: string;
+    cost_center: string;
+    reason_for_travel: string;
+    bill_to_client: string;
+    travel_remark: string;
+  };
 }

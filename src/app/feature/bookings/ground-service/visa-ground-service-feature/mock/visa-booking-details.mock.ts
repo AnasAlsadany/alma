@@ -1,5 +1,15 @@
-import type { VisaBooking } from './visa-bookings.mock';
-import { VISA_BOOKINGS_MOCK } from './visa-bookings.mock';
+import { VISA_REQUEST_QUEUE_MOCK } from './visa-request-queue.mock';
+
+export interface VisaBooking {
+  trip_id: string;
+  country: string;
+  traveler_name: string;
+  departure_date: string;
+  return_date: string;
+  visa_type: string;
+  price: string;
+  status: string;
+}
 
 export interface VisaBookingDetails extends VisaBooking {
   tripDetails: {
@@ -75,7 +85,14 @@ export interface VisaBookingDetails extends VisaBooking {
 
 export const VISA_BOOKING_DETAILS_MOCK: VisaBookingDetails[] = [
   {
-    ...VISA_BOOKINGS_MOCK[0],
+    trip_id: '101664',
+    country: 'United Kingdom',
+    traveler_name: 'Ahmed Saadi',
+    departure_date: '15-07-2025',
+    return_date: '30-07-2025',
+    visa_type: 'Multi Entry',
+    price: 'SAR 250',
+    status: 'Booked',
     tripDetails: {
       bookingOnBehalf: 'Badael',
       tripDate: '31 Jul 2025',
@@ -141,7 +158,14 @@ export const VISA_BOOKING_DETAILS_MOCK: VisaBookingDetails[] = [
     cancellationChargesAmount: '50',
   },
   {
-    ...VISA_BOOKINGS_MOCK[1],
+    trip_id: '101797',
+    country: 'Germany',
+    traveler_name: 'Tariq Dossary',
+    departure_date: '01-08-2025',
+    return_date: '15-08-2025',
+    visa_type: 'Single Entry',
+    price: 'SAR 145',
+    status: 'In Progress',
     tripDetails: {
       bookingOnBehalf: 'Avanta',
       tripDate: '15 Jul 2025',
@@ -204,7 +228,14 @@ export const VISA_BOOKING_DETAILS_MOCK: VisaBookingDetails[] = [
     cancellationChargesAmount: '45',
   },
   {
-    ...VISA_BOOKINGS_MOCK[2],
+    trip_id: '101790',
+    country: 'Italy',
+    traveler_name: 'Reem Qahtani',
+    departure_date: '18-06-2025',
+    return_date: '02-07-2025',
+    visa_type: 'Multi Entry',
+    price: 'SAR 120',
+    status: 'Cancelled',
     tripDetails: {
       bookingOnBehalf: 'Badael',
       tripDate: '15 Jul 2025',
@@ -271,4 +302,47 @@ export const VISA_BOOKING_DETAILS_MOCK: VisaBookingDetails[] = [
 export function getVisaBookingDetailsById(id: string): VisaBookingDetails | null {
   const found = VISA_BOOKING_DETAILS_MOCK.find((d) => d.trip_id === id);
   return found ?? VISA_BOOKING_DETAILS_MOCK[0];
+}
+
+export function getVisaRequestQueueDetails(id: string): import('../../services/model/visa-ground-details.model').VisaGroundDetails | null {
+  const mock =
+    getVisaBookingDetailsById(id) ?? VISA_BOOKING_DETAILS_MOCK[0] ?? null;
+  if (!mock) {
+    return null;
+  }
+  const queueItem = VISA_REQUEST_QUEUE_MOCK.find((item) => item.trip_id === id);
+
+  return {
+    trip_id: mock.trip_id,
+    status: queueItem?.status ?? mock.status,
+    booking_type: '',
+    tripDetails: mock.tripDetails,
+    visaSummary: {
+      destination: queueItem?.country ?? mock.visaSummary.country,
+      visaType: queueItem?.visa_type ?? mock.visaSummary.visaType,
+      planName: mock.visa_type,
+      entryType: queueItem?.visa_type ?? mock.visa_type,
+      departure: mock.visaSummary.startDate,
+      return: mock.visaSummary.endDate,
+      applicants: '',
+      refundPolicy: mock.visaSummary.isNonRefundable ? 'Non-Refundable' : 'Refundable',
+      policyStatus: '',
+    },
+    travellerDetails: mock.travellerDetails,
+    bookingDetails: mock.bookingDetails,
+    companyBillingDetails: mock.companyBillingDetails,
+    remarks: mock.remarks,
+    additionalInformation: mock.additionalInformation,
+    fareSummary: mock.fareSummary,
+    actions: {
+      canDownloadInvoice: mock.actions.canDownloadInvoice,
+      canCancelRequest: mock.actions.canCancelRequest,
+      canModifyRequest: false,
+      canSetCancellationFees: false,
+      readOnly: false,
+    },
+    invoice: null,
+    refundSectors: mock.refundSectors,
+    cancellationChargesAmount: mock.cancellationChargesAmount,
+  };
 }

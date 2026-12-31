@@ -56,10 +56,15 @@
                           {{ p.refundableLabel || (p.isRefundable ? ('REFUNDABLE' | translate) : ('INSURANCE_DETAILS.NON_REFUNDABLE' | translate)) }}
                         </span>
                       </div>
-                      @if (p.isInPolicy) {
+                      @if (p.isInPolicy === true) {
                         <div class="status-badge in-policy">
                           <i class="fa-solid fa-circle-check"></i>
                           <span>{{ p.policyLabel || ('INSURANCE_DETAILS.IN_POLICY' | translate) }}</span>
+                        </div>
+                      } @else if (p.isInPolicy === false) {
+                        <div class="status-badge out-of-policy">
+                          <i class="fa-solid fa-circle-xmark"></i>
+                          <span>{{ 'OUT_OF_POLICY' | translate }}</span>
                         </div>
                       }
                     </div>

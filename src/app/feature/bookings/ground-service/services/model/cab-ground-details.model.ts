@@ -18,4 +18,11 @@ export interface CabGroundDetails extends GroundServiceDetailsShared {
   bookingDetails: GroundServiceDetailsShared['bookingDetails'] & {
     numberOfVehicle: number | string;
   };
+  company_billing_details: {
+    billing_entity: string;
+    cost_center: string;
+    reason_for_travel: string;
+    bill_to_client: string;
+    travel_remark: string;
+  };
 }

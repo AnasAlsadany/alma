@@ -5,6 +5,8 @@ import { Subject, takeUntil, switchMap, map, catchError, of } from 'rxjs';
 import { CustomBtnComponent } from '../../../shared/components/button/custom-btn/custom-btn.component';
 import { PasswordPopupComponent } from '../../../shared/components/password-popup/password-popup.component';
 import { EmployeeService, CreateEmployeeRequest, UpdateEmployeeRequest, Employee, getEmployeeClassificationId, getEmployeeGradeId, mapFormApproversToPayload, mapFormApproversToUpdatePayload, mapApiApproversToForm, extractEmployeeApprovers } from '../services/employee.service';
+import type { EmployeeAirlineOption, EmployeePreferenceOption } from '../models/employee-preferences.model';
+import { SelectOption } from '../../../shared/components/inputs/select-input/select-input.component';
 import { SnackbarService } from '../../../shared/components/snackbar';
 
 
@@ -145,6 +147,9 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
   error = signal<string | null>(null);
   showPasswordPopup = signal<boolean>(false);
   employeeDataToCreate = signal<CreateEmployeeRequest | null>(null);
+  seatPreferenceOptions = signal<SelectOption[]>([]);
+  mealPreferenceOptions = signal<SelectOption[]>([]);
+  airlinePreferenceOptions = signal<SelectOption[]>([]);
 
   constructor(
     private router: Router,
@@ -154,6 +159,7 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
   ) { }
 
   ngOnInit(): void {
+    this.loadPreferenceOptions();
     if (this.isEditMode) {
       if (this.initialEmployeeData) {
 
@@ -268,14 +274,12 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
         ),
       },
       preferences: {
-        seatPreferences: '',
-        meal: ''
+        seatPreferences:
+          data.staff_profile?.seat_preference ?? data.seat_preference ?? '',
+        meal: data.staff_profile?.meal_preference ?? data.meal_preference ?? '',
       },
       frequentFlyer: {
-        frequentFlyers: [{
-          airline: '',
-          frequentFlyerNumber: ''
-        }]
+        frequentFlyers: this.mapFrequentFlyersToForm(data),
       },
       visa: {
         visas: [{
@@ -349,6 +353,11 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
       return;
     }
 
+    if (this.frequentFlyerComponent && !this.frequentFlyerComponent.isFormValid()) {
+      this.frequentFlyerComponent.markAllFieldsAsTouched();
+      return;
+    }
+
     if (this.isEditMode && this.employeeId) {
       const updateData = this.prepareEmployeeData() as UpdateEmployeeRequest;
       this.updateEmployee(updateData);
@@ -360,6 +369,8 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
   }
 
   private prepareEmployeeData(): CreateEmployeeRequest | UpdateEmployeeRequest {
+    this.syncPreferenceSectionsFromChildren();
+
     const data = {
 
       name: `${this.formData.basicDetails.firstName} ${this.formData.basicDetails.lastName}`.trim(),
@@ -425,10 +436,7 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
           ? mapFormApproversToUpdatePayload(this.formData.approver.approvers)
           : mapFormApproversToPayload(this.formData.approver.approvers)
         : [],
-      seat_preferences: this.formData.preferences.seatPreferences,
-      meal_preferences: this.formData.preferences.meal,
-      frequent_flyer_airlines: this.formData.frequentFlyer.frequentFlyers[0]?.airline,
-      frequent_flyer_number: this.formData.frequentFlyer.frequentFlyers[0]?.frequentFlyerNumber
+      ...this.buildPreferencesPayload(),
     };
 
     if (this.isEditMode) {
@@ -555,6 +563,113 @@ export class AddEmployeeCorporateComponent implements OnInit, OnChanges, OnDestr
     if (this.approverComponent) {
       this.approverComponent.patchFormWithData(this.formData.approver);
     }
+
+    if (this.preferencesComponent) {
+      this.preferencesComponent.patchFormWithData(this.formData.preferences);
+    }
+
+    if (this.frequentFlyerComponent) {
+      this.frequentFlyerComponent.patchFormWithData(this.formData.frequentFlyer);
+    }
+  }
+
+  private syncPreferenceSectionsFromChildren(): void {
+    if (this.preferencesComponent) {
+      this.formData.preferences = this.preferencesComponent.getFormData();
+    }
+    if (this.frequentFlyerComponent) {
+      this.formData.frequentFlyer = this.frequentFlyerComponent.getFormData();
+    }
+  }
+
+  private loadPreferenceOptions(): void {
+    this.employeeService
+      .getEmployeePreferencesOptions()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (options) => {
+          this.seatPreferenceOptions.set(this.toSelectOptions(options.seat_preferences));
+          this.mealPreferenceOptions.set(this.toSelectOptions(options.meal_preferences));
+          this.airlinePreferenceOptions.set(
+            options.airlines
+              .filter((airline: EmployeeAirlineOption) => Number(airline.id) > 0)
+              .map((airline: EmployeeAirlineOption) => ({
+                value: String(airline.id),
+                label: airline.code ? `${airline.name} (${airline.code})` : airline.name,
+              })),
+          );
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.seatPreferenceOptions.set([]);
+          this.mealPreferenceOptions.set([]);
+          this.airlinePreferenceOptions.set([]);
+        },
+      });
+  }
+
+  private toSelectOptions(options: EmployeePreferenceOption[]): SelectOption[] {
+    return options.map((option) => ({
+      value: option.value,
+      label: option.label,
+    }));
+  }
+
+  private mapFrequentFlyersToForm(data: Employee): EmployeeFormData['frequentFlyer']['frequentFlyers'] {
+    const flyers = data.frequent_flyers ?? [];
+    if (!flyers.length) {
+      return [{ airline: '', frequentFlyerNumber: '' }];
+    }
+    return flyers.map((flyer) => ({
+      airline: String(flyer.airline_id),
+      frequentFlyerNumber: flyer.number ?? '',
+    }));
+  }
+
+  private buildPreferencesPayload(): Pick<
+    CreateEmployeeRequest,
+    'seat_preference' | 'meal_preference' | 'frequent_flyers'
+  > {
+    const seat = this.formData.preferences.seatPreferences?.trim() || null;
+    const meal = this.formData.preferences.meal?.trim() || null;
+    const frequentFlyers = (this.formData.frequentFlyer.frequentFlyers ?? [])
+      .map((flyer) => ({
+        airline_id: this.resolveAirlineId(flyer.airline),
+        number: String(flyer.frequentFlyerNumber ?? '').trim(),
+      }))
+      .filter(
+        (flyer): flyer is { airline_id: number; number: string } =>
+          flyer.airline_id != null && flyer.airline_id > 0 && !!flyer.number,
+      );
+
+    if (!this.isEditMode && !seat && !meal && frequentFlyers.length === 0) {
+      return {};
+    }
+
+    return {
+      seat_preference: seat,
+      meal_preference: meal,
+      frequent_flyers: frequentFlyers,
+    };
+  }
+
+  private resolveAirlineId(rawAirline: unknown): number | null {
+    const numericId = Number(rawAirline);
+    if (Number.isFinite(numericId) && numericId > 0) {
+      return numericId;
+    }
+
+    const text = String(rawAirline ?? '').trim().toLowerCase();
+    if (!text) {
+      return null;
+    }
+
+    const matchedOption = this.airlinePreferenceOptions().find((option) => {
+      const label = option.label.toLowerCase();
+      return String(option.value) === String(rawAirline) || label === text || label.includes(`(${text})`);
+    });
+    const resolvedId = Number(matchedOption?.value);
+    return Number.isFinite(resolvedId) && resolvedId > 0 ? resolvedId : null;
   }
 
   private resolveBillingEntityName(data: Employee): string {

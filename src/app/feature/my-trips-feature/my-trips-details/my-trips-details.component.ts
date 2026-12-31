@@ -192,19 +192,6 @@ export class MyTripsDetailsComponent implements OnInit {
     if (this.store.changeMode()) {
       return 'MY_TRIPS.BOOKING.MODIFY_REQUEST';
     }
-    const d = this.store.details();
-    const statusKey = getStatusKey(d?.status);
-    if (statusKey === 'upcoming' || (statusKey === 'completed' && d?.is_upcoming)) {
-      if (
-        d?.serviceType === 'visa' ||
-        d?.serviceType === 'insurance' ||
-        d?.serviceType === 'esim' ||
-        d?.serviceType === 'excursion'
-      ) {
-        return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
-      }
-      return 'MY_TRIPS.DETAILS.DOWNLOAD_TICKET';
-    }
     return 'MY_TRIPS.DETAILS.DOWNLOAD_INVOICE';
   });
 
@@ -236,34 +223,6 @@ export class MyTripsDetailsComponent implements OnInit {
       });
   }
 
-  onDownloadTicket(): void {
-    const d = this.store.details();
-    const bookingId = d?.bookingId || d?.tripId;
-    const serviceType = this.store.serviceType()?.toLowerCase() ?? '';
-
-    if (!bookingId) {
-      return;
-    }
-
-    if (serviceType === 'flight') {
-      const url = this.router.serializeUrl(
-        this.router.createUrlTree(['/alma/booking-trip/flights/e-ticket', bookingId]),
-      );
-      window.open(url, '_blank');
-      return;
-    }
-
-    if (serviceType === 'train') {
-      const url = this.router.serializeUrl(
-        this.router.createUrlTree(['/view-train-invoice', bookingId]),
-      );
-      window.open(url, '_blank');
-      return;
-    }
-
-    this.onDownloadInvoice();
-  }
-
   onDownloadInvoice(): void {
     const d = this.store.details();
     const serviceType = this.store.serviceType()?.trim();
@@ -289,13 +248,6 @@ export class MyTripsDetailsComponent implements OnInit {
   onPrimaryFareAction(): void {
     if (this.store.changeMode()) {
       this.onModifyRequest();
-      return;
-    }
-
-    const d = this.store.details();
-    const statusKey = getStatusKey(d?.status);
-    if (statusKey === 'upcoming' || (statusKey === 'completed' && d?.is_upcoming)) {
-      this.onDownloadTicket();
       return;
     }
 

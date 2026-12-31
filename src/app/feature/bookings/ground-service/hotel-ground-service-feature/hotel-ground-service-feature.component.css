@@ -61,7 +61,6 @@
   align-items: center;
 }
 
-/* Date range select: width + height like reference; calendar icon on the right */
 .filter-group .date-filter > app-select-input {
   display: block;
   flex: 0 0 220px;
@@ -82,7 +81,6 @@
   align-items: center;
 }
 
-/* Booking type & trip status: same control height as date range only */
 .filter-group.hotel-filters-row > app-select-input ::ng-deep .custom-select-display {
   min-height: 44px;
   height: 44px;
@@ -101,7 +99,6 @@
   font-size: 14px;
 }
 
-/* Replace chevron with calendar icon (shared select-input unchanged) */
 .filter-group .date-filter > app-select-input ::ng-deep .custom-select-arrow svg {
   display: none;
 }
@@ -124,7 +121,6 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Status Badge Styling */
 :host ::ng-deep .status-badge {
   display: inline-block;
   padding: 4px 12px;

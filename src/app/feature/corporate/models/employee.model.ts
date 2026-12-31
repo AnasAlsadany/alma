@@ -90,6 +90,8 @@ export interface Employee {
     role_id?: number;
     contract_type?: string;
     approved_travelers?: string;
+    seat_preference?: string | null;
+    meal_preference?: string | null;
     created_at: string;
     updated_at: string;
   };
@@ -141,11 +143,11 @@ export interface Employee {
   corporate_ids?: any;
   title_id?: number;
   role_id?: number;
-  nationality?: string;
-  contract_type?: string;
-  approved_travelers?: string;
-  billing_entity?:
-    | string
+    nationality?: string;
+    contract_type?: string;
+    approved_travelers?: string;
+    billing_entity?:
+      | string
     | {
         invoice_profile?: EmployeeInvoiceProfile | null;
         cost_center?: EmployeeCostCenter | null;
@@ -167,8 +169,11 @@ export interface Employee {
   employee_approvers?: EmployeeApprover[];
   seat_preferences?: string;
   meal_preferences?: string;
+  seat_preference?: string | null;
+  meal_preference?: string | null;
   frequent_flyer_airlines?: string;
   frequent_flyer_number?: string;
+  frequent_flyers?: import('./employee-preferences.model').EmployeeFrequentFlyer[];
   status?: 'active' | 'inactive';
 }
 
@@ -278,6 +283,9 @@ export interface CreateEmployeeRequest {
   meal_preferences?: string;
   frequent_flyer_airlines?: string;
   frequent_flyer_number?: string;
+  seat_preference?: string | null;
+  meal_preference?: string | null;
+  frequent_flyers?: Array<{ airline_id: number; number: string }>;
 }
 
 export interface UpdateEmployeeRequest extends Partial<CreateEmployeeRequest> {
